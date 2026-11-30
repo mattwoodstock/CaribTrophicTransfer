@@ -9,3 +9,7 @@ docs/_book/
 docs/.quarto/
 Projects/*/output/run_log.txt
 docs/technical_memo/*.html
+Projects/StCroix_Trap/data-raw/ncrmp/raw/
+Projects/StCroix_Trap/data-raw/ncrmp/raw_benthic/
+Projects/StCroix_Trap/data-raw/sedar/pdf/*.pdf
+Projects/StCroix_Trap/data-raw/sedar/pdf/*.html

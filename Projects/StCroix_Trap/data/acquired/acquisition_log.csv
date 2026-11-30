@@ -16,3 +16,4 @@
 "2026-11-18 17:51:24 UTC","deep_shelf","deep_shelf_light","depth_range=30","FAILED"
 "2026-11-18 17:51:36 UTC","deep_shelf","deep_shelf_light","depth_min=30;depth_max=100;npp_ref=793;z_ref=10;ik=4;area_cv=0.3;habitat=deep_hardbottom","ok"
 "2026-11-19 20:07:42 UTC","sargassum","sargassum_afai","bbox=-65.4;17.3;-64.0;18.3;threshold=0.0005;stride_space=3","ok"
+"2026-11-30 21:18:57 UTC","npp_pelagic_index_pfeg","npp_ensemble","bbox=-65.2;17.4;-64.2;18.1;stride_space=2;habitat=pelagic;fallback_key=viirs_chla","ok"

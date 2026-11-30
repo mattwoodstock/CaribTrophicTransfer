@@ -178,7 +178,8 @@ mp_status_quo <- function() function(seed) function(year, state) NULL
 #' @export
 mp_fixed <- function(mult, gears = NULL) function(seed) function(year, state) {
   m <- setNames(rep(1, length(state$gears)), state$gears)
-  m[if (is.null(gears)) state$gears else intersect(gears, state$gears)] <- mult
+  sel <- if (is.null(gears)) state$gears else state$gears[state$gears %in% gears | grepl(paste0("^(", paste(gears, collapse = "|"), ")"), state$gears)]
+  m[sel] <- mult
   m
 }
 
@@ -240,7 +241,7 @@ mp_cpue_hcr <- function(lambda = 0.5, obs_cv = 0.2, gears = NULL) {
 #' @export
 default_mps <- function() list(
   Status_quo = mp_status_quo(),
-  Trap_minus25 = mp_fixed(0.75, c("trap_fish", "trap_lobster")),
+  Trap_minus25 = mp_fixed(0.75, "trap"),
   SPF_ceiling = mp_spf_ceiling(),
   SPF_ceiling_biased = mp_spf_ceiling(bias = 1.5),
   CPUE_HCR = mp_cpue_hcr())

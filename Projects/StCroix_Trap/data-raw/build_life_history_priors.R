@@ -21,6 +21,11 @@ sp <- data.frame(group = sp$group, species = sp$species, M = sp$M_then, K = sp$K
 lob <- data.frame(group = "spiny_lobster", species = "Panulirus argus", M = 0.34, K = 0.24, linf = 18.5,
                   a = 0.0035, b = 2.75, weight = 1, lm = 8.0)   # SEDAR 57: M 0.34; CL (cm) growth/maturity
 sp <- rbind(sp, lob)
+# queen triggerfish: St. Croix assessment life history (SEFSC 2024 SAR Tables 1-3, 5): M = 0.18 (Lorenzen-scaled
+# 0.171), K = 0.15, Linf = 43 cm FL, L50 maturity = 21.4 cm, W = 4.08e-5 L^2.87 (kg) -> replaces FishBase traits
+sp <- sp[sp$group != "queen_triggerfish", ]
+sp <- rbind(sp, data.frame(group = "queen_triggerfish", species = "Balistes vetula", M = 0.18, K = 0.15, linf = 43,
+                           a = 0.0408, b = 2.87, weight = 1, lm = 21.4))
 hook <- c("snappers_deep", "yellowtail_snapper", "jacks", "pelagics")
 lc <- do.call(rbind, lapply(split(sp, sp$group), function(x) {
   li <- stats::median(x$linf, na.rm = TRUE)
@@ -42,6 +47,12 @@ lc_ <- per_recruit_xmsy(0.34, 0.24, 18.5, lc = 8.9, lm = 8, h = 0.75, a = 0.0035
 k <- lh$group == "spiny_lobster"
 lh$x_msy[k] <- 0.8 * lo$x + 0.2 * lc_$x; lh$x_msy_cv[k] <- 0.15
 lh$Bmsy_over_B0[k] <- lc_$Bmsy_over_B0     # shape of the local (closed) production component
+# queen triggerfish: regional connectivity, no isolated unit stock (Antoni 2017; SAR steepness fixed at 0.99):
+# blend open (h -> 1) and local (h = 0.75) per-recruit x with open-recruitment fraction 0.5
+qo <- per_recruit_xmsy(0.18, 0.15, 43, lc = 15, lm = 21.4, h = 0.99, a = 0.0408, b = 2.87)
+ql <- per_recruit_xmsy(0.18, 0.15, 43, lc = 15, lm = 21.4, h = 0.75, a = 0.0408, b = 2.87)
+k <- lh$group == "queen_triggerfish"
+lh$x_msy[k] <- 0.5 * qo$x + 0.5 * ql$x; lh$Bmsy_over_B0[k] <- ql$Bmsy_over_B0; lh$M[k] <- 0.18
 write.csv(lh, file.path(pd, "data-raw/life_history/xmsy_priors.csv"), row.names = FALSE)
 
 g <- read.csv(file.path(pd, "data/groups.csv"), stringsAsFactors = FALSE, check.names = FALSE)
@@ -52,7 +63,7 @@ for (i in which(g$group_type == "fmp" & g$group != "queen_conch")) {
   tag <- "x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R)"
   if (!is.na(k)) {
     g$x_msy[i] <- round(lh$x_msy[k], 3); g$x_msy_cv[i] <- round(max(0.2, lh$x_msy_cv[k]), 2)
-    g$m_nat[i] <- round(lh$M[k], 3); g$m_nat_cv[i] <- if (g$group[i] == "spiny_lobster") 0.2 else 0.3
+    g$m_nat[i] <- round(lh$M[k], 3); g$m_nat_cv[i] <- if (g$group[i] %in% c("spiny_lobster", "queen_triggerfish")) 0.2 else 0.3
     g$bmsy_k[i] <- round(lh$Bmsy_over_B0[k], 3)   # Pella-Tomlinson shape matches the per-recruit B_MSY/B0
   } else {
     g$x_msy[i] <- round(fallback_x, 3); g$x_msy_cv[i] <- 0.4

@@ -20,3 +20,12 @@ test_that("NCRMP stratified biomass estimator recovers known densities", {
   expect_true(all(io$indices$role == "validate"))
   expect_equal(nrow(io$priors), 2)
 })
+
+test_that("stratified biomass handles a group absent from a survey year (zero density)", {
+  fish <- data.frame(year = 2020, psu = c("1", "2"), station = "1", strat = "A", species_cd = "AAA", num = c(2, 0),
+                     len = 20, area_m2 = 177)
+  sm <- data.frame(species_cd = c("AAA", "BBB"), group = c("g1", "g2"), a = 0.01, b = 3)
+  d <- ncrmp_stratified_biomass(fish, sm)
+  expect_equal(d$density_g_m2[d$group == "g2"], 0)
+  expect_true(d$density_g_m2[d$group == "g1"] > 0)
+})

@@ -69,7 +69,8 @@ ncrmp_stratified_biomass <- function(fish, species_map, strata = NULL) {
     sy <- st[st$year == yr, ]
     for (gr in groups) {
       fy <- f[f$year == yr & f$group == gr, ]
-      b <- stats::aggregate(w_g ~ psu + station, data = fy, FUN = sum)
+      b <- if (nrow(fy)) stats::aggregate(w_g ~ psu + station, data = fy, FUN = sum) else
+        data.frame(psu = character(0), station = character(0), w_g = numeric(0))
       sy2 <- merge(sy, b, by = c("psu", "station"), all.x = TRUE)
       sy2$w_g[is.na(sy2$w_g)] <- 0
       sy2$dens <- sy2$w_g / sy2$area_m2
