@@ -57,9 +57,9 @@ ix <- read.csv(file.path(pd, "data/indices.csv"), stringsAsFactors = FALSE)
 ix <- ix[!grepl("^NCRMP_abs_", ix$index), ]
 new <- bio[bio$group %in% foc & bio$biomass_t > 0, ]
 add <- data.frame(year = new$year, index = paste0("NCRMP_abs_", new$group), group = new$group,
-                  value = round(new$biomass_t, 3), cv = round(pmax(0.2, new$cv), 3), lambda = 1, role = "fit",
+                  value = round(new$biomass_t, 3), cv = round(pmax(0.2, new$cv), 3), lambda = 1, role = ifelse(new$year <= 2019, "anchor", "validate"),
                   data_status = "published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass",
-                  reference = "Stratified biomass (t) on the hard-bottom survey frame; q prior = habitat-use share on frame (detectability 1, CV 0.5)",
+                  reference = "Stratified biomass (t) on the hard-bottom survey frame; q prior = habitat-use share on frame (detectability 1, CV 0.5); 2015-2019 anchor partitioning, 2021 held out",
                   type = "absolute", q_prior = round(frame_share[new$group], 3), q_cv = 0.5, stringsAsFactors = FALSE)
 for (cc in setdiff(names(add), names(ix))) ix[[cc]] <- NA
 for (cc in setdiff(names(ix), names(add))) add[[cc]] <- NA

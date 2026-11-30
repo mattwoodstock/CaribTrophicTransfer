@@ -50,7 +50,10 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
   if (is.null(sir)) sir <- (!is.null(proj$indices) || !is.null(proj$benchmarks) ||
                            isTRUE(st$sir_catch_feasibility)) && isTRUE(st$sir_resample > 0)
   rounds <- if (sir && isTRUE(st$sir_adaptive_rounds > 0)) as.integer(st$sir_adaptive_rounds) else 0L
-  pv_groups <- g$group[g$partition_cv > 0 & g$partition_method != "fixed_biomass" & g$group %in% focus_groups(proj)]
+  aspec <- .anchor_spec(proj)
+  pv_groups <- g$group[g$partition_cv > 0 & g$partition_method != "fixed_biomass" & g$group %in% focus_groups(proj) &
+                       !g$group %in% aspec$group]
+  if (verbose && !is.null(aspec)) message("Survey-anchored partitioning for: ", paste(aspec$group, collapse = ", "))
   s_pr <- sqrt(log(1 + g[pv_groups, "partition_cv"]^2))
   prior_mu <- log(g[pv_groups, "partition_value"]) - s_pr^2 / 2
   proposals <- list(list(mu = prior_mu, sd = s_pr, n = n_draws))
@@ -59,6 +62,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
   bfrac <- TL; shortfall <- TL
   seeds <- vector("list", N)   # RNG state per draw: parameters are regenerated in Stage 3
   part_vals <- matrix(NA_real_, N, length(pv_groups), dimnames = list(NULL, pv_groups))
+  part_all <- matrix(NA_real_, N, ng, dimnames = list(NULL, g$group))   # partition used in each draw (incl. anchored)
   # deterministic run
   par0 <- draw_parameters(proj, stochastic = FALSE)
   det <- lapply(scenarios, function(s) {
@@ -98,8 +102,10 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
       par <- draw_parameters(proj, stochastic = TRUE)
       if (rd > 0 && length(pv_groups))
         par$partition_value[pv_groups] <- exp(stats::rnorm(length(pv_groups), pp$mu, pp$sd))
+      par <- .anchor_partition(proj, par, aspec)
       base <- simulate_ttm(proj, par, .drv_for(proj, drvs, "Baseline", par, per_draw))
-      list(pv_part = par$partition_value[pv_groups], q = base$q, B = base$B, params = .param_vector(par, proj),
+      list(pv_part = par$partition_value[pv_groups], pv_all = par$partition_value, q = base$q, B = base$B,
+           params = .param_vector(par, proj), anchor_misfit = attr(par, "anchor_misfit"),
            ref = lapply(setNames(nm = c("MMSY", "MMSY0", "K", "K0", "B", "C", "P")),
                         function(m) colMeans(base[[m]][ref_y, , drop = FALSE])),
            TL = base$TL, bfrac = base$bfrac, shortfall = base$catch_shortfall)
@@ -109,7 +115,11 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
     for (k in seq_along(idx_d)) {
       dd <- idx_d[k]; o <- outs[[k]]
       if (inherits(o, "try-error")) stop("Draw ", dd, " failed: ", o)
-      part_vals[dd, ] <- o$pv_part; qs[[dd]] <- o$q; stage1$B[dd, , ] <- o$B
+      part_vals[dd, ] <- o$pv_part; part_all[dd, ] <- o$pv_all; qs[[dd]] <- o$q; stage1$B[dd, , ] <- o$B
+      if (!is.null(o$anchor_misfit)) {
+        if (is.null(stage1$anchor_misfit)) stage1$anchor_misfit <- matrix(NA_real_, N, length(o$anchor_misfit), dimnames = list(NULL, names(o$anchor_misfit)))
+        stage1$anchor_misfit[dd, ] <- o$anchor_misfit
+      }
       if (is.null(stage1$params)) stage1$params <- matrix(NA_real_, N, length(o$params), dimnames = list(NULL, names(o$params)))
       stage1$params[dd, names(o$params)] <- o$params
       for (m in names(o$ref)) stage1[[paste0(m, "_ref")]][dd, ] <- o$ref[[m]]
@@ -183,7 +193,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
     d <- keep[k]
     assign(".Random.seed", seeds[[d]], envir = .GlobalEnv)
     par <- draw_parameters(proj, stochastic = TRUE)
-    if (length(pv_groups)) par$partition_value[pv_groups] <- part_vals[d, ]
+    par$partition_value[] <- part_all[d, names(par$partition_value)]
     sims <- lapply(scenarios, function(s) {
       o <- simulate_ttm(proj, par, .drv_for(proj, drvs, s, par, per_draw),
                         q = if (s == "Baseline") NULL else qs[[d]])
@@ -414,4 +424,76 @@ print.ttm_results <- function(x, ...) {
       if (!is.null(x$sir)) sprintf("(SIR, ESS = %.1f, unique = %d)", x$sir$ess, x$sir$n_unique) else "(prior)", "\n")
   cat("  scenarios:", paste(x$scenarios, collapse = ", "), "\n")
   invisible(x)
+}
+
+# ---- survey-anchored partitioning ---------------------------------------------
+# Indices with role = "anchor" (absolute biomass surveys) set each surveyed group's
+# energy share directly: in every draw, detectability q ~ lognormal(q_prior, q_cv)
+# and a survey sampling error are drawn, the survey-implied biomass target
+# B* = geomean(index) / q is formed, and the group's partition weight is rescaled
+# (damped fixed-point iteration) until the model's mean biomass over the anchor
+# years matches B*. This replaces importance weighting for these constraints,
+# which is infeasible when many groups are tightly constrained at once.
+.anchor_spec <- function(proj) {
+  ix <- proj$indices
+  if (is.null(ix) || !"role" %in% names(ix)) return(NULL)
+  a <- ix[ix$role %in% "anchor", , drop = FALSE]
+  pm <- proj$groups$partition_method[match(a$group, proj$groups$group)]
+  bad <- unique(a$group[!pm %in% c("biomass", "catch_proportion", "landings_proportion", "weight")])
+  if (length(bad)) {
+    warning("Anchor indices ignored for groups whose partition_method does not use partition_value: ", paste(bad, collapse = ", "))
+    a <- a[!a$group %in% bad, , drop = FALSE]
+  }
+  if (!nrow(a)) return(NULL)
+  do.call(rbind, lapply(split(a, a$group), function(z) {
+    sl <- sqrt(log(1 + pmax(z$cv, 0.05)^2))
+    data.frame(group = z$group[1], years = paste(z$year, collapse = ";"),
+               log_target = mean(log(z$value)), sd_mean = sqrt(mean(sl^2) / nrow(z)),
+               q_prior = ifelse(is.na(z$q_prior[1]), 1, z$q_prior[1]), q_cv = ifelse(is.na(z$q_cv[1]), 0.5, z$q_cv[1]),
+               stringsAsFactors = FALSE)
+  }))
+}
+
+.anchor_partition <- function(proj, par, spec, max_iter = 12, tol = 0.03) {
+  if (is.null(spec) || !nrow(spec)) return(par)
+  sq <- sqrt(log(1 + spec$q_cv^2))
+  # standard-normal survey draws can be supplied in par$anchor_z (used by the Sobol' analysis)
+  z <- if (!is.null(par$anchor_z) && length(par$anchor_z) >= 2 * nrow(spec)) par$anchor_z else stats::rnorm(2 * nrow(spec))
+  q <- spec$q_prior * exp(-sq^2 / 2 + sq * z[seq_len(nrow(spec))])
+  target <- exp(spec$log_target + spec$sd_mean * z[nrow(spec) + seq_len(nrow(spec))]) / q
+  yrs <- lapply(strsplit(spec$years, ";"), as.character)
+  last <- max(as.integer(unlist(yrs)))
+  ps <- proj; ps$years <- proj$years[proj$years <= last]; ps$settings$proj_end <- max(ps$years)
+  ps$settings$hist_end <- min(ps$settings$hist_end, last)
+  drv <- build_drivers(ps, "Baseline", par)
+  # Per-group root finding in log(partition): secant steps, safeguarded by a bracket that is
+  # narrowed every iteration (bisection when a step leaves it). Survey biomass responds very
+  # non-linearly to partition near the collapse threshold set by the observed landings, so a
+  # plain fixed-point update can oscillate between collapse and overshoot.
+  g <- spec$group; n <- length(g)
+  lp <- log(par$partition_value[g]); lo <- rep(-Inf, n); hi <- rep(Inf, n)
+  lp_prev <- lr_prev <- rep(NA_real_, n)
+  best <- list(score = Inf, lp = lp, lr = rep(NA_real_, n))
+  for (it in seq_len(max_iter)) {
+    par$partition_value[g] <- exp(lp)
+    o <- simulate_ttm(ps, par, drv)
+    bm <- vapply(seq_len(n), function(i) mean(o$B[yrs[[i]], g[i]]), numeric(1))
+    lr <- log(pmax(target, 1e-9)) - log(pmax(bm, 1e-9))
+    sc <- max(abs(lr))
+    if (sc < best$score) best <- list(score = sc, lp = lp, lr = lr)
+    if (sc < tol) break
+    lo <- ifelse(lr > 0, pmax(lo, lp), lo); hi <- ifelse(lr < 0, pmin(hi, lp), hi)
+    slope <- (lr - lr_prev) / (lp - lp_prev)
+    use_sec <- is.finite(slope) & slope < -0.2 & slope > -5
+    step <- ifelse(use_sec, -lr / slope, 0.85 * lr)
+    step <- pmin(log(10), pmax(-log(10), step))
+    nx <- lp + step
+    out <- (is.finite(lo) & nx <= lo) | (is.finite(hi) & nx >= hi)
+    both <- is.finite(lo) & is.finite(hi)
+    nx[out & both] <- (lo[out & both] + hi[out & both]) / 2
+    lp_prev <- lp; lr_prev <- lr; lp <- nx
+  }
+  par$partition_value[g] <- exp(best$lp)
+  attr(par, "anchor_misfit") <- setNames(best$lr, g)
+  par
 }

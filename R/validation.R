@@ -144,7 +144,15 @@ validate_out_of_sample <- function(res, idx_fit = .fit_indices(res$proj), idx_va
     cf <- function(yrs) (1 + creep)^(yrs - y0)
     Bv <- sweep(Bsum(v$year)^beta, 2, cf(v$year), "*")
     sig_v <- sqrt(log(1 + pmax(v$cv, st$index_min_cv)^2))
-    if (!is.null(f) && nrow(f) >= 2) {
+    absolute <- "type" %in% names(v) && identical(tolower(v$type[1]), "absolute")
+    if (absolute) {
+      # absolute survey (e.g., NCRMP biomass, t): predicted = q x B, q ~ lognormal(q_prior, q_cv), plus survey error
+      q0 <- if (is.finite(v$q_prior[1])) v$q_prior[1] else 1; sq <- sqrt(log(1 + (if (is.finite(v$q_cv[1])) v$q_cv[1] else 0.5)^2))
+      qd <- q0 * exp(stats::rnorm(nrow(Bv), -sq^2 / 2, sq))
+      pred <- sweep(Bv, 1, qd, "*") * exp(matrix(stats::rnorm(length(Bv), 0, rep(sig_v, each = nrow(Bv))), nrow = nrow(Bv)))
+      obs <- v$value; naive <- rep(NA_real_, nrow(v))
+      mode <- "absolute survey biomass (held-out year)"
+    } else if (!is.null(f) && nrow(f) >= 2) {
       Bf <- sweep(Bsum(f$year)^beta, 2, cf(f$year), "*"); sig_f <- sqrt(log(1 + pmax(f$cv, st$index_min_cv)^2))
       lq <- as.vector(sweep(-log(Bf), 2, log(f$value), "+") %*% (1 / sig_f^2)) / sum(1 / sig_f^2)
       pred <- exp(lq) * Bv * exp(matrix(stats::rnorm(length(Bv), 0, rep(sig_v, each = nrow(Bv))), nrow = nrow(Bv)))
@@ -164,7 +172,7 @@ validate_out_of_sample <- function(res, idx_fit = .fit_indices(res$proj), idx_va
                              coverage50 = mean(obs >= q[2, ] & obs <= q[4, ]),
                              coverage90 = mean(obs >= q[1, ] & obs <= q[5, ]),
                              rmse_log = sqrt(mean((log(obs) - log(q[3, ]))^2)),
-                             MASE_vs_naive = mean(err_m) / max(mean(err_n), 1e-9),
+                             MASE_vs_naive = if (all(is.na(err_n))) NA else mean(err_m) / max(mean(err_n), 1e-9),
                              cor_anomaly = if (nrow(v) > 2) stats::cor(log(obs), log(q[3, ])) else NA)
     obs_rows[[nm]] <- data.frame(index = nm, year = v$year, observed = obs, pred_p05 = q[1, ], pred_p50 = q[3, ],
                                  pred_p95 = q[5, ])

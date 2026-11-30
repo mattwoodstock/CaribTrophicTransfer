@@ -76,9 +76,9 @@ cs <- do.call(rbind, lapply(split(ec, ec$variable), function(z) data.frame(Varia
 auto$in_covariates <- tab(cs, caption = "Table. Environmental covariates (summary).")
 L <- proj$landings
 la <- aggregate(landings_lb ~ group + gear, data = L[L$year >= 2022, ], FUN = function(x) round(mean(x)))
-auto$in_landings <- tab(la[order(la$group), ], caption = "Table. Mean annual landings 2022–2024 by group and gear (lb; PLACEHOLDER except where stated).")
+auto$in_landings <- tab(la[order(la$group), ], caption = "Table. Mean annual landings 2022–2024 by group and gear (lb; sources and assumptions in data_status).")
 auto$in_indices <- tab(aggregate(cbind(year) ~ index + group + role + data_status, data = proj$indices, FUN = function(z) paste(range(z), collapse = "–")),
-  caption = "Table. Abundance indices (all held out for validation).")
+  caption = "Table. Abundance indices (role: anchor = calibrates the energy partition; validate = held out).")
 lh <- rd("xmsy_priors.csv", file.path(pd, "data-raw/life_history"))
 if (!is.null(lh)) auto$in_lh <- tab(lh[, c("group", "n_species", "M", "lc", "x_msy", "x_msy_cv", "x_p05", "x_p95", "Fmsy_over_M", "Bmsy_over_B0")],
   caption = "Table. Per-recruit life-history priors.")
@@ -104,7 +104,7 @@ if (!is.null(sc)) {
 auto$res_bench <- tab(rd("benchmark_comparison.csv")[, c("group", "metric", "value_lb", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb", "ratio_MMSYp50_to_benchmark")], digits = list(ratio_MMSYp50_to_benchmark = 2), caption = "Table. Comparison with management benchmarks.")
 auto$res_selftest <- tab(rd("self_test_summary.csv"), digits = list(median_rel_error = 3, MARE = 3, coverage50 = 2, coverage90 = 2), caption = "Table. Simulation self-test (100 replicates).")
 auto$res_loo <- tab(rd("validation_loo_benchmarks.csv"), caption = "Table. Leave-one-benchmark-out validation.")
-auto$res_oos <- tab(rd("validation_out_of_sample.csv"), caption = "Table. Held-out index validation (placeholder series).")
+auto$res_oos <- tab(rd("validation_out_of_sample.csv"), caption = "Table. Held-out index validation.")
 gs <- rd("global_sensitivity.csv"); if (!is.null(gs)) auto$res_gsa <- tab(do.call(rbind, lapply(split(gs, gs$output), function(z) utils::head(z[order(-abs(z$SRRC)), ], 6))), caption = "Table. Global sensitivity: six most influential inputs per output.")
 ep <- rd("structural_ensemble_pooled.csv"); auto$res_ens_pooled <- tab(ep, digits = list(between_variant_cv = 2), caption = "Table. Structural ensemble, pooled.")
 ev <- rd("structural_ensemble_by_variant.csv")
@@ -112,6 +112,23 @@ if (!is.null(ev)) { ev <- ev[ev$group %in% c("spiny_lobster", "queen_triggerfish
   auto$res_ens_var <- tab(data.frame(Variant = ev$variant, Group = ev$group, `MMSY p50 (lb)` = t_to_lb(ev$MMSY_p50_t), ESS = ev$ess, check.names = FALSE), digits = list(ESS = 1), caption = "Table. Structural ensemble by variant (selected groups).") }
 auto$res_cmsy <- tab(rd("method_comparison_catch_only.csv"), digits = list(ratio_TTM_to_catch_only = 2, r_p50 = 2), caption = "Table. TTM MMSY vs catch-only MSY.")
 vs <- rd("value_of_information_streams.csv"); if (!is.null(vs)) auto$res_voi <- tab(vs[vs$output == "total_focus_MMSY", ], digits = list(S1_max = 3, S1_sum = 3), caption = "Table. Value of information by data stream (total focus MMSY).")
+sb <- rd("sobol_indices.csv")
+if (!is.null(sb)) {
+  z <- sb[sb$output == "total", ]; z <- z[order(-z$ST), ]
+  auto$res_sobol <- tab(data.frame(Rank = seq_len(nrow(z)), `Data source (factor)` = gsub("_", " ", z$factor), S1 = pmax(0, z$S1),
+    `S1 90% CI` = sprintf("%.2f–%.2f", pmax(0, z$S1_lo), pmax(0, z$S1_hi)), ST = pmax(0, z$ST),
+    `ST 90% CI` = sprintf("%.2f–%.2f", pmax(0, z$ST_lo), pmax(0, z$ST_hi)), check.names = FALSE), digits = list(S1 = 3, ST = 3),
+    caption = "Table. Sobol' first-order (S1) and total-order (ST) indices for log total trap-focus MMSY, by data source.")
+  top <- do.call(rbind, lapply(setdiff(unique(sb$output), "total"), function(o) { w <- sb[sb$output == o, ]; w <- w[order(-w$ST), ][1:3, ]
+    data.frame(Group = o, `Top data source` = gsub("_", " ", w$factor[1]), ST1 = pmax(0, w$ST[1]), `Second` = gsub("_", " ", w$factor[2]), ST2 = pmax(0, w$ST[2]),
+               Third = gsub("_", " ", w$factor[3]), ST3 = pmax(0, w$ST[3]), check.names = FALSE) }))
+  auto$res_sobol_groups <- tab(top, digits = list(ST1 = 2, ST2 = 2, ST3 = 2), caption = "Table. The three most influential data sources for each harvested FMP group (Sobol' ST of log group MMSY).")
+}
+di <- rd("data_influence.csv")
+if (!is.null(di)) { di <- di[order(-abs(di$shift_median_log)), ]; di <- di[!duplicated(di$data_source), ][1:min(15, length(unique(di$data_source))), ]
+  auto$res_influence <- tab(data.frame(`Data source removed` = di$data_source, `Most-affected group` = di$group, `Median MMSY shift` = sprintf("%+.0f%%", 100 * (exp(di$shift_median_log) - 1)),
+    `Interval width ratio` = di$width_ratio, `ESS without` = di$ess_without, check.names = FALSE), digits = list(`Interval width ratio` = 2, `ESS without` = 1),
+    caption = "Table. Posterior data influence: effect of removing each data source from the calibration (largest effect per source).") }
 auto$res_mse <- tab(rd("mse_performance.csv"), digits = list(P_any_focus_overfished = 3, annual_P_any_focus_overfished = 3, min_BBmsy_p05 = 2, min_BBmsy_p50 = 2, catch_AAV_p50 = 3, effort_mult_p50 = 2), caption = "Table. Closed-loop MSE performance (2036–2045).")
 mg <- rd("mse_performance_by_group.csv"); if (!is.null(mg)) auto$res_mse_group <- tab(mg, digits = list(P_overfished = 3, min_BBmsy_p50 = 2), caption = "Table. MSE: probability each focus group falls below 0.5 B_MSY.")
 auto$res_proc <- tab(rd("process_diagnostics.csv"), digits = list(fishable_fraction = 3, nursery_index_hist_end = 3, nursery_index_proj_end = 3, ghost_share_of_catch = 3), caption = "Table. Ecological process diagnostics (Baseline medians).")
@@ -121,7 +138,7 @@ figs <- c(fig01 = "fig01_energy_budget.png", fig02 = "fig02_group_mmsy.png", fig
           fig05 = "fig05_mmsy_trajectories.png", fig06 = "fig06_coral_quality.png", fig07 = "fig07_effort_ceilings.png", fig08 = "fig08_sir.png",
           fig09 = "fig09_environment.png", fig10 = "fig10_hurricanes.png", fig11 = "fig11_sensitivity_total_focus_MMSY.png", fig12 = "fig12_validation.png",
           fig13 = "fig13_loo_benchmarks.png", fig14 = "fig14_eco_indices.png", fig15 = "fig15_structural_ensemble.png", fig16 = "fig16_method_comparison.png",
-          fig17 = "fig17_value_of_information.png", fig18 = "fig18_mse.png")
+          fig17 = "fig17_value_of_information.png", fig18 = "fig18_mse.png", fig19 = "fig19_sobol.png")
 caps <- c(fig01 = "Primary production entering the food web by habitat (median and 90% interval).",
   fig02 = "Group MMSY intervals with current catch and management benchmarks.", fig03 = "Scenario status matrix, 2043–2045.",
   fig04 = "B/B_MSY trajectories by scenario.", fig05 = "MMSY trajectories by scenario.", fig06 = "Coral habitat quality.",
@@ -129,7 +146,8 @@ caps <- c(fig01 = "Primary production entering the food web by habitat (median a
   fig09 = "Environmental drivers acquired from public APIs, 1983–2024.", fig10 = "Hurricane intensity at St. Croix (HURDAT2).",
   fig11 = "Global sensitivity of total focus-group MMSY.", fig12 = "Held-out index validation.", fig13 = "Leave-one-benchmark-out predictions.",
   fig14 = "Ecosystem-overfishing indices.", fig15 = "Structural ensemble.", fig16 = "TTM MMSY vs catch-only MSY and OFLs.",
-  fig17 = "Value of information by data stream.", fig18 = "Closed-loop management strategy evaluation.")
+  fig17 = "Value of information by data stream.", fig18 = "Closed-loop management strategy evaluation.",
+  fig19 = "Sobol' first-order (S1) and total-order (ST) sensitivity indices by data source, with 90% bootstrap intervals.")
 for (k in names(figs)) auto[[k]] <- fig(figs[[k]], paste0("Figure (", k, "). ", caps[[k]]))
 # ---- run facts ----
 lg <- file.path(pd, "output/run_log.txt")

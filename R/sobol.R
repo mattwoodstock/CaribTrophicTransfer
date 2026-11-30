@@ -6,14 +6,18 @@
 # factor's sampled components are swapped between two independent Monte Carlo
 # matrices A and B (the "radial"/Saltelli design for grouped factors; Jacques et
 # al. 2006). For N base samples and k factors the design needs N (k + 2) model runs.
-#   First-order index  S_k  = E[f(B) (f(AB_k) - f(A))] / V          (Saltelli et al. 2010)
+#   First-order index  S_k  = 1 - E[(f(B) - f(AB_k))^2] / (2 V)     (Saltelli et al. 2010, Table 2)
+#   with V = E[(f(A) - f(B))^2] / 2 estimated from the same pairs (see sobol_estimate())
 #   Total-order index  ST_k = E[(f(A) - f(AB_k))^2] / (2 V)         (Jansen 1999)
 # where AB_k is A with factor k taken from B. S_k is the share of output variance
 # that factor k explains alone (the expected variance reduction if it were known
 # exactly); ST_k includes all its interactions (the variance left if everything
 # EXCEPT factor k were known). Confidence intervals by bootstrap over base samples.
 # Outputs are log reference-year MMSY of each group and of the total, so indices
-# describe relative (multiplicative) uncertainty.
+# describe relative (multiplicative) uncertainty. When the project has survey
+# anchors (indices with role = "anchor"), each model evaluation applies the
+# survey-anchored partitioning, and the "biomass_surveys" factor carries the survey
+# sampling error and detectability draws (plus the partition prior of unsurveyed groups).
 # ==============================================================================
 
 #' Default factor groups for the Sobol' analysis (data-source oriented)
@@ -34,7 +38,7 @@ sobol_factors <- function(proj) {
     food_web_fraction  = list(list(el = "fwf")),
     carbon_conversion  = list(list(el = "c_to_ww")),
     habitat_areas      = list(list(el = "area")),
-    biomass_fmp        = list(list(el = "partition_value", idx = fmp)),
+    biomass_surveys    = list(list(el = "partition_value", idx = fmp), list(el = "anchor_z")),
     biomass_competitors = list(list(el = "partition_value", idx = comp)),
     production_biomass = list(list(el = "pb")),
     natural_mortality  = list(list(el = "m_nat")),
@@ -60,10 +64,14 @@ sobol_factors <- function(proj) {
   A
 }
 
-.sobol_output <- function(proj, par, groups, years) {
-  o <- simulate_ttm(proj, par, build_drivers(proj, "Baseline", par))
+.sobol_output <- function(proj, par, groups, years, spec = NULL) {
+  # historical period only (reference years end at hist_end); anchoring applied as in run_ttm()
+  ps <- proj; ps$years <- proj$years[proj$years <= proj$settings$hist_end]; ps$settings$proj_end <- proj$settings$hist_end
+  if (!is.null(spec)) par <- .anchor_partition(ps, par, spec)
+  o <- simulate_ttm(ps, par, build_drivers(ps, "Baseline", par))
   mm <- colMeans(o$MMSY[years, , drop = FALSE])
-  c(total = log(sum(mm[groups])), setNames(log(pmax(mm[groups], 1e-9)), groups))
+  foc <- intersect(focus_groups(proj), groups)
+  c(total = log(sum(mm[foc])), setNames(log(pmax(mm[groups], 1e-9)), groups))
 }
 
 #' Sobol' first- and total-order sensitivity indices by data-source factor
@@ -71,7 +79,7 @@ sobol_factors <- function(proj) {
 #' @param proj a `ttm_project`
 #' @param N number of base samples (model runs = N x (k + 2))
 #' @param factors factor definition, default [sobol_factors()]
-#' @param groups output groups (default: focus groups)
+#' @param groups output groups (default: all harvested FMP groups)
 #' @param n_boot bootstrap replicates for 90% intervals
 #' @param cores parallel cores (Unix)
 #' @param seed random seed
@@ -79,18 +87,20 @@ sobol_factors <- function(proj) {
 #' @export
 sobol_analysis <- function(proj, N = 500, factors = sobol_factors(proj), groups = NULL, n_boot = 200,
                            cores = if (is.null(proj$settings$cores)) 1 else proj$settings$cores, seed = 2026) {
-  if (is.null(groups)) groups <- intersect(focus_groups(proj), proj$groups$group[proj$groups$harvest_allowed])
+  if (is.null(groups)) groups <- proj$groups$group[proj$groups$harvest_allowed & proj$groups$group_type == "fmp"]
   st <- proj$settings
   years <- as.character(seq(st$hist_end - st$ref_years + 1, st$hist_end))
   k <- length(factors)
+  spec <- .anchor_spec(proj)
   old_kind <- RNGkind()[1]; RNGkind("L'Ecuyer-CMRG"); on.exit(RNGkind(old_kind), add = TRUE)
   set.seed(seed); s0 <- get(".Random.seed", envir = .GlobalEnv)
   streams <- vector("list", 2 * N); for (i in seq_along(streams)) { streams[[i]] <- s0; s0 <- parallel::nextRNGStream(s0) }
   one <- function(j) {
-    assign(".Random.seed", streams[[j]], envir = .GlobalEnv); A <- draw_parameters(proj, TRUE)
-    assign(".Random.seed", streams[[N + j]], envir = .GlobalEnv); B <- draw_parameters(proj, TRUE)
-    fa <- .sobol_output(proj, A, groups, years); fb <- .sobol_output(proj, B, groups, years)
-    fab <- vapply(names(factors), function(f) .sobol_output(proj, .swap_factor(A, B, factors[[f]]), groups, years), numeric(length(fa)))
+    na <- if (is.null(spec)) 0 else 2 * nrow(spec)
+    assign(".Random.seed", streams[[j]], envir = .GlobalEnv); A <- draw_parameters(proj, TRUE); A$anchor_z <- stats::rnorm(na)
+    assign(".Random.seed", streams[[N + j]], envir = .GlobalEnv); B <- draw_parameters(proj, TRUE); B$anchor_z <- stats::rnorm(na)
+    fa <- .sobol_output(proj, A, groups, years, spec); fb <- .sobol_output(proj, B, groups, years, spec)
+    fab <- vapply(names(factors), function(f) .sobol_output(proj, .swap_factor(A, B, factors[[f]]), groups, years, spec), numeric(length(fa)))
     list(fa = fa, fb = fb, fab = fab)
   }
   res <- if (cores > 1 && .Platform$OS.type != "windows")
@@ -101,23 +111,41 @@ sobol_analysis <- function(proj, N = 500, factors = sobol_factors(proj), groups 
   FA <- t(vapply(res, function(r) r$fa, numeric(length(outs)))); FB <- t(vapply(res, function(r) r$fb, numeric(length(outs))))
   FAB <- array(NA_real_, c(n, length(outs), k), dimnames = list(NULL, outs, names(factors)))
   for (i in seq_len(n)) FAB[i, , ] <- res[[i]]$fab
+  out <- sobol_estimate(list(FA = FA, FB = FB, FAB = FAB), n_boot = n_boot, seed = seed + 1)
+  attr(out, "runs") <- n * (k + 2)
+  attr(out, "output_cv") <- apply(rbind(FA, FB), 2, stats::sd)
+  attr(out, "raw") <- list(FA = FA, FB = FB, FAB = FAB)
+  out
+}
+
+#' Sobol' indices from stored model outputs
+#'
+#' Estimators (Saltelli et al. 2010, Table 2; Jansen 1999), with the output variance
+#' estimated from the same pairs, V = E[(f(A) - f(B))^2] / 2, so that a factor with no
+#' effect (f(AB_k) = f(A)) gets S1 = ST = 0 exactly and both indices are ratios of
+#' positively correlated estimates (much lower variance than a separately estimated V):
+#'   S1_k = 1 - E[(f(B) - f(AB_k))^2] / (2V),   ST_k = E[(f(A) - f(AB_k))^2] / (2V).
+#' @param raw list with FA, FB (n x outputs) and FAB (n x outputs x factors)
+#' @param n_boot bootstrap replicates (90% intervals)
+#' @param seed random seed for the bootstrap
+#' @export
+sobol_estimate <- function(raw, n_boot = 200, seed = 1) {
+  FA <- raw$FA; FB <- raw$FB; FAB <- raw$FAB
+  n <- nrow(FA); outs <- colnames(FA); fac <- dimnames(FAB)[[3]]
   est <- function(ii) {
-    V <- apply(rbind(FA[ii, , drop = FALSE], FB[ii, , drop = FALSE]), 2, stats::var)
-    S1 <- sapply(names(factors), function(f) colMeans(FB[ii, , drop = FALSE] * (FAB[ii, , f] - FA[ii, , drop = FALSE])) / V)
-    ST <- sapply(names(factors), function(f) colMeans((FA[ii, , drop = FALSE] - FAB[ii, , f])^2) / (2 * V))
-    list(S1 = matrix(S1, length(outs), dimnames = list(outs, names(factors))), ST = matrix(ST, length(outs), dimnames = list(outs, names(factors))))
+    V <- colMeans((FA[ii, , drop = FALSE] - FB[ii, , drop = FALSE])^2) / 2
+    S1 <- sapply(fac, function(f) 1 - colMeans((FB[ii, , drop = FALSE] - FAB[ii, , f])^2) / (2 * V))
+    ST <- sapply(fac, function(f) colMeans((FA[ii, , drop = FALSE] - FAB[ii, , f])^2) / (2 * V))
+    list(S1 = matrix(S1, length(outs), dimnames = list(outs, fac)), ST = matrix(ST, length(outs), dimnames = list(outs, fac)))
   }
   full <- est(seq_len(n))
-  set.seed(seed + 1)
+  set.seed(seed)
   boots <- lapply(seq_len(n_boot), function(b) est(sample.int(n, n, replace = TRUE)))
   q <- function(which, p) apply(simplify2array(lapply(boots, `[[`, which)), c(1, 2), stats::quantile, p, na.rm = TRUE)
   S1lo <- q("S1", 0.05); S1hi <- q("S1", 0.95); STlo <- q("ST", 0.05); SThi <- q("ST", 0.95)
-  out <- do.call(rbind, lapply(outs, function(o) data.frame(output = o, factor = names(factors),
+  do.call(rbind, lapply(outs, function(o) data.frame(output = o, factor = fac,
     S1 = full$S1[o, ], S1_lo = S1lo[o, ], S1_hi = S1hi[o, ], ST = full$ST[o, ], ST_lo = STlo[o, ], ST_hi = SThi[o, ],
     row.names = NULL)))
-  attr(out, "runs") <- n * (k + 2)
-  attr(out, "output_cv") <- apply(rbind(FA, FB), 2, stats::sd)
-  out
 }
 
 #' Data-source influence on the calibrated (posterior) results
@@ -142,10 +170,12 @@ data_influence <- function(res, groups = intersect(focus_groups(res$proj), res$p
   comps <- colnames(nll)
   # collapse per-index columns by data source
   src <- ifelse(grepl("^NCRMP_abs_", comps), sub("^NCRMP_abs_", "NCRMP survey: ", comps),
-         ifelse(grepl("^feasibility_", comps), "Landings (catch feasibility, all groups)",
-         ifelse(grepl("MSY_proxy|OFL", comps), paste("Assessment benchmark:", sub("_.*", "", comps)), comps)))
-  do.call(rbind, lapply(unique(src), function(s) {
-    keep <- src != s
+         ifelse(grepl("^feasibility_", comps), sub("^feasibility_", "Landings (catch feasibility): ", comps),
+         ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps)))
+  sets <- c(split(seq_along(comps), src),
+            if (sum(grepl("^feasibility_", comps)) > 1) list(`Landings (catch feasibility): all groups` = grep("^feasibility_", comps)))
+  do.call(rbind, lapply(names(sets), function(s) {
+    keep <- !seq_along(comps) %in% sets[[s]]
     w <- wfun(rowSums(nll[, keep, drop = FALSE]) - lc)
     b <- summ(w)
     data.frame(data_source = s, group = groups,

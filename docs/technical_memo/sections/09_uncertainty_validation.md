@@ -22,15 +22,33 @@ Drivers are rebuilt for every draw, so the observation errors propagate. The dra
 
 Draws are weighted by the likelihood of the data that inform the calibration.
 
-1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster and for queen triggerfish is compared with each assessment OFL under lognormal error with CV 0.4. An OFL is the catch at F_MSY given current biomass. It equals MSY only near B_MSY, so treating it as an observation of MMSY is an explicit assumption (Appendix B, C1). The CV absorbs the mismatch, and the leave-one-benchmark-out test quantifies its consequences.
+1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster and queen triggerfish is compared with each stock's equilibrium MSY proxy under lognormal error with CV 0.25:
+   * spiny lobster: 127,000 lb, the SEDAR 57 St. Croix update (SEDAR91-RD20);
+   * queen triggerfish: 22,025 lb, the long-term yield at F_SPR40% (St. Croix QT SAR 2024).
+
+   Equilibrium proxies replace the OFLs used in earlier versions. An OFL is the catch at F_MSY given *current* biomass, so it equals MSY only near B_MSY. OFLs are kept for comparison only (Appendix B).
 2. **Catch feasibility.** This is stock-reduction-analysis logic (Kimura & Tagart 1982; Walters et al. 2006; Martell & Froese 2013). For each focus group, the largest annual shortfall between expanded landings and the catch the simulated stock could supply is penalized as 0.5·(log(1 − shortfall)/0.25)². This bounds productivity from below: a draw whose stock collapses under the observed landings is implausible.
-3. **Indices** (when real series are available). These are fitted with the observation model $I_t = q\,(1+c)^{t-t_0}\,B_t^{\beta}$:
+3. **Indices.** These are fitted with the observation model $I_t = q\,(1+c)^{t-t_0}\,B_t^{\beta}$:
    * catchability creep $c$ is 2% per year for fishery-dependent CPUE (Palomares & Pauly 2019);
    * $\beta$ allows hyperstability (Harley et al. 2001);
    * $q$ is profiled analytically for relative indices;
    * absolute survey indices (density × area) use a lognormal detectability prior on $q$.
 
-In the St. Croix configuration, all indices are placeholders and are therefore **held out**. Only the two OFLs and catch feasibility condition the posterior. Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
+   In the St. Croix configuration the fishery-dependent CPUE series and the standardized QT survey index (SEDAR80-WP-10) are held out for validation.
+
+### Survey-anchored partitioning
+
+The St. Croix run uses 12 NCRMP absolute biomass series (2015, 2017, 2019; 2021 held out). Weighting the joint prior by all of them at once is degenerate: the effective sample size is 1–2, because almost no prior draw matches 12 independent surveys at the same time. CaribTTM therefore treats absolute surveys as **anchors** for the energy partition of the surveyed groups, not as likelihood terms.
+
+For each draw and each anchored group:
+
+1. **Draw the survey's detectability and sampling error.** Detectability is $q \sim \text{lognormal}(q_{prior}, 0.5)$, where $q_{prior}$ is the group's habitat-use share on the hard-bottom survey frame. Survey error is drawn from the index's CV.
+2. **Compute the biomass target.** The target is $B^* = \text{geomean}(I)/q$.
+3. **Solve for the partition value.** The group's log partition value is solved so that the model's mean biomass over the survey years equals $B^*$. Each iteration takes a secant step, safeguarded by a bracket that narrows every iteration, with bisection whenever a step leaves the bracket. Steps are capped at ×10, and the solver runs up to 12 iterations. The bracket is needed because survey-year biomass responds very non-linearly to the partition near the collapse threshold set by the observed landings. A plain fixed-point update oscillated between a collapsed stock and an overshoot. The best iterate is kept, with its own misfit.
+
+Every draw therefore carries survey uncertainty, both sampling error and detectability, into the group's productivity. The anchored groups' partition values are not adapted. The remaining likelihood (the MSY proxies and catch feasibility) then weights the draws as usual. The residual misfit after anchoring is stored for every draw and reported.
+
+Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
 
 ### Adaptive importance sampling
 
@@ -40,7 +58,7 @@ Plain sampling-importance-resampling (SIR) from wide priors fails when many grou
 3. Each group's adaptation uses its own **marginal** prior-to-proposal ratio, so noise from other groups' corrections does not enter.
 4. The final weights use the joint likelihood and the exact deterministic-mixture correction for all proposals used (Owen & Zhou 2000). The posterior is therefore the same as plain SIR; only the efficiency differs.
 
-St. Croix uses four rounds of 12,000 draws in the main run.
+The number of rounds and draws per round for the St. Croix main run is given in the results chapter.
 
 ### Weight stabilization and diagnostics
 
@@ -74,6 +92,45 @@ The report also gives:
   2. Pseudo-data are simulated with the same observation errors: indices, and benchmarks with CV 0.4.
   3. The SIR is refitted with the true draw excluded.
   4. Over 100 replicates, the median relative error (bias) and the coverage of the 50% and 90% intervals are reported for each focus group.
+
+## Formal global sensitivity analysis (Sobol' indices by data source)
+
+The question a data-collection program needs answered is which *data source* drives the uncertainty in MMSY, not which individual parameter does. CaribTTM therefore computes **variance-based (Sobol') sensitivity indices for groups of inputs**, one group per data source (Jacques et al. 2006; Saltelli et al. 2010). There are 20 factors:
+
+| Factor | Inputs varied together |
+|---|---|
+| benthic NPP | habitat NPP for all benthic habitats |
+| pelagic NPP | pelagic NPP |
+| transfer efficiency | trophic transfer efficiency of all habitats |
+| food-web fraction | share of NPP entering the grazing and detrital food web |
+| carbon conversion | carbon-to-wet-weight ratio |
+| habitat areas | areas of all habitats |
+| biomass surveys | NCRMP sampling error and detectability; energy-partition priors of FMP groups |
+| biomass competitors | energy-partition priors of non-fishery groups |
+| production biomass | P/B ratios |
+| natural mortality | M |
+| life history x | per-recruit MSY fraction x (growth, maturity, selectivity) |
+| diet | diet compositions |
+| habitat preference | habitat-use matrix |
+| landings | landings and effort observation errors; reporting expansion factor |
+| environment | covariate observation errors; environmental response coefficients |
+| disturbance | hurricane intensity and loss magnitudes; ghost-fishing efficiency |
+| coral herbivory | bleaching mortality, coral growth, herbivory elasticity |
+| recruitment supply | open-recruitment fraction; immigration |
+| initial depletion | 1983 depletion |
+| process error | annual process deviations |
+
+**Design.** Two independent prior sample matrices A and B, each with N rows, are drawn. For each factor k, a third matrix $AB_k$ is A with factor k's inputs taken from B. The model is evaluated on A, B and every $AB_k$: N(k + 2) runs. Survey anchoring is applied inside every evaluation, so the analysis describes the calibrated model structure.
+
+**Indices.**
+* The **first-order index** $S_k = 1 − E[(f(B) − f(AB_k))^2]/(2V)$ (Saltelli et al. 2010, Table 2) is the share of output variance that factor k explains on its own. It is the expected variance reduction if that data source were known exactly.
+
+  This difference form is used because it does not depend on the output mean. The product form $E[f(B)(f(AB_k) − f(A))]$ was unusable here: log MMSY has mean ≈ 7 and SD ≈ 0.3, which inflated its variance by roughly (mean/SD)² ≈ 500.
+* The **total-order index** $ST_k = E[(f(A) − f(AB_k))^2]/(2V)$ (Jansen 1999) adds all interactions. It is the expected variance remaining if everything *except* factor k were known; $ST_k \approx 0$ means the data source can be fixed at any plausible value without changing the answer.
+
+The outputs are log reference-year (2022–2024) MMSY of every harvested FMP group and of the trap-focus total, so the indices describe relative uncertainty. Intervals (90%) come from bootstrapping the base samples.
+
+**Posterior data influence.** The complementary question is how strongly each data source currently constrains the *calibrated* answer. `data_influence()` removes each likelihood component in turn (each NCRMP index, each MSY proxy, the catch-feasibility constraint), re-weights the posterior, and reports the shift in median MMSY and the change in interval width.
 
 ## Robustness and decision support
 
