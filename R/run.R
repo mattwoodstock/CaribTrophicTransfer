@@ -131,8 +131,12 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
       cf <- catch_feasibility_nll(tmp)
       bmj <- .sir_bm(proj)
       nb <- .bench_nll_rows(tmp$stage1$MMSY_ref, bmj)
-      ni <- .index_nll_rows(tmp$stage1$B, .fit_indices(proj), st$index_min_cv)
-      shared <- if (ncol(ni)) rowSums(ni) else 0
+      fi <- .fit_indices(proj)
+      ni <- .index_nll_rows(tmp$stage1$B, fi, st$index_min_cv)
+      # indices of a single group inform only that group's proposal; multi-group indices are shared
+      ig <- if (ncol(ni)) tapply(fi$group, fi$index, function(z) z[1])[colnames(ni)] else character(0)
+      multi <- grepl(";", ig)
+      shared <- if (ncol(ni) && any(multi)) rowSums(ni[, multi, drop = FALSE]) else 0
       mu <- sdv <- setNames(numeric(length(pv_groups)), pv_groups)
       nr <- vapply(proposals, function(pp) pp$n, numeric(1)); lwm <- log(nr / sum(nr))
       for (k in seq_along(pv_groups)) {
@@ -144,6 +148,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
         mz <- apply(comp, 1, max); lmix_k <- mz + log(rowSums(exp(comp - mz)))
         corr_k <- stats::dnorm(lx[, k], prior_mu[k], s_pr[k], log = TRUE) - lmix_k
         own <- shared - corr_k
+        if (ncol(ni) && any(ig == gi)) own <- own + rowSums(ni[, ig == gi, drop = FALSE])
         if (!is.null(cf) && paste0("feasibility_", gi) %in% colnames(cf)) own <- own + cf[, paste0("feasibility_", gi)]
         if (ncol(nb)) { jj <- grepl(paste0("(^|;)", gi, "(;|_)"), colnames(nb)); if (any(jj)) own <- own + rowSums(nb[, jj, drop = FALSE]) }
         wk <- exp(-(own - min(own))); wk <- wk / sum(wk)
