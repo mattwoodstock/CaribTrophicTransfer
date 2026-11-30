@@ -448,3 +448,27 @@ plot_mse <- function(mse) {
                   subtitle = "Operating models = SIR-conditioned draws; procedures see noisy assessments or catch rates", x = NULL, y = NULL) +
     .theme_ttm()
 }
+
+#' Sobol' first- and total-order indices by data-source factor
+#' @param s output of [sobol_analysis()]
+#' @param outputs outputs to show (default: total and up to five groups)
+#' @export
+plot_sobol <- function(s, outputs = NULL) {
+  .need_gg()
+  if (is.null(outputs)) outputs <- utils::head(unique(s$output), 6)
+  d <- s[s$output %in% outputs, ]
+  ord <- stats::aggregate(ST ~ factor, data = d[d$output == outputs[1], ], FUN = mean)
+  d$factor <- factor(d$factor, levels = ord$factor[order(ord$ST)])
+  d$output <- factor(gsub("_", " ", d$output), levels = gsub("_", " ", outputs))
+  dl <- rbind(data.frame(d[, c("output", "factor")], index = "Total order (ST)", val = d$ST, lo = d$ST_lo, hi = d$ST_hi),
+              data.frame(d[, c("output", "factor")], index = "First order (S1)", val = d$S1, lo = d$S1_lo, hi = d$S1_hi))
+  ggplot2::ggplot(dl, ggplot2::aes(y = factor, x = pmax(val, 0), fill = index)) +
+    ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.75), width = 0.7) +
+    ggplot2::geom_errorbarh(ggplot2::aes(xmin = pmax(lo, 0), xmax = pmax(hi, 0)), position = ggplot2::position_dodge(width = 0.75),
+                            height = 0.25, colour = "#52514e", linewidth = 0.3) +
+    ggplot2::facet_wrap(~output, scales = "free_x") +
+    ggplot2::scale_fill_manual(values = c("Total order (ST)" = ttm_palette()[1], "First order (S1)" = ttm_palette()[4]), name = NULL) +
+    ggplot2::labs(title = "Formal global sensitivity: Sobol' indices of log MMSY by data source",
+                  subtitle = "Share of output variance (bars: estimate; whiskers: 90% bootstrap interval)", x = NULL, y = NULL) +
+    .theme_ttm() + ggplot2::theme(legend.position = "top")
+}

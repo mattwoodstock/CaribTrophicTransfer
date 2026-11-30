@@ -72,6 +72,15 @@
 * NOAA NCCOS (2001). Benthic Habitat Maps of the U.S. Virgin Islands – St. Croix, prepared by visual interpretation from remote sensing imagery collected by NOAA, 1999.
 * NOAA National Coral Reef Monitoring Program (NCRMP). Status of coral reefs in the U.S. Virgin Islands (benthic and fish monitoring, 2013–2023).
 * NOAA Coral Reef Watch. Degree Heating Week products.
+* Martinez-Rivera, S., et al. (2022). Commercial fishery landings of queen triggerfish (*Balistes vetula*) in the United States Caribbean, 1983–2019 (draft). SEDAR80-WP-10. SEDAR, North Charleston, SC. *(St. Croix QT landings and trips by gear, 1998–2019; all-species trips by gear)*
+* Valle-Esquivel, M., Díaz, G. A. (2004). Preliminary estimation of reported landings, expansion factors and expanded landings for the commercial fisheries of the United States Virgin Islands. SEDAR80-RD17. *(St. Croix expansion factors 1974–2002)*
+* SEDAR (2022). SEDAR80-WP-08. Fishery-independent reef fish visual survey population density and length composition for queen triggerfish in the U.S. Caribbean. *(standardized St. Croix QT index)*
+* SEDAR (2022). SEDAR80-WP-06. Queen triggerfish commercial Trip Interview Program length compositions, St. Croix.
+* SEFSC (2024). St. Croix Queen Triggerfish Stock Assessment Report (SAR), presented to the CFMC SSC, April 2024. *(M, growth, maturity; yield at F_SPR40%)*
+* SEDAR (2025). SEDAR91-DW-09. Commercial landings of Caribbean spiny lobster in St. Croix. *(landings by gear, 1975–2023)*
+* NOAA Fisheries. Historical annual catch limit monitoring under the Reef Fish and Queen Conch Fishery Management Plans, 2012–2019 (web pages).
+* NOAA NCRMP (2016–2023). National Coral Reef Monitoring Program: USVI reef fish surveys, St. Croix 2015, 2017, 2019, 2021. NOAA NCEI accessions 0224406, 0176080, 0216069, 0270582; benthic surveys 0176081, 0215460, 0270849.
+* Antoni (2017), on queen triggerfish genetic connectivity, as cited in the St. Croix QT SAR (SEFSC 2024). *(full reference not verified here; supports open recruitment for QT)*
 
 ## Ocean models
 
@@ -93,6 +102,9 @@
 * NOAA NCEI (2022). ETOPO 2022 15 Arc-Second Global Relief Model. doi:10.25921/fd45-gt74.
 * Owen, A., Zhou, Y. (2000). Safe and effective importance sampling. J. Am. Stat. Assoc. 95: 135–143.
 * Saltelli, A., et al. (2008). Global Sensitivity Analysis: The Primer. Wiley.
+* Saltelli, A., Annoni, P., Azzini, I., Campolongo, F., Ratto, M., Tarantola, S. (2010). Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index. Comput. Phys. Commun. 181: 259–270.
+* Jansen, M. J. W. (1999). Analysis of variance designs for model output. Comput. Phys. Commun. 117: 35–43.
+* Jacques, J., Lavergne, C., Devictor, N. (2006). Sensitivity analysis in presence of model uncertainty and correlated inputs. Reliab. Eng. Syst. Saf. 91: 1126–1134. *(grouped Sobol' indices)*
 * Sathyendranath, S., et al. (2019). An ocean-colour time series for use in climate studies: the experience of the Ocean-Colour Climate Change Initiative (OC-CCI). Sensors 19: 4285.
 * Then, A. Y., Hoenig, J. M., Hall, N. G., Hewitt, D. A. (2015). Evaluating the predictive performance of empirical estimators of natural mortality rate using information on over 200 fish species. ICES J. Mar. Sci. 72: 82–92.
 * Vehtari, A., Simpson, D., Gelman, A., Yao, Y., Gabry, J. (2024). Pareto smoothed importance sampling. J. Mach. Learn. Res. 25(72): 1–58 (arXiv:1507.02646, 2015).

@@ -435,3 +435,20 @@ Performance over the final 10 projection years:
 * effort relative to the reference years.
 
 User-defined procedures are functions of `(year, state)` that return effort multipliers by gear.
+
+## 21. Survey-anchored partitioning
+
+When absolute biomass surveys exist for many groups, weighting the joint prior by all of them at once is degenerate (ESS ≈ 1–2 for 12 NCRMP series). Indices with `role = anchor` are therefore used to set the energy partition of their group inside each draw:
+
+1. Draw detectability $q \sim$ lognormal(`q_prior`, `q_cv`) and the survey sampling error.
+2. Compute the target $B^* = \text{geomean}(I)/q$.
+3. Solve for the group's log partition value (`.anchor_partition()`) so that the model's mean biomass over the survey years equals $B^*$. The solver uses safeguarded secant steps: a bracket narrows every iteration, bisection is used when a step leaves it, steps are capped at ×10, and it runs up to 12 iterations. The best iterate is returned with its misfit.
+
+Anchored groups are excluded from the adaptive proposal. Survey uncertainty (sampling error and detectability) propagates into every draw, and the remaining likelihood (benchmarks, catch feasibility, other indices) weights the draws. The residual misfit is stored in `stage1$anchor_misfit`.
+
+## 22. Formal sensitivity analysis by data source
+
+* **`sobol_analysis()`** computes grouped Sobol' first-order (Saltelli et al. 2010) and total-order (Jansen 1999) indices of log reference-year MMSY. There are 20 factors, each the set of inputs informed by one data source (`sobol_factors()`; Jacques et al. 2006). The design is N(k + 2) runs, with bootstrap 90% intervals. Survey anchoring is applied inside each evaluation.
+* **`data_influence()`** removes each likelihood component of the calibrated posterior in turn (each benchmark, each index, the catch-feasibility constraint), re-weights, and reports the shift in median MMSY and the change in interval width.
+
+Together they answer two different questions: which data would most reduce *prior* uncertainty, and which data currently drive the *calibrated* answer. Results for St. Croix are in `docs/data_requirements.md`.

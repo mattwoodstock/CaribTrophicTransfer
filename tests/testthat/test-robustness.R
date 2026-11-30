@@ -69,7 +69,7 @@ test_that("parallel Stage 1 is reproducible and identical to serial", {
 test_that("Sobol' analysis returns bounded first- and total-order indices", {
   p <- ttm_example_project(n_draws = 20)
   p <- validate_ttm_project(p)
-  f <- sobol_factors(p)[c("benthic_npp", "transfer_efficiency", "biomass_fmp", "life_history_x", "landings")]
+  f <- sobol_factors(p)[c("benthic_npp", "transfer_efficiency", "biomass_surveys", "life_history_x", "landings")]
   s <- sobol_analysis(p, N = 24, factors = f, groups = "lobster", n_boot = 20, cores = 1)
   expect_equal(attr(s, "runs"), 24 * (length(f) + 2))
   expect_true(all(c("S1", "ST", "S1_lo", "ST_hi") %in% names(s)))

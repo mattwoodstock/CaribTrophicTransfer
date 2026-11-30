@@ -55,8 +55,8 @@ const fmpRows = rp.filter((r) => r.group_type === "fmp" && r.harvest_allowed ===
 const totMMSY = fmpRows.reduce((s, r) => s + num(r.MMSY_p50_lb), 0);
 const totCatch = fmpRows.reduce((s, r) => s + num(r.catch_lb), 0);
 const lob = g("spiny_lobster"), qt = g("queen_triggerfish");
-const trapCeil = ceil.find((r) => r.gear === "trap_fish");
-const lobCeil = ceil.find((r) => r.gear === "trap_lobster");
+const trapCeil = ceil.find((r) => r.gear === "trap");
+const lobCeil = ceil.find((r) => r.gear === "dive");
 const calRows = fmpRows.filter((r) => r.calibrated === "TRUE");
 const calMMSY = calRows.reduce((s, r) => s + num(r.MMSY_p50_lb), 0);
 const calCatch = calRows.reduce((s, r) => s + num(r.catch_lb), 0);
@@ -654,7 +654,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = content("Gear effort ceilings and choke groups feed the frontier analysis", S2);
   figure(s, "fig07_effort_ceilings.png", 0.5, 1.35, 8.3, 4.6, "Gear effort ceilings");
   card(s, 9.1, 1.35, 3.7, 5.3);
-  stat(s, "x" + fmt(num(lobCeil.effort_multiplier_p50), 2), `lobster-trap effort multiplier; choke: ${lobCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(lobCeil.P_choke))}%)`, 9.35, 1.55, 3.3);
+  stat(s, "x" + fmt(num(lobCeil.effort_multiplier_p50), 2), `dive (lobster) effort multiplier; choke: ${lobCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(lobCeil.P_choke))}%)`, 9.35, 1.55, 3.3);
   stat(s, "x" + fmt(num(trapCeil.effort_multiplier_p50), 2), `fish-trap effort multiplier; choke: ${trapCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(trapCeil.P_choke))}%)`, 9.35, 3.05, 3.3, HEX.accent2);
   txt(s, "Only SIR-calibrated groups can be choke groups. Small, low-MMSY bycatch groups, not lobster, bind first.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
 

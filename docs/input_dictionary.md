@@ -6,7 +6,7 @@ Conventions:
 
 * Lines starting with `#` are ignored.
 * Empty cells take the default value.
-* Multiple targets in one cell are separated with `;` (e.g., `trap_fish;trap_lobster`).
+* Multiple targets in one cell are separated with `;` (e.g., `trap;dive`).
 * Mass is **metric tonnes wet weight (t WW)** internally. Landings and benchmarks are entered in **pounds (lb, whole weight)**, the U.S. Caribbean convention. Outputs are given in both units.
 * Each table has a free-text `data_status` column, recommended values `published`, `derived`, `approximate`, `literature-typical`, `PLACEHOLDER`, and a `reference` column. The model ignores both columns, but they make provenance auditable.
 
@@ -85,7 +85,7 @@ Two columns, `key` and `value` (plus optional `notes`).
 | `ghost_efficiency`, `ghost_efficiency_cv` | ratio, CV | 0, 0.5 | 0.2, 0.5 (placeholder) | catch rate of a lost trap relative to an active one (Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014) |
 | `ghost_half_life` | yr | 1.5 | 1.5 (placeholder) | years for half of lost traps to stop fishing |
 | `ghost_background_loss` | yr⁻¹ | 0 | 0.10 | annual trap loss outside storms (≈650 of 6,500 traps per year in St. Thomas/St. John; Clark et al. 2012) |
-| `ghost_gears` | gear list | – | `trap_fish;trap_lobster` | gears whose lost traps ghost-fish |
+| `ghost_gears` | gear list | – | `trap;dive` | gears whose lost traps ghost-fish |
 | `herbivore_groups` | group list | – | `parrotfish_1;parrotfish_2;surgeonfishes` | grazers that control coral recovery |
 | `herbivory_elasticity`, `herbivory_elasticity_cv` | exponent, CV | 0, 0.5 | 1, 0.5 (placeholder) | coral growth × (grazing / reference)^γ in projections (Mumby et al. 2006) |
 | `psis` | TRUE/FALSE | TRUE | TRUE | Pareto-smoothed importance weights |
@@ -222,7 +222,7 @@ Rows are groups; columns are benthic habitat names, with relative affinity 0–1
 
 | Column | Meaning | St. Croix |
 |---|---|---|
-| `gear` | gear id used in landings/effort/scenarios | `trap_fish`, `trap_lobster`, `dive`, `hook_line` |
+| `gear` | gear id used in landings/effort/scenarios | `trap`, `dive`, `hook_line`, `other` |
 | `description`, `effort_units` | documentation | trips |
 
 ## landings.csv
@@ -245,7 +245,7 @@ St. Croix: **PLACEHOLDER** series 1983–2024 (with Hugo 1989, Marilyn 1995 and 
 | `effort` | trips (or trap-hauls, dive-hours…) | effort used to scale projections and for slide-11 allocation |
 | `cv` | CV | optional observation CV (default `settings: effort_cv`) |
 
-St. Croix: **PLACEHOLDER** trips (trap_fish ≈ 2,200; trap_lobster ≈ 900; dive ≈ 1,600; hook_line ≈ 2,100 per year in recent years).
+St. Croix: trips by gear 1998–2019 from SEDAR80-WP-10 Table 8 (published); other years derived from landings per trip (assumption, flagged in `data_status`).
 
 ## env_covariates.csv
 

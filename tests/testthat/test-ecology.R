@@ -117,3 +117,15 @@ test_that("Pella-Tomlinson dynamics: exact, Schaefer at bmsy_k = 0.5, MSY at the
   expect_equal(Bs[which.max(spv)], 35, tolerance = 1)
   expect_equal(max(spv), x * M * K, tolerance = 0.02)
 })
+
+test_that("survey-anchored partitioning matches model biomass to the survey target", {
+  p <- validate_ttm_project(ttm_example_project())
+  p$groups$partition_method[p$groups$group == "snapper"] <- "biomass"
+  p$indices <- data.frame(year = 2014:2016, index = "survey_snapper", group = "snapper", value = 12000, cv = 0.05,
+                          lambda = 1, role = "anchor", type = "absolute", q_prior = 1, q_cv = 0.01)
+  spec <- .anchor_spec(p)
+  set.seed(4); par <- draw_parameters(p, stochastic = FALSE)
+  par2 <- .anchor_partition(p, par, spec, max_iter = 12, tol = 0.01)
+  o <- simulate_ttm(p, par2, build_drivers(p, "Baseline", par2))
+  expect_lt(abs(log(mean(o$B[as.character(2014:2016), "snapper"]) / 12000)), 0.15)
+})
