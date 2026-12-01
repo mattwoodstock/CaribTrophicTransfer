@@ -103,17 +103,9 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
     for (dd in idx_d) { seeds[[dd]] <- stream; stream <- parallel::nextRNGStream(stream) }
     one_draw <- function(dd) {
       assign(".Random.seed", seeds[[dd]], envir = .GlobalEnv)
-      par <- draw_parameters(proj, stochastic = TRUE)
-      if (rd > 0 && length(pv_groups))
-        par$partition_value[pv_groups] <- exp(stats::rnorm(length(pv_groups), pp$mu, pp$sd))
-      if (!is.null(aspec)) par$anchor_z <- stats::rnorm(2 * nrow(aspec))   # same survey draws for both anchoring passes
-      par <- .anchor_partition(proj, par, aspec)
-      rec_nll <- NULL
-      if (!is.null(tspec)) {   # condition recruitment deviations on survey trends, then re-anchor
-        rc <- condition_rec_devs(proj, par, tspec)
-        par$rec_dev <- rc$dev; rec_nll <- rc$nll
-        par <- .anchor_partition(proj, par, aspec)
-      }
+      par <- .draw_par(proj, aspec, tspec, pv_groups,
+                       if (rd > 0 && length(pv_groups)) function() exp(stats::rnorm(length(pv_groups), pp$mu, pp$sd)) else NULL)
+      rec_nll <- attr(par, "rec_nll")
       base <- simulate_ttm(proj, par, .drv_for(proj, drvs, "Baseline", par, per_draw))
       list(pv_part = par$partition_value[pv_groups], pv_all = par$partition_value, q = base$q, B = base$B,
            rec_dev = par$rec_dev, rec_nll = rec_nll,
@@ -202,6 +194,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
   if (sir) out <- apply_sir(out, n_resample = st$sir_resample)
   # Stage 3: full results for all scenarios, only for the draws in use
   keep <- sort(unique(out$draws))
+  out$rec_dev_keep <- setNames(rec_all[keep], keep)
   res <- alloc(length(keep))
   if (verbose) message("Stage 3: ", length(scenarios), " scenarios x ", length(keep), " draws")
   pars <- vector("list", length(keep))
@@ -525,4 +518,63 @@ print.ttm_results <- function(x, ...) {
   par$partition_value[g] <- exp(best$lp)
   attr(par, "anchor_misfit") <- setNames(best$lr, g)
   par
+}
+
+
+# One Stage-1 draw: prior parameters, optional proposal for the partitions of adapted groups,
+# survey-anchored partitioning, then recruitment deviations conditioned on survey trends and
+# re-anchoring. Deterministic given the RNG state, so a draw can be replayed from its stream.
+.draw_par <- function(proj, aspec, tspec, pv_groups, pv_fun = NULL) {
+  par <- draw_parameters(proj, stochastic = TRUE)
+  if (!is.null(pv_fun) && length(pv_groups)) par$partition_value[pv_groups] <- pv_fun()
+  if (!is.null(aspec)) par$anchor_z <- stats::rnorm(2 * nrow(aspec))   # same survey draws for both anchoring passes
+  par <- .anchor_partition(proj, par, aspec)
+  rec_nll <- NULL
+  if (!is.null(tspec)) {
+    rc <- condition_rec_devs(proj, par, tspec)
+    par$rec_dev <- rc$dev; rec_nll <- rc$nll
+    par <- .anchor_partition(proj, par, aspec)
+  }
+  attr(par, "rec_nll") <- rec_nll
+  par
+}
+
+#' Regenerate the parameter sets of retained draws
+#'
+#' Rebuilds `res$pars` (needed by [run_mse()]) after it was dropped, for example from a
+#' saved results file. Each draw's random-number stream is recreated from the project seed;
+#' the stored partition values are used, and recruitment deviations come from
+#' `res$rec_dev_keep` when stored, otherwise the draw is replayed (survey anchoring and
+#' recruitment conditioning are deterministic given the stream).
+#' @param res `ttm_results`
+#' @param cores parallel cores (Unix)
+#' @export
+regenerate_pars <- function(res, cores = 1) {
+  proj <- res$proj; st <- proj$settings; g <- proj$groups
+  n_round <- st$n_draws; N <- res$n_prior
+  old_kind <- RNGkind()[1]; RNGkind("L'Ecuyer-CMRG"); on.exit(RNGkind(old_kind), add = TRUE)
+  set.seed(st$seed); stream <- get(".Random.seed", envir = .GlobalEnv)
+  seeds <- vector("list", max(res$keep))
+  for (dd in seq_len(max(res$keep))) { seeds[[dd]] <- stream; stream <- parallel::nextRNGStream(stream) }
+  aspec <- .anchor_spec(proj)
+  tspec <- if (isTRUE(st$rec_condition %in% c(TRUE, "TRUE", 1))) .trend_spec(proj) else NULL
+  pv <- colnames(res$stage1$partition_draws)
+  pcol <- paste0("partition:", g$group)
+  one <- function(d) {
+    assign(".Random.seed", seeds[[d]], envir = .GlobalEnv)
+    rd <- (d - 1L) %/% n_round
+    if (!is.null(res$rec_dev_keep) && !is.null(res$rec_dev_keep[[as.character(d)]])) {
+      par <- draw_parameters(proj, stochastic = TRUE)
+      par$rec_dev <- res$rec_dev_keep[[as.character(d)]]
+    } else {
+      par <- .draw_par(proj, aspec, tspec, pv,
+                       if (rd > 0 && length(pv)) function() { stats::rnorm(length(pv)); res$stage1$partition_draws[d, pv] } else NULL)
+    }
+    pp <- res$stage1$params[d, intersect(pcol, colnames(res$stage1$params))]
+    par$partition_value[sub("^partition:", "", names(pp))] <- pp
+    attr(par, "rec_nll") <- NULL
+    par
+  }
+  pars <- if (cores > 1 && .Platform$OS.type != "windows") parallel::mclapply(res$keep, one, mc.cores = cores) else lapply(res$keep, one)
+  pars
 }

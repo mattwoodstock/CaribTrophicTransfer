@@ -273,10 +273,21 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
   foc <- intersect(focus_groups(proj), g$group[g$harvest_allowed])
   set.seed(st$seed + 7)
   rows <- sample(res$row_of_draw[res$draws], n, replace = TRUE)
+  # dynamic B0: the same operating model with no fishing at any time (same recruitment and
+  # environment), so recruitment- and environment-driven dips are not counted as overfishing
+  proj0 <- proj; if (!is.null(proj0$landings)) proj0$landings$landings_lb <- 0
+  bk <- g$bmsy_k[match(foc, g$group)]
+  B0dyn <- lapply(seq_len(n), function(i) {
+    par <- res$pars[[rows[i]]]
+    drv0 <- build_drivers(proj0, scenario, par)
+    o1 <- simulate_ttm(proj0, par, drv0)
+    o0 <- simulate_ttm(proj0, par, drv0, q = o1$q * 0)
+    o0$B[ey, foc, drop = FALSE]
+  })
   out <- list(); grp <- list()
   for (mn in names(mps)) {
-    perf <- matrix(NA_real_, n, 6, dimnames = list(NULL, c("min_BBmsy", "ever_overfished", "annual_share", "catch_t", "AAV", "effort_mult")))
-    gb <- matrix(NA_real_, n, length(foc), dimnames = list(NULL, foc))
+    perf <- matrix(NA_real_, n, 8, dimnames = list(NULL, c("min_BBmsy", "ever_overfished", "annual_share", "catch_t", "AAV", "effort_mult", "ever_overfished_dyn", "min_BBmsy_dyn")))
+    gb <- matrix(NA_real_, n, length(foc), dimnames = list(NULL, foc)); gbd <- gb
     for (i in seq_len(n)) {
       par <- res$pars[[rows[i]]]
       drv <- build_drivers(proj, scenario, par)
@@ -286,10 +297,12 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
       bb <- sweep(o$B[ey, foc, drop = FALSE] / o$K[ey, foc, drop = FALSE], 2, g$bmsy_k[match(foc, g$group)], "/")
       ct <- rowSums(o$C[ey, foc, drop = FALSE])
       anyy <- apply(bb < st$bbmsy_overfished, 1, any)
+      bbd <- sweep(o$B[ey, foc, drop = FALSE] / pmax(B0dyn[[i]], 1e-12), 2, bk, "/")
       perf[i, ] <- c(min(bb), as.numeric(any(anyy)), mean(anyy), mean(ct),
                      mean(abs(diff(ct))) / max(mean(ct), 1e-9),
-                     mean(o$Eff[ey, ] / matrix(o$Eff[as.character(st$hist_end), ], length(ey), ncol(o$Eff), byrow = TRUE)))
-      gb[i, ] <- apply(bb, 2, min)
+                     mean(o$Eff[ey, ] / matrix(o$Eff[as.character(st$hist_end), ], length(ey), ncol(o$Eff), byrow = TRUE)),
+                     as.numeric(any(bbd < st$bbmsy_overfished)), min(bbd))
+      gb[i, ] <- apply(bb, 2, min); gbd[i, ] <- apply(bbd, 2, min)
     }
     out[[mn]] <- data.frame(procedure = mn,
                             P_any_focus_overfished = mean(perf[, "ever_overfished"]),
@@ -298,10 +311,14 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
                             min_BBmsy_p50 = stats::median(perf[, "min_BBmsy"]),
                             focus_catch_lb_p50 = t_to_lb(stats::median(perf[, "catch_t"])),
                             catch_AAV_p50 = stats::median(perf[, "AAV"]),
-                            effort_mult_p50 = stats::median(perf[, "effort_mult"]))
+                            effort_mult_p50 = stats::median(perf[, "effort_mult"]),
+                            P_any_focus_overfished_dynB0 = mean(perf[, "ever_overfished_dyn"]),
+                            min_BBmsy_dynB0_p50 = stats::median(perf[, "min_BBmsy_dyn"]))
     grp[[mn]] <- data.frame(procedure = mn, group = foc,
                             P_overfished = colMeans(gb < st$bbmsy_overfished),
-                            min_BBmsy_p50 = apply(gb, 2, stats::median))
+                            min_BBmsy_p50 = apply(gb, 2, stats::median),
+                            P_overfished_dynB0 = colMeans(gbd < st$bbmsy_overfished),
+                            min_BBmsy_dynB0_p50 = apply(gbd, 2, stats::median))
   }
   list(summary = do.call(rbind, out), by_group = do.call(rbind, grp))
 }
