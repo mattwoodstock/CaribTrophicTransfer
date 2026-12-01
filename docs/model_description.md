@@ -448,7 +448,7 @@ Anchored groups are excluded from the adaptive proposal. Survey uncertainty (sam
 
 ## 22. Formal sensitivity analysis by data source
 
-* **`sobol_analysis()`** computes grouped Sobol' first-order (Saltelli et al. 2010) and total-order (Jansen 1999) indices of log reference-year MMSY. There are 20 factors, each the set of inputs informed by one data source (`sobol_factors()`; Jacques et al. 2006). The design is N(k + 2) runs, with bootstrap 90% intervals. Survey anchoring is applied inside each evaluation.
+* **`sobol_analysis()`** computes grouped Sobol' first-order (Saltelli et al. 2010) and total-order (Jansen 1999) indices of log reference-year MMSY. There are 21 factors, each the set of inputs informed by one data source (`sobol_factors()`; Jacques et al. 2006). The design is N(k + 2) runs, with bootstrap 90% intervals. Survey anchoring is applied inside each evaluation.
 * **`data_influence()`** removes each likelihood component of the calibrated posterior in turn (each benchmark, each index, the catch-feasibility constraint), re-weights, and reports the shift in median MMSY and the change in interval width.
 
 Together they answer two different questions: which data would most reduce *prior* uncertainty, and which data currently drive the *calibrated* answer. Results for St. Croix are in `docs/data_requirements.md`.

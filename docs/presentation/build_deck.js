@@ -417,6 +417,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   bullets(s, [
     "Habitat area, NPP, food-web fraction, TTE, C:WW",
     "P/B, M, x_msy, partition weights, initial depletion, open recruitment, diet (Dirichlet)",
+    "AR(1) recruitment deviations, conditioned on survey trends",
     "Covariate observation error (API spatial / ensemble SD)",
     "Landings, effort and expansion-factor errors; hurricane intensity",
   ], { x: 0.5, y: 4.45, w: 6.0, h: 2.3, fontSize: 13 });
@@ -434,7 +435,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     ["filter", "Adaptive importance sampling", "Factorized per-group proposals re-centred only for conflicted groups; deterministic-mixture weights (Owen & Zhou 2000); ESS, Pareto k, shrinkage reported"],
     ["flask", "Simulation self-test", "Simulate data from a known draw, refit, and score bias and interval coverage"],
     ["check", "Out-of-sample validation", "Indices held out by role; leave-one-benchmark-out; retrospective peel"],
-    ["chart", "Formal sensitivity", "Sobol' first- and total-order indices by data source (20 factors), plus leave-one-source-out posterior influence"],
+    ["chart", "Formal sensitivity", "Sobol' first- and total-order indices by data source (21 factors), plus leave-one-source-out posterior influence"],
     ["diagram", "Structural ensemble", "14 variants: yield theory, production shape, open recruitment, nursery, herbivory, ghost fishing, invasives, TTE, thermal, food-web fraction"],
     ["globe", "Ecosystem overfishing", "Ryther and Fogarty indices (Link & Watson 2019) against published thresholds"],
   ];
@@ -544,7 +545,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
       valAxisMinVal: 0, valAxisLabelFontFace: "+mn-lt", valAxisLabelFontSize: 10, valAxisLabelColor: "34474F", valAxisLabelFormatCode: "0.0",
       valGridLine: { color: "E3ECEE", size: 0.5 }, catGridLine: { style: "none" },
       showLegend: true, legendPos: "t", legendFontFace: "+mn-lt", legendFontSize: 12, legendColor: "34474F",
-      showTitle: true, title: "Sobol' indices of log total trap-focus MMSY (top 10 of 20 data sources)", titleFontFace: "+mn-lt", titleFontSize: 13, titleColor: "34474F",
+      showTitle: true, title: "Sobol' indices of log total trap-focus MMSY (top 10 of 21 data sources)", titleFontFace: "+mn-lt", titleFontSize: 13, titleColor: "34474F",
     });
   }
   card(s, 8.4, 1.4, 4.4, 5.3);
@@ -715,6 +716,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
       g1("SPF_ceiling") ? `SPF ceiling rule: ${fmt(100 * num(g1("SPF_ceiling").P_any_focus_overfished))}%, catch ${fmtK(num(g1("SPF_ceiling").focus_catch_lb_p50))} lb` : "",
       g1("SPF_ceiling_biased") ? `With a +50% biased assessment: ${fmt(100 * num(g1("SPF_ceiling_biased").P_any_focus_overfished))}%` : "",
       g1("CPUE_HCR") ? `Catch-rate rule: ${fmt(100 * num(g1("CPUE_HCR").P_any_focus_overfished))}%` : "",
+      g1("Status_quo") && g1("Status_quo").P_any_focus_overfished_dynB0 ? `Against dynamic B0 (same stock unfished, same recruitment): ${fmt(100 * num(g1("Status_quo").P_any_focus_overfished_dynB0))}% under every procedure` : "",
     ].filter((x) => x), { x: 9.6, y: 1.6, w: 3.0, h: 4.9, fontSize: 13 });
   }
 
@@ -724,7 +726,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   card(s, 8.2, 1.35, 4.6, 5.3);
   stat(s, `${fmt(Math.min(...cov90), 2)}-${fmt(Math.max(...cov90), 2)}`, "self-test 90% interval coverage across 13 trap groups (100 replicates)", 8.45, 1.55, 4.1);
   stat(s, fmt(num(diagS.ESS)), `effective sample size from ${fmt(num(diagS.n_prior))} prior draws`, 8.45, 3.05, 4.1, HEX.accent2);
-  txt(s, `Left: Sobol' first- and total-order indices by data source (6,600 runs). Survey biomass, natural mortality and life history dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
+  txt(s, `Left: Sobol' first- and total-order indices by data source (6,900 runs). Recruitment variability in the survey years, survey biomass and natural mortality dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
 
   s = content("Out-of-sample: NCRMP 2021 mostly predicted; surveys see more queen triggerfish than its assessment", S2);
   figure(s, "fig13_loo_benchmarks.png", 0.5, 1.35, 7.6, 3.0, "Leave-one-benchmark-out predictions");
