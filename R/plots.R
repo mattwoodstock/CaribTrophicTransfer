@@ -444,6 +444,8 @@ plot_mse <- function(mse) {
   s <- mse$summary
   s$procedure <- factor(s$procedure, levels = s$procedure)
   d <- rbind(data.frame(procedure = s$procedure, metric = "P(any focus group < 0.5 BMSY in any year)", value = s$P_any_focus_overfished),
+             if (!is.null(s$P_any_focus_overfished_dynB0))
+               data.frame(procedure = s$procedure, metric = "P(any focus group < 0.5 BMSY, dynamic B0)", value = s$P_any_focus_overfished_dynB0),
              data.frame(procedure = s$procedure, metric = "Focus-group catch (k lb / yr)", value = s$focus_catch_lb_p50 / 1000),
              data.frame(procedure = s$procedure, metric = "Catch variability (AAV)", value = s$catch_AAV_p50),
              data.frame(procedure = s$procedure, metric = "Effort relative to 2024", value = s$effort_mult_p50))
