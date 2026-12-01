@@ -62,7 +62,7 @@ All values are in lb yr⁻¹ unless stated, for the Baseline scenario and the 20
 
 ## Formal sensitivity analysis by data source
 
-Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY, from 6,600 model evaluations (N = 300 base samples × 22 runs) with survey anchoring applied in every evaluation. The methods are described in the chapter on uncertainty, calibration, validation and robustness. The full per-unit tables, with public and private data sources for every FMP unit, are in Appendix F.
+Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY, from 6,900 model evaluations (N = 300 base samples × 23 runs) with survey anchoring applied in every evaluation. The methods are described in the chapter on uncertainty, calibration, validation and robustness. The full per-unit tables, with public and private data sources for every FMP unit, are in Appendix F.
 
 {{AUTO:res_sobol}}
 

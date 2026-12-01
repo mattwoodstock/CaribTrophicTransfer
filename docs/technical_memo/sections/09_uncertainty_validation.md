@@ -107,7 +107,7 @@ The report also gives:
 
 ## Formal global sensitivity analysis (Sobol' indices by data source)
 
-The question a data-collection program needs answered is which *data source* drives the uncertainty in MMSY, not which individual parameter does. CaribTTM therefore computes **variance-based (Sobol') sensitivity indices for groups of inputs**, one group per data source (Jacques et al. 2006; Saltelli et al. 2010). There are 20 factors:
+The question a data-collection program needs answered is which *data source* drives the uncertainty in MMSY, not which individual parameter does. CaribTTM therefore computes **variance-based (Sobol') sensitivity indices for groups of inputs**, one group per data source (Jacques et al. 2006; Saltelli et al. 2010). There are 21 factors:
 
 | Factor | Inputs varied together |
 |---|---|
@@ -130,7 +130,8 @@ The question a data-collection program needs answered is which *data source* dri
 | coral herbivory | bleaching mortality, coral growth, herbivory elasticity |
 | recruitment supply | open-recruitment fraction; immigration |
 | initial depletion | 1983 depletion |
-| process error | annual process deviations |
+| recruitment variability | AR(1) recruitment deviations (prior; in calibration they are conditioned on survey trends) |
+| process error | residual annual process deviations |
 
 **Design.** Two independent prior sample matrices A and B, each with N rows, are drawn. For each factor k, a third matrix $AB_k$ is A with factor k's inputs taken from B. The model is evaluated on A, B and every $AB_k$: N(k + 2) runs. Survey anchoring is applied inside every evaluation, so the analysis describes the calibrated model structure.
 

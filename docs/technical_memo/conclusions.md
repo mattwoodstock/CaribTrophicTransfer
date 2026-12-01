@@ -5,10 +5,12 @@
 
 3. For St. Croix with public data, the trap fishery is lightly exploited: every calibrated group is at about 2–3.4× B_MSY. The model reproduces the lobster MSY proxy. Its survey-anchored estimate for queen triggerfish exceeds the assessment's, which points to survey detectability as the key uncertainty.
 
-4. Climate warming is the largest projected stressor. Open-access effort, nursery loss and optimistic assessments are the main avoidable risks.
+4. Recruitment variability conditioned on survey trends makes the model dynamic between years and improves prediction of held-out data. With that realism, stock status should be judged against a dynamic unfished baseline rather than a fixed B_MSY.
 
-5. The highest-value data, ranked by formal sensitivity and detailed by FMP unit in *Data Requirements, Sources and Model Sensitivity*, are:
-   * calibration of NCRMP detectability, and surveys of the deeper shelf;
+5. Climate warming is the largest projected stressor. Open-access effort, nursery loss and optimistic assessments are the main avoidable risks.
+
+6. The highest-value data, ranked by formal sensitivity and detailed by FMP unit in *Data Requirements, Sources and Model Sensitivity*, are:
+   * annual NCRMP surveys, calibration of their detectability, and surveys of the deeper shelf;
    * biomass surveys for lobster, conch and deepwater snappers;
    * St. Croix otolith ages and TIP lengths, for natural mortality, growth and selectivity;
    * confidential species-level landings by gear (SEFSC Caribbean Commercial Landings), to replace the pre-2012 composition reconstruction;

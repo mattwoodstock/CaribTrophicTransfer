@@ -95,7 +95,7 @@ The reporting expansion factor is 1.41 ± 32%, the mean of the St. Croix factors
 
 {{AUTO:in_landings}}
 
-**Abundance indices.** NCRMP stratified biomass for 12 reef-fish groups (2015, 2017, 2019) anchors the energy partition of each surveyed group (role = anchor). The 2021 survey is held out for validation. Three trend series are also held out: the standardized queen triggerfish visual survey (SEDAR80-WP-08), queen triggerfish nominal CPUE and lobster nominal CPUE.
+**Abundance indices.** NCRMP stratified biomass for 12 reef-fish groups (2015, 2017, 2019) anchors the energy partition of each surveyed group (role = anchor). The 2021 survey is held out for validation. The standardized queen triggerfish visual survey (SEDAR80-WP-08, 2001–2019) and the NCRMP 2015–2019 anomalies condition the annual recruitment deviations (role = trend or anchor). Two fishery-dependent series are held out: queen triggerfish nominal CPUE and lobster nominal CPUE.
 
 {{AUTO:in_indices}}
 
