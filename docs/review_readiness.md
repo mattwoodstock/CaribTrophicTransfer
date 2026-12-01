@@ -1,8 +1,8 @@
 # Review Readiness: Anticipated CIE Critiques and Responses
 
-This page anticipates the questions a Center for Independent Experts (CIE) panel is likely to ask of CaribTTM and the St. Croix trap case study. For each, it gives the response, the evidence (file or figure in `Projects/StCroix_Trap/output/`), and what remains open. Numbers come from the main run (48,000 prior draws, ESS 86) and the 10-variant structural ensemble.
+This page anticipates the questions a Center for Independent Experts (CIE) panel is likely to ask of CaribTTM and the St. Croix trap case study. For each, it gives the response, the evidence (file or figure in `Projects/StCroix_Trap/output/`), and what remains open. Numbers come from the main run with public St. Croix data (18,000 prior draws, ESS 168), the formal Sobol' analysis (6,600 evaluations) and the 14-variant structural ensemble.
 
-**Status legend:** ✅ addressed with evidence · ◐ addressed, but depends on placeholder data · ⬜ open (needs data)
+**Status legend:** ✅ addressed with evidence · ◐ addressed, but depends on a flagged assumption · ⬜ open (needs data)
 
 ## 1. Scope and purpose
 
@@ -16,7 +16,7 @@ This page anticipates the questions a Center for Independent Experts (CIE) panel
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
 | 2.1 | "MMSY = x·P/B·K is a strong assumption." | Replaced by MMSY = x·M·K on natural mortality, with group-specific x (0.17–0.32) and Pella–Tomlinson shape (B_MSY/K 0.29–0.38) from a per-recruit analysis of FishBase/SEDAR traits (Beddington & Cooke 1983; Zhou et al. 2012). The original form is kept as structural variant `gulland_PB`. | `data-raw/life_history/xmsy_priors.csv`; Assumptions A5–A10 | ✅ |
-| 2.2 | "Trophic transfer efficiency is unknown." | TTE is sampled (0.15 ± 20%) and tested at 0.10 and 0.20. Assessed-stock MMSY changes by −9% and −3% (lobster) and +4% and +11% (queen triggerfish), because the OFLs re-scale the partition. The ESS of the 0.10 variant is low (8). | `structural_ensemble_by_variant.csv`, `fig15` | ✅ |
+| 2.2 | "Trophic transfer efficiency is unknown." | TTE is sampled (0.15 ± 20%) and tested at 0.10 and 0.20 in the ensemble. In the Sobol' analysis its total-order index on total MMSY is 0.05; it matters for the unsurveyed units (lobster 0.12, yellowtail 0.30, deepwater snappers 0.25, jacks 0.34), because survey anchoring fixes the biomass of the surveyed groups. | `structural_ensemble_by_variant.csv`, `fig15` | ✅ |
 | 2.3 | "Does the energy budget conserve mass?" | Demand is partitioned as w·D·pref, so production summed over consumers equals TTE × E. Unit tests check conservation. | `tests/testthat/test-core.R` | ✅ |
 | 2.4 | "Results hinge on one structural choice." | Fourteen structural variants, each calibrated separately, are pooled with equal weight. Between-variant CV of MMSY: lobster 0.07, queen triggerfish 0.10, grunts 0.38, Parrotfish 2 0.44. The anchored stocks are robust; the scale of the unassessed complexes is not, and is reported as such. | `structural_ensemble_pooled.csv`, `fig15` | ✅ |
 | 2.5 | "Do the added ecological processes drive the answer?" | Each one can be switched off (ensemble). Closed lobster population −14% lobster MMSY. No nursery, ghost fishing, or lionfish/*Sargassum* effects: under 25% for every trap group. Herbivory acts only in projections (scenario `Parrotfish_harvest_plus50`). | `structural_ensemble_by_variant.csv` | ✅ |
@@ -26,33 +26,33 @@ This page anticipates the questions a Center for Independent Experts (CIE) panel
 
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
-| 3.1 | "Biomass and P/B priors are expert guesses." | They are now derived from the Opitz (1996) balanced Virgin Islands Ecopath model (× mass-balance factor 0.239), combined with FishBase M (Then et al. 2015), L∞ (from Lmax) and trophic level. Wide CVs (0.5; 1.0 for poorly known groups) let the data dominate. | `data-raw/build_priors_from_opitz.R`, `data-raw/fishbase/` | ◐ |
+| 3.1 | "Biomass and P/B priors are expert guesses." | For 12 trap groups, biomass is now anchored on NCRMP stratified survey biomass (2015–2019) with a detectability prior. For the rest it is derived from the Opitz (1996) Ecopath model × mass-balance factor 0.239. P/B combines Opitz with FishBase M (Then et al. 2015). Queen triggerfish life history is from the 2024 SAR. | `data-raw/ncrmp/`, `data-raw/build_priors_from_opitz.R`, `data-raw/fishbase/` | ◐ |
 | 3.2 | "Input uncertainty is ignored." | Every input CV and observation error is sampled: habitat areas, NPP, food-web fraction, TTE, P/B, partition, diet preference, covariates, landings, effort, expansion factor, hurricane intensity and losses, and coral growth. | `R/parameters.R`; [Input Dictionary](input_dictionary.md) | ✅ |
-| 3.3 | "Landings and effort are synthetic." | Yes. They are flagged `PLACEHOLDER`, scaled to ACL-era magnitudes and listed as priority **H** data needs (A1–A6). | [Data Needs](data_needs.md) | ⬜ |
+| 3.3 | "Landings and effort are synthetic." | No longer. They are published: lobster by gear 1975–2023 (SEDAR91-DW-09), queen triggerfish and all-species landings and trips by gear 1998–2019 (SEDAR80-WP-10), every FMP unit 2012–2024 (NOAA ACL monitoring), and the expansion factor 1.41 ± 32% (SEDAR80-RD17). Pre-2012 unit composition and reef-fish gear splits are assumptions, flagged row by row. In the Sobol' analysis landings have ST 0.31 for shallow snappers and angelfishes and ≤ 0.08 elsewhere. | `data-raw/public_fishery/`; [Data Requirements](data_requirements.md) | ◐ |
 | 3.4 | "Environmental data are ad hoc." | They are acquired reproducibly from public APIs (CRW, Pathfinder, OC-CCI, VGPM ensemble, CMIP6, NCCOS, HURDAT2, ETOPO), with spatial SD carried as observation error. Users can override any value. | `data_sources.csv`, `acquired/` | ✅ |
 
 ## 4. Calibration and identifiability
 
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
-| 4.1 | "SIR weights are degenerate." | Plain SIR on 5,000 draws collapsed (ESS 1). Adaptive factorized importance sampling uses per-group marginal corrections and the exact mixture correction (Owen & Zhou 2000). Final run: 60,000 draws, raw ESS 20. The Pareto tail was too heavy to smooth (k̂ = 2.2), so the weights were truncated (Ionides 2008): ESS 125, 307 unique draws, largest weight 1.3%. The truncation is flagged in the output. | `sir_diagnostics_summary.csv`, `fig08` | ◐ |
+| 4.1 | "SIR weights are degenerate." | With 12 absolute NCRMP series as likelihood terms, ESS was 1–2. Survey-anchored partitioning solves each surveyed group's partition inside every draw, carrying survey sampling error and detectability; the residual misfit is penalized. Adaptive factorized importance sampling handles the rest. Final run: 18,000 draws, ESS 168, 451 unique draws, Pareto k̂ = 0.68 (smoothed), largest weight 1.5%. | `sir_diagnostics_summary.csv`, `fig08` | ✅ |
 | 4.2 | "Are the posteriors just the priors?" | Posterior shrinkage is reported for every sampled parameter. GSA shows each group's own partition explains most MMSY variance (SRRC ≈ 0.6), which is the parameter the data update. | `posterior_shrinkage.csv`, `global_sensitivity.csv` | ✅ |
-| 4.3 | "Can the method recover known truth?" | Simulation self-test (100 replicates; truths drawn from the prior; simulate, then refit): 90% coverage 0.79–0.93; median bias −19% to +12%; queen triggerfish 0%, lobster −6%. | `self_test_summary.csv` | ✅ |
-| 4.4 | "Everything is calibrated, so nothing is validated." | Data are split by role. All indices are `role = validate` (held out). OFLs are calibrated but tested by leave-one-benchmark-out. A retrospective peel (`retrospective_peel()`) is available. | `R/validation.R` | ✅ |
+| 4.3 | "Can the method recover known truth?" | Simulation self-test (100 replicates; truths drawn from the prior; simulate, then refit): 90% coverage 0.88–0.93; median bias within ±9% except wrasses (+21%); queen triggerfish −1%, lobster −1%. | `self_test_summary.csv` | ✅ |
+| 4.4 | "Everything is calibrated, so nothing is validated." | Data are split by role. NCRMP 2015–2019 anchor; NCRMP 2021 and all three trend series (QT survey index, QT and lobster CPUE) are held out. MSY proxies are calibrated but tested by leave-one-benchmark-out. A retrospective peel (`retrospective_peel()`) is available. | `R/validation.R` | ✅ |
 
 ## 5. Out-of-sample validation
 
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
-| 5.1 | "Does the model predict data it didn't see?" | Leave-one-benchmark-out: queen triggerfish OFL predicted 16.4k lb (90% 10.3–47.9k) vs 22.8k observed: **pass**. Lobster OFL predicted 774k vs 164k: **fail**. An independent catch-only analysis gives queen triggerfish 28.4k and lobster 205k lb. | `validation_loo_benchmarks.csv`, `method_comparison_catch_only.csv`, `fig13`, `fig16` | ◐ |
-| 5.2 | "Why does lobster fail?" | Without its OFL, lobster scale comes only from the Opitz 1980s biomass prior, which is high for the modern stock. The finding is that lobster scale is identified only by assessment information. The remedy is SEDAR 57 CPUE as a *fit* index and an M prior (B1, B5). | case study §4 | ⬜ |
-| 5.3 | "Held-out index skill?" | Held-out placeholder indices: 90% coverage 1.0, MASE 1.04–1.16. The series are synthetic, so this demonstrates the machinery only. | `validation_out_of_sample.csv`, `fig12` | ⬜ |
+| 5.1 | "Does the model predict data it didn't see?" | NCRMP 2021 biomass: 11 of 12 groups inside the 90% interval. Leave-one-benchmark-out: lobster proxy predicted 257k lb (90% 84–976k) vs 127k: **inside**. Queen triggerfish proxy predicted 72k (32–175k) vs 22k: **outside**. An independent catch-only analysis gives queen triggerfish 28.3k and lobster 117k lb. | `validation_*.csv`, `method_comparison_catch_only.csv`, `fig12`, `fig13`, `fig16` | ◐ |
+| 5.2 | "Why does queen triggerfish fail leave-one-out?" | The survey-anchored biomass implies 3.3× the assessment's equilibrium yield, and the 2021 survey (892 t) is far above the prediction. Either NCRMP detectability for this species is higher than the habitat-use prior assumes, or its yield fraction is lower than the SAR life history implies. A diver–trap or video detectability calibration would resolve it. | [Data Requirements](data_requirements.md), finding 8 | ⬜ |
+| 5.3 | "Held-out index skill?" | Real held-out trend series are covered at 90% (QT CPUE 1.0, lobster CPUE 1.0, QT survey 0.93). QT CPUE is tracked (MASE 0.92, anomaly correlation 0.59). Lobster CPUE and the QT survey index are not (correlations −0.28 and −0.52); nominal CPUE under hyperstability carries weak trend information. | `validation_out_of_sample.csv`, `fig12` | ◐ |
 
 ## 6. Sensitivity and robustness
 
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
-| 6.1 | "Which inputs matter?" | Global sensitivity analysis (rank R² 0.76 for total focus MMSY): invertebrate-competitor biomass (negative), pavement TTE, NPP and food-web fraction, reef NPP and lobster partition. Value of information by data stream: biomass surveys 24%, NPP 18%, TTE 18%, food-web fraction 10%. Landings act through calibration, not prior variance. | `global_sensitivity.csv`, `value_of_information_*.csv`, `fig11`, `fig17` | ✅ |
+| 6.1 | "Which inputs matter?" | Formal Sobol' analysis by data source (20 factors, 6,600 evaluations, bootstrap intervals). Total-order indices for total trap MMSY: biomass surveys 0.54, natural mortality 0.18, life-history x 0.16, competitor biomass 0.08, TTE 0.05, benthic NPP 0.05. Per-unit indices and posterior leave-one-source-out influence are in Data Requirements. | `sobol_indices.csv`, `data_influence.csv`, `fig19`; [Data Requirements](data_requirements.md) | ✅ |
 | 6.2 | "Thermal response is speculative." | AquaMaps realized-niche curves from FishBase and SeaLifeBase now include lobster and conch. Removing thermal effects raises lobster MMSY 13% and Parrotfish 2 39%. Magnitudes remain an assumption (A18). | ensemble `no_thermal` | ◐ |
 | 6.3 | "How much did the theory changes matter?" | The original SEDAR103-DW-20 form (`gulland_PB`) gives 39–91% higher MMSY for queen triggerfish, hogfish, porgies and Parrotfish 2. The theory-consistent form makes small bycatch groups the effort constraint. | ensemble `gulland_PB` | ✅ |
 
@@ -60,23 +60,23 @@ This page anticipates the questions a Center for Independent Experts (CIE) panel
 
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
-| 7.1 | "Is the ecosystem overfished overall?" | Ryther index 0.61–0.66 t km⁻² yr⁻¹ (below the practical limit of ~1; Link & Watson 2019). Fogarty 0.56–0.60‰ (inside the 0.22–0.92‰ caution band), 2022–2024. | `ecosystem_overfishing_indices.csv`, `fig14` | ◐ |
-| 7.2 | "Which gear is limiting, and on what?" | Fish traps and diving are at their multispecies ceilings (0.95× and 0.96× current effort), choked by hogfish (54–56% of draws). Lobster traps could expand about 28% (choke: queen triggerfish, 73%). P(overfishing) at current catch: hogfish 0.35, porgies 0.16, queen triggerfish 0.16. | `spf_gear_effort_ceilings.csv`, `fig07` | ◐ |
-| 7.3 | "Projections under change? Do management rules work?" | By 2043–2045, SSP5-8.5 cuts MMSY by 16–43% (lobster −25%, Parrotfish 2 −43%). No-take expansion or a 25% trap cut lowers choke-group risk by about a quarter. Closed-loop MSE, P(any focus group < 0.5 B_MSY): status quo 0.33, SPF ceiling rule 0.31, biased SPF rule 0.41, catch-rate rule 0.41. | `spf_scenario_reference_points.csv`, `mse_performance.csv`, `fig03`, `fig18` | ◐ |
+| 7.1 | "Is the ecosystem overfished overall?" | Ryther index 0.20–0.21 t km⁻² yr⁻¹ (below the practical limit of ~1; Link & Watson 2019). Fogarty 0.20‰ (below the 0.22–0.92‰ caution band), 2022–2024. | `ecosystem_overfishing_indices.csv`, `fig14` | ✅ |
+| 7.2 | "Which gear is limiting, and on what?" | Median ceilings: traps and hook-and-line 1.94× current effort (choke: porgies, 68–75% of draws), dive 3.07× (lobster, 55%). P(overfishing) at current catch < 0.04 for every calibrated group. The earlier placeholder result (hogfish choking traps at current effort) does not hold with real landings. | `spf_gear_effort_ceilings.csv`, `fig07` | ◐ |
+| 7.3 | "Projections under change? Do management rules work?" | By 2043–2045, SSP5-8.5 cuts MMSY by about 20–46% (lobster −23%, Parrotfish 2 −46%). Open-access effort raises P(overfishing) of lobster, queen triggerfish and shallow snappers to 0.09–0.11. Closed-loop MSE, P(any focus group < 0.5 B_MSY): status quo 0.13, 25% trap cut 0.13, SPF ceiling rule 0.15 (with twice the catch), biased SPF rule 0.18, catch-rate rule 0.15. The residual risk comes from shallow snappers and angelfishes and does not depend on trap management. | `spf_scenario_reference_points.csv`, `mse_performance*.csv`, `fig03`, `fig18` | ◐ |
 | 7.4 | "Status labels for uncalibrated groups?" | No status is assigned to them: they are reported as *Outside focus (uncalibrated)*. | `spf_group_reference_points.csv` | ✅ |
 
 ## 8. Reproducibility
 
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
-| 8.1 | "Can results be reproduced?" | It is an R package with unit tests (124 expectations, 0 failures). Per-draw RNG streams make parallel runs reproducible. Report tables, including the technical memorandum, are generated from outputs. | `tests/`, `docs/technical_memo/build_memo.R` | ✅ |
+| 8.1 | "Can results be reproduced?" | It is an R package with unit tests (0 failures). Per-draw RNG streams make parallel runs reproducible. Report tables, including the technical memorandum, are generated from outputs. | `tests/`, `docs/technical_memo/build_memo.R` | ✅ |
 | 8.2 | "Data provenance?" | Every input row carries `data_status` and `reference`. API pulls are committed in `acquired/`, with source metadata. | `stcroix_input_values.md` | ✅ |
 
 ## Open items before review
 
-1. Enter SEDAR 57 lobster and SEDAR 80 queen triggerfish standardized CPUE. Use one as *fit* and keep the other *validate*, or fit both and validate on NCRMP.
-2. Enter real CCL landings and effort by gear, and the expansion factor (A1–A6).
-3. Ingest NCRMP St. Croix fish and invertebrate surveys as absolute-biomass indices. The pipeline is ready; NCEI downloads currently fail.
-4. Replace the placeholder process magnitudes (G1–G9) through structured expert elicitation and fishers' knowledge.
-5. Check the remaining literature citations against their sources (see the Code Review).
-6. Raise the effective sample size: more draws, or a sequential Monte Carlo sampler.
+1. Calibrate NCRMP detectability (diver–trap or video comparison) and survey the 30–100 m shelf. This is the largest source of MMSY variance and the likely cause of the queen triggerfish scale mismatch.
+2. Obtain lobster, conch and deepwater-snapper biomass surveys.
+3. Enter confidential species-level landings by gear (SEFSC CCL) to replace the pre-2012 composition reconstruction.
+4. Add St. Croix otolith ages and TIP lengths for natural mortality, growth and selectivity.
+5. Resolve why a minority of MSE operating models (shallow snappers, angelfishes) decline regardless of the management procedure.
+6. Replace the process-magnitude placeholders (nursery, herbivory, lionfish, *Sargassum*, ghost fishing, hurricane losses) through structured expert elicitation and fishers' knowledge.
