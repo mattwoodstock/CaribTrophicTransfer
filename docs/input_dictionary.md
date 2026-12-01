@@ -107,7 +107,7 @@ One row per habitat. At most one row has `type = pelagic`.
 | `npp_cv` | CV | | 0.3 | NPP uncertainty |
 | `food_web_fraction` | 0–1 | | 1 | fraction of NPP entering metazoan food webs (grazing + detritus) |
 | `food_web_fraction_cv` | CV | | 0 | |
-| `closed_fraction` | 0–1 | | 0 | no-take (MPA) share of the habitat. St. Croix (placeholder, approximating Buck Island Reef NM and the East End Marine Park no-take zones): reef 0.25, pavement 0.15, sand 0.20, macroalgae 0.15, seagrass 0.10, deep shelf 0.10, mangrove 0. Replace with a GIS overlay. |
+| `closed_fraction` | 0–1 | | 0 | no-take (MPA) share of the habitat. St. Croix: reef and pavement shares are derived from the NCRMP sample frame (Buck Island Reef NM entirely no-take; East End Marine Park no-take share assumed 0.3). The other habitats keep placeholder shares approximating the same areas. A GIS overlay would replace them. |
 | `tte` | 0–1 | | 0.10 | trophic transfer efficiency for this pathway |
 | `tte_cv` | CV | | 0.25 | |
 | `quality_model` | none / coral / covariate | | none | habitat quality dynamics |
@@ -235,7 +235,7 @@ Rows are groups; columns are benthic habitat names, with relative affinity 0–1
 | `landings_lb` | lb whole weight yr⁻¹ | reported commercial (± recreational) landings |
 | `cv` | CV | optional observation CV of the record (default `settings: landings_cv`) |
 
-St. Croix: **PLACEHOLDER** series 1983–2024 (with Hugo 1989, Marilyn 1995 and Maria 2017 dips). Recent levels are listed in the case-study chapter. The one published anchor is queen conch 2021 = 30,535 lb. Replace with CCL/logbook landings mapped to FMP groups.
+St. Croix: published series. Lobster by gear 1975–2023 (SEDAR91-DW-09); queen triggerfish and all-species landings by gear 1998–2019 (SEDAR80-WP-10); every FMP unit 2012–2024 (NOAA ACL monitoring); all-species totals 1983–1997 (SEDAR80-RD17). Pre-2012 unit composition and reef-fish gear splits are assumptions, flagged in `data_status`. Built by `data-raw/public_fishery/build_public_fishery_inputs.R`.
 
 ## effort.csv
 
@@ -333,10 +333,12 @@ St. Croix values (published):
 
 | group | metric | lb | SIR | source |
 |---|---|---|---|---|
-| spiny_lobster | OFL | 163,823 | ✔ (CV 0.4) | SEDAR 57 Update; Fed. Reg. 2024-09227 |
+| spiny_lobster | MSY_proxy | 127,000 | ✔ (CV 0.25) | SEDAR 57 update (SEDAR91-RD20), equilibrium MSY proxy |
+| spiny_lobster | OFL | 163,823 | | SEDAR 57 Update; Fed. Reg. 2024-09227 |
 | spiny_lobster | ABC | 144,478 | | same |
 | spiny_lobster | ACL | 137,254 | | 2024–2026 framework action |
-| queen_triggerfish | OFL | 22,773 | ✔ (CV 0.4) | SEDAR 80; CFMC SSC Apr 2024 (2025 value) |
+| queen_triggerfish | MSY_proxy | 22,025 | ✔ (CV 0.25) | St. Croix QT SAR 2024: long-term yield at F_SPR40% |
+| queen_triggerfish | OFL | 22,773 | | SEDAR 80; CFMC SSC Apr 2024 (2025 value) |
 | queen_triggerfish | ABC / ACL | 18,808 | | SEDAR 80; Fed. Reg. 2026-05251 |
 | parrotfish_2 | ACL | 72,365 | | St. Croix FMP final rule (2022) |
 | snappers_shallow | ACL | 14,156 | | St. Croix FMP (Snapper 3) |
