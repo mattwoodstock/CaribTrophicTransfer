@@ -87,7 +87,7 @@ The report also gives:
 ## Validation
 
 * **Held-out indices.** Indices with role = validate are predicted from the posterior fitted without them. Coverage of the 50% and 90% predictive intervals, log RMSE, MASE against a naive forecast and anomaly correlation are reported.
-* **Leave-one-benchmark-out.** Each OFL is dropped in turn. The posterior is refitted without it, and the held-out OFL is located in its predictive distribution (PIT value, inside the 90% interval or not).
+* **Leave-one-benchmark-out.** Each calibration benchmark (MSY proxy) is dropped in turn. The posterior is refitted without it, and the held-out benchmark is located in its predictive distribution (PIT value, inside the 90% interval or not).
 * **Retrospective peel.** Refits with the final 1–n years of data removed measure how far estimates move as data accumulate (`retrospective_peel()`).
 * **Simulation self-test.**
   1. A "true" state is drawn from the prior, using the importance ratio to undo the adaptive proposal.

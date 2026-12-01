@@ -63,10 +63,12 @@ Management measures relevant to the trap fishery:
 
 ## Assessed stocks used as anchors
 
-Two stocks have assessment-based overfishing limits (OFLs) that anchor the model's absolute scale:
+Two stocks have assessments whose equilibrium yield estimates anchor the model's absolute scale:
 
-* **Caribbean spiny lobster** (*Panulirus argus*), St. Croix: OFL 163,823 lb (SEDAR 57 Update; Federal Register 2024-09227).
-* **Queen triggerfish** (*Balistes vetula*), St. Croix: OFL 22,773 lb (SEDAR 80; CFMC Scientific and Statistical Committee, April 2024).
+* **Caribbean spiny lobster** (*Panulirus argus*), St. Croix: MSY proxy 127,000 lb (SEDAR 57 update, SEDAR91-RD20); OFL 163,823 lb (Federal Register 2024-09227).
+* **Queen triggerfish** (*Balistes vetula*), St. Croix: long-term yield at F_SPR40% of 22,025 lb (St. Croix QT SAR 2024); OFL 22,773 lb (CFMC Scientific and Statistical Committee, April 2024).
+
+The calibration uses the equilibrium proxies; OFLs are kept for comparison. NCRMP reef-fish surveys (2015–2021) anchor the biomass of 12 further trap groups.
 
 Published ACLs for other complexes are used only for comparison, not calibration, because ACLs include management buffers:
 * Parrotfish 2;

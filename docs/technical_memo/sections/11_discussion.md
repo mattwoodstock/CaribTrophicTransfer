@@ -6,7 +6,7 @@
 
 CaribTTM answers one question: **how much yield can each part of the St. Croix food web sustain, given the energy its habitats produce and how that energy is shared?** Its strengths:
 
-* **Absolute scale from energy, not catch history alone.** Primary production and transfer efficiency bound total yield independently of the landings record. Assessment OFLs and catch feasibility then set how it is shared. This is most valuable for the many unassessed complexes, where landings-only approaches cannot separate low productivity from low exploitation.
+* **Absolute scale from energy, not catch history alone.** Primary production and transfer efficiency bound total yield independently of the landings record. NCRMP survey biomass, the assessments' MSY proxies and catch feasibility then set how it is shared. This is most valuable for the many unassessed complexes, where landings-only approaches cannot separate low productivity from low exploitation.
 * **Explicit mechanisms for conditions that are changing.** Coral loss, warming, hurricanes, lionfish, *Sargassum*, nursery degradation and fishing on herbivores all enter through documented pathways. Their projected effects can be compared by scenario.
 * **Consistency between the yield cap and the dynamics.** The x priors and production shapes come from the same per-recruit analysis. Status calls (B/B_MSY) and yield caps therefore rest on one theory.
 * **Gear-level outputs.** Effort ceilings and choke groups translate group caps into the units a trap-fishery manager controls.
@@ -23,7 +23,7 @@ Its limitations are equally important:
 
 CaribTTM does not replace single-species assessments.
 
-* **For the two assessed stocks**, it uses their OFLs as anchors and adds ecosystem context: how their productive capacity depends on habitat, temperature and competitors, and how it may change. An OFL is a catch at F_MSY given current biomass, not an equilibrium MSY, so the model's MMSY and the OFL should agree only within the uncertainty that the CV of 0.4 allows.
+* **For the two assessed stocks**, it uses their equilibrium MSY proxies as anchors and adds ecosystem context: how their productive capacity depends on habitat, temperature and competitors, and how it may change. OFLs are compared but not fitted, because an OFL is a catch at F_MSY given current biomass, not an equilibrium MSY.
 * **For unassessed complexes**, it gives an energetically bounded estimate that can be compared with ACLs and, once data allow, with data-limited assessments.
 
 The independent catch-only comparator shows where the energy budget and the catch history agree or disagree. Disagreement identifies which assumptions drive a result.
@@ -33,9 +33,10 @@ The independent catch-only comparator shows where the energy budget and the catc
 The project's review-readiness and code-review documents (Appendix D) map anticipated critiques to responses. The most substantive are:
 
 1. **Is the absolute scale credible?** The answer rests on:
-   - the OFL anchors, tested by leave-one-out;
+   - the MSY-proxy anchors, tested by leave-one-out;
+   - NCRMP survey biomass, tested by the held-out 2021 survey;
    - the structural ensemble (TTE, food-web fraction, x, production shape);
    - the catch-only comparator.
 2. **Is the posterior dominated by a few draws?** The effective sample size, Pareto-k diagnostic and weight-truncation flag are reported. Wider adaptive sampling, or a sequential Monte Carlo sampler, would increase precision.
 3. **Are ecological effects double-counted?** Nursery, refuge, *Sargassum* and lionfish effects act multiplicatively on capacity. Their combined effect is bounded by the structural variants that switch each off.
-4. **How were placeholders chosen, and do they matter?** Every placeholder is listed with its value and basis (Appendix B). The value-of-information analysis ranks which ones matter most for MMSY.
+4. **How were the remaining assumptions chosen, and do they matter?** Every assumption is listed with its value and basis (Appendix B). The formal Sobol' analysis ranks the data sources by how much MMSY variance they explain (Section 10; Appendix F).

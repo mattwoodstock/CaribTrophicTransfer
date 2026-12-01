@@ -115,7 +115,7 @@ vs <- rd("value_of_information_streams.csv"); if (!is.null(vs)) auto$res_voi <- 
 sb <- rd("sobol_indices.csv")
 if (!is.null(sb)) {
   z <- sb[sb$output == "total", ]; z <- z[order(-z$ST), ]
-  auto$res_sobol <- tab(data.frame(Rank = seq_len(nrow(z)), `Data source (factor)` = gsub("_", " ", z$factor), S1 = pmax(0, z$S1),
+  auto$res_sobol <- tab(data.frame(Rank = as.character(seq_len(nrow(z))), `Data source (factor)` = gsub("_", " ", z$factor), S1 = pmax(0, z$S1),
     `S1 90% CI` = sprintf("%.2f–%.2f", pmax(0, z$S1_lo), pmax(0, z$S1_hi)), ST = pmax(0, z$ST),
     `ST 90% CI` = sprintf("%.2f–%.2f", pmax(0, z$ST_lo), pmax(0, z$ST_hi)), check.names = FALSE), digits = list(S1 = 3, ST = 3),
     caption = "Table. Sobol' first-order (S1) and total-order (ST) indices for log total trap-focus MMSY, by data source.")

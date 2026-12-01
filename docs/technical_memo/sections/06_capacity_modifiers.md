@@ -49,7 +49,7 @@ A lionfish invasion covariate is 0 before 2009, rises through 2009–2011, and i
 * by up to 10% for small-bodied prey groups and recruits: squirrelfishes, goatfishes, wrasses, grunts, Parrotfish 2 and angelfishes (Albins & Hixon 2008; Green et al. 2012);
 * by up to 5% for native mesopredators through competition: shallow groupers and snappers (Albins 2013).
 
-The magnitudes are placeholders with CV 1.0. NCRMP lionfish densities and fishers' timelines would calibrate them.
+The effect magnitudes are placeholders with CV 1.0. NCRMP lionfish densities (2015–2021) now set the covariate for the survey years, scaled to the 2015–2019 mean. Fishers' timelines would refine the invasion years.
 
 ### Pelagic *Sargassum*
 
