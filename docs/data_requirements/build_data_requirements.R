@@ -167,6 +167,12 @@ if (!is.null(sob)) {
     if (!is.null(infl)) sprintf("%s. **In the calibrated posterior, the assessment MSY proxies dominate for the two assessed stocks.** Removing a stock's proxy changes it substantially: %s. Each catch-feasibility constraint shifts its unit's median by at most %.0f%%.",
             if (length(p_units)) "7" else "6", paste(c(bi("spiny_lobster"), bi("queen_triggerfish")), collapse = "; "),
             100 * max(abs(exp(infl$shift_median_log[grepl("^Landings", infl$data_source) & !grepl("all groups", infl$data_source) & mapply(function(a, b) grepl(b, a), infl$data_source, infl$group)]) - 1))) else NULL,
+    if (!is.null(loo <- rd("validation_loo_benchmarks.csv"))) {
+      q <- loo[grepl("^queen", loo$held_out), ]; l <- loo[grepl("^spiny", loo$held_out), ]
+      sprintf("%s. **Surveys and the assessment disagree on queen triggerfish scale.** With its MSY proxy withheld, the survey-anchored model predicts %s lb (90%% %s–%s) against the assessment's %s lb, about %.1f× higher. Lobster, which has no survey, is predicted at %s lb against %s lb, inside its wide interval. Either NCRMP detectability for queen triggerfish is higher than the habitat-use prior assumes (more of the stock is counted), or the per-recruit yield fraction is lower than the SAR life history implies. A detectability calibration would resolve this directly.",
+              if (length(p_units)) "8" else "7", format(round(q$pred_p50, -2), big.mark = ","), format(round(q$pred_p05, -2), big.mark = ","), format(round(q$pred_p95, -2), big.mark = ","),
+              format(q$benchmark_lb, big.mark = ","), q$ratio_pred_to_benchmark, format(round(l$pred_p50, -3), big.mark = ","), format(l$benchmark_lb, big.mark = ","))
+    } else NULL,
     "",
     "**Recommended data priorities** (by expected variance reduction and feasibility):", "",
     "1. **Survey detectability and coverage.** Calibrate NCRMP diver counts against an absolute method: paired trap–visual or video surveys, or the share of each unit's habitat that lies beyond the hard-bottom frame (deep shelf, Lang Bank). Extend surveys to 30–100 m.",

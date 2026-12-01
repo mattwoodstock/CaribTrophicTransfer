@@ -1,0 +1,365 @@
+"data_source","group","shift_median_log","width_ratio","ess_without"
+"Assessment benchmark: queen_triggerfish","spiny_lobster",-0.011,1.013,2564.1
+"Assessment benchmark: queen_triggerfish","parrotfish_2",0,1.01,2564.1
+"Assessment benchmark: queen_triggerfish","surgeonfishes",0.012,1.136,2564.1
+"Assessment benchmark: queen_triggerfish","queen_triggerfish",0.942,7.328,2564.1
+"Assessment benchmark: queen_triggerfish","grunts",0.088,1.165,2564.1
+"Assessment benchmark: queen_triggerfish","snappers_shallow",0.088,0.894,2564.1
+"Assessment benchmark: queen_triggerfish","groupers_shallow",-0.059,1.041,2564.1
+"Assessment benchmark: queen_triggerfish","squirrelfishes",0.005,0.973,2564.1
+"Assessment benchmark: queen_triggerfish","goatfishes",-0.087,0.915,2564.1
+"Assessment benchmark: queen_triggerfish","boxfishes",0.108,0.971,2564.1
+"Assessment benchmark: queen_triggerfish","angelfishes",0.067,1.221,2564.1
+"Assessment benchmark: queen_triggerfish","wrasses_hogfish",0.058,1.199,2564.1
+"Assessment benchmark: queen_triggerfish","porgies",-0.01,0.864,2564.1
+"Assessment benchmark: spiny_lobster","spiny_lobster",0.581,7.969,586.6
+"Assessment benchmark: spiny_lobster","parrotfish_2",-0.024,0.967,586.6
+"Assessment benchmark: spiny_lobster","surgeonfishes",0.027,1.228,586.6
+"Assessment benchmark: spiny_lobster","queen_triggerfish",0.013,1.051,586.6
+"Assessment benchmark: spiny_lobster","grunts",0.049,1.099,586.6
+"Assessment benchmark: spiny_lobster","snappers_shallow",0.005,0.866,586.6
+"Assessment benchmark: spiny_lobster","groupers_shallow",-0.058,1.198,586.6
+"Assessment benchmark: spiny_lobster","squirrelfishes",0.016,1.023,586.6
+"Assessment benchmark: spiny_lobster","goatfishes",-0.1,1.021,586.6
+"Assessment benchmark: spiny_lobster","boxfishes",0.017,0.875,586.6
+"Assessment benchmark: spiny_lobster","angelfishes",0,1.175,586.6
+"Assessment benchmark: spiny_lobster","wrasses_hogfish",0.058,1.086,586.6
+"Assessment benchmark: spiny_lobster","porgies",-0.061,0.882,586.6
+"Landings (catch feasibility): angelfishes","spiny_lobster",0.002,1.02,205.9
+"Landings (catch feasibility): angelfishes","parrotfish_2",-0.041,1,205.9
+"Landings (catch feasibility): angelfishes","surgeonfishes",-0.029,1.078,205.9
+"Landings (catch feasibility): angelfishes","queen_triggerfish",-0.005,1.079,205.9
+"Landings (catch feasibility): angelfishes","grunts",0.057,0.974,205.9
+"Landings (catch feasibility): angelfishes","snappers_shallow",-0.001,0.987,205.9
+"Landings (catch feasibility): angelfishes","groupers_shallow",-0.057,1.026,205.9
+"Landings (catch feasibility): angelfishes","squirrelfishes",-0.001,1,205.9
+"Landings (catch feasibility): angelfishes","goatfishes",-0.053,0.997,205.9
+"Landings (catch feasibility): angelfishes","boxfishes",-0.004,0.971,205.9
+"Landings (catch feasibility): angelfishes","angelfishes",-0.038,1.077,205.9
+"Landings (catch feasibility): angelfishes","wrasses_hogfish",0,0.995,205.9
+"Landings (catch feasibility): angelfishes","porgies",-0.057,1.008,205.9
+"Landings (catch feasibility): boxfishes","spiny_lobster",0,1,168.2
+"Landings (catch feasibility): boxfishes","parrotfish_2",-0.002,1,168.2
+"Landings (catch feasibility): boxfishes","surgeonfishes",0,1,168.2
+"Landings (catch feasibility): boxfishes","queen_triggerfish",0,1.005,168.2
+"Landings (catch feasibility): boxfishes","grunts",0,1,168.2
+"Landings (catch feasibility): boxfishes","snappers_shallow",0,1,168.2
+"Landings (catch feasibility): boxfishes","groupers_shallow",0,1,168.2
+"Landings (catch feasibility): boxfishes","squirrelfishes",0,1,168.2
+"Landings (catch feasibility): boxfishes","goatfishes",0,1,168.2
+"Landings (catch feasibility): boxfishes","boxfishes",0,1.004,168.2
+"Landings (catch feasibility): boxfishes","angelfishes",0.002,1,168.2
+"Landings (catch feasibility): boxfishes","wrasses_hogfish",0,1,168.2
+"Landings (catch feasibility): boxfishes","porgies",0,1,168.2
+"Landings (catch feasibility): goatfishes","spiny_lobster",0,1,167.8
+"Landings (catch feasibility): goatfishes","parrotfish_2",0,1,167.8
+"Landings (catch feasibility): goatfishes","surgeonfishes",0,1,167.8
+"Landings (catch feasibility): goatfishes","queen_triggerfish",0,1,167.8
+"Landings (catch feasibility): goatfishes","grunts",0,1,167.8
+"Landings (catch feasibility): goatfishes","snappers_shallow",0,1,167.8
+"Landings (catch feasibility): goatfishes","groupers_shallow",0,1,167.8
+"Landings (catch feasibility): goatfishes","squirrelfishes",0,1,167.8
+"Landings (catch feasibility): goatfishes","goatfishes",0,1,167.8
+"Landings (catch feasibility): goatfishes","boxfishes",0,1,167.8
+"Landings (catch feasibility): goatfishes","angelfishes",0,1,167.8
+"Landings (catch feasibility): goatfishes","wrasses_hogfish",0,1,167.8
+"Landings (catch feasibility): goatfishes","porgies",0,1,167.8
+"Landings (catch feasibility): groupers_shallow","spiny_lobster",0,1,181
+"Landings (catch feasibility): groupers_shallow","parrotfish_2",-0.007,1,181
+"Landings (catch feasibility): groupers_shallow","surgeonfishes",-0.011,0.994,181
+"Landings (catch feasibility): groupers_shallow","queen_triggerfish",0.013,1,181
+"Landings (catch feasibility): groupers_shallow","grunts",0,0.974,181
+"Landings (catch feasibility): groupers_shallow","snappers_shallow",0.011,1.026,181
+"Landings (catch feasibility): groupers_shallow","groupers_shallow",-0.023,1.007,181
+"Landings (catch feasibility): groupers_shallow","squirrelfishes",0.008,0.99,181
+"Landings (catch feasibility): groupers_shallow","goatfishes",-0.006,0.999,181
+"Landings (catch feasibility): groupers_shallow","boxfishes",-0.001,0.995,181
+"Landings (catch feasibility): groupers_shallow","angelfishes",0,1,181
+"Landings (catch feasibility): groupers_shallow","wrasses_hogfish",0.031,0.999,181
+"Landings (catch feasibility): groupers_shallow","porgies",0.001,0.997,181
+"Landings (catch feasibility): grunts","spiny_lobster",-0.001,1,173.7
+"Landings (catch feasibility): grunts","parrotfish_2",0.006,1,173.7
+"Landings (catch feasibility): grunts","surgeonfishes",-0.029,1,173.7
+"Landings (catch feasibility): grunts","queen_triggerfish",0,1,173.7
+"Landings (catch feasibility): grunts","grunts",-0.003,1.005,173.7
+"Landings (catch feasibility): grunts","snappers_shallow",0.011,0.999,173.7
+"Landings (catch feasibility): grunts","groupers_shallow",0.001,1.11,173.7
+"Landings (catch feasibility): grunts","squirrelfishes",0.008,1,173.7
+"Landings (catch feasibility): grunts","goatfishes",-0.012,0.999,173.7
+"Landings (catch feasibility): grunts","boxfishes",0.013,1.067,173.7
+"Landings (catch feasibility): grunts","angelfishes",0.01,1,173.7
+"Landings (catch feasibility): grunts","wrasses_hogfish",0,0.999,173.7
+"Landings (catch feasibility): grunts","porgies",0.021,1.06,173.7
+"Landings (catch feasibility): parrotfish_2","spiny_lobster",0,1,169
+"Landings (catch feasibility): parrotfish_2","parrotfish_2",-0.003,1,169
+"Landings (catch feasibility): parrotfish_2","surgeonfishes",0,1,169
+"Landings (catch feasibility): parrotfish_2","queen_triggerfish",0,1.006,169
+"Landings (catch feasibility): parrotfish_2","grunts",0,1,169
+"Landings (catch feasibility): parrotfish_2","snappers_shallow",0,1,169
+"Landings (catch feasibility): parrotfish_2","groupers_shallow",0,1,169
+"Landings (catch feasibility): parrotfish_2","squirrelfishes",0,1,169
+"Landings (catch feasibility): parrotfish_2","goatfishes",-0.002,1,169
+"Landings (catch feasibility): parrotfish_2","boxfishes",0,0.997,169
+"Landings (catch feasibility): parrotfish_2","angelfishes",0.002,1,169
+"Landings (catch feasibility): parrotfish_2","wrasses_hogfish",0,1,169
+"Landings (catch feasibility): parrotfish_2","porgies",-0.003,1,169
+"Landings (catch feasibility): porgies","spiny_lobster",0,1.001,173.4
+"Landings (catch feasibility): porgies","parrotfish_2",0,1,173.4
+"Landings (catch feasibility): porgies","surgeonfishes",0.022,1,173.4
+"Landings (catch feasibility): porgies","queen_triggerfish",0.006,1.006,173.4
+"Landings (catch feasibility): porgies","grunts",0,1,173.4
+"Landings (catch feasibility): porgies","snappers_shallow",0,1,173.4
+"Landings (catch feasibility): porgies","groupers_shallow",0,0.996,173.4
+"Landings (catch feasibility): porgies","squirrelfishes",0,0.99,173.4
+"Landings (catch feasibility): porgies","goatfishes",-0.006,1,173.4
+"Landings (catch feasibility): porgies","boxfishes",0.006,0.995,173.4
+"Landings (catch feasibility): porgies","angelfishes",0.006,1,173.4
+"Landings (catch feasibility): porgies","wrasses_hogfish",0,1,173.4
+"Landings (catch feasibility): porgies","porgies",-0.03,1,173.4
+"Landings (catch feasibility): queen_triggerfish","spiny_lobster",0,1,168.5
+"Landings (catch feasibility): queen_triggerfish","parrotfish_2",-0.002,1,168.5
+"Landings (catch feasibility): queen_triggerfish","surgeonfishes",-0.005,1,168.5
+"Landings (catch feasibility): queen_triggerfish","queen_triggerfish",0,1,168.5
+"Landings (catch feasibility): queen_triggerfish","grunts",0,1,168.5
+"Landings (catch feasibility): queen_triggerfish","snappers_shallow",0,1,168.5
+"Landings (catch feasibility): queen_triggerfish","groupers_shallow",0,1.019,168.5
+"Landings (catch feasibility): queen_triggerfish","squirrelfishes",0,1,168.5
+"Landings (catch feasibility): queen_triggerfish","goatfishes",0.009,1,168.5
+"Landings (catch feasibility): queen_triggerfish","boxfishes",0,0.997,168.5
+"Landings (catch feasibility): queen_triggerfish","angelfishes",0.002,1,168.5
+"Landings (catch feasibility): queen_triggerfish","wrasses_hogfish",0,1,168.5
+"Landings (catch feasibility): queen_triggerfish","porgies",0,1,168.5
+"Landings (catch feasibility): snappers_shallow","spiny_lobster",-0.008,0.987,220.3
+"Landings (catch feasibility): snappers_shallow","parrotfish_2",0.003,1.234,220.3
+"Landings (catch feasibility): snappers_shallow","surgeonfishes",-0.062,1.065,220.3
+"Landings (catch feasibility): snappers_shallow","queen_triggerfish",0.009,0.996,220.3
+"Landings (catch feasibility): snappers_shallow","grunts",0,1.069,220.3
+"Landings (catch feasibility): snappers_shallow","snappers_shallow",-0.035,0.99,220.3
+"Landings (catch feasibility): snappers_shallow","groupers_shallow",0,0.98,220.3
+"Landings (catch feasibility): snappers_shallow","squirrelfishes",0.008,1.013,220.3
+"Landings (catch feasibility): snappers_shallow","goatfishes",-0.021,1.011,220.3
+"Landings (catch feasibility): snappers_shallow","boxfishes",0.002,1.022,220.3
+"Landings (catch feasibility): snappers_shallow","angelfishes",0.004,1.057,220.3
+"Landings (catch feasibility): snappers_shallow","wrasses_hogfish",-0.018,1.151,220.3
+"Landings (catch feasibility): snappers_shallow","porgies",-0.016,1,220.3
+"Landings (catch feasibility): spiny_lobster","spiny_lobster",-0.001,1.019,178.1
+"Landings (catch feasibility): spiny_lobster","parrotfish_2",0.005,1,178.1
+"Landings (catch feasibility): spiny_lobster","surgeonfishes",0.022,1,178.1
+"Landings (catch feasibility): spiny_lobster","queen_triggerfish",0.001,1.005,178.1
+"Landings (catch feasibility): spiny_lobster","grunts",0,1.069,178.1
+"Landings (catch feasibility): spiny_lobster","snappers_shallow",0.002,1,178.1
+"Landings (catch feasibility): spiny_lobster","groupers_shallow",0,0.996,178.1
+"Landings (catch feasibility): spiny_lobster","squirrelfishes",0,1,178.1
+"Landings (catch feasibility): spiny_lobster","goatfishes",0.009,0.999,178.1
+"Landings (catch feasibility): spiny_lobster","boxfishes",0.007,0.995,178.1
+"Landings (catch feasibility): spiny_lobster","angelfishes",0.008,1,178.1
+"Landings (catch feasibility): spiny_lobster","wrasses_hogfish",0.014,1.001,178.1
+"Landings (catch feasibility): spiny_lobster","porgies",0.001,0.998,178.1
+"Landings (catch feasibility): squirrelfishes","spiny_lobster",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","parrotfish_2",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","surgeonfishes",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","queen_triggerfish",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","grunts",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","snappers_shallow",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","groupers_shallow",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","squirrelfishes",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","goatfishes",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","boxfishes",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","angelfishes",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","wrasses_hogfish",0,1,167.8
+"Landings (catch feasibility): squirrelfishes","porgies",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","spiny_lobster",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","parrotfish_2",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","surgeonfishes",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","queen_triggerfish",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","grunts",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","snappers_shallow",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","groupers_shallow",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","squirrelfishes",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","goatfishes",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","boxfishes",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","angelfishes",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","wrasses_hogfish",0,1,167.8
+"Landings (catch feasibility): surgeonfishes","porgies",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","spiny_lobster",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","parrotfish_2",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","surgeonfishes",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","queen_triggerfish",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","grunts",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","snappers_shallow",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","groupers_shallow",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","squirrelfishes",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","goatfishes",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","boxfishes",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","angelfishes",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","wrasses_hogfish",0,1,167.8
+"Landings (catch feasibility): wrasses_hogfish","porgies",0,1,167.8
+"NCRMP survey (anchoring residual): angelfishes","spiny_lobster",0,1.003,171.7
+"NCRMP survey (anchoring residual): angelfishes","parrotfish_2",-0.002,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","surgeonfishes",0,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","queen_triggerfish",0,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","grunts",0,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","snappers_shallow",0,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","groupers_shallow",0,0.996,171.7
+"NCRMP survey (anchoring residual): angelfishes","squirrelfishes",0,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","goatfishes",-0.002,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","boxfishes",0,0.995,171.7
+"NCRMP survey (anchoring residual): angelfishes","angelfishes",0.006,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","wrasses_hogfish",0,1,171.7
+"NCRMP survey (anchoring residual): angelfishes","porgies",0,1,171.7
+"NCRMP survey (anchoring residual): boxfishes","spiny_lobster",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","parrotfish_2",-0.002,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","surgeonfishes",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","queen_triggerfish",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","grunts",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","snappers_shallow",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","groupers_shallow",0,1.019,168.6
+"NCRMP survey (anchoring residual): boxfishes","squirrelfishes",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","goatfishes",-0.002,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","boxfishes",0,0.997,168.6
+"NCRMP survey (anchoring residual): boxfishes","angelfishes",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","wrasses_hogfish",0,1,168.6
+"NCRMP survey (anchoring residual): boxfishes","porgies",-0.003,1,168.6
+"NCRMP survey (anchoring residual): goatfishes","spiny_lobster",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","parrotfish_2",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","surgeonfishes",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","queen_triggerfish",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","grunts",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","snappers_shallow",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","groupers_shallow",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","squirrelfishes",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","goatfishes",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","boxfishes",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","angelfishes",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","wrasses_hogfish",0,1,167.9
+"NCRMP survey (anchoring residual): goatfishes","porgies",0,1,167.9
+"NCRMP survey (anchoring residual): groupers_shallow","spiny_lobster",0,1,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","parrotfish_2",0,1,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","surgeonfishes",0,1,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","queen_triggerfish",0.009,1.001,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","grunts",0,1.061,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","snappers_shallow",0,0.999,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","groupers_shallow",0,0.988,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","squirrelfishes",0,1,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","goatfishes",-0.002,0.999,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","boxfishes",0,0.997,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","angelfishes",-0.01,0.986,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","wrasses_hogfish",0,1.003,178.1
+"NCRMP survey (anchoring residual): groupers_shallow","porgies",0,0.998,178.1
+"NCRMP survey (anchoring residual): grunts","spiny_lobster",0,1,168.6
+"NCRMP survey (anchoring residual): grunts","parrotfish_2",0.006,1,168.6
+"NCRMP survey (anchoring residual): grunts","surgeonfishes",-0.014,1,168.6
+"NCRMP survey (anchoring residual): grunts","queen_triggerfish",-0.005,0.996,168.6
+"NCRMP survey (anchoring residual): grunts","grunts",-0.003,0.997,168.6
+"NCRMP survey (anchoring residual): grunts","snappers_shallow",-0.001,0.999,168.6
+"NCRMP survey (anchoring residual): grunts","groupers_shallow",-0.012,0.996,168.6
+"NCRMP survey (anchoring residual): grunts","squirrelfishes",-0.001,0.985,168.6
+"NCRMP survey (anchoring residual): grunts","goatfishes",-0.008,0.999,168.6
+"NCRMP survey (anchoring residual): grunts","boxfishes",0,0.995,168.6
+"NCRMP survey (anchoring residual): grunts","angelfishes",-0.014,1.005,168.6
+"NCRMP survey (anchoring residual): grunts","wrasses_hogfish",0,0.999,168.6
+"NCRMP survey (anchoring residual): grunts","porgies",-0.014,0.997,168.6
+"NCRMP survey (anchoring residual): parrotfish_2","spiny_lobster",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","parrotfish_2",-0.002,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","surgeonfishes",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","queen_triggerfish",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","grunts",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","snappers_shallow",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","groupers_shallow",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","squirrelfishes",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","goatfishes",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","boxfishes",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","angelfishes",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","wrasses_hogfish",0,1,168.4
+"NCRMP survey (anchoring residual): parrotfish_2","porgies",-0.001,1,168.4
+"NCRMP survey (anchoring residual): porgies","spiny_lobster",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","parrotfish_2",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","surgeonfishes",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","queen_triggerfish",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","grunts",0,1.053,168.4
+"NCRMP survey (anchoring residual): porgies","snappers_shallow",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","groupers_shallow",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","squirrelfishes",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","goatfishes",0.009,1,168.4
+"NCRMP survey (anchoring residual): porgies","boxfishes",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","angelfishes",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","wrasses_hogfish",0,1,168.4
+"NCRMP survey (anchoring residual): porgies","porgies",-0.003,1,168.4
+"NCRMP survey (anchoring residual): queen_triggerfish","spiny_lobster",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","parrotfish_2",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","surgeonfishes",-0.011,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","queen_triggerfish",0,1.001,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","grunts",0,0.993,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","snappers_shallow",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","groupers_shallow",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","squirrelfishes",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","goatfishes",0.009,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","boxfishes",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","angelfishes",0.004,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","wrasses_hogfish",0,1,167.8
+"NCRMP survey (anchoring residual): queen_triggerfish","porgies",-0.003,1,167.8
+"NCRMP survey (anchoring residual): snappers_shallow","spiny_lobster",0,1.001,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","parrotfish_2",0.005,1,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","surgeonfishes",0.022,1,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","queen_triggerfish",0.009,1.011,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","grunts",0.001,1.069,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","snappers_shallow",0,1.025,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","groupers_shallow",0,0.984,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","squirrelfishes",0,0.985,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","goatfishes",-0.008,0.999,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","boxfishes",-0.003,1.033,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","angelfishes",-0.004,1,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","wrasses_hogfish",0.021,0.999,181.8
+"NCRMP survey (anchoring residual): snappers_shallow","porgies",0.009,1,181.8
+"NCRMP survey (anchoring residual): squirrelfishes","spiny_lobster",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","parrotfish_2",-0.002,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","surgeonfishes",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","queen_triggerfish",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","grunts",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","snappers_shallow",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","groupers_shallow",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","squirrelfishes",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","goatfishes",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","boxfishes",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","angelfishes",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","wrasses_hogfish",0,1,168
+"NCRMP survey (anchoring residual): squirrelfishes","porgies",0,1,168
+"NCRMP survey (anchoring residual): surgeonfishes","spiny_lobster",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","parrotfish_2",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","surgeonfishes",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","queen_triggerfish",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","grunts",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","snappers_shallow",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","groupers_shallow",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","squirrelfishes",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","goatfishes",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","boxfishes",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","angelfishes",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","wrasses_hogfish",0,1,167.8
+"NCRMP survey (anchoring residual): surgeonfishes","porgies",0,1,167.8
+"NCRMP survey (anchoring residual): wrasses_hogfish","spiny_lobster",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","parrotfish_2",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","surgeonfishes",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","queen_triggerfish",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","grunts",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","snappers_shallow",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","groupers_shallow",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","squirrelfishes",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","goatfishes",-0.002,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","boxfishes",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","angelfishes",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","wrasses_hogfish",0,1,167.9
+"NCRMP survey (anchoring residual): wrasses_hogfish","porgies",0,1,167.9
+"Landings (catch feasibility): all groups","spiny_lobster",-0.018,1.002,313.2
+"Landings (catch feasibility): all groups","parrotfish_2",-0.007,1.141,313.2
+"Landings (catch feasibility): all groups","surgeonfishes",-0.03,1.078,313.2
+"Landings (catch feasibility): all groups","queen_triggerfish",0.015,1.066,313.2
+"Landings (catch feasibility): all groups","grunts",0.039,1.004,313.2
+"Landings (catch feasibility): all groups","snappers_shallow",-0.012,0.966,313.2
+"Landings (catch feasibility): all groups","groupers_shallow",-0.06,1.104,313.2
+"Landings (catch feasibility): all groups","squirrelfishes",0.049,1.039,313.2
+"Landings (catch feasibility): all groups","goatfishes",-0.066,0.991,313.2
+"Landings (catch feasibility): all groups","boxfishes",0.013,1.087,313.2
+"Landings (catch feasibility): all groups","angelfishes",-0.011,1.105,313.2
+"Landings (catch feasibility): all groups","wrasses_hogfish",-0.016,1.056,313.2
+"Landings (catch feasibility): all groups","porgies",-0.019,0.979,313.2
