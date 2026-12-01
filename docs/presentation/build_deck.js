@@ -593,7 +593,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     "SST up ~1.5 degC since the 1980s; 2024 record warm",
     "DHW: 2005 = 11.7, 2023 = 16.7, 2024 = 21.3 degC-weeks",
     "Pelagic NPP index varies +/-30%; 2009-10 Orinoco/Amazon plume years",
-    "Coral cover ~22% (placeholder) to ~3% in 2024",
+    "Coral cover ~22% (1983) to ~3% in 2024; NCRMP stratified cover 2017-2021",
   ], { x: 9.35, y: 1.6, w: 3.3, h: 4.9, fontSize: 14 });
 
   // HURRICANES
@@ -612,20 +612,20 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   ], { x: 9.05, y: 1.6, w: 3.5, h: 4.9, fontSize: 14 });
 
   // SIR
-  s = content("Adaptive SIR anchors scale on assessed stocks and rejects infeasible draws", S2);
+  s = content("Surveys and assessments anchor scale; SIR rejects infeasible draws", S2);
   figure(s, "fig08_sir.png", 0.5, 1.35, 8.3, 4.6, "Prior vs SIR posterior MMSY");
   card(s, 9.1, 1.35, 3.7, 5.3);
   stat(s, fmt(NPRIOR), "prior Monte Carlo draws", 9.35, 1.55, 3.3);
   stat(s, isNaN(ESS) ? "-" : fmt(ESS), "effective sample size after SIR", 9.35, 3.05, 3.3, HEX.accent2);
-  txt(s, `${fmt(NUNIQ)} unique draws; largest weight ${fmt(100 * num(diagS.max_weight), 1)}%. Dashed lines: SEDAR OFLs. Placeholder indices are held out for validation, not fitted.`, { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
+  txt(s, `${fmt(NUNIQ)} unique draws; largest weight ${fmt(100 * num(diagS.max_weight), 1)}%. NCRMP surveys anchor 12 groups in every draw. Dashed lines: assessment MSY proxies used in calibration.`, { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
 
   // GROUP MMSY
   s = content("Group MMSY with current catch and management benchmarks", S2);
   figure(s, "fig02_group_mmsy.png", 0.5, 1.35, 7.6, 5.55, "Group MMSY intervals");
   card(s, 8.4, 1.35, 4.4, 5.3);
-  stat(s, fmtK(num(lob.MMSY_p50_lb)) + " lb", "spiny lobster median MMSY (SEDAR 57 OFL 164k lb)", 8.65, 1.5, 4.0);
-  stat(s, fmtK(num(qt.MMSY_p50_lb)) + " lb", "queen triggerfish median MMSY (SEDAR 80 OFL 23k lb)", 8.65, 3.0, 4.0, HEX.accent2);
-  txt(s, "Unassessed complexes are bounded below by catch feasibility and above by shared energy. Conch, yellowtail, deep snappers, jacks and pelagics are outside the trap focus and are not calibrated.", { x: 8.65, y: 4.6, w: 4.0, h: 1.9, fontSize: 13, color: "34474F" });
+  stat(s, fmtK(num(lob.MMSY_p50_lb)) + " lb", "spiny lobster median MMSY (MSY proxy 127k lb; OFL 164k)", 8.65, 1.5, 4.0);
+  stat(s, fmtK(num(qt.MMSY_p50_lb)) + " lb", "queen triggerfish median MMSY (MSY proxy 22k lb; OFL 23k)", 8.65, 3.0, 4.0, HEX.accent2);
+  txt(s, "Reef-fish scale is anchored on NCRMP survey biomass. Current catch is far below MMSY for every calibrated group. Conch, yellowtail, deep snappers, jacks and pelagics are outside the trap focus and are not calibrated.", { x: 8.65, y: 4.6, w: 4.0, h: 1.9, fontSize: 13, color: "34474F" });
 
   // GUILD (native chart)
   s = content("Guild-level MMSY compared with current (expanded) catch", S2);
@@ -651,8 +651,8 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   figure(s, "fig03_scenario_status.png", 0.5, 1.3, 9.0, 5.6, "Scenario status heat map");
   card(s, 9.8, 1.35, 3.0, 5.3);
   bullets(s, [
-    `SSP5-8.5 cuts Parrotfish 2 MMSY ${fmt(100 * (1 - num(sc("Climate_SSP585", "parrotfish_2").MMSY_p50_lb) / num(sc("Baseline", "parrotfish_2").MMSY_p50_lb)))}% and queen triggerfish ${fmt(100 * (1 - num(sc("Climate_SSP585", "queen_triggerfish").MMSY_p50_lb) / num(sc("Baseline", "queen_triggerfish").MMSY_p50_lb)))}% by 2043-45`,
-    `Combined stress: queen triggerfish P(overfishing) ${fmt(100 * num(sc("Baseline", "queen_triggerfish").P_overfishing))}% to ${fmt(100 * num(sc("Combined_stress", "queen_triggerfish").P_overfishing))}%`,
+     `SSP5-8.5 cuts Parrotfish 2 MMSY ${fmt(100 * (1 - num(sc("Climate_SSP585", "parrotfish_2").MMSY_p50_lb) / num(sc("Baseline", "parrotfish_2").MMSY_p50_lb)))}% and queen triggerfish ${fmt(100 * (1 - num(sc("Climate_SSP585", "queen_triggerfish").MMSY_p50_lb) / num(sc("Baseline", "queen_triggerfish").MMSY_p50_lb)))}% by 2043-45`,
+    `Open-access effort: P(overfishing) lobster ${fmt(100 * num(sc("Open_access_effort", "spiny_lobster").P_overfishing))}%, queen triggerfish ${fmt(100 * num(sc("Open_access_effort", "queen_triggerfish").P_overfishing))}% (Baseline < 1%)`,
     `Lobster MMSY ${fmt(100 * (1 - num(sc("Climate_SSP585", "spiny_lobster").MMSY_p50_lb) / num(sc("Baseline", "spiny_lobster").MMSY_p50_lb)))}% lower (SeaLifeBase thermal curve)`,
   ], { x: 10.05, y: 1.6, w: 2.6, h: 4.9, fontSize: 13 });
 
@@ -665,8 +665,8 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   figure(s, "fig07_effort_ceilings.png", 0.5, 1.35, 8.3, 4.6, "Gear effort ceilings");
   card(s, 9.1, 1.35, 3.7, 5.3);
   stat(s, "x" + fmt(num(lobCeil.effort_multiplier_p50), 2), `dive (lobster) effort multiplier; choke: ${lobCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(lobCeil.P_choke))}%)`, 9.35, 1.55, 3.3);
-  stat(s, "x" + fmt(num(trapCeil.effort_multiplier_p50), 2), `fish-trap effort multiplier; choke: ${trapCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(trapCeil.P_choke))}%)`, 9.35, 3.05, 3.3, HEX.accent2);
-  txt(s, "Only SIR-calibrated groups can be choke groups. Small, low-MMSY bycatch groups, not lobster, bind first.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
+  stat(s, "x" + fmt(num(trapCeil.effort_multiplier_p50), 2), `trap effort multiplier; choke: ${trapCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(trapCeil.P_choke))}%)`, 9.35, 3.05, 3.3, HEX.accent2);
+  txt(s, "Effort could roughly double before a calibrated group binds. Porgies, the first to bind for traps, are the least surveyed group, so this ceiling is the least certain.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
 
   // ===== THEORY-BASED PRIORS AND DECISION TOOLS =====
   if (lhx.length) {
@@ -719,22 +719,25 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   }
 
   // ===== ROBUSTNESS AND VALIDATION =====
-  s = content("Calibration passes a simulation self-test", S2);
-  figure(s, "fig11_sensitivity_total_focus_MMSY.png", 0.5, 1.35, 7.4, 5.0, "Global sensitivity of total focus MMSY");
+  s = content("Calibration passes a self-test; formal sensitivity ranks the data sources", S2);
+  figure(s, "fig19_sobol.png", 0.5, 1.35, 7.4, 5.1, "Sobol' indices by data source");
   card(s, 8.2, 1.35, 4.6, 5.3);
   stat(s, `${fmt(Math.min(...cov90), 2)}-${fmt(Math.max(...cov90), 2)}`, "self-test 90% interval coverage across 13 trap groups (100 replicates)", 8.45, 1.55, 4.1);
   stat(s, fmt(num(diagS.ESS)), `effective sample size from ${fmt(num(diagS.n_prior))} prior draws`, 8.45, 3.05, 4.1, HEX.accent2);
-  txt(s, `Left: rank-regression sensitivity of total trap-focus MMSY. Competitor biomass, pavement TTE, NPP and food-web fraction dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
+  txt(s, `Left: Sobol' first- and total-order indices by data source (6,600 runs). Survey biomass, natural mortality and life history dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
 
-  s = content("Out-of-sample: queen triggerfish passes, lobster needs its assessment", S2);
+  s = content("Out-of-sample: NCRMP 2021 mostly predicted; surveys see more queen triggerfish than its assessment", S2);
   figure(s, "fig13_loo_benchmarks.png", 0.5, 1.35, 7.6, 3.0, "Leave-one-benchmark-out predictions");
   figure(s, "fig12_validation.png", 0.5, 4.45, 7.6, 2.45, "Held-out index validation");
   card(s, 8.4, 1.35, 4.4, 5.3);
   const looQ = loo.find((r) => r.held_out.startsWith("queen")), looL = loo.find((r) => r.held_out.startsWith("spiny"));
+  const vOOS = rdOpt("validation_out_of_sample.csv").filter((r) => r.index.startsWith("NCRMP"));
+  const nIn = vOOS.filter((r) => num(r.coverage90) === 1).length;
   bullets(s, [
-    `Queen triggerfish OFL withheld: predicted ${fmtK(num(looQ.pred_p50))} lb (90% ${fmtK(num(looQ.pred_p05))}-${fmtK(num(looQ.pred_p95))}) vs ${fmtK(num(looQ.benchmark_lb))}: inside`,
-    `Spiny lobster OFL withheld: predicted ${fmtK(num(looL.pred_p50))} vs ${fmtK(num(looL.benchmark_lb))}: outside. Lobster scale is identified only by assessment information`,
-    "Held-out indices are placeholders: the bottom panel demonstrates the machinery, not skill",
+    `NCRMP 2021 biomass (held out): ${nIn} of ${vOOS.length} groups inside the 90% interval`,
+    `Queen triggerfish proxy withheld: predicted ${fmtK(num(looQ.pred_p50))} lb (90% ${fmtK(num(looQ.pred_p05))}-${fmtK(num(looQ.pred_p95))}) vs ${fmtK(num(looQ.benchmark_lb))}: survey-implied scale ${fmt(num(looQ.ratio_pred_to_benchmark), 1)}x the assessment`,
+    `Lobster proxy withheld: predicted ${fmtK(num(looL.pred_p50))} lb (90% ${fmtK(num(looL.pred_p05))}-${fmtK(num(looL.pred_p95))}) vs ${fmtK(num(looL.benchmark_lb))}: inside a wide interval (no lobster survey)`,
+    "Survey detectability is the key unknown",
   ], { x: 8.65, y: 1.6, w: 4.0, h: 4.9, fontSize: 13 });
 
   s = content("Structural uncertainty: anchored stocks are robust, unassessed groups are not", S2);
@@ -753,9 +756,9 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
 
   s = content("Review readiness: what is addressed and what still needs data", S2);
   const rr = [
-    ["check", "Addressed", HEX.accent5, ["Degenerate SIR (ESS 1 to 86)", "Input-uncertainty propagation", "Self-test coverage and bias", "Global sensitivity", "Structural ensemble", "Status of uncalibrated groups", "Reproducible parallel runs"]],
-    ["warn", "Depends on placeholders", HEX.accent3, ["Ecopath / FishBase priors", "Gear choke groups", "Scenario magnitudes", "Ecosystem indices"]],
-    ["clip", "Needs data", HEX.accent2, ["SEDAR 57 / 80 CPUE as fit indices", "Real landings and effort by gear", "NCRMP densities", "Lobster thermal response"]],
+    ["check", "Addressed", HEX.accent5, ["Public landings, effort, expansion factor", "NCRMP survey anchoring (ESS 1-2 to 168)", "Formal Sobol' sensitivity by data source", "Self-test coverage and bias", "Real held-out validation", "Structural ensemble", "Reproducible parallel runs"]],
+    ["warn", "Depends on assumptions", HEX.accent3, ["Survey detectability prior", "Pre-2012 landings composition", "Reef-fish gear splits", "Scenario magnitudes"]],
+    ["clip", "Needs data", HEX.accent2, ["Detectability calibration; deep-shelf surveys", "Lobster, conch, deep-snapper surveys", "Otolith ages, TIP lengths", "Species-level landings (SEFSC CCL)"]],
   ];
   rr.forEach((c, i) => {
     const x = 0.5 + i * 4.15;
@@ -767,7 +770,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   txt(s, "Critique-by-critique responses and evidence files: docs/review_readiness.md", { x: 0.5, y: 6.75, w: 12.3, h: 0.3, fontSize: 12, italic: true, color: "6B7F87" });
 
   // CAVEATS
-  s = content("What is real, what is placeholder", S2);
+  s = content("What is real, what is assumed", S2);
   card(s, 0.5, 1.45, 6.0, 5.25, "E3F2EC");
   iconCircle(s, "check", 0.8, 1.7, 0.65, HEX.accent5);
   txt(s, "Real public data", { x: 1.6, y: 1.82, w: 4.7, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
@@ -776,27 +779,28 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     "SST, DHW, chlorophyll, PAR, computed NPP (satellite)",
     "CMIP6 SST and NPP projections",
     "Hurricane tracks (HURDAT2)",
-    "SEDAR 57 / 80 OFLs; FMP ACLs; queen conch 2021 landings",
-    "Ecopath (Opitz 1996) and FishBase priors",
+    "Landings by gear (SEDAR, NOAA ACL monitoring); expansion factor",
+    "NCRMP fish biomass and coral cover 2015-2021",
+    "MSY proxies (SEDAR 57 update; QT SAR 2024)",
   ], { x: 0.8, y: 2.6, w: 5.5, h: 4.0, fontSize: 14 });
   card(s, 6.8, 1.45, 6.0, 5.25, "FDE3E0");
   iconCircle(s, "warn", 7.1, 1.7, 0.65, HEX.accent2);
-  txt(s, "Placeholders (flagged)", { x: 7.9, y: 1.82, w: 4.7, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
+  txt(s, "Assumed (flagged)", { x: 7.9, y: 1.82, w: 4.7, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
   bullets(s, [
-    "Landings and effort by gear (confidential trip tickets)",
-    "Assessment CPUE indices and survey densities",
-    "Conch, pelagic and deep-snapper priors; habitat preferences",
-    "Pre-2000 coral cover; lobster thermal response",
-    "Thermal sensitivities and hurricane loss magnitudes",
+    "Landings composition before 2012; reef-fish gear splits",
+    "Survey detectability (share of stock on the survey frame)",
+    "Conch, pelagic and deep-snapper biomass priors; habitat preferences",
+    "Pre-2017 coral cover; thermal sensitivities",
+    "Hurricane loss magnitudes; other process magnitudes",
   ], { x: 7.1, y: 2.6, w: 5.5, h: 4.0, fontSize: 14 });
 
   // NEXT STEPS
   s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: S2 });
   s.addText("Next steps", { placeholder: "title" });
   s.addText([
-    { text: "1. Fit SEDAR 57 / 80 CPUE; keep NCRMP held out for validation", options: { breakLine: true } },
-    { text: "2. Load confidential landings and effort by gear (A1-A6)", options: { breakLine: true } },
-    { text: "3. Ingest NCRMP fish and invertebrate biomass (pipeline ready) as absolute indices", options: { breakLine: true } },
+    { text: "1. Calibrate NCRMP detectability; survey the 30-100 m shelf", options: { breakLine: true } },
+    { text: "2. Add lobster, conch and deep-snapper surveys; otolith ages and TIP lengths", options: { breakLine: true } },
+    { text: "3. Load confidential species-level landings by gear (SEFSC CCL)", options: { breakLine: true } },
     { text: "4. Re-run, refresh validation, hand SPF tables to the frontier team" },
   ], { placeholder: "body" });
 

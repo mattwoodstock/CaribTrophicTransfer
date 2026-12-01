@@ -43,7 +43,11 @@ The tables below are generated from `Projects/StCroix_Trap/data/` and are the in
 
 {{INCLUDE:code_review.md,1}}
 
-# Appendix E. Software and reproducibility {-}
+# Appendix F. Data requirements, sources and model sensitivity {-}
+
+{{INCLUDE:data_requirements.md,1}}
+
+# Appendix G. Software and reproducibility {-}
 
 CaribTTM is an R package. Its source files and exported functions are listed below.
 
