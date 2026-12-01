@@ -56,3 +56,4 @@
 "herbivory_elasticity_cv","0.5","ASSUMPTION: wide (50%) uncertainty on herbivory elasticity"
 "psis","TRUE","Pareto-smoothed importance weights"
 "ghost_background_loss","0.10","Annual trap loss outside storms ~10% (about 650 of 6,500 traps per year in St. Thomas/St. John; Clark et al. 2012)"
+"anchor_misfit_sd","0.1","SD (log scale) of the residual survey misfit left after survey-anchored partitioning; penalized in the SIR weights"

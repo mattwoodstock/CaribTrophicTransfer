@@ -170,8 +170,9 @@ data_influence <- function(res, groups = intersect(focus_groups(res$proj), res$p
   comps <- colnames(nll)
   # collapse per-index columns by data source
   src <- ifelse(grepl("^NCRMP_abs_", comps), sub("^NCRMP_abs_", "NCRMP survey: ", comps),
+         ifelse(grepl("^anchor_", comps), sub("^anchor_", "NCRMP survey (anchoring residual): ", comps),
          ifelse(grepl("^feasibility_", comps), sub("^feasibility_", "Landings (catch feasibility): ", comps),
-         ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps)))
+         ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps))))
   sets <- c(split(seq_along(comps), src),
             if (sum(grepl("^feasibility_", comps)) > 1) list(`Landings (catch feasibility): all groups` = grep("^feasibility_", comps)))
   do.call(rbind, lapply(names(sets), function(s) {

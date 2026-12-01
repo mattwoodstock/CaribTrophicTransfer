@@ -444,7 +444,7 @@ When absolute biomass surveys exist for many groups, weighting the joint prior b
 2. Compute the target $B^* = \text{geomean}(I)/q$.
 3. Solve for the group's log partition value (`.anchor_partition()`) so that the model's mean biomass over the survey years equals $B^*$. The solver uses safeguarded secant steps: a bracket narrows every iteration, bisection is used when a step leaves it, steps are capped at ×10, and it runs up to 12 iterations. The best iterate is returned with its misfit.
 
-Anchored groups are excluded from the adaptive proposal. Survey uncertainty (sampling error and detectability) propagates into every draw, and the remaining likelihood (benchmarks, catch feasibility, other indices) weights the draws. The residual misfit is stored in `stage1$anchor_misfit`.
+Anchored groups are excluded from the adaptive proposal. Survey uncertainty (sampling error and detectability) propagates into every draw, and the remaining likelihood (benchmarks, catch feasibility, other indices) weights the draws. The residual misfit $r$ is stored in `stage1$anchor_misfit`. It is penalized in the SIR weights as $0.5\,(r/\sigma_a)^2$, with $\sigma_a$ = `settings$anchor_misfit_sd` (default 0.1), so that draws whose stock cannot match the survey are rejected.
 
 ## 22. Formal sensitivity analysis by data source
 

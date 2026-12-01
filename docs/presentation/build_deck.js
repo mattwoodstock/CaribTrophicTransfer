@@ -76,6 +76,8 @@ const mcmp = rdOpt("method_comparison_catch_only.csv");
 const voiS = rdOpt("value_of_information_streams.csv").filter((r) => r.output === "total_focus_MMSY");
 const mseS = rdOpt("mse_performance.csv");
 const pdx = rdOpt("process_diagnostics.csv");
+const sob = rdOpt("sobol_indices.csv");
+const dinf = rdOpt("data_influence.csv");
 
 // ---------------------------------------------------------------- theme
 const THEME = {
@@ -400,7 +402,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = content("Uncertainty is propagated end to end and conditioned on data", S1);
   const stg = [
     ["random", "Stage 1  Prior", `${fmt(NPRIOR)} draws in adaptive importance-sampling rounds; Baseline history simulated in parallel`],
-    ["filter", "Stage 2  SIR", "Weights from assessment OFLs and catch feasibility for trap focus groups, corrected for the proposal mixture; resample"],
+    ["filter", "Stage 2  SIR", "NCRMP surveys anchor 12 groups' biomass in every draw; weights from assessment MSY proxies and catch feasibility, corrected for the proposal mixture; resample"],
     ["layers", "Stage 3  Scenarios", "All scenarios run for the retained draws only (paired, memory-light)"],
   ];
   stg.forEach((t, i) => {
@@ -421,7 +423,8 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   txt(s, "Likelihood components", { x: 6.9, y: 4.0, w: 6, h: 0.4, fontSize: 16, bold: true, fontFace: THEME.headFontFace });
   bullets(s, [
     "Indices (CPUE, surveys): trend shape, analytical q; role fit or held out to validate",
-    "Assessment OFLs (SEDAR 57, 80): absolute scale",
+    "NCRMP absolute biomass (2015-19): anchors each surveyed group, detectability prior CV 0.5",
+    "Assessment MSY proxies (SEDAR 57 update; QT SAR 2024): absolute scale",
     "Catch feasibility (stock reduction analysis): stock must supply every year's landings",
   ], { x: 6.9, y: 4.45, w: 5.9, h: 2.3, fontSize: 13 });
 
@@ -431,7 +434,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     ["filter", "Adaptive importance sampling", "Factorized per-group proposals re-centred only for conflicted groups; deterministic-mixture weights (Owen & Zhou 2000); ESS, Pareto k, shrinkage reported"],
     ["flask", "Simulation self-test", "Simulate data from a known draw, refit, and score bias and interval coverage"],
     ["check", "Out-of-sample validation", "Indices held out by role; leave-one-benchmark-out; retrospective peel"],
-    ["chart", "Global sensitivity", "Rank regression (SRRC, PRCC) of MMSY on every sampled input"],
+    ["chart", "Formal sensitivity", "Sobol' first- and total-order indices by data source (20 factors), plus leave-one-source-out posterior influence"],
     ["diagram", "Structural ensemble", "14 variants: yield theory, production shape, open recruitment, nursery, herbivory, ghost fishing, invasives, TTE, thermal, food-web fraction"],
     ["globe", "Ecosystem overfishing", "Ryther and Fogarty indices (Link & Watson 2019) against published thresholds"],
   ];
@@ -470,7 +473,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = content("Decision support: triangulate, prioritize data, test the harvest rule", S1);
   const dtl = [
     ["scale", "Independent comparator", "Catch-only surplus-production MSY (CMSY-style) shares no energy-budget assumption with the TTM"],
-    ["target", "Value of information", "Share of MMSY variance each data stream could remove, so data collection is ranked by payoff"],
+    ["target", "Value of information", "Sobol' indices by data source: the share of MMSY variance each data stream could remove, so data collection is ranked by payoff"],
     ["recycle", "Closed-loop MSE", "SIR-conditioned operating models test status quo, trap cuts, the SPF effort-ceiling rule (unbiased and biased) and a catch-rate rule"],
   ];
   dtl.forEach((t, i) => {
@@ -493,6 +496,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     ["Deeper shelf", "ETOPO 2022 depth + Kd490 + PAR, light-limited NPP", "CV 0.6"],
     ["Species traits", "FishBase (M, Linf, TL, thermal range)", "between-species SD"],
     ["Hurricanes", "NOAA NHC HURDAT2 best tracks", "intensity CV"],
+    ["Fishery and survey data", "SEDAR documents, NOAA ACL monitoring, NCRMP (NCEI)", "published CVs"],
     ["Optional", "MOM6-NWA12 (THREDDS), GLORYS12 (Copernicus)", "spatial SD"],
   ];
   s.addTable(apiRows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? "FFFFFF" : HEX.dk1, fill: { color: i === 0 ? HEX.dk2 : (i % 2 ? "FFFFFF" : HEX.lt2) } } }))),
@@ -527,33 +531,39 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     txt(s, o[2], { x: x + 1.1, y: y + 0.65, w: 4.7, h: 0.8, fontSize: 13, color: "34474F" });
   });
 
-  // DATA NEEDS
-  s = content("Data needs: what to replace before results inform management", S1);
-  const needs = [
-    ["ship", "A  Fishery-dependent", "Landings by gear x group (1983-), effort, expansion factor, gear splits", "High", HEX.accent2],
-    ["clip", "B  Assessments", "SEDAR 57 / 80 / 84 indices, B0, natural mortality", "High", HEX.accent2],
-    ["fish", "C  Surveys and biology", "NCRMP biomass densities (pipeline ready), thermal response for lobster, habitat use", "High", HEX.accent2],
-    ["map", "D  Habitat and production", "Pavement production, food-web fraction, TTE, early coral cover", "High", HEX.accent2],
-    ["thermo", "E  Driver effects", "Thermal sensitivities, hurricane losses, bleaching frequency", "Medium", HEX.accent3],
-    ["cloud", "F  Automated already", "SST, DHW, NPP, CMIP6, habitat areas, hurricanes", "Done", HEX.accent5],
-  ];
-  needs.forEach((n, i) => {
-    const col = i % 3, row = Math.floor(i / 3);
-    const x = 0.5 + col * 4.15, y = 1.45 + row * 2.6;
-    card(s, x, y, 3.95, 2.4);
-    iconCircle(s, n[0], x + 0.3, y + 0.3, 0.65, n[4]);
-    txt(s, n[1], { x: x + 1.1, y: y + 0.38, w: 2.7, h: 0.5, fontSize: 16, bold: true, fontFace: THEME.headFontFace });
-    txt(s, n[2], { x: x + 0.3, y: y + 1.1, w: 3.4, h: 0.9, fontSize: 13, color: "34474F" });
-    txt(s, "Priority: " + n[3], { x: x + 0.3, y: y + 1.95, w: 3.4, h: 0.3, fontSize: 12, bold: true, color: n[4] === HEX.accent3 ? "B07A1E" : n[4] });
-  });
-  txt(s, "Full itemized list with files, columns and suggested sources: docs/data_needs.md", { x: 0.5, y: 6.65, w: 12.3, h: 0.35, fontSize: 12, italic: true, color: "6B7F87" });
+  // DATA NEEDS (formal Sobol' sensitivity by data source)
+  s = content("Data needs, ranked by formal sensitivity of MMSY to each data source", S1);
+  const sobT = sob.filter((r) => r.output === "total").sort((a, b) => num(b.ST) - num(a.ST)).slice(0, 10);
+  if (sobT.length) {
+    s.addChart(pres.charts.BAR, [
+      { name: "Total order (ST)", labels: sobT.map((r) => r.factor.replace(/_/g, " ")), values: sobT.map((r) => Math.round(Math.max(0, num(r.ST)) * 1000) / 1000) },
+      { name: "First order (S1)", labels: sobT.map((r) => r.factor.replace(/_/g, " ")), values: sobT.map((r) => Math.round(Math.max(0, num(r.S1)) * 1000) / 1000) },
+    ], {
+      x: 0.5, y: 1.4, w: 7.6, h: 5.3, barDir: "bar", barGrouping: "clustered", chartColors: [HEX.accent1, HEX.accent3],
+      catAxisOrientation: "maxMin", catAxisLabelFontFace: "+mn-lt", catAxisLabelFontSize: 12, catAxisLabelColor: "34474F",
+      valAxisMinVal: 0, valAxisLabelFontFace: "+mn-lt", valAxisLabelFontSize: 10, valAxisLabelColor: "34474F", valAxisLabelFormatCode: "0.0",
+      valGridLine: { color: "E3ECEE", size: 0.5 }, catGridLine: { style: "none" },
+      showLegend: true, legendPos: "t", legendFontFace: "+mn-lt", legendFontSize: 12, legendColor: "34474F",
+      showTitle: true, title: "Sobol' indices of log total trap-focus MMSY (top 10 of 20 data sources)", titleFontFace: "+mn-lt", titleFontSize: 13, titleColor: "34474F",
+    });
+  }
+  card(s, 8.4, 1.4, 4.4, 5.3);
+  txt(s, "Priorities", { x: 8.7, y: 1.55, w: 3.9, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
+  bullets(s, [
+    "Survey detectability and deep-shelf coverage (NCRMP calibration)",
+    "Lobster, conch and deepwater-snapper biomass surveys",
+    "Otolith ages and TIP lengths: M, growth, selectivity",
+    "Species-level landings before 2012 (SEFSC CCL, confidential)",
+    "Benthic production and transfer efficiency for unsurveyed units",
+  ], { x: 8.7, y: 2.1, w: 3.95, h: 4.5, fontSize: 13 });
+  txt(s, "Sources by FMP unit (public and private) with per-unit sensitivity: docs/data_requirements.md", { x: 0.5, y: 6.75, w: 12.3, h: 0.3, fontSize: 12, italic: true, color: "6B7F87" });
 
   // =========================================================================
   // PART 2
   pres.addSection({ title: S2 });
   s = pres.addSlide({ masterName: "SECTION_DARK", sectionTitle: S2 });
   s.addText("Part 2  |  St. Croix trap fishery", { placeholder: "title" });
-  s.addText("Real public data where available, flagged placeholders elsewhere: results illustrate the method, not management advice", { placeholder: "body" });
+  s.addText("Published landings, NCRMP surveys and assessment benchmarks; remaining assumptions flagged. Results illustrate the method, not management advice", { placeholder: "body" });
 
   // DOMAIN & HABITAT (native chart)
   s = content("St. Croix: an isolated shelf dominated by colonized hardbottom", S2);
@@ -571,7 +581,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   bullets(s, [
     "Single FMP unit, separated by deep trenches from the PR-VI platform",
     "Pelagic area: shelf + 10 km buffer (1,500 km2)",
-    "1983-2024 history (SEDAR 80 landings start); 2025-2045 projections",
+    "1983-2024 history; landings from SEDAR, NOAA ACL monitoring and expansion factors (SEDAR80-RD17); 2025-2045 projections",
     "19 FMP groups + 10 competitor groups; 13 trap groups + 2 assessed stocks calibrated",
   ], { x: 8.6, y: 3.15, w: 4.0, h: 3.4, fontSize: 14 });
 

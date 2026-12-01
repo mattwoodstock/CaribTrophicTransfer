@@ -361,6 +361,16 @@ apply_sir <- function(res, n_resample = length(res$draws)) {
   if (!is.null(bn)) comps$benchmarks <- bn
   cf <- catch_feasibility_nll(res)
   if (!is.null(cf)) comps$catch_feasibility <- cf
+  am <- res$stage1$anchor_misfit
+  if (!is.null(am)) {
+    # survey anchoring solves for the partition in every draw; where the solver cannot reach the
+    # survey target (e.g., a stock already collapsed under the observed landings) the residual is
+    # penalized as survey misfit with sd = settings$anchor_misfit_sd (default 0.1 on log scale)
+    sa <- res$proj$settings$anchor_misfit_sd; if (is.null(sa) || is.na(sa)) sa <- 0.1
+    an <- 0.5 * (pmin(abs(am), 20) / sa)^2; an[!is.finite(an)] <- 0.5 * (20 / sa)^2
+    colnames(an) <- paste0("anchor_", colnames(am))
+    comps$anchor <- an
+  }
   if (!length(comps)) stop("SIR requested but no indices or SIR benchmarks are available")
   nll_all <- do.call(cbind, comps)
   tot <- rowSums(nll_all)

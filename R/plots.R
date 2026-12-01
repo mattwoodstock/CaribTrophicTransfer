@@ -87,7 +87,7 @@ plot_reference_points <- function(res, scenario = "Baseline", fmp_only = TRUE, u
   }
   p + ggplot2::scale_x_log10(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
     ggplot2::scale_shape_manual(values = c("MMSY median" = 16, "Current catch (expanded)" = 17,
-                                           "Benchmark OFL" = 5, "Benchmark ABC" = 0, "Benchmark ACL" = 4), name = NULL) +
+                                           "Benchmark MSY_proxy" = 18, "Benchmark OFL" = 5, "Benchmark ABC" = 0, "Benchmark ACL" = 4), name = NULL) +
     ggplot2::labs(title = "Group-level MMSY (prevailing conditions)",
                   subtitle = "Bars: 50% (dark) and 90% (light) intervals; log scale",
                   x = paste0("MMSY (", units, " / yr)"), y = NULL) + .theme_ttm()
@@ -223,7 +223,9 @@ plot_sir <- function(res, groups = NULL) {
                   x = "MMSY (lb / yr, log scale)", y = "Density") + .theme_ttm()
   bm <- res$proj$benchmarks
   if (!is.null(bm)) {
-    bm <- bm[bm$group %in% groups & bm$metric == "OFL", ]
+    # dashed: the benchmarks the calibration uses (use_in_sir), else OFLs
+    us <- if ("use_in_sir" %in% names(bm)) as.logical(bm$use_in_sir) else rep(FALSE, nrow(bm))
+    bm <- bm[bm$group %in% groups & (us %in% TRUE | (!any(us %in% TRUE) & bm$metric == "OFL")), ]
     if (nrow(bm)) p <- p + ggplot2::geom_vline(data = bm, ggplot2::aes(xintercept = value_lb), linetype = "dashed", colour = "#52514e")
   }
   p
@@ -329,9 +331,13 @@ plot_sensitivity <- function(sa, output = unique(sa$output)[1]) {
 plot_validation <- function(val) {
   .need_gg()
   o <- val$observations
+  n_by <- table(o$index); one <- o[o$index %in% names(n_by)[n_by == 1], , drop = FALSE]
+  many <- o[o$index %in% names(n_by)[n_by > 1], , drop = FALSE]
   ggplot2::ggplot(o, ggplot2::aes(year)) +
-    ggplot2::geom_ribbon(ggplot2::aes(ymin = pred_p05, ymax = pred_p95), fill = "#86b6ef", alpha = 0.5) +
-    ggplot2::geom_line(ggplot2::aes(y = pred_p50, colour = "Predicted (median)"), linewidth = 0.7) +
+    ggplot2::geom_ribbon(data = many, ggplot2::aes(ymin = pred_p05, ymax = pred_p95), fill = "#86b6ef", alpha = 0.5) +
+    ggplot2::geom_line(data = many, ggplot2::aes(y = pred_p50, colour = "Predicted (median)"), linewidth = 0.7) +
+    ggplot2::geom_linerange(data = one, ggplot2::aes(ymin = pred_p05, ymax = pred_p95), colour = "#86b6ef", linewidth = 4) +
+    ggplot2::geom_point(data = one, ggplot2::aes(y = pred_p50, colour = "Predicted (median)"), size = 2, shape = 15) +
     ggplot2::geom_point(ggplot2::aes(y = observed, colour = "Held-out observation"), size = 1.8) +
     ggplot2::facet_wrap(~index, scales = "free_y") +
     ggplot2::scale_colour_manual(values = c("Predicted (median)" = ttm_palette()[1], "Held-out observation" = ttm_palette()[2]), name = NULL) +
@@ -347,11 +353,11 @@ plot_loo_benchmarks <- function(lb) {
   ggplot2::ggplot(lb, ggplot2::aes(y = held_out)) +
     ggplot2::geom_linerange(ggplot2::aes(xmin = pred_p05, xmax = pred_p95), colour = "#86b6ef", linewidth = 3) +
     ggplot2::geom_point(ggplot2::aes(x = pred_p50, shape = "Predicted MMSY (median)"), colour = ttm_palette()[1], size = 3) +
-    ggplot2::geom_point(ggplot2::aes(x = benchmark_lb, shape = "Held-out assessment OFL"), colour = ttm_palette()[2], size = 3.5) +
+    ggplot2::geom_point(ggplot2::aes(x = benchmark_lb, shape = "Held-out assessment benchmark"), colour = ttm_palette()[2], size = 3.5) +
     ggplot2::scale_x_log10(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
-    ggplot2::scale_shape_manual(values = c("Predicted MMSY (median)" = 16, "Held-out assessment OFL" = 18), name = NULL) +
+    ggplot2::scale_shape_manual(values = c("Predicted MMSY (median)" = 16, "Held-out assessment benchmark" = 18), name = NULL) +
     ggplot2::labs(title = "Leave-one-benchmark-out validation",
-                  subtitle = "Each assessment OFL predicted from a calibration that excludes it (bar = 90% interval)",
+                  subtitle = "Each assessment benchmark predicted from a calibration that excludes it (bar = 90% interval)",
                   x = "lb / yr (log scale)", y = NULL) + .theme_ttm()
 }
 
@@ -409,7 +415,7 @@ plot_method_comparison <- function(mc) {
     p <- p + ggplot2::geom_point(data = mc[is.finite(mc$OFL_lb), ], ggplot2::aes(x = OFL_lb, y = group), inherit.aes = FALSE,
                                  shape = 4, size = 3, stroke = 1.2, colour = "black")
   p + ggplot2::labs(title = "Independent comparator: TTM MMSY vs catch-only MSY",
-                    subtitle = "Median and 90% interval (lb / yr, log scale); x = SEDAR OFL", x = NULL, y = NULL, colour = NULL) +
+                    subtitle = "Median and 90% interval (lb / yr, log scale); x = assessment OFL", x = NULL, y = NULL, colour = NULL) +
     .theme_ttm() + ggplot2::theme(legend.position = "top")
 }
 
