@@ -57,3 +57,7 @@
 "psis","TRUE","Pareto-smoothed importance weights"
 "ghost_background_loss","0.10","Annual trap loss outside storms ~10% (about 650 of 6,500 traps per year in St. Thomas/St. John; Clark et al. 2012)"
 "anchor_misfit_sd","0.1","SD (log scale) of the residual survey misfit left after survey-anchored partitioning; penalized in the SIR weights"
+"rec_sd","0.6","SD of AR(1) log recruitment deviations (Thorson et al. 2014 meta-analysis: sigma_R ~ 0.6); group column rec_sd overrides"
+"rec_ar1","0.4","Autocorrelation of recruitment deviations (Thorson et al. 2014: ~0.4)"
+"rec_condition","TRUE","Condition recruitment deviations on survey trends (indices with role anchor or trend) in each draw"
+"index_avail_sd","0.2","Inter-annual availability SD (log scale) added to survey observation error when conditioning recruitment"

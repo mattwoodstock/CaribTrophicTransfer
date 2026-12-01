@@ -121,6 +121,7 @@ draw_parameters <- function(proj, stochastic = TRUE) {
   par$ghost_eff <- rlnorm_cv(1, st$ghost_efficiency, cv0(st$ghost_efficiency_cv))
   par$herbivory_elasticity <- rlnorm_cv(1, st$herbivory_elasticity, cv0(st$herbivory_elasticity_cv))
   par$process_dev_seed <- if (stochastic) sample.int(.Machine$integer.max, 1) else NA
+  par$rec_dev <- if (stochastic) draw_rec_devs(proj) else NULL   # AR(1) recruitment deviations (prior)
   par$stochastic <- stochastic
   par
 }

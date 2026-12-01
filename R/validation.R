@@ -82,9 +82,22 @@
 }
 
 # total NLL used by SIR for arbitrary index / benchmark sets (feasibility included)
-.total_nll <- function(res, idx, bm) {
-  s1 <- res$stage1; st <- res$proj$settings
+# survey components computed during Stage 1 (real data): residual anchoring misfit and
+# survey-trend marginal likelihood of the recruitment deviations
+.survey_nll <- function(s1, st) {
   tot <- rep(0, nrow(s1$MMSY_ref))
+  if (!is.null(s1$anchor_misfit)) {
+    sa <- st$anchor_misfit_sd; if (is.null(sa) || is.na(sa)) sa <- 0.1
+    an <- 0.5 * (pmin(abs(s1$anchor_misfit), 20) / sa)^2; an[!is.finite(an)] <- 0.5 * (20 / sa)^2
+    tot <- tot + rowSums(an)
+  }
+  if (!is.null(s1$rec_nll)) { rn <- s1$rec_nll; rn[!is.finite(rn)] <- 1e6; tot <- tot + rowSums(rn) }
+  tot
+}
+
+.total_nll <- function(res, idx, bm, survey = TRUE) {
+  s1 <- res$stage1; st <- res$proj$settings
+  tot <- if (survey) .survey_nll(s1, st) else rep(0, nrow(s1$MMSY_ref))
   ni <- .index_nll_rows(s1$B, idx, st$index_min_cv)
   if (ncol(ni)) {
     lam <- if ("lambda" %in% names(idx)) tapply(idx$lambda, idx$index, function(z) z[1])[colnames(ni)] else rep(1, ncol(ni))

@@ -19,6 +19,8 @@
 #                         G = unaccounted ghost-trap mortality after trap losses.
 #                         Exact logistic + exact linear sub-steps (`substeps`), catch removed
 #                         after each sub-step, from the fishable (non-MPA) fraction only.
+#      Recruitment: B is multiplied each year by 1 + min(1, M) (exp(d_t - sd^2/2) - 1),
+#                         d_t = AR(1) recruitment deviation (see recruitment.R)
 #   8. Feedbacks          coral recovery scales with herbivore grazing (B/K0)^gamma
 #                         (Mumby et al. 2006); projected effort can respond to catch rates.
 # ==============================================================================
@@ -186,7 +188,10 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   out$P1 <- matrix(NA_real_, ny, nrow(h), dimnames = list(yc, h$habitat))
   out$Q <- out$P1
   out$TL <- tl; out$bfrac <- bfrac
-  out$fopen <- mat(); out$ghost <- mat(); out$nursery <- mat()
+  out$fopen <- mat(); out$ghost <- mat(); out$nursery <- mat(); out$imm <- mat(); out$supply <- mat()
+  out$eps <- eps; dimnames(out$eps) <- list(yc, gn)
+  rec_on <- !is.null(par$rec_dev) && all(yc %in% rownames(par$rec_dev))
+  if (rec_on) { rsd <- .rec_sd(proj); mrec <- pmin(1, mnat) }
 
   # ---- habitat quality state ----------------------------------------------
   Qstate <- h$init_quality
@@ -348,7 +353,10 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
       out$C[t, ] <- Ctake; out$F[t, ] <- Ft
     }
     B <- B * exp(eps[t, ] - (g$process_sd^2) / 2)
+    # recruitment pulse: deviation scales the recruitment that replaces natural deaths
+    if (rec_on) B <- B * pmax(0.01, 1 + mrec * (exp(par$rec_dev[yc[t], ] - rsd^2 / 2) - 1))
     out$B[t, ] <- Bstart
+    out$imm[t, ] <- imm; out$supply[t, ] <- supply[t, ]
     out$ghost[t, ] <- Fghost * (Bstart + B) / 2
     Cprev <- out$C[t, ]
     Bmid <- pmax((Bstart + B) / 2, 1e-9)

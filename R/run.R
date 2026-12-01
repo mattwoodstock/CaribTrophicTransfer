@@ -63,6 +63,10 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
   seeds <- vector("list", N)   # RNG state per draw: parameters are regenerated in Stage 3
   part_vals <- matrix(NA_real_, N, length(pv_groups), dimnames = list(NULL, pv_groups))
   part_all <- matrix(NA_real_, N, ng, dimnames = list(NULL, g$group))   # partition used in each draw (incl. anchored)
+  rec_all <- vector("list", N)   # recruitment deviations used in each draw (conditioned on survey trends)
+  tspec <- if (isTRUE(st$rec_condition %in% c(TRUE, "TRUE", 1))) .trend_spec(proj) else NULL
+  if (verbose && !is.null(tspec)) message("Recruitment deviations conditioned on survey trends for: ",
+                                          paste(unique(vapply(tspec, function(z) z$group[1], "")), collapse = ", "))
   # deterministic run
   par0 <- draw_parameters(proj, stochastic = FALSE)
   det <- lapply(scenarios, function(s) {
@@ -102,9 +106,17 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
       par <- draw_parameters(proj, stochastic = TRUE)
       if (rd > 0 && length(pv_groups))
         par$partition_value[pv_groups] <- exp(stats::rnorm(length(pv_groups), pp$mu, pp$sd))
+      if (!is.null(aspec)) par$anchor_z <- stats::rnorm(2 * nrow(aspec))   # same survey draws for both anchoring passes
       par <- .anchor_partition(proj, par, aspec)
+      rec_nll <- NULL
+      if (!is.null(tspec)) {   # condition recruitment deviations on survey trends, then re-anchor
+        rc <- condition_rec_devs(proj, par, tspec)
+        par$rec_dev <- rc$dev; rec_nll <- rc$nll
+        par <- .anchor_partition(proj, par, aspec)
+      }
       base <- simulate_ttm(proj, par, .drv_for(proj, drvs, "Baseline", par, per_draw))
       list(pv_part = par$partition_value[pv_groups], pv_all = par$partition_value, q = base$q, B = base$B,
+           rec_dev = par$rec_dev, rec_nll = rec_nll,
            params = .param_vector(par, proj), anchor_misfit = attr(par, "anchor_misfit"),
            ref = lapply(setNames(nm = c("MMSY", "MMSY0", "K", "K0", "B", "C", "P")),
                         function(m) colMeans(base[[m]][ref_y, , drop = FALSE])),
@@ -116,6 +128,11 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
       dd <- idx_d[k]; o <- outs[[k]]
       if (inherits(o, "try-error")) stop("Draw ", dd, " failed: ", o)
       part_vals[dd, ] <- o$pv_part; part_all[dd, ] <- o$pv_all; qs[[dd]] <- o$q; stage1$B[dd, , ] <- o$B
+      rec_all[dd] <- list(o$rec_dev)
+      if (!is.null(o$rec_nll)) {
+        if (is.null(stage1$rec_nll)) stage1$rec_nll <- matrix(NA_real_, N, length(o$rec_nll), dimnames = list(NULL, names(o$rec_nll)))
+        stage1$rec_nll[dd, ] <- o$rec_nll
+      }
       if (!is.null(o$anchor_misfit)) {
         if (is.null(stage1$anchor_misfit)) stage1$anchor_misfit <- matrix(NA_real_, N, length(o$anchor_misfit), dimnames = list(NULL, names(o$anchor_misfit)))
         stage1$anchor_misfit[dd, ] <- o$anchor_misfit
@@ -194,6 +211,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
     assign(".Random.seed", seeds[[d]], envir = .GlobalEnv)
     par <- draw_parameters(proj, stochastic = TRUE)
     par$partition_value[] <- part_all[d, names(par$partition_value)]
+    par$rec_dev <- rec_all[[d]]
     sims <- lapply(scenarios, function(s) {
       o <- simulate_ttm(proj, par, .drv_for(proj, drvs, s, par, per_draw),
                         q = if (s == "Baseline") NULL else qs[[d]])
@@ -361,6 +379,7 @@ apply_sir <- function(res, n_resample = length(res$draws)) {
   if (!is.null(bn)) comps$benchmarks <- bn
   cf <- catch_feasibility_nll(res)
   if (!is.null(cf)) comps$catch_feasibility <- cf
+  if (!is.null(res$stage1$rec_nll)) { rn <- res$stage1$rec_nll; rn[!is.finite(rn)] <- 1e6; comps$trend <- rn }
   am <- res$stage1$anchor_misfit
   if (!is.null(am)) {
     # survey anchoring solves for the partition in every draw; where the solver cannot reach the
