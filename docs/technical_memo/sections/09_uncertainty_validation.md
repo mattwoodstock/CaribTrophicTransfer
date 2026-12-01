@@ -46,7 +46,9 @@ For each draw and each anchored group:
 2. **Compute the biomass target.** The target is $B^* = \text{geomean}(I)/q$.
 3. **Solve for the partition value.** The group's log partition value is solved so that the model's mean biomass over the survey years equals $B^*$. Each iteration takes a secant step, safeguarded by a bracket that narrows every iteration, with bisection whenever a step leaves the bracket. Steps are capped at ×10, and the solver runs up to 12 iterations. The bracket is needed because survey-year biomass responds very non-linearly to the partition near the collapse threshold set by the observed landings. A plain fixed-point update oscillated between a collapsed stock and an overshoot. The best iterate is kept, with its own misfit.
 
-Every draw therefore carries survey uncertainty, both sampling error and detectability, into the group's productivity. The anchored groups' partition values are not adapted. The remaining likelihood (the MSY proxies and catch feasibility) then weights the draws as usual. The residual misfit after anchoring is stored for every draw and reported.
+Every draw therefore carries survey uncertainty, both sampling error and detectability, into the group's productivity. The anchored groups' partition values are not adapted. The remaining likelihood (the MSY proxies and catch feasibility) then weights the draws as usual.
+
+Some draws cannot reach the survey target at all: under the observed landings, the stock is already collapsed by the survey years whatever its partition. For these, the residual misfit $r$ is penalized as survey misfit, $0.5\,(r/0.1)^2$ (`settings$anchor_misfit_sd`). Without this penalty, about 5% of retained draws were collapsed stocks that still supplied every year's landings, and those draws produced spurious collapses in the management strategy evaluation.
 
 Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
 
