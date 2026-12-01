@@ -1,112 +1,105 @@
 <!-- results narrative -->
 ## Summary of results
 
-**Calibration.** The run used 60,000 prior draws in five adaptive rounds of 12,000 and took 42.5 minutes on four cores.
-* The raw importance weights had an effective sample size (ESS) of 20.
-* The weight tail was too heavy for reliable Pareto smoothing (k̂ = 2.2), so the weights were truncated (Ionides 2008). This gave ESS 125, with 307 unique draws among 2,000 resamples and a largest weight of 1.3%.
-* Reported quantiles are therefore stable, but the posterior is still represented by a few hundred distinct parameter sets. Larger runs, or a sequential Monte Carlo sampler, would sharpen the tails.
-* Every retained draw supports all historical landings of the focus groups (shortfall 0).
+**Data.** This run uses public St. Croix data in place of the earlier placeholders:
+* landings and trips by gear (SEDAR80-WP-10, SEDAR91-DW-09, NOAA ACL monitoring 2012–2024);
+* the RD17 expansion factor (1.41 ± 32%);
+* NCRMP stratified biomass for 12 reef-fish groups (2015–2019 anchor the energy partition; 2021 is held out);
+* equilibrium MSY proxies for lobster (127,000 lb) and queen triggerfish (22,025 lb).
+
+Real landings are far below the earlier placeholders. The earlier conclusion that hogfish and porgies were choke groups at current effort was an artefact of those placeholders: real wrasse landings are about 100 lb yr⁻¹.
+
+**Calibration.** The run used 18,000 prior draws in three adaptive rounds of 6,000 and took 84 minutes on four cores. Survey anchoring makes each draw about five times as costly as before.
+* Anchoring raised the effective sample size (ESS) from 1–2 (when all 12 surveys were likelihood terms) to a final ESS of 168, with 451 unique draws among 2,000 resamples.
+* The Pareto shape is k̂ = 0.68: acceptable, so the smoothed weights are used. The largest weight is 1.5%.
+* The residual survey misfit after anchoring is penalized (SD 0.1). This removed the 4.7% of retained draws whose stock was already collapsed before the survey years.
 
 **Assessed stocks.**
-* **Queen triggerfish:** median MMSY 23,497 lb (90% interval 12,541–37,329) against the SEDAR 80 OFL of 22,773 lb (ratio 1.03). Current expanded catch is 15,466 lb, B/B_MSY 1.83 and P(overfishing) 0.16.
-* **Spiny lobster:** median MMSY 249,798 lb (120,321–441,273), 1.52× the SEDAR 57 OFL. Catch is 121,353 lb, B/B_MSY 2.44 and P(overfishing) 0.07.
+* **Spiny lobster:** median MMSY 137,717 lb (90% interval 94,740–200,312), 1.08× the MSY proxy and 0.84× the OFL. Expanded catch is 39,058 lb, B/B_MSY 2.41, P(overfishing) < 0.001.
+* **Queen triggerfish:** median MMSY 27,927 lb (21,116–39,505), 1.27× the MSY proxy. Catch is 6,428 lb, B/B_MSY 2.19, P(overfishing) < 0.001.
 
-The lobster gap is consistent with an OFL being a catch at F_MSY under current conditions while MMSY is an equilibrium cap. It is within the CV of 0.4 used for the OFL.
+**Trap groups.** All 13 calibrated groups are lightly exploited. B/B_MSY is 1.98 (shallow snappers) to 3.42 (Parrotfish 2), and P(overfishing) is zero except for porgies (0.03). The lowest ratios of MMSY to catch are:
+* porgies: 551 lb against 268 lb;
+* shallow snappers: 28,858 against 6,733;
+* groupers: 64,011 against 7,278;
+* queen triggerfish: 27,927 against 6,428.
 
-**Trap groups.** The groups with the least headroom are:
-* **hogfish:** MMSY 8,201 lb against catch 7,003 lb; P(overfishing) 0.35;
-* **porgies:** 5,890 against 3,338; P(overfishing) 0.16.
+The herbivore complexes are far from their limits: Parrotfish 2 MMSY is 421,000 lb against catch of 28,745 and an ACL of 72,365. Uncalibrated groups (conch, yellowtail, deepwater snappers, jacks, pelagics) are reported without a status. Pelagic catch (47,000 lb) exceeds the local-shelf MMSY (26,000 lb) because dolphinfish and wahoo are regional stocks, which the island energy budget is not designed to represent.
 
-These are low-production groups caught mainly as trap bycatch. The theory-based priors (x ≈ 0.20, B_MSY/B₀ ≈ 0.36) give them much less headroom than the original x = 0.5 form did.
+**Gears.** Effort ceilings, as multipliers of 2022–2024 effort:
 
-The large herbivore and invertivore complexes have wide intervals and MMSY well above their catches:
-* Parrotfish 2: 155,615 lb, 2.2× its ACL;
-* grunts: 315,880 lb;
-* shallow snappers (Snapper 3): 187,034 lb, 13× its ACL.
-
-These scales are the least constrained by data (Section 10.11). Uncalibrated groups (conch, yellowtail, deepwater snappers, jacks, pelagics) are reported for completeness without a status.
-
-**Gears.** Effort ceilings, as multipliers of 2022–2024 effort, are:
-
-| Gear | Ceiling at median MMSY | Ceiling at P* target | Choke group |
+| Gear | Ceiling at median MMSY (90%) | Ceiling at P* target | Choke group |
 |---|---|---|---|
-| Fish traps | 0.95 | 0.90 | hogfish (54% of draws) |
-| Dive | 0.96 | 0.92 | hogfish (56%) |
-| Lobster traps | 1.28 | 1.21 | queen triggerfish (73%) |
-| Hook and line | 1.21 | 1.10 | queen triggerfish (61%) |
+| Traps | 1.94 (1.03–3.67) | 1.69 | porgies (68% of draws) |
+| Dive | 3.07 (1.97–5.25) | 2.91 | spiny lobster (55%) |
+| Hook and line | 1.94 (1.03–4.56) | 1.70 | porgies (75%) |
+| Other | 4.59 (2.65–7.95) | 4.20 | queen triggerfish (100%) |
 
-Fish-trap and dive effort are therefore at or just above the multispecies sustainable level, set by their bycatch of small reef fishes.
+Porgies bind first for traps and hook-and-line. They are a small group with sparse survey data (porgies were absent from the 2015 NCRMP survey), so this ceiling is the least certain.
 
 **Processes.**
-* The no-take areas leave 83–88% of each focus group's biomass fishable.
-* Ghost fishing (chronic plus storm losses) removed the equivalent of 3–11% of landings over 1983–2024: about 5% for lobster, 9% for queen triggerfish and 11% for boxfishes. This mortality is not counted in the landings record.
-* Nursery indices changed by less than 3% over the history, because mapped habitat areas are static. They respond in the seagrass-loss scenario.
+* No-take areas leave 82–87% of each focus group's biomass fishable.
+* Ghost fishing removed the equivalent of 0.7% (lobster) to 10% (boxfishes) of landings over 1983–2024.
+* Nursery indices changed by less than 3% over the history.
 
 **Scenarios** (2043–2045, against Baseline):
-* **SSP5-8.5** lowers MMSY by about 25% for lobster (now with its SeaLifeBase thermal curve), 43% for Parrotfish 2, 32% for grunts, 18% for queen triggerfish, 16% for hogfish and 22% for porgies.
-* **Combined stress** raises P(overfishing) for queen triggerfish from 0.08 to 0.16 and for hogfish from 0.12 to 0.18.
-* **Open-access effort dynamics** raise it to 0.20, 0.24 and 0.29 for queen triggerfish, hogfish and lobster.
-* **Management measures:**
-  - the 25% trap reduction lowers queen triggerfish risk to 0.06;
-  - the no-take expansion lowers it to 0.06, and hogfish risk to 0.09.
-* **+50% dive effort** (the herbivory test) raises hogfish and lobster risk (0.16 each), because divers also take those groups.
-* **Native seagrass loss** of 2% per year lowers lobster MMSY by 13% and grunts by 21% through the nursery pathway.
+* **SSP5-8.5** lowers MMSY by 23% for lobster, 46% for Parrotfish 2, 19% for queen triggerfish and shallow snappers, and 21% for angelfishes. SSP2-4.5 roughly halves these losses.
+* **Combined stress** has about the same effect as SSP5-8.5. It also raises shallow-snapper P(overfishing) from 0.006 to 0.026.
+* **Open-access effort dynamics** raise P(overfishing) to 0.11 for lobster, 0.09 for queen triggerfish and 0.09 for shallow snappers. All other scenarios leave the calibrated groups below 3%.
+* **Native seagrass loss** (2% per year) lowers lobster MMSY by 12% and shallow snappers by 19% through the nursery pathway.
 
 **Validation.**
+* **Held-out NCRMP 2021 biomass:** 11 of 12 groups lie inside the 90% predictive interval. The exception is queen triggerfish: its 2021 survey biomass (892 t) is far above the predicted median of 181 t (90% 48–671 t). The 2015–2019 surveys gave no sign of this jump.
+* **Held-out trend series:**
+  - QT nominal CPUE is covered at 90% (MASE 0.92, anomaly correlation 0.59).
+  - Lobster CPUE is covered at 90% but is not tracked (MASE 1.85, correlation −0.28).
+  - The QT visual-survey index is covered at 90% (0.93) but is not tracked (correlation −0.52).
+
+  Nominal CPUE under hyperstability carries weak trend information, so trend skill is not expected.
 * **Leave-one-benchmark-out:**
-  - The queen triggerfish OFL lies inside the predictive interval of a fit that excludes it (PIT 0.66).
-  - The lobster OFL does not (prediction 774,000 lb). Lobster scale is identified only by assessment information, because the 1980s Opitz biomass prior is high relative to the modern stock.
-* **Held-out indices:** the three placeholder series are covered at 90%, with MASE about 1.0–1.2. Because they are synthetic, this only demonstrates the procedure.
-* **Simulation self-test:** 90% interval coverage is 0.79–0.93 and median bias is −19% to +12% across the 13 groups. Bias is 0.0% for queen triggerfish and −6% for lobster.
+  - Without its proxy, lobster is predicted at 257,000 lb (90% 84,000–976,000). The proxy lies inside this wide interval.
+  - Queen triggerfish is predicted at 72,000 lb (32,000–175,000), 3.3× the assessment's 22,025 lb, outside the interval.
 
-**Sensitivity and value of information.** Total focus-group MMSY is driven by:
-* the biomass of the competing benthic predatory invertebrates (negative);
-* the transfer efficiency, NPP and food-web fraction of colonized pavement, which is 53% of the benthic domain;
-* reef NPP;
-* the lobster partition.
+  The survey-anchored model sees more queen triggerfish biomass than the assessment implies. Either NCRMP detectability for this species is higher than the habitat-use prior assumes, or its yield fraction is lower.
+* **Simulation self-test:** 90% interval coverage 0.88–0.93 across the 13 groups. Median bias is within ±9% except wrasses (+21%).
 
-The rank model explains 76% of the variance. Grouped by data stream, the first-order variance shares are:
+**Formal sensitivity (Sobol').** 6,600 model evaluations (N = 300, 20 data-source factors), each with survey anchoring. For total trap-focus MMSY, total-order indices are:
+* biomass surveys (sampling error and detectability): 0.54;
+* natural mortality: 0.18;
+* per-recruit life history x: 0.16;
+* competitor biomass: 0.08;
+* transfer efficiency and benthic NPP: 0.05 each.
 
-| Data stream | Share of variance |
-|---|---|
-| Biomass surveys | 24% |
-| Primary-production measurements | 18% |
-| Transfer efficiency | 18% |
-| Food-web flows | 10% |
+First-order indices sum to 0.93, so effects are close to additive. By unit:
+* Survey biomass is the top source for 15 of 18 units.
+* Landings matter for shallow snappers and angelfishes (ST 0.31), whose reconstructed historical catch puts some draws near collapse.
+* Process error matters for queen triggerfish, shallow snappers, groupers and angelfishes.
+* For lobster and the unsurveyed units, the energy budget (NPP, transfer efficiency, P/B, competitor biomass) matters.
 
-For individual stocks, biomass surveys dominate: 46% for lobster, 37% for queen triggerfish and 57% for hogfish. Landings and the expansion factor show no prior variance share, because they act through calibration rather than through prior MMSY. Their value is shown instead by how strongly catch feasibility shapes the posterior.
+The earlier quantile-binning value-of-information analysis agrees: biomass surveys first (59% of first-order variance), then natural mortality and life history.
 
-**Structural uncertainty.** The 14 structural variants each took 7,500 draws (five rounds). The assessed stocks are structurally robust:
-* lobster: pooled MMSY 279,000 lb (90% 146,000–554,000), between-variant CV 0.07;
-* queen triggerfish: 23,300 lb (13,600–40,300), CV 0.10.
+**Posterior data influence.**
+* The assessment MSY proxies dominate their own stocks. Removing the queen triggerfish proxy raises its median 2.6-fold and widens its interval 7.3×. Removing the lobster proxy raises lobster's median by 79% and widens it 8×.
+* Each catch-feasibility constraint shifts its group's median by less than 7%.
 
-The unassessed herbivore and invertivore complexes are not: Parrotfish 2 CV 0.44, grunts 0.38.
+{{ENSEMBLE}}
 
-The variants quantify each structural choice (variant medians against base):
-* **Original form** (`gulland_PB`: x = 0.5 on P/B, Schaefer shape). MMSY rises for hogfish (+67%), porgies (+52%), queen triggerfish (+39%) and Parrotfish 2 (+91%). This is the effect of the theory correction.
-* **Closed lobster population.** Lobster MMSY falls by 14%.
-* **No thermal effects.** Lobster +13%, Parrotfish 2 +39%.
-* **Food-web fraction ×1.5.** Parrotfish 2 MMSY triples.
-* **Other variants.** Schaefer shape, nursery, ghost fishing, and lionfish/*Sargassum* change trap-group MMSY by less than 25%.
+**Independent comparator.** The catch-only (CMSY-style) analysis agrees with the TTM for the assessed stocks:
+* queen triggerfish: 28,300 lb (TTM 27,900; OFL 22,800);
+* lobster: 117,000 lb (TTM 138,000; OFL 164,000).
 
-The herbivory feedback acts only in projections, so it does not change reference-year MMSY. Its effect appears in the `Parrotfish_harvest_plus50` scenario. The low-TTE variant has a small effective sample (ESS 8), so its medians are less precise.
+It also agrees for angelfishes, grunts, porgies and groupers (TTM/CMSY 0.9–1.5), and for shallow snappers (0.71). It is far lower for squirrelfishes, wrasses and goatfishes (ratio 13–91). Their landings are tiny, and a catch-only method cannot see production that is not being harvested.
 
-**Independent comparator.** The catch-only (CMSY-style) analysis, which uses only landings and resilience, gives results close to the TTM and the OFLs for the assessed stocks:
-* queen triggerfish: 28,400 lb (TTM 23,500; OFL 22,800);
-* spiny lobster: 205,000 lb (TTM 250,000; OFL 164,000).
+**Management strategy evaluation** (150 operating models, 2036–2045). The probability that any focus group falls below 0.5 B_MSY in some year:
 
-It also agrees closely for porgies, hogfish and Parrotfish 2 (TTM/CMSY 0.75–1.24). For grunts, shallow snappers and angelfishes the TTM is 8–19× higher. Those catch-only estimates are bounded by the placeholder landings, while the energy budget sees large unexploited production. This is where real landings and survey biomass would discriminate between the two views.
+| Procedure | Probability | Median focus catch (lb) | Effort multiplier |
+|---|---|---|---|
+| Status quo | 0.13 | 119,000 | 1.02 |
+| 25% trap reduction | 0.13 | 110,000 | 0.96 |
+| SPF effort-ceiling rule | 0.15 | 236,000 | 2.46 |
+| SPF rule, +50% biased assessment | 0.18 | 313,000 | 3.16 |
+| Catch-rate rule | 0.15 | 190,000 | 1.63 |
 
-**Management strategy evaluation** (150 operating models, 2036–2045). The probability that any focus group falls below 0.5 B_MSY in some year is:
+The risk comes almost entirely from shallow snappers (8% of operating models) and angelfishes (5%). It is the same under every procedure, so trap effort does not drive it. These operating models have stocks that decline under projected conditions and historical landings regardless of trap management. The Baseline projection shows the same pattern at a lower rate (2.2% for shallow snappers), and the difference between the two rates has not yet been resolved. The ceiling rule roughly doubles focus-group catch for a two-point increase in risk. A 50% optimistic assessment adds a further three points.
 
-| Procedure | Probability |
-|---|---|
-| Status quo | 0.33 |
-| 25% trap reduction | 0.31 |
-| SPF effort-ceiling rule | 0.31 |
-| SPF rule, +50% biased assessment | 0.41 |
-| Catch-rate rule | 0.41 |
-
-Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk. The unbiased ceiling rule raises focus-group catch by about 11% over status quo at similar risk. The biased version raises catch by 68% at much higher risk, which quantifies the cost of optimistic assessments. The catch-rate rule lets effort drift upward (1.48×), because CPUE stays high while the choke groups decline.
-
-**Ecosystem overfishing.** The Ryther index (0.61–0.66 t km⁻² yr⁻¹ in 2022–2024) is below the practical limit of 1. The Fogarty ratio (0.56–0.60‰) is in the 0.22–0.92‰ caution band.
+**Ecosystem overfishing.** The Ryther index (0.20–0.21 t km⁻² yr⁻¹ in 2022–2024) is below the practical limit of 1. The Fogarty ratio (0.20‰) is below the 0.22–0.92‰ caution band.
