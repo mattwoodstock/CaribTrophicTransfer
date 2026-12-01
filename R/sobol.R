@@ -51,6 +51,7 @@ sobol_factors <- function(proj) {
     coral_herbivory    = list(list(el = "bleach_mort_per_dhw"), list(el = "coral_growth"), list(el = "herbivory_elasticity")),
     recruitment_supply = list(list(el = "open_rec"), list(el = "immigration")),
     initial_depletion  = list(list(el = "init_depletion")),
+    recruitment_variability = list(list(el = "rec_dev")),
     process_error      = list(list(el = "process_dev_seed")))
 }
 
@@ -171,8 +172,9 @@ data_influence <- function(res, groups = intersect(focus_groups(res$proj), res$p
   # collapse per-index columns by data source
   src <- ifelse(grepl("^NCRMP_abs_", comps), sub("^NCRMP_abs_", "NCRMP survey: ", comps),
          ifelse(grepl("^anchor_", comps), sub("^anchor_", "NCRMP survey (anchoring residual): ", comps),
+         ifelse(grepl("^trend_", comps), sub("^trend_", "Survey trends (recruitment deviations): ", comps),
          ifelse(grepl("^feasibility_", comps), sub("^feasibility_", "Landings (catch feasibility): ", comps),
-         ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps))))
+         ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps)))))
   sets <- c(split(seq_along(comps), src),
             if (sum(grepl("^feasibility_", comps)) > 1) list(`Landings (catch feasibility): all groups` = grep("^feasibility_", comps)))
   do.call(rbind, lapply(names(sets), function(s) {

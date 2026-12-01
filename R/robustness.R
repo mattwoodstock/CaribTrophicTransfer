@@ -182,7 +182,7 @@ self_test <- function(res, n_rep = 100, groups = NULL, seed = 11) {
       sig <- sqrt(log(1 + ifelse(is.na(bm$sir_cv[j]), 0.5, bm$sir_cv[j])^2))
       pseudo_bm$value_lb[j] <- t_to_lb(sum(s1$MMSY_ref[tr, grp])) * exp(stats::rnorm(1, 0, sig))
     }
-    nll <- .total_nll(res, pseudo_idx, pseudo_bm)
+    nll <- .total_nll(res, pseudo_idx, pseudo_bm, survey = FALSE)
     nll[tr] <- Inf
     w <- exp(-(nll - min(nll))); w <- w / sum(w)
     for (gi in groups) {
