@@ -80,15 +80,22 @@ Natural mortality, x and B_MSY/K come from the life-history analysis (Section 7)
 
 ## Fishery data
 
-**Landings and effort** by year, gear and complex for 1983–2024 are **placeholders**. They were built to match recent ACL-era magnitudes, with plausible historical trends and gear splits. Two published values are used directly:
-* the 2021 queen conch landings (30,535 lb);
-* the expansion factor magnitude, informed by Puerto Rico (≈2.0; SEDAR103-DW-20).
+**Landings and effort** by year, gear and complex for 1983–2024 come from published sources:
+* spiny lobster landings by gear, 1975–2023 (SEDAR91-DW-09);
+* queen triggerfish landings and trips by gear, and all-species landings and trips by gear, 1998–2019 (SEDAR80-WP-10, Martinez-Rivera et al. 2022);
+* landings by FMP unit, 2012–2024 (NOAA ACL monitoring under the historical Reef Fish and Queen Conch FMPs and the St. Croix FMP);
+* all-species totals for 1983–1997 (SEDAR80-RD17).
 
-Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is the highest-priority data need (Section 13).
+The gear classes are those of the USVI logbooks: trap, dive, hook and line, other. Three steps are assumptions, flagged row by row in `data_status`:
+* unit composition before 2012 is set to the 2012–2016 shares;
+* the gear split of reef-fish units other than lobster and queen triggerfish uses expert shares;
+* effort outside 1998–2019 is derived from landings per trip.
+
+The reporting expansion factor is 1.41 ± 32%, the mean of the St. Croix factors for 1974–2002 (SEDAR80-RD17). Species-level confidential landings (SEFSC Caribbean Commercial Landings) would replace the composition assumption (Section 13; Appendix F).
 
 {{AUTO:in_landings}}
 
-**Abundance indices.** The SEDAR 57 lobster trap CPUE, SEDAR 80 queen triggerfish trap CPUE and NCRMP parrotfish density series are placeholders. They are all assigned role = validate (held out), so the calibration uses only real information.
+**Abundance indices.** NCRMP stratified biomass for 12 reef-fish groups (2015, 2017, 2019) anchors the energy partition of each surveyed group (role = anchor). The 2021 survey is held out for validation. Three trend series are also held out: the standardized queen triggerfish visual survey (SEDAR80-WP-08), queen triggerfish nominal CPUE and lobster nominal CPUE.
 
 {{AUTO:in_indices}}
 

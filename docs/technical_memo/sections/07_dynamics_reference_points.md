@@ -69,7 +69,7 @@ Within each sub-step, catch is capped at 90% of the **fishable** biomass. The fi
 * $u_{ih}$ is habitat use;
 * closed$_h$ is the no-take share of habitat $h$.
 
-St. Croix uses placeholder shares approximating BIRNM and the EEMP no-take zones (Appendix C). When a stock cannot supply its landings, the shortfall is recorded. The largest annual shortfall enters the calibration as a catch-feasibility likelihood (Section 9).
+St. Croix derives the shares for reef and pavement from the NCRMP sample frame: Buck Island Reef NM is entirely no-take, and the East End Marine Park no-take share is assumed to be 0.3 (Appendix C). When a stock cannot supply its landings, the shortfall is recorded. The largest annual shortfall enters the calibration as a catch-feasibility likelihood (Section 9).
 
 **Projection period.** Catch is effort-driven: $F_{gi}(t) = q_{gi}\,E_g(t)\,f_i(t)/f_i^{ref}$.
 * Catchability $q_{gi}$ is estimated draw by draw from the last three historical years.

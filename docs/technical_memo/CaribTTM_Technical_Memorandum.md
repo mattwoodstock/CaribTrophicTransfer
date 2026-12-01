@@ -69,40 +69,41 @@ Its outputs (group, guild and gear MMSY, effort ceilings and choke groups) are t
   - a habitat-resolved energy budget;
   - theory-consistent population dynamics (natural-mortality basis, per-recruit priors for x and B_MSY/B₀, Pella–Tomlinson production);
   - ecological processes that theory and expert review require: open recruitment, nursery habitats, herbivory–coral feedback, no-take areas and ghost fishing;
-  - automated acquisition of eleven public data products, with user override.
-* **Full uncertainty propagation**, with adaptive importance sampling conditioned on assessment OFLs and on the feasibility of historical landings.
+  - automated acquisition of public data products, with user override.
+* **Public fishery and survey data** in place of the earlier placeholders:
+  - landings and effort by gear from SEDAR documents and NOAA annual-catch-limit monitoring;
+  - the St. Croix reporting expansion factor (1.41 ± 32%);
+  - NCRMP stratified biomass for 12 reef-fish groups, 2015–2021;
+  - equilibrium MSY proxies from the lobster and queen triggerfish assessments.
+* **Full uncertainty propagation.** NCRMP surveys anchor the energy partition of each surveyed group in every draw. Adaptive importance sampling then conditions on the assessment MSY proxies and on the feasibility of historical landings.
 * **A review toolkit:**
-  - out-of-sample validation;
+  - a formal Sobol' sensitivity analysis by data source;
+  - leave-one-source-out posterior influence;
+  - out-of-sample validation against real held-out data;
   - a simulation self-test;
-  - sensitivity and value-of-information analyses;
   - a 14-variant structural ensemble;
   - an independent catch-only comparator;
   - closed-loop management strategy evaluation.
 
-**Main St. Croix findings.** These are conditional on placeholder landings and effort.
+**Main St. Croix findings.**
 
-1. **The two assessed stocks are reproduced.**
-   * Queen triggerfish MMSY is 23,500 lb (90% interval 12,500–37,300), against an OFL of 22,773. It passes leave-one-out validation: predicted without its OFL, the 90% interval of 10,300–47,900 lb contains the OFL.
-   * Spiny lobster MMSY is 250,000 lb (120,000–441,000), 1.5× its OFL. An independent catch-only analysis gives 205,000 lb. Without its OFL, lobster scale is poorly identified (the leave-one-out prediction misses the OFL), so the SEDAR 57 inputs are critical.
-2. **Small trap-bycatch groups limit the fishery, not lobster.**
-   * Fish traps and diving are already at their multispecies effort ceilings (median 0.95× and 0.96× current effort). Hogfish is the choke group in more than half of draws.
-   * Lobster traps could expand by about 28% before queen triggerfish bycatch limits them (73% of draws).
-   * At current catch, the probability of overfishing is 35% for hogfish, 16% for porgies and 16% for queen triggerfish. It is 7% for lobster and 9% for Parrotfish 2.
-3. **Climate is the largest projected stressor.** By 2043–2045 under SSP5-8.5, MMSY falls by about 43% for Parrotfish 2, 32% for grunts, 25% for spiny lobster and 16–22% for queen triggerfish, hogfish and porgies. Combined stresses double the overfishing probability of queen triggerfish (0.08 to 0.16) and raise that of hogfish by half (0.12 to 0.18).
-4. **Management levers work in the expected direction.**
-   * Expanding no-take areas or cutting trap effort by 25% lowers the overfishing risk of the choke groups by about a quarter.
-   * Open-access effort dynamics roughly double or triple it.
-   * In closed-loop tests, the SPF effort-ceiling rule performs slightly better than status quo. A 50% optimistic assessment makes it worse than status quo, which shows the value of accurate assessments for these choke groups.
-5. **The ecosystem as a whole is not overfished by Link & Watson's (2019) Ryther criterion** (0.61–0.66 t km⁻² yr⁻¹ in 2022–2024). The Fogarty ratio (0.56–0.60‰) sits in the caution band.
-6. **What would most improve the estimates.** The value-of-information analysis ranks four data streams that together account for about 70% of the first-order variance in total trap-group MMSY:
-   * fishery-independent biomass surveys (NCRMP), especially of competing benthic invertebrates;
-   * benthic primary-production measurements;
-   * transfer efficiency;
-   * the food-web fraction of colonized pavement.
+1. **Current catch is well below MMSY for every calibrated trap group.** Real landings are much lower than the earlier placeholders. All 13 calibrated groups are at about 2–3.4× B_MSY in 2022–2024, and the probability of overfishing at current catch is below 4% for all of them. Expanded catch of the 13 groups is about 99,000 lb yr⁻¹, against summed median MMSY of about 1.28 million lb.
+2. **The assessed stocks are reproduced, but surveys and the queen triggerfish assessment disagree on scale.**
+   * Lobster MMSY is 138,000 lb (90% 95,000–200,000) against its MSY proxy of 127,000.
+   * Queen triggerfish MMSY is 28,000 lb (21,000–40,000) against 22,025.
+   * Without its proxy, the survey-anchored model puts queen triggerfish at 72,000 lb, 3.3× the assessment. Survey detectability is the likely cause.
+3. **Effort could rise before any group binds.** The median effort ceilings are 1.9× current effort for traps and hook-and-line (choke: porgies, in 68–75% of draws) and 3.1× for diving (choke: spiny lobster). Porgies are small and lightly surveyed, so this ceiling is the least certain.
+4. **Climate is the largest projected stressor.** By 2043–2045 under SSP5-8.5, MMSY falls by about 46% for Parrotfish 2, 23% for spiny lobster and about 20% for queen triggerfish, shallow snappers and angelfishes. Open-access effort raises the probability of overfishing of lobster, queen triggerfish and shallow snappers from under 1% to 9–11%.
+5. **The ecosystem is not overfished** by Link & Watson's (2019) criteria. The Ryther index is 0.20–0.21 t km⁻² yr⁻¹ and the Fogarty ratio 0.20‰ in 2022–2024, both below their thresholds.
+6. **What would most improve the estimates.** The formal Sobol' analysis ranks the data sources:
+   * Survey biomass explains 54% of the variance in total trap-fishery MMSY, mostly through survey detectability.
+   * Natural mortality (18%) and the per-recruit life history (16%) come next.
+   * Benthic production, transfer efficiency and competitor biomass matter for the units without surveys: lobster, deepwater snappers, yellowtail, jacks and pelagics.
+   * In the calibrated posterior, the two assessment MSY proxies dominate their stocks.
 
-   Real landings and effort, and the SEDAR 57/80 CPUE series, determine the calibration and are the highest-priority data overall.
+   Sources by FMP unit, public and private, with each unit's sensitivity, are in *Data Requirements, Sources and Model Sensitivity*.
 
-**Status.** The model, data pipeline and diagnostics are complete and tested (124 unit tests). Every assumption is listed in a register with its basis and how it is tested. The results illustrate the method. Management use requires replacing the placeholders listed in Section 13.
+**Status.** The model, data pipeline and diagnostics are complete and tested. Every assumption is listed in a register with its basis and how it is tested. Remaining assumptions are flagged: pre-2012 landings composition, gear splits, survey detectability and expert-informed process magnitudes. The results are not yet management advice.
 
 
 
@@ -697,7 +698,7 @@ The resulting priors are x = 0.17–0.31 for fishes and 0.32 for lobster, with F
 | parrotfish_2 | 8.000 | 0.730 | 15.0 | 0.226 | 0.294 | 0.153 | 0.351 | 0.684 | 0.328 |
 | pelagics | 2.000 | 0.438 | 111.7 | 0.309 | 0.224 | 0.213 | 0.432 | 1.242 | 0.290 |
 | porgies | 4.000 | 0.334 | 15.0 | 0.203 | 0.184 | 0.147 | 0.269 | 0.631 | 0.356 |
-| queen_triggerfish | 1.000 | 0.325 | 15.0 | 0.189 | 0.154 | 0.148 | 0.235 | 0.558 | 0.352 |
+| queen_triggerfish | 1.000 | 0.180 | 15.0 | 0.260 | 0.160 | 0.175 | 0.291 | 0.728 | 0.332 |
 | snappers_deep | 6.000 | 0.374 | 39.1 | 0.269 | 0.191 | 0.196 | 0.366 | 1.395 | 0.342 |
 | snappers_shallow | 7.000 | 0.206 | 15.0 | 0.177 | 0.154 | 0.137 | 0.224 | 0.508 | 0.356 |
 | spiny_lobster | 1.000 | 0.340 | 8.900 | 0.323 | 0.150 | 0.220 | 0.319 | 1.243 | 0.315 |
@@ -824,7 +825,7 @@ Species traits were acquired with a separate data-raw script. It uses the FishBa
 | kd490 | erddap | TRUE | key=occci_kd490_monthly;years=1998:2024 | ESA OC-CCI v6 Kd490 water clarity 1998- (optional covariate) |
 | chla | erddap | TRUE | key=occci_chla_monthly;years=1998:2024;bbox=-65.2;17.4;-64.2;18.1 | ESA OC-CCI v6 chlorophyll-a over shelf + buffer (optional covariate) |
 | npp_pelagic_index | vgpm_ensemble | TRUE | bbox=-65.2;17.4;-64.2;18.1;years=1998:2024;habitat=pelagic | Pelagic NPP computed with VGPM + Eppley-VGPM from OC-CCI chl + CRW SST + SeaWiFS/MODIS PAR (PIFSC OceanWatch) |
-| npp_pelagic_index_pfeg | npp_ensemble | FALSE | bbox=-65.2;17.4;-64.2;18.1;stride_space=2;habitat=pelagic;fallback_key=viirs_chla | Alternative: pre-computed MODIS/VIIRS NPP ensemble (PFEG ERDDAP; unreachable from the development container) |
+| npp_pelagic_index_pfeg | npp_ensemble | TRUE | bbox=-65.2;17.4;-64.2;18.1;stride_space=2;habitat=pelagic;fallback_key=viirs_chla | Alternative: pre-computed MODIS/VIIRS NPP ensemble (PFEG ERDDAP) |
 | habitat_areas | nccos_habitat | TRUE | layer=6;group_field=DESCRIPTOR | NCCOS USVI 2002 benthic habitat map (ArcGIS REST) |
 | hurricanes | hurdat2 | TRUE | template=major_hurricane;template_other=major_hurricane_other_gears;radius_km=200;core_km=50;decay_km=60;intensity_cv=0.3 | NHC HURDAT2 Atlantic best tracks |
 | sst_cmip6 | cmip6_delta | TRUE | obs_variable=sst;cmip_var=tos;type=additive;experiments=ssp245/ssp585;models=cesm2/access-esm1-5;baseline=2005:2014 | CMIP6 SST projections (delta method) -> variables sst_ssp245 / sst_ssp585 (PIFSC OceanWatch) |
@@ -848,28 +849,28 @@ Species traits were acquired with a separate data-raw script. It uses the FishBa
 
 | Habitat | Type | Area (km²) | Area CV | NPP as entered | NPP (t C km⁻² yr⁻¹) | NPP CV | Food-web fraction | TTE | No-take share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| coral_reef | benthic | 41.7 | 0.150 | 1500 t C km2 yr | 1,500 | 0.500 | 0.350 | 0.150 | 0.250 |
-| colonized_pavement | benthic | 192.0 | 0.150 | 181 mmol O2 m2 d | 792.8 | 0.400 | 0.350 | 0.150 | 0.150 |
+| coral_reef | benthic | 41.7 | 0.150 | 1500 t C km2 yr | 1,500 | 0.500 | 0.350 | 0.150 | 0.249 |
+| colonized_pavement | benthic | 192.0 | 0.150 | 181 mmol O2 m2 d | 792.8 | 0.400 | 0.350 | 0.150 | 0.171 |
 | seagrass | benthic | 59.4 | 0.150 | 4.2 g DW m2 d | 521.2 | 0.500 | 0.350 | 0.150 | 0.100 |
 | macroalgae | benthic | 13.1 | 0.250 | 582 mmol O2 m2 d | 2,549 | 0.500 | 0.250 | 0.150 | 0.150 |
 | sand | benthic | 12.7 | 0.251 | 7 mmol O2 m2 d | 30.7 | 0.600 | 0.500 | 0.150 | 0.200 |
 | mangrove | benthic | 1.333 | 0.200 | 400 mmol O2 m2 d | 1,752 | 0.300 | 0.200 | 0.150 | 0.000 |
 | deep_hardbottom | benthic | 41.4 | 0.300 | 170.4 t C km2 yr | 170.4 | 0.672 | 0.350 | 0.150 | 0.100 |
-| pelagic | pelagic | 1,500 | 0.200 | 85 g C m2 yr | 85.0 | 0.250 | 0.400 | 0.150 | 0.000 |
+| pelagic | pelagic | 1,500 | 0.200 | 102.31 g C m2 yr | 102.3 | 0.214 | 0.400 | 0.150 | 0.000 |
 
 
 Sources and status by habitat:
 
 | Habitat | Status | Source |
 | --- | --- | --- |
-| coral_reef | area from NCCOS API; NPP published range; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | NPP: Caribbean reef net production 986-4108 t C (Adey & Steneck 1985 St. Croix); 1200-3000 for Indian Ocean reefs (Nair & Pillai 1972) |
-| colonized_pavement | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Turf/macroalgae-dominated hardbottom; lagoon-wide Pn 181 +/- 28 mmol O2 m-2 d-1 (Naumann et al. 2013) |
+| coral_reef | area from NCCOS API; NPP published range; closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION) | NPP: Caribbean reef net production 986-4108 t C (Adey & Steneck 1985 St. Croix); 1200-3000 for Indian Ocean reefs (Nair & Pillai 1972) |
+| colonized_pavement | area from NCCOS API; NPP published; closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION) | Turf/macroalgae-dominated hardbottom; lagoon-wide Pn 181 +/- 28 mmol O2 m-2 d-1 (Naumann et al. 2013) |
 | seagrass | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Thalassia production 4.2 g DW m-2 d-1, annual mean of 3.9-4.9 (Juman 2005a, Tobago; nutrient-enriched lagoon, so the high end of the CARICOMP range - ASSUMPTION that it applies to St. Croix; CV 0.5); CARICOMP <200->2000 g DW m-2 yr-1 (van Tussenbroek et al. 2014); annual NPP index from bottom light (OC-CCI Kd490; build_light_index.R; depth ASSUMPTION) |
 | macroalgae | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Caribbean macroalgal beds Pn 582 mmol O2 m-2 d-1 (Wanders 1976 via Naumann et al. 2013); annual NPP index from bottom light (OC-CCI Kd490; build_light_index.R; depth ASSUMPTION) |
 | sand | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Microphytobenthos Pn 7 +/- 4 mmol O2 m-2 d-1 (Naumann et al. 2013) |
 | mangrove | area from NCCOS API; NPP published | Caribbean mangrove Pn 400 +/- 83 mmol O2 m-2 d-1 (Gattuso et al. 1998); food_web_fraction = litter export |
 | deep_hardbottom | API: area from ETOPO 30-100 m; NPP light-limited from Kd490 + PAR; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Mesophotic hardbottom 30-100 m (incl. Lang Bank). NPP = colonized pavement NPP scaled by light at depth (Morel et al. 2007 KdPAR; tanh P-I curve) |
-| pelagic | area PLACEHOLDER; NPP derived | Shelf + 10 km buffer; regional satellite NPP ensemble (SEDAR103-DW-20 App. A; Ryan-Keogh et al. 2023) ~70-100 g C m-2 yr-1 |
+| pelagic | area PLACEHOLDER (shelf + 10 km buffer); NPP API: satellite NPP ensemble (MODIS VGPM + VIIRS SNPP/NOAA-20, PFEG ERDDAP) | Domain mean of the pre-computed satellite NPP ensemble (102 g C m-2 yr-1, CV 0.21); SEDAR103-DW-20 regional value 85 lies within the range; annual index from VGPM/Eppley-VGPM |
 
 
 ## Functional groups
@@ -883,7 +884,7 @@ Sources and status by habitat:
 | parrotfish_1 | Parrotfish 1 (blue midnight rainbow) | Herbivores | 3.000 | yes | no | 0.360 | 0.339 | 0.180 | 0.346 | 18.0 | 0.500 | 0.800 | 0.500 | 0.000 | 0.400 |
 | parrotfish_2 | Parrotfish 2 | Herbivores | 2.000 | yes | yes | 0.926 | 0.730 | 0.226 | 0.328 | 7.620 | 0.500 | 0.600 | 0.500 | 0.000 | 0.200 |
 | surgeonfishes | Surgeonfish | Herbivores | 3.000 | yes | yes | 0.790 | 0.780 | 0.214 | 0.352 | 2.940 | 0.500 | 0.700 | 0.400 | 0.000 | 0.000 |
-| queen_triggerfish | Triggerfish (queen triggerfish) | Invertivores | 1.000 | yes | yes | 0.442 | 0.325 | 0.189 | 0.352 | 0.219 | 0.500 | 0.600 | 0.300 | 0.000 | 0.000 |
+| queen_triggerfish | Triggerfish (queen triggerfish) | Invertivores | 1.000 | yes | yes | 0.442 | 0.180 | 0.260 | 0.332 | 0.219 | 0.500 | 0.600 | 0.300 | 0.500 | 0.000 |
 | grunts | Grunts | Invertivores | 3.000 | yes | yes | 0.677 | 0.400 | 0.221 | 0.361 | 6.400 | 0.500 | 0.600 | 0.600 | 0.000 | 0.500 |
 | snappers_shallow | Snapper 3 (lane gray mutton schoolmaster) | Mesopredators | 3.000 | yes | yes | 0.378 | 0.206 | 0.177 | 0.356 | 6.040 | 0.500 | 0.500 | 0.500 | 0.000 | 0.400 |
 | yellowtail_snapper | Snapper 4 (yellowtail) | Mesopredators | 2.000 |  | yes | 0.414 | 0.268 | 0.255 | 0.349 | 6.040 | 0.500 | 0.600 | 0.300 | 0.000 | 0.300 |
@@ -891,7 +892,7 @@ Sources and status by habitat:
 | groupers_shallow | Groupers (red hind coney graysby) | Piscivores | 2.000 | yes | yes | 0.314 | 0.236 | 0.174 | 0.352 | 2.080 | 0.500 | 0.400 | 0.700 | 0.000 | 0.000 |
 | squirrelfishes | Squirrelfish | Invertivores | 3.000 | yes | yes | 1.030 | 0.973 | 0.249 | 0.328 | 0.666 | 0.500 | 0.700 | 0.600 | 0.000 | 0.000 |
 | goatfishes | Goatfish | Invertivores | 3.000 | yes | yes | 0.699 | 0.541 | 0.214 | 0.344 | 0.528 | 0.500 | 0.700 | 0.200 | 0.000 | 0.000 |
-| boxfishes | Boxfish | Invertivores | 3.000 | yes | yes | 0.800 |  | 0.214 | 0.352 | 0.708 | 0.500 | 0.700 | 0.200 | 0.000 | 0.000 |
+| boxfishes | Boxfish | Invertivores | 3.000 | yes | yes | 0.800 |  | 0.221 | 0.349 | 0.708 | 0.500 | 0.700 | 0.200 | 0.000 | 0.000 |
 | angelfishes | Angelfish | Invertivores | 3.000 | yes | yes | 0.411 | 0.284 | 0.192 | 0.363 | 3.540 | 0.500 | 0.700 | 0.500 | 0.000 | 0.000 |
 | wrasses_hogfish | Wrasses (hogfish) | Invertivores | 3.000 | yes | yes | 0.515 | 0.284 | 0.198 | 0.356 | 0.048 | 1.000 | 0.500 | 0.300 | 0.000 | 0.200 |
 | jacks | Jacks | Piscivores | 3.000 |  | yes | 0.481 | 0.275 | 0.260 | 0.379 | 7.890 | 0.500 | 0.600 | 0.000 | 0.000 | 0.000 |
@@ -914,7 +915,7 @@ Natural mortality, x and B_MSY/K come from the life-history analysis (Section 7)
 | parrotfish_1 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 75.31 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.38, FishBase M_Then 0.34); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 |
 | parrotfish_2 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 31.93 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 1.05, FishBase M_Then 0.82); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 |
 | surgeonfishes | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 12.30 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.71, FishBase M_Then 0.88); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 |
-| queen_triggerfish | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 0.92 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.60, FishBase M_Then 0.33); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 |
+| queen_triggerfish | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history); open_recruitment PLACEHOLDER magnitude | Opitz 1996 Table 3.6 (raw 0.92 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.60, FishBase M_Then 0.33); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0; M, growth, maturity from the St. Croix QT SAR (SEFSC 2024); open recruitment 0.5 (regional connectivity, Antoni 2017; SAR steepness 0.99) |
 | grunts | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 26.80 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 1.00, FishBase M_Then 0.46); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 |
 | snappers_shallow | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 25.32 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.64, FishBase M_Then 0.22); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 |
 | yellowtail_snapper | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 25.33 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.64, FishBase M_Then 0.27); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 |
@@ -1035,14 +1036,16 @@ Natural mortality, x and B_MSY/K come from the life-history analysis (Section 7)
 | Variable | Years | Mean | Min | Max | Units | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | chla | 1998–2024 | 0.146 | 0.109 | 0.213 | mg m-3 | API |
-| coral_cover | 1983–2024 | 0.108 | 0.030 | 0.220 | proportion | PLACEHOLDER; approximate |
+| coral_cover | 1983–2024 | 0.111 | 0.045 | 0.220 | proportion | PLACEHOLDER; approximate; published (NCRMP); ASSUMPTION (extrapolation) |
 | dhw | 1985–2024 | 2.347 | 0.000 | 21.3 | degC-weeks | API |
 | kd490 | 1998–2024 | 0.043 | 0.038 | 0.049 | m-1 | API |
 | light_macroalgae | 1983–2024 | 1.000 | 0.960 | 1.038 | relative bottom light (1998-2024 mean = 1) | ASSUMPTION; derived |
 | light_seagrass | 1983–2024 | 1.000 | 0.980 | 1.019 | relative bottom light (1998-2024 mean = 1) | ASSUMPTION; derived |
-| lionfish | 1983–2024 | 0.345 | 0.000 | 1.000 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
+| lionfish | 1983–2024 | 0.271 | 0.000 | 1.195 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010); published (NCRMP); derived (interpolation); ASSUMPTION |
 | npp_pelagic_index | 1998–2024 | 1.000 | 0.776 | 1.388 | relative | API (computed) |
 | npp_pelagic_index_abs | 1998–2024 | 207.2 | 161.6 | 290.8 | g C m-2 yr-1 | API (computed) |
+| npp_pelagic_index_pfeg | 2003–2024 | 1.000 | 0.814 | 1.218 | relative | API |
+| npp_pelagic_index_pfeg_abs | 2003–2024 | 102.3 | 83.3 | 124.6 | g C m-2 yr-1 | API |
 | npp_pelagic_index_ssp245 | 1998–2045 | 1.003 | 0.776 | 1.388 |  | API; API (CMIP6) |
 | npp_pelagic_index_ssp585 | 1998–2045 | 1.018 | 0.776 | 1.388 |  | API; API (CMIP6) |
 | sargassum | 1983–2024 | 0.274 | 0.000 | 1.938 | relative (fraction of AFAI-positive pixels / product-period mean) | literature: no basin-scale blooms before 2011; PLACEHOLDER; API |
@@ -1099,63 +1102,84 @@ Natural mortality, x and B_MSY/K come from the life-history analysis (Section 7)
 
 Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is the highest-priority data need (Section 13).
 
-**Table. Mean annual landings 2022–2024 by group and gear (lb; PLACEHOLDER except where stated).**
+**Table. Mean annual landings 2022–2024 by group and gear (lb; sources and assumptions in data_status).**
 
 | group | gear | landings_lb |
 | --- | --- | --- |
-| angelfishes | dive | 425.0 |
-| angelfishes | trap_fish | 3,332 |
-| boxfishes | trap_fish | 5,706 |
-| boxfishes | trap_lobster | 674.0 |
-| goatfishes | dive | 987.0 |
-| goatfishes | trap_fish | 4,156 |
-| groupers_shallow | dive | 3,003 |
-| groupers_shallow | hook_line | 3,952 |
-| groupers_shallow | trap_fish | 6,652 |
-| grunts | dive | 1,999 |
-| grunts | hook_line | 3,777 |
-| grunts | trap_fish | 13,662 |
-| jacks | dive | 2,188 |
-| jacks | hook_line | 12,079 |
-| jacks | trap_fish | 4,279 |
-| parrotfish_1 | trap_fish | 0.000 |
-| parrotfish_2 | dive | 29,453 |
-| parrotfish_2 | trap_fish | 35,971 |
-| pelagics | hook_line | 84,975 |
-| porgies | hook_line | 984.0 |
-| porgies | trap_fish | 2,087 |
-| queen_conch | dive | 28,024 |
-| queen_triggerfish | dive | 1,520 |
-| queen_triggerfish | hook_line | 754.0 |
-| queen_triggerfish | trap_fish | 11,253 |
-| queen_triggerfish | trap_lobster | 830.0 |
-| snappers_deep | hook_line | 44,981 |
-| snappers_shallow | dive | 2,981 |
-| snappers_shallow | hook_line | 4,946 |
-| snappers_shallow | trap_fish | 4,807 |
-| spiny_lobster | dive | 58,448 |
-| spiny_lobster | trap_fish | 16,752 |
-| spiny_lobster | trap_lobster | 32,481 |
-| squirrelfishes | hook_line | 2,670 |
-| squirrelfishes | trap_fish | 5,859 |
-| surgeonfishes | dive | 9,686 |
-| surgeonfishes | trap_fish | 14,617 |
-| wrasses_hogfish | dive | 4,316 |
-| wrasses_hogfish | trap_fish | 2,051 |
-| yellowtail_snapper | dive | 2,140 |
-| yellowtail_snapper | hook_line | 29,141 |
-| yellowtail_snapper | trap_fish | 7,530 |
+| angelfishes | dive | 64.0 |
+| angelfishes | trap | 564.0 |
+| boxfishes | trap | 856.0 |
+| goatfishes | dive | 238.0 |
+| goatfishes | trap | 991.0 |
+| groupers_shallow | dive | 1,384 |
+| groupers_shallow | hook_line | 1,980 |
+| groupers_shallow | trap | 3,197 |
+| grunts | dive | 224.0 |
+| grunts | hook_line | 456.0 |
+| grunts | trap | 1,582 |
+| jacks | dive | 292.0 |
+| jacks | hook_line | 2,018 |
+| jacks | trap | 567.0 |
+| parrotfish_2 | dive | 11,942 |
+| parrotfish_2 | trap | 14,797 |
+| pelagics | hook_line | 41,712 |
+| porgies | hook_line | 72.0 |
+| porgies | trap | 168.0 |
+| queen_conch | dive | 31,532 |
+| queen_triggerfish | dive | 3,955 |
+| queen_triggerfish | hook_line | 265.0 |
+| queen_triggerfish | other | 627.0 |
+| queen_triggerfish | trap | 923.0 |
+| snappers_deep | hook_line | 10,021 |
+| snappers_shallow | dive | 1,238 |
+| snappers_shallow | hook_line | 2,524 |
+| snappers_shallow | trap | 2,491 |
+| spiny_lobster | dive | 32,573 |
+| spiny_lobster | trap | 2,758 |
+| squirrelfishes | hook_line | 207.0 |
+| squirrelfishes | trap | 482.0 |
+| surgeonfishes | dive | 1,373 |
+| surgeonfishes | trap | 2,106 |
+| wrasses_hogfish | dive | 65.0 |
+| wrasses_hogfish | trap | 28.0 |
+| yellowtail_snapper | dive | 194.0 |
+| yellowtail_snapper | hook_line | 2,773 |
+| yellowtail_snapper | trap | 769.0 |
 
 
 **Abundance indices.** The SEDAR 57 lobster trap CPUE, SEDAR 80 queen triggerfish trap CPUE and NCRMP parrotfish density series are placeholders. They are all assigned role = validate (held out), so the calibration uses only real information.
 
-**Table. Abundance indices (all held out for validation).**
+**Table. Abundance indices (role: anchor = calibrates the energy partition; validate = held out).**
 
 | index | group | role | data_status | year |
 | --- | --- | --- | --- | --- |
-| NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | validate | PLACEHOLDER | 2013–2023 |
-| SEDAR80_QT_trap_CPUE | queen_triggerfish | validate | PLACEHOLDER | 1985–2019 |
-| SEDAR57_lobster_trap_CPUE | spiny_lobster | validate | PLACEHOLDER | 2012–2021 |
+| RVC_QT_standardized | queen_triggerfish | validate | published | 2001–2019 |
+| CPUE_QT_nominal | queen_triggerfish | validate | published (nominal, unstandardized) | 1998–2019 |
+| CPUE_lobster_nominal | spiny_lobster | validate | published (nominal, unstandardized) | 1990–2023 |
+| NCRMP_abs_angelfishes | angelfishes | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_boxfishes | boxfishes | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_goatfishes | goatfishes | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_groupers_shallow | groupers_shallow | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_grunts | grunts | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_parrotfish_2 | parrotfish_2 | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_porgies | porgies | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2017–2019 |
+| NCRMP_abs_queen_triggerfish | queen_triggerfish | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_snappers_shallow | snappers_shallow | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_squirrelfishes | squirrelfishes | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_surgeonfishes | surgeonfishes | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_wrasses_hogfish | wrasses_hogfish | anchor | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2015–2019 |
+| NCRMP_abs_angelfishes | angelfishes | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_boxfishes | boxfishes | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_goatfishes | goatfishes | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_groupers_shallow | groupers_shallow | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_grunts | grunts | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_parrotfish_2 | parrotfish_2 | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_porgies | porgies | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_queen_triggerfish | queen_triggerfish | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_snappers_shallow | snappers_shallow | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_squirrelfishes | squirrelfishes | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_surgeonfishes | surgeonfishes | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
+| NCRMP_abs_wrasses_hogfish | wrasses_hogfish | validate | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass | 2021–2021 |
 
 
 **Management benchmarks.**
@@ -1164,10 +1188,10 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 
 | group | metric | value_lb | use_in_sir | sir_cv | year | data_status | reference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| spiny_lobster | OFL | 163,823 | TRUE | 0.400 | 2,024 | published | SEDAR 57 Update; Federal Register 2024-09227 (St. Croix FMP) |
+| spiny_lobster | OFL | 163,823 | FALSE | 0.400 | 2,024 | published | SEDAR 57 Update; Federal Register 2024-09227 (St. Croix FMP) |
 | spiny_lobster | ABC | 144,478 | FALSE |  | 2,024 | published | SEDAR 57 Update; Federal Register 2024-09227 |
 | spiny_lobster | ACL | 137,254 | FALSE |  | 2,024 | published | Framework action (2024-2026) St. Croix spiny lobster ACL |
-| queen_triggerfish | OFL | 22,773 | TRUE | 0.400 | 2,025 | published | SEDAR 80; CFMC SSC April 2024 meeting summary |
+| queen_triggerfish | OFL | 22,773 | FALSE | 0.400 | 2,025 | published | SEDAR 80; CFMC SSC April 2024 meeting summary |
 | queen_triggerfish | ABC | 18,808 | FALSE |  | 2,025 | published | SEDAR 80; CFMC SSC April 2024 (Tier 3b) |
 | queen_triggerfish | ACL | 18,808 | FALSE |  | 2,026 | published | Framework Action 3 final rule (Federal Register 2026-05251) |
 | parrotfish_2 | ACL | 72,365 | FALSE |  | 2,022 | published | St. Croix FMP final rule (Federal Register 2022-19409) |
@@ -1175,6 +1199,8 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 | snappers_deep | ACL | 69,366 | FALSE |  | 2,022 | published | St. Croix FMP: Snapper 1 (61455) + Snapper 2 (7911) |
 | queen_conch | ACL | 50,000 | FALSE |  | 2,021 | published | NOAA ACL monitoring page (St. Croix FMP) |
 | pelagics | ACL | 86,633 | FALSE |  | 2,021 | published | NOAA ACL monitoring page (dolphinfish only) |
+| spiny_lobster | MSY_proxy | 127,000 | TRUE | 0.250 | 2,021 | published | SEDAR 57 St. Croix update (SEDAR91-RD20) Table 4.2: equilibrium retained yield at SPR30% proxy, SD 14,900 lb |
+| queen_triggerfish | MSY_proxy | 22,025 | TRUE | 0.250 | 2,027 | published | St. Croix queen triggerfish SAR (SEFSC 2024) Table 10: long-term yield at F_SPR40% (reference model) |
 
 
 ## Disturbances and scenarios
@@ -1235,8 +1261,8 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 
 | year | event | intensity | habitat | p1_loss | quality_loss | half_life_yr | gear | effort_loss | effort_half_life_yr | group | production_loss |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  | major_hurricane | 1.000 | coral_reef;colonized_pavement;seagrass;macroalgae;mangrove | 0.250 | 0.150 | 2.000 | trap_fish;trap_lobster | 0.600 | 1.500 | spiny_lobster | 0.200 |
-|  | major_hurricane_other_gears | 1.000 | none | 0.000 | 0.000 | 1.000 | dive;hook_line | 0.300 | 1.000 |  | 0.000 |
+|  | major_hurricane | 1.000 | coral_reef;colonized_pavement;seagrass;macroalgae;mangrove | 0.250 | 0.150 | 2.000 | trap | 0.600 | 1.500 | spiny_lobster | 0.200 |
+|  | major_hurricane_other_gears | 1.000 | none | 0.000 | 0.000 | 1.000 | dive;hook_line;other | 0.300 | 1.000 |  | 0.000 |
 
 
 **Table. Scenario definitions.**
@@ -1255,15 +1281,15 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 | Climate_SSP585 | cov_set | dhw | 2,043 | 2,043 | 16.0 | Bleaching year (PLACEHOLDER) |
 | Major_hurricane_2030 | disturbance | major_hurricane | 2,030 | 2,030 | 1.000 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
 | Major_hurricane_2030 | disturbance | major_hurricane_other_gears | 2,030 | 2,030 | 1.000 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
-| Trap_effort_plus30 | effort_mult | trap_fish;trap_lobster | 2,025 | 2,045 | 1.300 | Unmanaged trap effort surge |
-| Trap_reduction_minus25 | effort_mult | trap_fish;trap_lobster | 2,025 | 2,045 | 0.750 | Trap reduction program (cf. St. Thomas) |
+| Trap_effort_plus30 | effort_mult | trap | 2,025 | 2,045 | 1.300 | Unmanaged trap effort surge |
+| Trap_reduction_minus25 | effort_mult | trap | 2,025 | 2,045 | 0.750 | Trap reduction program (cf. St. Thomas) |
 | Coral_disease_SCTLD | coral_disease | coral_reef | 2,025 | 2,032 | 0.080 | Continued SCTLD-driven coral loss (PLACEHOLDER rate) |
 | Combined_stress | cov_from | sst=sst_ssp585 | 2,025 | 2,045 |  | CMIP6 SSP5-8.5 delta projection (API) |
 | Combined_stress | cov_from | npp_pelagic_index=npp_pelagic_index_ssp585 | 2,025 | 2,045 |  | CMIP6 SSP5-8.5 delta projection (API) |
 | Combined_stress | cov_set | dhw | 2,030 | 2,030 | 12.0 | Bleaching year (PLACEHOLDER magnitude) |
 | Combined_stress | disturbance | major_hurricane | 2,033 | 2,033 | 1.000 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
 | Combined_stress | disturbance | major_hurricane_other_gears | 2,033 | 2,033 | 1.000 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
-| Combined_stress | effort_mult | trap_fish;trap_lobster | 2,025 | 2,045 | 1.300 | Trap effort x1.3 (hypothetical) |
+| Combined_stress | effort_mult | trap | 2,025 | 2,045 | 1.300 | Trap effort x1.3 (hypothetical) |
 | MPA_expansion | closed_fraction | coral_reef | 2,026 | 2,045 | 0.400 | No-take reef area raised to 40% (from 25%) |
 | MPA_expansion | closed_fraction | colonized_pavement | 2,026 | 2,045 | 0.300 | No-take pavement raised to 30% (from 15%) |
 | Open_access_effort | effort_response | all | 2,025 | 2,045 | 0.500 | Effort follows catch rate (elasticity 0.5; Smith 1969 open-access dynamics) |
@@ -1285,11 +1311,11 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 | substeps | 12 | Monthly Euler steps for biomass dynamics |
 | c_to_ww | 9 | g wet weight per g C (Pauly & Christensen 1995) |
 | c_to_ww_cv | 0.1 | ASSUMPTION: 10% uncertainty on the C:WW conversion |
-| n_draws | 12000 | Monte Carlo draws per sampling round (prior + adaptive rounds) |
+| n_draws | 6000 | Monte Carlo draws per sampling round (prior + adaptive rounds) |
 | seed | 103 | Random seed (SEDAR 103) |
 | diet_concentration | 40 | Dirichlet concentration for diet uncertainty |
-| catch_expansion | 1.5 | Reported-to-total landings expansion (PR logbook expansion ~2.0; USVI unquantified - SEDAR103-DW-20) |
-| catch_expansion_cv | 0.25 | ASSUMPTION: +/-25% on the unquantified USVI expansion factor |
+| catch_expansion | 1.41 | Mean St. Croix expansion factor EF1 1983-2002 = 1.41 (SEDAR80-RD17 Table 21; EF1 understates non-reporting) |
+| catch_expansion_cv | 0.32 | CV of annual EF1 1983-2002 (SEDAR80-RD17) |
 | fishing_feedback | TRUE | Remove previous-year catch from TL pools |
 | pstar | 0.40 | Percentile of MMSY used as management target (SEDAR103-DW-20 example) |
 | gear_alloc_method | catch_share | catch_share or slide |
@@ -1320,7 +1346,7 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 | ryther_high | 3 | Extreme Ryther threshold (3 t/km2/yr; Link & Watson 2019) |
 | fogarty_low | 0.22 | Fogarty ratio thresholds (per mil; Link & Watson 2019) |
 | fogarty_high | 0.92 | Upper Fogarty threshold (0.92 per mil; Link & Watson 2019) |
-| sir_adaptive_rounds | 4 | Adaptive importance-sampling rounds (proposal refit on partition priors; exact mixture correction) |
+| sir_adaptive_rounds | 2 | Adaptive importance-sampling rounds (proposal refit on partition priors; exact mixture correction) |
 | sir_feasibility_groups | trap | Calibration focuses on the trap fishery: only trap-relevant groups (and assessed stocks) constrain the posterior |
 | cores | 4 | Parallel cores for Stage-1 draws |
 | effort_creep | 0.02 | Annual catchability creep applied to fishery-dependent CPUE indices (~2%/yr; Palomares & Pauly 2019) |
@@ -1328,12 +1354,13 @@ Replacing these with the SEFSC Caribbean Commercial Landings trip-ticket data is
 | ghost_efficiency | 0.2 | PLACEHOLDER: lost-trap catch rate relative to active traps (derelict traps in USVI kept fishing: Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014) |
 | ghost_efficiency_cv | 0.5 | ASSUMPTION: wide (50%) uncertainty on ghost-trap efficiency |
 | ghost_half_life | 1.5 | ASSUMPTION: years for half of lost traps to stop fishing (trap degradation; replace with USVI decay data) |
-| ghost_gears | trap_fish;trap_lobster | Gears whose lost traps keep fishing |
+| ghost_gears | trap | Gears whose lost traps keep fishing |
 | herbivore_groups | parrotfish_1;parrotfish_2;surgeonfishes | Grazers controlling coral recovery (Mumby et al. 2006) |
 | herbivory_elasticity | 1 | Coral growth x (grazing/reference)^gamma in projections (PLACEHOLDER magnitude) |
 | herbivory_elasticity_cv | 0.5 | ASSUMPTION: wide (50%) uncertainty on herbivory elasticity |
 | psis | TRUE | Pareto-smoothed importance weights |
 | ghost_background_loss | 0.10 | Annual trap loss outside storms ~10% (about 650 of 6,500 traps per year in St. Thomas/St. John; Clark et al. 2012) |
+| anchor_misfit_sd | 0.1 | SD (log scale) of the residual survey misfit left after survey-anchored partitioning; penalized in the SIR weights |
 
 
 
@@ -1361,15 +1388,35 @@ Drivers are rebuilt for every draw, so the observation errors propagate. The dra
 
 Draws are weighted by the likelihood of the data that inform the calibration.
 
-1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster and for queen triggerfish is compared with each assessment OFL under lognormal error with CV 0.4. An OFL is the catch at F_MSY given current biomass. It equals MSY only near B_MSY, so treating it as an observation of MMSY is an explicit assumption (Appendix B, C1). The CV absorbs the mismatch, and the leave-one-benchmark-out test quantifies its consequences.
+1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster and queen triggerfish is compared with each stock's equilibrium MSY proxy under lognormal error with CV 0.25:
+   * spiny lobster: 127,000 lb, the SEDAR 57 St. Croix update (SEDAR91-RD20);
+   * queen triggerfish: 22,025 lb, the long-term yield at F_SPR40% (St. Croix QT SAR 2024).
+
+   Equilibrium proxies replace the OFLs used in earlier versions. An OFL is the catch at F_MSY given *current* biomass, so it equals MSY only near B_MSY. OFLs are kept for comparison only (Appendix B).
 2. **Catch feasibility.** This is stock-reduction-analysis logic (Kimura & Tagart 1982; Walters et al. 2006; Martell & Froese 2013). For each focus group, the largest annual shortfall between expanded landings and the catch the simulated stock could supply is penalized as 0.5·(log(1 − shortfall)/0.25)². This bounds productivity from below: a draw whose stock collapses under the observed landings is implausible.
-3. **Indices** (when real series are available). These are fitted with the observation model $I_t = q\,(1+c)^{t-t_0}\,B_t^{\beta}$:
+3. **Indices.** These are fitted with the observation model $I_t = q\,(1+c)^{t-t_0}\,B_t^{\beta}$:
    * catchability creep $c$ is 2% per year for fishery-dependent CPUE (Palomares & Pauly 2019);
    * $\beta$ allows hyperstability (Harley et al. 2001);
    * $q$ is profiled analytically for relative indices;
    * absolute survey indices (density × area) use a lognormal detectability prior on $q$.
 
-In the St. Croix configuration, all indices are placeholders and are therefore **held out**. Only the two OFLs and catch feasibility condition the posterior. Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
+   In the St. Croix configuration the fishery-dependent CPUE series and the standardized QT survey index (SEDAR80-WP-10) are held out for validation.
+
+### Survey-anchored partitioning
+
+The St. Croix run uses 12 NCRMP absolute biomass series (2015, 2017, 2019; 2021 held out). Weighting the joint prior by all of them at once is degenerate: the effective sample size is 1–2, because almost no prior draw matches 12 independent surveys at the same time. CaribTTM therefore treats absolute surveys as **anchors** for the energy partition of the surveyed groups, not as likelihood terms.
+
+For each draw and each anchored group:
+
+1. **Draw the survey's detectability and sampling error.** Detectability is $q \sim \text{lognormal}(q_{prior}, 0.5)$, where $q_{prior}$ is the group's habitat-use share on the hard-bottom survey frame. Survey error is drawn from the index's CV.
+2. **Compute the biomass target.** The target is $B^* = \text{geomean}(I)/q$.
+3. **Solve for the partition value.** The group's log partition value is solved so that the model's mean biomass over the survey years equals $B^*$. Each iteration takes a secant step, safeguarded by a bracket that narrows every iteration, with bisection whenever a step leaves the bracket. Steps are capped at ×10, and the solver runs up to 12 iterations. The bracket is needed because survey-year biomass responds very non-linearly to the partition near the collapse threshold set by the observed landings. A plain fixed-point update oscillated between a collapsed stock and an overshoot. The best iterate is kept, with its own misfit.
+
+Every draw therefore carries survey uncertainty, both sampling error and detectability, into the group's productivity. The anchored groups' partition values are not adapted. The remaining likelihood (the MSY proxies and catch feasibility) then weights the draws as usual.
+
+Some draws cannot reach the survey target at all: under the observed landings, the stock is already collapsed by the survey years whatever its partition. For these, the residual misfit $r$ is penalized as survey misfit, $0.5\,(r/0.1)^2$ (`settings$anchor_misfit_sd`). Without this penalty, about 5% of retained draws were collapsed stocks that still supplied every year's landings, and those draws produced spurious collapses in the management strategy evaluation.
+
+Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
 
 ### Adaptive importance sampling
 
@@ -1380,7 +1427,7 @@ Plain sampling-importance-resampling (SIR) from wide priors fails when many grou
 3. Each group's adaptation uses its own **marginal** prior-to-proposal ratio, so noise from other groups' corrections does not enter.
 4. The final weights use the joint likelihood and the exact deterministic-mixture correction for all proposals used (Owen & Zhou 2000). The posterior is therefore the same as plain SIR; only the efficiency differs.
 
-St. Croix uses four rounds of 12,000 draws in the main run.
+The number of rounds and draws per round for the St. Croix main run is given in the results chapter.
 
 ### Weight stabilization and diagnostics
 
@@ -1416,6 +1463,46 @@ The report also gives:
   2. Pseudo-data are simulated with the same observation errors: indices, and benchmarks with CV 0.4.
   3. The SIR is refitted with the true draw excluded.
   4. Over 100 replicates, the median relative error (bias) and the coverage of the 50% and 90% intervals are reported for each focus group.
+
+## Formal global sensitivity analysis (Sobol' indices by data source)
+
+The question a data-collection program needs answered is which *data source* drives the uncertainty in MMSY, not which individual parameter does. CaribTTM therefore computes **variance-based (Sobol') sensitivity indices for groups of inputs**, one group per data source (Jacques et al. 2006; Saltelli et al. 2010). There are 20 factors:
+
+| Factor | Inputs varied together |
+|---|---|
+| benthic NPP | habitat NPP for all benthic habitats |
+| pelagic NPP | pelagic NPP |
+| transfer efficiency | trophic transfer efficiency of all habitats |
+| food-web fraction | share of NPP entering the grazing and detrital food web |
+| carbon conversion | carbon-to-wet-weight ratio |
+| habitat areas | areas of all habitats |
+| biomass surveys | NCRMP sampling error and detectability; energy-partition priors of FMP groups |
+| biomass competitors | energy-partition priors of non-fishery groups |
+| production biomass | P/B ratios |
+| natural mortality | M |
+| life history x | per-recruit MSY fraction x (growth, maturity, selectivity) |
+| diet | diet compositions |
+| habitat preference | habitat-use matrix |
+| landings | landings and effort observation errors; reporting expansion factor |
+| environment | covariate observation errors; environmental response coefficients |
+| disturbance | hurricane intensity and loss magnitudes; ghost-fishing efficiency |
+| coral herbivory | bleaching mortality, coral growth, herbivory elasticity |
+| recruitment supply | open-recruitment fraction; immigration |
+| initial depletion | 1983 depletion |
+| process error | annual process deviations |
+
+**Design.** Two independent prior sample matrices A and B, each with N rows, are drawn. For each factor k, a third matrix $AB_k$ is A with factor k's inputs taken from B. The model is evaluated on A, B and every $AB_k$: N(k + 2) runs. Survey anchoring is applied inside every evaluation, so the analysis describes the calibrated model structure.
+
+**Indices.**
+
+* The **first-order index** $S_k = 1 − E[(f(B) − f(AB_k))^2]/(2V)$ (Saltelli et al. 2010, Table 2) is the share of output variance that factor k explains on its own. It is the expected variance reduction if that data source were known exactly.
+
+  This difference form is used because it does not depend on the output mean. The product form $E[f(B)(f(AB_k) − f(A))]$ was unusable here: log MMSY has mean ≈ 7 and SD ≈ 0.3, which inflated its variance by roughly (mean/SD)² ≈ 500.
+* The **total-order index** $ST_k = E[(f(A) − f(AB_k))^2]/(2V)$ (Jansen 1999) adds all interactions. It is the expected variance remaining if everything *except* factor k were known; $ST_k \approx 0$ means the data source can be fixed at any plausible value without changing the answer.
+
+The outputs are log reference-year (2022–2024) MMSY of every harvested FMP group and of the trap-focus total, so the indices describe relative uncertainty. Intervals (90%) come from bootstrapping the base samples.
+
+**Posterior data influence.** The complementary question is how strongly each data source currently constrains the *calibrated* answer. `data_influence()` removes each likelihood component in turn (each NCRMP index, each MSY proxy, the catch-feasibility constraint), re-weights the posterior, and reports the shift in median MMSY and the change in interval width.
 
 ## Robustness and decision support
 
@@ -1458,126 +1545,119 @@ All values are in lb yr⁻¹ unless stated, for the Baseline scenario and the 20
 
 ## Summary of results
 
-**Calibration.** The run used 60,000 prior draws in five adaptive rounds of 12,000 and took 42.5 minutes on four cores.
+**Data.** This run uses public St. Croix data in place of the earlier placeholders:
 
-* The raw importance weights had an effective sample size (ESS) of 20.
-* The weight tail was too heavy for reliable Pareto smoothing (k̂ = 2.2), so the weights were truncated (Ionides 2008). This gave ESS 125, with 307 unique draws among 2,000 resamples and a largest weight of 1.3%.
-* Reported quantiles are therefore stable, but the posterior is still represented by a few hundred distinct parameter sets. Larger runs, or a sequential Monte Carlo sampler, would sharpen the tails.
-* Every retained draw supports all historical landings of the focus groups (shortfall 0).
+* landings and trips by gear (SEDAR80-WP-10, SEDAR91-DW-09, NOAA ACL monitoring 2012–2024);
+* the RD17 expansion factor (1.41 ± 32%);
+* NCRMP stratified biomass for 12 reef-fish groups (2015–2019 anchor the energy partition; 2021 is held out);
+* equilibrium MSY proxies for lobster (127,000 lb) and queen triggerfish (22,025 lb).
+
+Real landings are far below the earlier placeholders. The earlier conclusion that hogfish and porgies were choke groups at current effort was an artefact of those placeholders: real wrasse landings are about 100 lb yr⁻¹.
+
+**Calibration.** The run used 18,000 prior draws in three adaptive rounds of 6,000 and took 84 minutes on four cores. Survey anchoring makes each draw about five times as costly as before.
+
+* Anchoring raised the effective sample size (ESS) from 1–2 (when all 12 surveys were likelihood terms) to a final ESS of 168, with 451 unique draws among 2,000 resamples.
+* The Pareto shape is k̂ = 0.68: acceptable, so the smoothed weights are used. The largest weight is 1.5%.
+* The residual survey misfit after anchoring is penalized (SD 0.1). This removed the 4.7% of retained draws whose stock was already collapsed before the survey years.
 
 **Assessed stocks.**
 
-* **Queen triggerfish:** median MMSY 23,497 lb (90% interval 12,541–37,329) against the SEDAR 80 OFL of 22,773 lb (ratio 1.03). Current expanded catch is 15,466 lb, B/B_MSY 1.83 and P(overfishing) 0.16.
-* **Spiny lobster:** median MMSY 249,798 lb (120,321–441,273), 1.52× the SEDAR 57 OFL. Catch is 121,353 lb, B/B_MSY 2.44 and P(overfishing) 0.07.
+* **Spiny lobster:** median MMSY 137,717 lb (90% interval 94,740–200,312), 1.08× the MSY proxy and 0.84× the OFL. Expanded catch is 39,058 lb, B/B_MSY 2.41, P(overfishing) < 0.001.
+* **Queen triggerfish:** median MMSY 27,927 lb (21,116–39,505), 1.27× the MSY proxy. Catch is 6,428 lb, B/B_MSY 2.19, P(overfishing) < 0.001.
 
-The lobster gap is consistent with an OFL being a catch at F_MSY under current conditions while MMSY is an equilibrium cap. It is within the CV of 0.4 used for the OFL.
+**Trap groups.** All 13 calibrated groups are lightly exploited. B/B_MSY is 1.98 (shallow snappers) to 3.42 (Parrotfish 2), and P(overfishing) is zero except for porgies (0.03). The lowest ratios of MMSY to catch are:
 
-**Trap groups.** The groups with the least headroom are:
+* porgies: 551 lb against 268 lb;
+* shallow snappers: 28,858 against 6,733;
+* groupers: 64,011 against 7,278;
+* queen triggerfish: 27,927 against 6,428.
 
-* **hogfish:** MMSY 8,201 lb against catch 7,003 lb; P(overfishing) 0.35;
-* **porgies:** 5,890 against 3,338; P(overfishing) 0.16.
+The herbivore complexes are far from their limits: Parrotfish 2 MMSY is 421,000 lb against catch of 28,745 and an ACL of 72,365. Uncalibrated groups (conch, yellowtail, deepwater snappers, jacks, pelagics) are reported without a status. Pelagic catch (47,000 lb) exceeds the local-shelf MMSY (26,000 lb) because dolphinfish and wahoo are regional stocks, which the island energy budget is not designed to represent.
 
-These are low-production groups caught mainly as trap bycatch. The theory-based priors (x ≈ 0.20, B_MSY/B₀ ≈ 0.36) give them much less headroom than the original x = 0.5 form did.
+**Gears.** Effort ceilings, as multipliers of 2022–2024 effort:
 
-The large herbivore and invertivore complexes have wide intervals and MMSY well above their catches:
-
-* Parrotfish 2: 155,615 lb, 2.2× its ACL;
-* grunts: 315,880 lb;
-* shallow snappers (Snapper 3): 187,034 lb, 13× its ACL.
-
-These scales are the least constrained by data (Section 10.11). Uncalibrated groups (conch, yellowtail, deepwater snappers, jacks, pelagics) are reported for completeness without a status.
-
-**Gears.** Effort ceilings, as multipliers of 2022–2024 effort, are:
-
-| Gear | Ceiling at median MMSY | Ceiling at P* target | Choke group |
+| Gear | Ceiling at median MMSY (90%) | Ceiling at P* target | Choke group |
 |---|---|---|---|
-| Fish traps | 0.95 | 0.90 | hogfish (54% of draws) |
-| Dive | 0.96 | 0.92 | hogfish (56%) |
-| Lobster traps | 1.28 | 1.21 | queen triggerfish (73%) |
-| Hook and line | 1.21 | 1.10 | queen triggerfish (61%) |
+| Traps | 1.94 (1.03–3.67) | 1.69 | porgies (68% of draws) |
+| Dive | 3.07 (1.97–5.25) | 2.91 | spiny lobster (55%) |
+| Hook and line | 1.94 (1.03–4.56) | 1.70 | porgies (75%) |
+| Other | 4.59 (2.65–7.95) | 4.20 | queen triggerfish (100%) |
 
-Fish-trap and dive effort are therefore at or just above the multispecies sustainable level, set by their bycatch of small reef fishes.
+Porgies bind first for traps and hook-and-line. They are a small group with sparse survey data (porgies were absent from the 2015 NCRMP survey), so this ceiling is the least certain.
 
 **Processes.**
 
-* The no-take areas leave 83–88% of each focus group's biomass fishable.
-* Ghost fishing (chronic plus storm losses) removed the equivalent of 3–11% of landings over 1983–2024: about 5% for lobster, 9% for queen triggerfish and 11% for boxfishes. This mortality is not counted in the landings record.
-* Nursery indices changed by less than 3% over the history, because mapped habitat areas are static. They respond in the seagrass-loss scenario.
+* No-take areas leave 82–87% of each focus group's biomass fishable.
+* Ghost fishing removed the equivalent of 0.7% (lobster) to 10% (boxfishes) of landings over 1983–2024.
+* Nursery indices changed by less than 3% over the history.
 
 **Scenarios** (2043–2045, against Baseline):
 
-* **SSP5-8.5** lowers MMSY by about 25% for lobster (now with its SeaLifeBase thermal curve), 43% for Parrotfish 2, 32% for grunts, 18% for queen triggerfish, 16% for hogfish and 22% for porgies.
-* **Combined stress** raises P(overfishing) for queen triggerfish from 0.08 to 0.16 and for hogfish from 0.12 to 0.18.
-* **Open-access effort dynamics** raise it to 0.20, 0.24 and 0.29 for queen triggerfish, hogfish and lobster.
-* **Management measures:**
-  - the 25% trap reduction lowers queen triggerfish risk to 0.06;
-  - the no-take expansion lowers it to 0.06, and hogfish risk to 0.09.
-* **+50% dive effort** (the herbivory test) raises hogfish and lobster risk (0.16 each), because divers also take those groups.
-* **Native seagrass loss** of 2% per year lowers lobster MMSY by 13% and grunts by 21% through the nursery pathway.
+* **SSP5-8.5** lowers MMSY by 23% for lobster, 46% for Parrotfish 2, 19% for queen triggerfish and shallow snappers, and 21% for angelfishes. SSP2-4.5 roughly halves these losses.
+* **Combined stress** has about the same effect as SSP5-8.5. It also raises shallow-snapper P(overfishing) from 0.006 to 0.026.
+* **Open-access effort dynamics** raise P(overfishing) to 0.11 for lobster, 0.09 for queen triggerfish and 0.09 for shallow snappers. All other scenarios leave the calibrated groups below 3%.
+* **Native seagrass loss** (2% per year) lowers lobster MMSY by 12% and shallow snappers by 19% through the nursery pathway.
 
 **Validation.**
 
+* **Held-out NCRMP 2021 biomass:** 11 of 12 groups lie inside the 90% predictive interval. The exception is queen triggerfish: its 2021 survey biomass (892 t) is far above the predicted median of 181 t (90% 48–671 t). The 2015–2019 surveys gave no sign of this jump.
+* **Held-out trend series:**
+  - QT nominal CPUE is covered at 90% (MASE 0.92, anomaly correlation 0.59).
+  - Lobster CPUE is covered at 90% but is not tracked (MASE 1.85, correlation −0.28).
+  - The QT visual-survey index is covered at 90% (0.93) but is not tracked (correlation −0.52).
+
+  Nominal CPUE under hyperstability carries weak trend information, so trend skill is not expected.
 * **Leave-one-benchmark-out:**
-  - The queen triggerfish OFL lies inside the predictive interval of a fit that excludes it (PIT 0.66).
-  - The lobster OFL does not (prediction 774,000 lb). Lobster scale is identified only by assessment information, because the 1980s Opitz biomass prior is high relative to the modern stock.
-* **Held-out indices:** the three placeholder series are covered at 90%, with MASE about 1.0–1.2. Because they are synthetic, this only demonstrates the procedure.
-* **Simulation self-test:** 90% interval coverage is 0.79–0.93 and median bias is −19% to +12% across the 13 groups. Bias is 0.0% for queen triggerfish and −6% for lobster.
+  - Without its proxy, lobster is predicted at 257,000 lb (90% 84,000–976,000). The proxy lies inside this wide interval.
+  - Queen triggerfish is predicted at 72,000 lb (32,000–175,000), 3.3× the assessment's 22,025 lb, outside the interval.
 
-**Sensitivity and value of information.** Total focus-group MMSY is driven by:
+  The survey-anchored model sees more queen triggerfish biomass than the assessment implies. Either NCRMP detectability for this species is higher than the habitat-use prior assumes, or its yield fraction is lower.
+* **Simulation self-test:** 90% interval coverage 0.88–0.93 across the 13 groups. Median bias is within ±9% except wrasses (+21%).
 
-* the biomass of the competing benthic predatory invertebrates (negative);
-* the transfer efficiency, NPP and food-web fraction of colonized pavement, which is 53% of the benthic domain;
-* reef NPP;
-* the lobster partition.
+**Formal sensitivity (Sobol').** 6,600 model evaluations (N = 300, 20 data-source factors), each with survey anchoring. For total trap-focus MMSY, total-order indices are:
 
-The rank model explains 76% of the variance. Grouped by data stream, the first-order variance shares are:
+* biomass surveys (sampling error and detectability): 0.54;
+* natural mortality: 0.18;
+* per-recruit life history x: 0.16;
+* competitor biomass: 0.08;
+* transfer efficiency and benthic NPP: 0.05 each.
 
-| Data stream | Share of variance |
-|---|---|
-| Biomass surveys | 24% |
-| Primary-production measurements | 18% |
-| Transfer efficiency | 18% |
-| Food-web flows | 10% |
+First-order indices sum to 0.93, so effects are close to additive. By unit:
 
-For individual stocks, biomass surveys dominate: 46% for lobster, 37% for queen triggerfish and 57% for hogfish. Landings and the expansion factor show no prior variance share, because they act through calibration rather than through prior MMSY. Their value is shown instead by how strongly catch feasibility shapes the posterior.
+* Survey biomass is the top source for 15 of 18 units.
+* Landings matter for shallow snappers and angelfishes (ST 0.31), whose reconstructed historical catch puts some draws near collapse.
+* Process error matters for queen triggerfish, shallow snappers, groupers and angelfishes.
+* For lobster and the unsurveyed units, the energy budget (NPP, transfer efficiency, P/B, competitor biomass) matters.
 
-**Structural uncertainty.** The 14 structural variants each took 7,500 draws (five rounds). The assessed stocks are structurally robust:
+The earlier quantile-binning value-of-information analysis agrees: biomass surveys first (59% of first-order variance), then natural mortality and life history.
 
-* lobster: pooled MMSY 279,000 lb (90% 146,000–554,000), between-variant CV 0.07;
-* queen triggerfish: 23,300 lb (13,600–40,300), CV 0.10.
+**Posterior data influence.**
 
-The unassessed herbivore and invertivore complexes are not: Parrotfish 2 CV 0.44, grunts 0.38.
+* The assessment MSY proxies dominate their own stocks. Removing the queen triggerfish proxy raises its median 2.6-fold and widens its interval 7.3×. Removing the lobster proxy raises lobster's median by 79% and widens it 8×.
+* Each catch-feasibility constraint shifts its group's median by less than 7%.
 
-The variants quantify each structural choice (variant medians against base):
+{{ENSEMBLE}}
 
-* **Original form** (`gulland_PB`: x = 0.5 on P/B, Schaefer shape). MMSY rises for hogfish (+67%), porgies (+52%), queen triggerfish (+39%) and Parrotfish 2 (+91%). This is the effect of the theory correction.
-* **Closed lobster population.** Lobster MMSY falls by 14%.
-* **No thermal effects.** Lobster +13%, Parrotfish 2 +39%.
-* **Food-web fraction ×1.5.** Parrotfish 2 MMSY triples.
-* **Other variants.** Schaefer shape, nursery, ghost fishing, and lionfish/*Sargassum* change trap-group MMSY by less than 25%.
+**Independent comparator.** The catch-only (CMSY-style) analysis agrees with the TTM for the assessed stocks:
 
-The herbivory feedback acts only in projections, so it does not change reference-year MMSY. Its effect appears in the `Parrotfish_harvest_plus50` scenario. The low-TTE variant has a small effective sample (ESS 8), so its medians are less precise.
+* queen triggerfish: 28,300 lb (TTM 27,900; OFL 22,800);
+* lobster: 117,000 lb (TTM 138,000; OFL 164,000).
 
-**Independent comparator.** The catch-only (CMSY-style) analysis, which uses only landings and resilience, gives results close to the TTM and the OFLs for the assessed stocks:
+It also agrees for angelfishes, grunts, porgies and groupers (TTM/CMSY 0.9–1.5), and for shallow snappers (0.71). It is far lower for squirrelfishes, wrasses and goatfishes (ratio 13–91). Their landings are tiny, and a catch-only method cannot see production that is not being harvested.
 
-* queen triggerfish: 28,400 lb (TTM 23,500; OFL 22,800);
-* spiny lobster: 205,000 lb (TTM 250,000; OFL 164,000).
+**Management strategy evaluation** (150 operating models, 2036–2045). The probability that any focus group falls below 0.5 B_MSY in some year:
 
-It also agrees closely for porgies, hogfish and Parrotfish 2 (TTM/CMSY 0.75–1.24). For grunts, shallow snappers and angelfishes the TTM is 8–19× higher. Those catch-only estimates are bounded by the placeholder landings, while the energy budget sees large unexploited production. This is where real landings and survey biomass would discriminate between the two views.
+| Procedure | Probability | Median focus catch (lb) | Effort multiplier |
+|---|---|---|---|
+| Status quo | 0.13 | 119,000 | 1.02 |
+| 25% trap reduction | 0.13 | 110,000 | 0.96 |
+| SPF effort-ceiling rule | 0.15 | 236,000 | 2.46 |
+| SPF rule, +50% biased assessment | 0.18 | 313,000 | 3.16 |
+| Catch-rate rule | 0.15 | 190,000 | 1.63 |
 
-**Management strategy evaluation** (150 operating models, 2036–2045). The probability that any focus group falls below 0.5 B_MSY in some year is:
+The risk comes almost entirely from shallow snappers (8% of operating models) and angelfishes (5%). It is the same under every procedure, so trap effort does not drive it. These operating models have stocks that decline under projected conditions and historical landings regardless of trap management. The Baseline projection shows the same pattern at a lower rate (2.2% for shallow snappers), and the difference between the two rates has not yet been resolved. The ceiling rule roughly doubles focus-group catch for a two-point increase in risk. A 50% optimistic assessment adds a further three points.
 
-| Procedure | Probability |
-|---|---|
-| Status quo | 0.33 |
-| 25% trap reduction | 0.31 |
-| SPF effort-ceiling rule | 0.31 |
-| SPF rule, +50% biased assessment | 0.41 |
-| Catch-rate rule | 0.41 |
-
-Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk. The unbiased ceiling rule raises focus-group catch by about 11% over status quo at similar risk. The biased version raises catch by 68% at much higher risk, which quantifies the cost of optimistic assessments. The catch-rate rule lets effort drift upward (1.48×), because CPUE stays high while the choke groups decline.
-
-**Ecosystem overfishing.** The Ryther index (0.61–0.66 t km⁻² yr⁻¹ in 2022–2024) is below the practical limit of 1. The Fogarty ratio (0.56–0.60‰) is in the 0.22–0.92‰ caution band.
+**Ecosystem overfishing.** The Ryther index (0.20–0.21 t km⁻² yr⁻¹ in 2022–2024) is below the practical limit of 1. The Fogarty ratio (0.20‰) is below the 0.22–0.92‰ caution band.
 
 
 ## Calibration diagnostics
@@ -1586,7 +1666,7 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | n_prior | ESS | ESS_raw | unique_resampled | max_weight | top10_weight_share | pareto_k_hat | weight_method |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 60,000 | 124.9 | 20.2 | 307.0 | 0.013 | 0.125 | 2.174 | truncated |
+| 18,000 | 167.8 | 190.1 | 451.0 | 0.015 | 0.146 | 0.683 | psis |
 
 
 ![Figure (fig08). MMSY prior and SIR-conditioned posterior for calibrated stocks.](../../Projects/StCroix_Trap/output/figures/fig08_sir.png){width=100%}
@@ -1603,25 +1683,25 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | Group | Status | MMSY p05 | MMSY p50 | MMSY p95 | P* target | Catch | B/B_MSY | P(overfishing) | P(overfished) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spiny_lobster | Below target | 120,321 | 249,798 | 441,273 | 233,002 | 121,353 | 2.44 | 0.069 | 0.000 |
-| queen_conch | Outside focus (uncalibrated) | 5,295 | 21,229 | 131,984 | 15,470 | 0.973 | 0.00 | 0.002 | 0.659 |
-| parrotfish_1 | Prohibited | 30,990 | 162,400 | 463,707 | 133,716 | 0.000 | 2.75 | 0.000 | 0.000 |
-| parrotfish_2 | Below target | 64,134 | 155,615 | 570,872 | 136,762 | 70,634 | 3.06 | 0.090 | 0.000 |
-| surgeonfishes | Below target | 53,671 | 124,686 | 501,952 | 111,947 | 26,847 | 2.57 | 0.003 | 0.000 |
-| queen_triggerfish | Below target | 12,541 | 23,497 | 37,329 | 22,007 | 15,466 | 1.83 | 0.155 | 0.031 |
-| grunts | Below target | 83,145 | 315,880 | 881,866 | 270,015 | 21,707 | 3.04 | 0.000 | 0.000 |
-| snappers_shallow | Below target | 44,124 | 187,034 | 467,583 | 155,049 | 14,089 | 2.92 | 0.000 | 0.000 |
-| yellowtail_snapper | Outside focus (uncalibrated) | 114,558 | 313,526 | 1,159,174 | 269,875 | 43,324 | 2.92 | 0.001 | 0.001 |
-| snappers_deep | Outside focus (uncalibrated) | 10,387 | 76,025 | 335,889 | 58,236 | 35,868 | 1.77 | 0.012 | 0.422 |
-| groupers_shallow | Below target | 19,718 | 55,711 | 143,712 | 43,752 | 15,247 | 2.86 | 0.013 | 0.000 |
-| squirrelfishes | Below target | 18,253 | 57,639 | 222,069 | 53,097 | 9,400 | 3.06 | 0.004 | 0.000 |
-| goatfishes | Below target | 6,805 | 23,597 | 68,086 | 19,572 | 5,757 | 2.55 | 0.023 | 0.000 |
-| boxfishes | Below target | 13,577 | 33,743 | 135,635 | 29,109 | 6,918 | 2.80 | 0.006 | 0.000 |
-| angelfishes | Below target | 29,389 | 134,861 | 487,461 | 110,747 | 4,113 | 2.76 | 0.000 | 0.000 |
-| wrasses_hogfish | Below target | 4,157 | 8,201 | 26,263 | 7,375 | 7,003 | 2.03 | 0.352 | 0.026 |
-| jacks | Outside focus (uncalibrated) | 51,299 | 283,016 | 1,031,919 | 243,652 | 20,453 | 2.55 | 0.000 | 0.000 |
-| porgies | Below target | 2,698 | 5,890 | 21,926 | 4,746 | 3,338 | 1.98 | 0.160 | 0.052 |
-| pelagics | Outside focus (uncalibrated) | 2,327 | 30,022 | 196,292 | 21,849 | 68,700 | 1.08 | 0.788 | 0.358 |
+| spiny_lobster | Below target | 94,740 | 137,717 | 200,312 | 131,222 | 39,058 | 2.41 | 0.000 | 0.000 |
+| queen_conch | Outside focus (uncalibrated) | 2,687 | 15,570 | 82,787 | 11,435 | 0.690 | 0.00 | 0.000 | 0.891 |
+| parrotfish_1 | Prohibited | 23,328 | 76,908 | 327,570 | 63,581 | 0.000 | 2.77 | 0.000 | 0.000 |
+| parrotfish_2 | Below target | 187,396 | 421,225 | 1,126,919 | 353,562 | 28,745 | 3.42 | 0.000 | 0.000 |
+| surgeonfishes | Below target | 129,561 | 351,763 | 877,740 | 282,174 | 3,798 | 2.84 | 0.000 | 0.000 |
+| queen_triggerfish | Below target | 21,116 | 27,927 | 39,505 | 26,158 | 6,428 | 2.19 | 0.000 | 0.000 |
+| grunts | Below target | 22,279 | 41,002 | 112,398 | 38,016 | 2,480 | 2.78 | 0.000 | 0.000 |
+| snappers_shallow | Below target | 14,084 | 28,858 | 60,253 | 26,319 | 6,733 | 1.98 | 0.000 | 0.043 |
+| yellowtail_snapper | Outside focus (uncalibrated) | 43,729 | 239,031 | 865,180 | 196,002 | 4,136 | 2.97 | 0.000 | 0.000 |
+| snappers_deep | Outside focus (uncalibrated) | 5,913 | 56,164 | 347,877 | 40,947 | 5,898 | 1.71 | 0.000 | 0.472 |
+| groupers_shallow | Below target | 30,417 | 64,011 | 135,133 | 54,366 | 7,278 | 2.45 | 0.000 | 0.001 |
+| squirrelfishes | Below target | 43,644 | 147,735 | 431,894 | 117,556 | 750.6 | 3.36 | 0.000 | 0.000 |
+| goatfishes | Below target | 8,236 | 25,399 | 70,963 | 21,463 | 1,307 | 2.86 | 0.000 | 0.000 |
+| boxfishes | Below target | 4,142 | 9,119 | 29,900 | 7,961 | 947.6 | 2.88 | 0.000 | 0.000 |
+| angelfishes | Below target | 9,382 | 16,475 | 26,990 | 15,309 | 700.4 | 2.00 | 0.000 | 0.007 |
+| wrasses_hogfish | Below target | 1,184 | 3,479 | 8,297 | 3,001 | 101.3 | 2.83 | 0.000 | 0.000 |
+| jacks | Outside focus (uncalibrated) | 52,795 | 250,229 | 1,146,382 | 203,688 | 3,194 | 2.89 | 0.000 | 0.000 |
+| porgies | Below target | 273.5 | 551.3 | 1,584 | 485.1 | 268.5 | 2.20 | 0.035 | 0.004 |
+| pelagics | Outside focus (uncalibrated) | 3,534 | 25,781 | 203,834 | 17,090 | 46,993 | 3.79 | 0.629 | 0.012 |
 
 
 ![Figure (fig02). Group MMSY intervals with current catch and management benchmarks.](../../Projects/StCroix_Trap/output/figures/fig02_group_mmsy.png){width=100%}
@@ -1631,17 +1711,19 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | group | metric | value_lb | MMSY_p05_lb | MMSY_p50_lb | MMSY_p95_lb | ratio_MMSYp50_to_benchmark |
 | --- | --- | --- | --- | --- | --- | --- |
-| parrotfish_2 | ACL | 72,365 | 64,134 | 155,615 | 570,872 | 2.15 |
-| pelagics | ACL | 86,633 | 2,327 | 30,022 | 196,292 | 0.35 |
-| queen_conch | ACL | 50,000 | 5,295 | 21,229 | 131,984 | 0.42 |
-| queen_triggerfish | OFL | 22,773 | 12,541 | 23,497 | 37,329 | 1.03 |
-| queen_triggerfish | ABC | 18,808 | 12,541 | 23,497 | 37,329 | 1.25 |
-| queen_triggerfish | ACL | 18,808 | 12,541 | 23,497 | 37,329 | 1.25 |
-| snappers_deep | ACL | 69,366 | 10,387 | 76,025 | 335,889 | 1.10 |
-| snappers_shallow | ACL | 14,156 | 44,124 | 187,034 | 467,583 | 13.21 |
-| spiny_lobster | OFL | 163,823 | 120,321 | 249,798 | 441,273 | 1.52 |
-| spiny_lobster | ABC | 144,478 | 120,321 | 249,798 | 441,273 | 1.73 |
-| spiny_lobster | ACL | 137,254 | 120,321 | 249,798 | 441,273 | 1.82 |
+| parrotfish_2 | ACL | 72,365 | 187,396 | 421,225 | 1,126,919 | 5.82 |
+| pelagics | ACL | 86,633 | 3,534 | 25,781 | 203,834 | 0.30 |
+| queen_conch | ACL | 50,000 | 2,687 | 15,570 | 82,787 | 0.31 |
+| queen_triggerfish | ABC | 18,808 | 21,116 | 27,927 | 39,505 | 1.48 |
+| queen_triggerfish | ACL | 18,808 | 21,116 | 27,927 | 39,505 | 1.48 |
+| queen_triggerfish | OFL | 22,773 | 21,116 | 27,927 | 39,505 | 1.23 |
+| queen_triggerfish | MSY_proxy | 22,025 | 21,116 | 27,927 | 39,505 | 1.27 |
+| snappers_deep | ACL | 69,366 | 5,913 | 56,164 | 347,877 | 0.81 |
+| snappers_shallow | ACL | 14,156 | 14,084 | 28,858 | 60,253 | 2.04 |
+| spiny_lobster | OFL | 163,823 | 94,740 | 137,717 | 200,312 | 0.84 |
+| spiny_lobster | ABC | 144,478 | 94,740 | 137,717 | 200,312 | 0.95 |
+| spiny_lobster | ACL | 137,254 | 94,740 | 137,717 | 200,312 | 1.00 |
+| spiny_lobster | MSY_proxy | 127,000 | 94,740 | 137,717 | 200,312 | 1.08 |
 
 
 ## Guild MMSY
@@ -1650,11 +1732,11 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | name | MMSY_p50_lb | catch_lb | P_overfishing |
 | --- | --- | --- | --- |
-| Invertivores | 927,797 | 194,189 | 0.000 |
-| Herbivores | 542,810 | 111,086 | 0.000 |
-| Mesopredators | 541,175 | 58,126 | 0.000 |
-| Piscivores | 443,150 | 62,410 | 0.000 |
-| Pelagic piscivores | 30,022 | 68,700 | 0.788 |
+| Invertivores | 432,485 | 52,169 | 0.000 |
+| Herbivores | 950,640 | 34,563 | 0.000 |
+| Mesopredators | 265,325 | 10,955 | 0.000 |
+| Piscivores | 386,400 | 14,824 | 0.000 |
+| Pelagic piscivores | 25,781 | 46,993 | 0.629 |
 
 
 ## Gear effort ceilings and choke groups
@@ -1663,10 +1745,10 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | gear | effort_ref | effort_multiplier_p05 | effort_multiplier_p50 | effort_multiplier_p95 | effort_multiplier_target | choke_group | P_choke | choke_alternatives |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| trap_fish | 2,191 | 0.67 | 0.95 | 1.62 | 0.90 | wrasses_hogfish | 0.54 | wrasses_hogfish (54%); queen_triggerfish (16%); porgies (11%); parrotfish_2 (8%); spiny_lobster (7%); groupers_shallow (3%); goatfishes (2%); boxfishes (0%); squirrelfishes (0%); surgeonfishes (0%) |
-| trap_lobster | 917.2 | 0.80 | 1.28 | 2.18 | 1.21 | queen_triggerfish | 0.73 | queen_triggerfish (73%); spiny_lobster (25%); boxfishes (2%) |
-| dive | 1,528 | 0.67 | 0.96 | 1.82 | 0.92 | wrasses_hogfish | 0.56 | wrasses_hogfish (56%); queen_triggerfish (20%); parrotfish_2 (11%); spiny_lobster (9%); groupers_shallow (3%); goatfishes (2%); surgeonfishes (0%) |
-| hook_line | 2,073 | 0.79 | 1.21 | 2.16 | 1.10 | queen_triggerfish | 0.61 | queen_triggerfish (61%); porgies (34%); groupers_shallow (3%); squirrelfishes (1%); grunts (0%) |
+| trap | 150.7 | 1.03 | 1.94 | 3.67 | 1.69 | porgies | 0.68 | porgies (68%); spiny_lobster (17%); snappers_shallow (12%); queen_triggerfish (3%); boxfishes (0%); groupers_shallow (0%); goatfishes (0%) |
+| dive | 511.2 | 1.97 | 3.07 | 5.25 | 2.91 | spiny_lobster | 0.55 | spiny_lobster (55%); snappers_shallow (29%); queen_triggerfish (15%); groupers_shallow (1%); goatfishes (0%) |
+| hook_line | 343.4 | 1.03 | 1.94 | 4.56 | 1.70 | porgies | 0.75 | porgies (75%); snappers_shallow (18%); queen_triggerfish (7%); groupers_shallow (0%) |
+| other | 215.2 | 2.65 | 4.59 | 7.95 | 4.20 | queen_triggerfish | 1.00 | queen_triggerfish (100%) |
 
 
 ![Figure (fig07). Gear effort ceilings and choke groups.](../../Projects/StCroix_Trap/output/figures/fig07_effort_ceilings.png){width=100%}
@@ -1678,19 +1760,19 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | group | fishable_fraction | nursery_index_hist_end | nursery_index_proj_end | ghost_removals_hist_lb | landings_hist_lb | ghost_share_of_catch |
 | --- | --- | --- | --- | --- | --- | --- |
-| spiny_lobster | 0.844 | 0.984 | 1.000 | 260,779 | 5,474,573 | 0.048 |
-| parrotfish_2 | 0.841 | 0.989 | 1.000 | 176,907 | 3,012,452 | 0.059 |
-| surgeonfishes | 0.840 | 1.000 | 1.000 | 81,933 | 1,247,169 | 0.066 |
-| queen_triggerfish | 0.847 | 1.000 | 1.000 | 71,728 | 761,808 | 0.094 |
-| grunts | 0.862 | 0.974 | 1.000 | 74,993 | 982,565 | 0.076 |
-| snappers_shallow | 0.875 | 0.979 | 1.000 | 26,467 | 591,598 | 0.045 |
-| groupers_shallow | 0.855 | 1.000 | 1.000 | 39,437 | 713,418 | 0.055 |
-| squirrelfishes | 0.881 | 1.000 | 1.000 | 30,621 | 400,045 | 0.077 |
-| goatfishes | 0.859 | 1.000 | 1.000 | 22,309 | 253,283 | 0.088 |
-| boxfishes | 0.845 | 1.000 | 1.000 | 33,411 | 297,695 | 0.112 |
-| angelfishes | 0.835 | 1.000 | 1.000 | 19,684 | 197,091 | 0.100 |
-| wrasses_hogfish | 0.845 | 0.989 | 1.000 | 10,123 | 302,448 | 0.033 |
-| porgies | 0.855 | 1.000 | 1.000 | 11,542 | 148,445 | 0.078 |
+| spiny_lobster | 0.833 | 0.983 | 1.000 | 18,423 | 2,645,331 | 0.007 |
+| parrotfish_2 | 0.829 | 0.989 | 1.000 | 339,712 | 6,361,120 | 0.053 |
+| surgeonfishes | 0.826 | 1.000 | 1.000 | 54,992 | 908,263 | 0.061 |
+| queen_triggerfish | 0.833 | 1.000 | 1.000 | 25,273 | 870,159 | 0.029 |
+| grunts | 0.851 | 0.972 | 1.000 | 67,587 | 1,003,606 | 0.067 |
+| snappers_shallow | 0.864 | 0.978 | 1.000 | 50,193 | 1,222,459 | 0.041 |
+| groupers_shallow | 0.843 | 1.000 | 1.000 | 64,833 | 1,303,260 | 0.050 |
+| squirrelfishes | 0.874 | 1.000 | 1.000 | 2,514 | 37,669 | 0.067 |
+| goatfishes | 0.848 | 1.000 | 1.000 | 3,938 | 44,920 | 0.088 |
+| boxfishes | 0.834 | 1.000 | 1.000 | 9,982 | 99,837 | 0.100 |
+| angelfishes | 0.821 | 1.000 | 1.000 | 48,689 | 539,460 | 0.090 |
+| wrasses_hogfish | 0.830 | 0.989 | 1.000 | 138.7 | 3,923 | 0.035 |
+| porgies | 0.844 | 1.000 | 1.000 | 848.9 | 11,515 | 0.074 |
 
 
 ![Figure (fig06). Coral habitat quality.](../../Projects/StCroix_Trap/output/figures/fig06_coral_quality.png){width=100%}
@@ -1702,162 +1784,162 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | Scenario | Group | MMSY p50 | Catch | B/B_MSY | P(overfishing) | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Baseline | spiny_lobster | 317,146 | 154,355 | 2.20 | 0.102 | Below target |
-| Baseline | parrotfish_2 | 194,279 | 80,813 | 2.49 | 0.026 | Below target |
-| Baseline | surgeonfishes | 141,866 | 32,672 | 2.54 | 0.001 | Below target |
-| Baseline | queen_triggerfish | 27,585 | 16,786 | 1.67 | 0.083 | Below target |
-| Baseline | grunts | 365,151 | 22,455 | 2.62 | 0.000 | Below target |
-| Baseline | snappers_shallow | 208,570 | 14,221 | 2.58 | 0.000 | Below target |
-| Baseline | groupers_shallow | 61,354 | 15,430 | 2.34 | 0.006 | Below target |
-| Baseline | squirrelfishes | 66,637 | 10,042 | 2.73 | 0.000 | Below target |
-| Baseline | goatfishes | 27,176 | 6,736 | 2.58 | 0.015 | Below target |
-| Baseline | boxfishes | 38,011 | 7,908 | 2.53 | 0.000 | Below target |
-| Baseline | angelfishes | 157,964 | 4,414 | 2.64 | 0.000 | Below target |
-| Baseline | wrasses_hogfish | 10,000 | 6,903 | 1.70 | 0.123 | Below target |
-| Baseline | porgies | 6,693 | 3,666 | 1.87 | 0.046 | Below target |
-| Climate_SSP245 | spiny_lobster | 284,258 | 138,530 | 2.21 | 0.110 | Below target |
-| Climate_SSP245 | parrotfish_2 | 154,685 | 60,365 | 2.35 | 0.032 | Below target |
-| Climate_SSP245 | surgeonfishes | 133,317 | 29,628 | 2.46 | 0.001 | Below target |
-| Climate_SSP245 | queen_triggerfish | 24,849 | 15,343 | 1.69 | 0.092 | Below target |
-| Climate_SSP245 | grunts | 295,046 | 18,457 | 2.59 | 0.000 | Below target |
-| Climate_SSP245 | snappers_shallow | 188,561 | 13,374 | 2.66 | 0.000 | Below target |
-| Climate_SSP245 | groupers_shallow | 55,565 | 13,775 | 2.39 | 0.009 | Below target |
-| Climate_SSP245 | squirrelfishes | 63,217 | 9,610 | 2.75 | 0.000 | Below target |
-| Climate_SSP245 | goatfishes | 24,603 | 6,062 | 2.54 | 0.017 | Below target |
-| Climate_SSP245 | boxfishes | 33,406 | 6,990 | 2.53 | 0.000 | Below target |
-| Climate_SSP245 | angelfishes | 140,666 | 3,978 | 2.62 | 0.000 | Below target |
-| Climate_SSP245 | wrasses_hogfish | 9,136 | 6,204 | 1.75 | 0.126 | Below target |
-| Climate_SSP245 | porgies | 6,125 | 3,351 | 1.87 | 0.049 | Below target |
-| Climate_SSP585 | spiny_lobster | 239,194 | 123,845 | 2.31 | 0.123 | Below target |
-| Climate_SSP585 | parrotfish_2 | 111,657 | 43,314 | 2.44 | 0.032 | Below target |
-| Climate_SSP585 | surgeonfishes | 113,762 | 26,297 | 2.54 | 0.001 | Below target |
-| Climate_SSP585 | queen_triggerfish | 22,467 | 13,948 | 1.70 | 0.096 | Below target |
-| Climate_SSP585 | grunts | 249,111 | 15,087 | 2.71 | 0.000 | Below target |
-| Climate_SSP585 | snappers_shallow | 174,045 | 12,552 | 2.80 | 0.000 | Below target |
-| Climate_SSP585 | groupers_shallow | 44,550 | 12,060 | 2.51 | 0.043 | Below target |
-| Climate_SSP585 | squirrelfishes | 56,166 | 8,407 | 2.77 | 0.001 | Below target |
-| Climate_SSP585 | goatfishes | 22,967 | 5,370 | 2.56 | 0.029 | Below target |
-| Climate_SSP585 | boxfishes | 29,423 | 6,030 | 2.55 | 0.002 | Below target |
-| Climate_SSP585 | angelfishes | 118,905 | 3,684 | 2.68 | 0.000 | Below target |
-| Climate_SSP585 | wrasses_hogfish | 8,438 | 5,673 | 1.75 | 0.165 | Below target |
-| Climate_SSP585 | porgies | 5,197 | 3,043 | 1.89 | 0.093 | Below target |
-| Major_hurricane_2030 | spiny_lobster | 315,988 | 150,748 | 2.15 | 0.089 | Below target |
-| Major_hurricane_2030 | parrotfish_2 | 193,531 | 79,651 | 2.45 | 0.019 | Below target |
-| Major_hurricane_2030 | surgeonfishes | 141,555 | 32,300 | 2.51 | 0.001 | Below target |
-| Major_hurricane_2030 | queen_triggerfish | 27,468 | 16,472 | 1.65 | 0.086 | Below target |
-| Major_hurricane_2030 | grunts | 363,687 | 21,873 | 2.55 | 0.000 | Below target |
-| Major_hurricane_2030 | snappers_shallow | 207,945 | 13,915 | 2.52 | 0.000 | Below target |
-| Major_hurricane_2030 | groupers_shallow | 60,822 | 15,038 | 2.32 | 0.007 | Below target |
-| Major_hurricane_2030 | squirrelfishes | 66,021 | 9,966 | 2.72 | 0.000 | Below target |
-| Major_hurricane_2030 | goatfishes | 27,104 | 6,650 | 2.54 | 0.015 | Below target |
-| Major_hurricane_2030 | boxfishes | 37,966 | 7,860 | 2.50 | 0.000 | Below target |
-| Major_hurricane_2030 | angelfishes | 157,718 | 4,223 | 2.57 | 0.000 | Below target |
-| Major_hurricane_2030 | wrasses_hogfish | 9,972 | 6,741 | 1.66 | 0.122 | Below target |
-| Major_hurricane_2030 | porgies | 6,664 | 3,677 | 1.84 | 0.060 | Below target |
-| Trap_effort_plus30 | spiny_lobster | 316,641 | 172,005 | 2.16 | 0.145 | Below target |
-| Trap_effort_plus30 | parrotfish_2 | 194,275 | 92,342 | 2.45 | 0.040 | Below target |
-| Trap_effort_plus30 | surgeonfishes | 141,853 | 37,906 | 2.50 | 0.000 | Below target |
-| Trap_effort_plus30 | queen_triggerfish | 27,580 | 19,194 | 1.51 | 0.113 | Below target |
-| Trap_effort_plus30 | grunts | 365,118 | 27,096 | 2.61 | 0.000 | Below target |
-| Trap_effort_plus30 | snappers_shallow | 208,440 | 15,911 | 2.58 | 0.000 | Below target |
-| Trap_effort_plus30 | groupers_shallow | 61,339 | 17,258 | 2.30 | 0.021 | Below target |
-| Trap_effort_plus30 | squirrelfishes | 66,627 | 11,817 | 2.68 | 0.000 | Below target |
-| Trap_effort_plus30 | goatfishes | 27,176 | 8,030 | 2.51 | 0.030 | Below target |
-| Trap_effort_plus30 | boxfishes | 38,010 | 9,839 | 2.46 | 0.002 | Below target |
-| Trap_effort_plus30 | angelfishes | 157,842 | 5,565 | 2.63 | 0.000 | Below target |
-| Trap_effort_plus30 | wrasses_hogfish | 9,998 | 7,212 | 1.65 | 0.137 | Below target |
-| Trap_effort_plus30 | porgies | 6,692 | 3,991 | 1.76 | 0.093 | Below target |
-| Trap_reduction_minus25 | spiny_lobster | 317,631 | 144,073 | 2.25 | 0.075 | Below target |
-| Trap_reduction_minus25 | parrotfish_2 | 194,282 | 72,845 | 2.56 | 0.011 | Below target |
-| Trap_reduction_minus25 | surgeonfishes | 141,877 | 28,614 | 2.58 | 0.001 | Below target |
-| Trap_reduction_minus25 | queen_triggerfish | 27,589 | 14,749 | 1.82 | 0.061 | Below target |
-| Trap_reduction_minus25 | grunts | 365,179 | 18,639 | 2.63 | 0.000 | Below target |
-| Trap_reduction_minus25 | snappers_shallow | 208,686 | 12,779 | 2.58 | 0.000 | Below target |
-| Trap_reduction_minus25 | groupers_shallow | 61,368 | 13,612 | 2.42 | 0.006 | Below target |
-| Trap_reduction_minus25 | squirrelfishes | 66,646 | 8,398 | 2.75 | 0.000 | Below target |
-| Trap_reduction_minus25 | goatfishes | 27,177 | 5,637 | 2.61 | 0.013 | Below target |
-| Trap_reduction_minus25 | boxfishes | 38,011 | 6,206 | 2.58 | 0.000 | Below target |
-| Trap_reduction_minus25 | angelfishes | 158,080 | 3,428 | 2.64 | 0.000 | Below target |
-| Trap_reduction_minus25 | wrasses_hogfish | 10,001 | 6,560 | 1.74 | 0.121 | Below target |
-| Trap_reduction_minus25 | porgies | 6,693 | 3,301 | 1.95 | 0.035 | Below target |
-| Coral_disease_SCTLD | spiny_lobster | 313,070 | 153,292 | 2.20 | 0.102 | Below target |
-| Coral_disease_SCTLD | parrotfish_2 | 192,821 | 80,380 | 2.49 | 0.019 | Below target |
-| Coral_disease_SCTLD | surgeonfishes | 141,117 | 32,557 | 2.54 | 0.001 | Below target |
-| Coral_disease_SCTLD | queen_triggerfish | 27,549 | 16,742 | 1.67 | 0.083 | Below target |
-| Coral_disease_SCTLD | grunts | 363,613 | 22,371 | 2.62 | 0.000 | Below target |
-| Coral_disease_SCTLD | snappers_shallow | 207,185 | 14,127 | 2.59 | 0.000 | Below target |
-| Coral_disease_SCTLD | groupers_shallow | 60,708 | 15,175 | 2.34 | 0.006 | Below target |
-| Coral_disease_SCTLD | squirrelfishes | 65,745 | 9,923 | 2.73 | 0.000 | Below target |
-| Coral_disease_SCTLD | goatfishes | 27,163 | 6,735 | 2.57 | 0.015 | Below target |
-| Coral_disease_SCTLD | boxfishes | 37,960 | 7,898 | 2.52 | 0.000 | Below target |
-| Coral_disease_SCTLD | angelfishes | 157,006 | 4,401 | 2.63 | 0.000 | Below target |
-| Coral_disease_SCTLD | wrasses_hogfish | 9,966 | 6,896 | 1.70 | 0.123 | Below target |
-| Coral_disease_SCTLD | porgies | 6,691 | 3,664 | 1.87 | 0.046 | Below target |
-| Combined_stress | spiny_lobster | 237,712 | 127,529 | 2.13 | 0.124 | Below target |
-| Combined_stress | parrotfish_2 | 111,065 | 47,642 | 2.26 | 0.049 | Below target |
-| Combined_stress | surgeonfishes | 113,651 | 30,037 | 2.45 | 0.001 | Below target |
-| Combined_stress | queen_triggerfish | 22,340 | 15,638 | 1.49 | 0.162 | Below target |
-| Combined_stress | grunts | 248,712 | 17,379 | 2.61 | 0.000 | Below target |
-| Combined_stress | snappers_shallow | 173,655 | 13,538 | 2.68 | 0.000 | Below target |
-| Combined_stress | groupers_shallow | 44,354 | 13,304 | 2.40 | 0.048 | Below target |
-| Combined_stress | squirrelfishes | 56,479 | 9,848 | 2.69 | 0.001 | Below target |
-| Combined_stress | goatfishes | 22,855 | 6,224 | 2.42 | 0.033 | Below target |
-| Combined_stress | boxfishes | 29,261 | 7,337 | 2.45 | 0.004 | Below target |
-| Combined_stress | angelfishes | 118,779 | 4,387 | 2.61 | 0.000 | Below target |
-| Combined_stress | wrasses_hogfish | 8,379 | 5,726 | 1.64 | 0.181 | Below target |
-| Combined_stress | porgies | 5,178 | 3,181 | 1.75 | 0.095 | Below target |
-| MPA_expansion | spiny_lobster | 317,639 | 142,407 | 2.27 | 0.070 | Below target |
-| MPA_expansion | parrotfish_2 | 194,282 | 72,378 | 2.56 | 0.011 | Below target |
-| MPA_expansion | surgeonfishes | 141,878 | 28,105 | 2.58 | 0.001 | Below target |
-| MPA_expansion | queen_triggerfish | 27,588 | 15,372 | 1.77 | 0.064 | Below target |
-| MPA_expansion | grunts | 365,179 | 20,267 | 2.62 | 0.000 | Below target |
-| MPA_expansion | snappers_shallow | 208,680 | 12,672 | 2.58 | 0.000 | Below target |
-| MPA_expansion | groupers_shallow | 61,368 | 13,659 | 2.43 | 0.006 | Below target |
-| MPA_expansion | squirrelfishes | 66,646 | 9,045 | 2.74 | 0.000 | Below target |
-| MPA_expansion | goatfishes | 27,177 | 6,255 | 2.59 | 0.015 | Below target |
-| MPA_expansion | boxfishes | 38,011 | 7,086 | 2.55 | 0.000 | Below target |
-| MPA_expansion | angelfishes | 158,083 | 3,720 | 2.64 | 0.000 | Below target |
-| MPA_expansion | wrasses_hogfish | 10,001 | 6,301 | 1.80 | 0.094 | Below target |
-| MPA_expansion | porgies | 6,693 | 3,461 | 1.92 | 0.038 | Below target |
-| Open_access_effort | spiny_lobster | 317,594 | 225,440 | 1.96 | 0.287 | Below target |
-| Open_access_effort | parrotfish_2 | 194,270 | 104,842 | 2.33 | 0.052 | Below target |
-| Open_access_effort | surgeonfishes | 141,879 | 47,500 | 2.44 | 0.006 | Below target |
-| Open_access_effort | queen_triggerfish | 27,560 | 19,980 | 1.41 | 0.203 | Below target |
-| Open_access_effort | grunts | 365,037 | 29,874 | 2.56 | 0.004 | Below target |
-| Open_access_effort | snappers_shallow | 208,373 | 18,288 | 2.58 | 0.000 | Below target |
-| Open_access_effort | groupers_shallow | 61,253 | 19,937 | 2.23 | 0.074 | Below target |
-| Open_access_effort | squirrelfishes | 66,580 | 13,013 | 2.67 | 0.003 | Below target |
-| Open_access_effort | goatfishes | 27,175 | 8,959 | 2.46 | 0.046 | Below target |
-| Open_access_effort | boxfishes | 38,011 | 11,383 | 2.47 | 0.003 | Below target |
-| Open_access_effort | angelfishes | 158,125 | 6,178 | 2.64 | 0.000 | Below target |
-| Open_access_effort | wrasses_hogfish | 9,998 | 8,361 | 1.48 | 0.239 | Below target |
-| Open_access_effort | porgies | 6,691 | 3,996 | 1.65 | 0.129 | Below target |
-| Parrotfish_harvest_plus50 | spiny_lobster | 316,421 | 181,835 | 2.09 | 0.159 | Below target |
-| Parrotfish_harvest_plus50 | parrotfish_2 | 194,274 | 95,523 | 2.42 | 0.041 | Below target |
-| Parrotfish_harvest_plus50 | surgeonfishes | 141,848 | 38,650 | 2.50 | 0.000 | Below target |
-| Parrotfish_harvest_plus50 | queen_triggerfish | 27,580 | 17,429 | 1.64 | 0.085 | Below target |
-| Parrotfish_harvest_plus50 | grunts | 365,099 | 23,518 | 2.62 | 0.000 | Below target |
-| Parrotfish_harvest_plus50 | snappers_shallow | 208,441 | 15,920 | 2.57 | 0.000 | Below target |
-| Parrotfish_harvest_plus50 | groupers_shallow | 61,333 | 16,966 | 2.31 | 0.019 | Below target |
-| Parrotfish_harvest_plus50 | squirrelfishes | 66,624 | 10,041 | 2.73 | 0.000 | Below target |
-| Parrotfish_harvest_plus50 | goatfishes | 27,176 | 7,233 | 2.55 | 0.024 | Below target |
-| Parrotfish_harvest_plus50 | boxfishes | 38,010 | 7,908 | 2.53 | 0.000 | Below target |
-| Parrotfish_harvest_plus50 | angelfishes | 157,808 | 4,643 | 2.64 | 0.000 | Below target |
-| Parrotfish_harvest_plus50 | wrasses_hogfish | 9,998 | 7,984 | 1.49 | 0.165 | Below target |
-| Parrotfish_harvest_plus50 | porgies | 6,692 | 3,666 | 1.87 | 0.046 | Below target |
-| Seagrass_loss_Halophila | spiny_lobster | 275,987 | 132,717 | 2.14 | 0.072 | Below target |
-| Seagrass_loss_Halophila | parrotfish_2 | 177,363 | 74,204 | 2.54 | 0.040 | Below target |
-| Seagrass_loss_Halophila | surgeonfishes | 140,924 | 32,427 | 2.55 | 0.001 | Below target |
-| Seagrass_loss_Halophila | queen_triggerfish | 27,274 | 16,530 | 1.70 | 0.088 | Below target |
-| Seagrass_loss_Halophila | grunts | 289,654 | 18,756 | 2.75 | 0.000 | Below target |
-| Seagrass_loss_Halophila | snappers_shallow | 175,738 | 12,814 | 2.85 | 0.000 | Below target |
-| Seagrass_loss_Halophila | groupers_shallow | 61,222 | 15,301 | 2.36 | 0.006 | Below target |
-| Seagrass_loss_Halophila | squirrelfishes | 66,653 | 10,048 | 2.73 | 0.000 | Below target |
-| Seagrass_loss_Halophila | goatfishes | 26,554 | 6,446 | 2.58 | 0.016 | Below target |
-| Seagrass_loss_Halophila | boxfishes | 37,014 | 7,560 | 2.54 | 0.000 | Below target |
-| Seagrass_loss_Halophila | angelfishes | 158,016 | 4,415 | 2.64 | 0.000 | Below target |
-| Seagrass_loss_Halophila | wrasses_hogfish | 8,996 | 6,485 | 1.76 | 0.138 | Below target |
-| Seagrass_loss_Halophila | porgies | 6,265 | 3,563 | 1.88 | 0.063 | Below target |
+| Baseline | spiny_lobster | 169,863 | 52,574 | 2.51 | 0.001 | Below target |
+| Baseline | parrotfish_2 | 516,811 | 32,914 | 2.88 | 0.000 | Below target |
+| Baseline | surgeonfishes | 393,914 | 4,237 | 2.80 | 0.000 | Below target |
+| Baseline | queen_triggerfish | 31,481 | 7,767 | 2.22 | 0.000 | Below target |
+| Baseline | grunts | 48,091 | 2,949 | 2.59 | 0.000 | Below target |
+| Baseline | snappers_shallow | 33,772 | 8,927 | 1.93 | 0.006 | Below target |
+| Baseline | groupers_shallow | 72,639 | 7,869 | 2.35 | 0.000 | Below target |
+| Baseline | squirrelfishes | 153,493 | 752.9 | 3.03 | 0.000 | Below target |
+| Baseline | goatfishes | 29,705 | 1,561 | 2.87 | 0.000 | Below target |
+| Baseline | boxfishes | 10,506 | 1,066 | 2.70 | 0.000 | Below target |
+| Baseline | angelfishes | 18,593 | 1,008 | 2.54 | 0.000 | Below target |
+| Baseline | wrasses_hogfish | 3,952 | 113.4 | 2.59 | 0.000 | Below target |
+| Baseline | porgies | 638.1 | 294.9 | 2.07 | 0.043 | Below target |
+| Climate_SSP245 | spiny_lobster | 153,392 | 46,637 | 2.51 | 0.001 | Below target |
+| Climate_SSP245 | parrotfish_2 | 391,529 | 24,788 | 2.85 | 0.000 | Below target |
+| Climate_SSP245 | surgeonfishes | 350,365 | 3,876 | 2.77 | 0.000 | Below target |
+| Climate_SSP245 | queen_triggerfish | 28,778 | 7,251 | 2.30 | 0.000 | Below target |
+| Climate_SSP245 | grunts | 40,786 | 2,531 | 2.59 | 0.000 | Below target |
+| Climate_SSP245 | snappers_shallow | 31,403 | 8,488 | 2.00 | 0.007 | Below target |
+| Climate_SSP245 | groupers_shallow | 63,814 | 7,156 | 2.39 | 0.000 | Below target |
+| Climate_SSP245 | squirrelfishes | 148,965 | 730.1 | 3.04 | 0.000 | Below target |
+| Climate_SSP245 | goatfishes | 26,303 | 1,396 | 2.85 | 0.000 | Below target |
+| Climate_SSP245 | boxfishes | 9,453 | 918.8 | 2.68 | 0.000 | Below target |
+| Climate_SSP245 | angelfishes | 16,771 | 916.0 | 2.56 | 0.000 | Below target |
+| Climate_SSP245 | wrasses_hogfish | 3,541 | 104.0 | 2.63 | 0.000 | Below target |
+| Climate_SSP245 | porgies | 567.2 | 269.7 | 2.09 | 0.045 | Below target |
+| Climate_SSP585 | spiny_lobster | 130,702 | 40,097 | 2.59 | 0.001 | Below target |
+| Climate_SSP585 | parrotfish_2 | 280,238 | 17,192 | 2.94 | 0.000 | Below target |
+| Climate_SSP585 | surgeonfishes | 310,249 | 3,352 | 2.81 | 0.000 | Below target |
+| Climate_SSP585 | queen_triggerfish | 25,465 | 6,637 | 2.40 | 0.000 | Below target |
+| Climate_SSP585 | grunts | 33,080 | 2,019 | 2.67 | 0.000 | Below target |
+| Climate_SSP585 | snappers_shallow | 27,343 | 7,933 | 2.15 | 0.025 | Below target |
+| Climate_SSP585 | groupers_shallow | 55,972 | 6,482 | 2.52 | 0.000 | Below target |
+| Climate_SSP585 | squirrelfishes | 134,159 | 651.4 | 3.08 | 0.000 | Below target |
+| Climate_SSP585 | goatfishes | 24,426 | 1,281 | 2.87 | 0.000 | Below target |
+| Climate_SSP585 | boxfishes | 8,221 | 820.7 | 2.75 | 0.000 | Below target |
+| Climate_SSP585 | angelfishes | 14,762 | 826.9 | 2.60 | 0.000 | Below target |
+| Climate_SSP585 | wrasses_hogfish | 3,229 | 91.8 | 2.72 | 0.000 | Below target |
+| Climate_SSP585 | porgies | 495.5 | 248.6 | 2.13 | 0.091 | Below target |
+| Major_hurricane_2030 | spiny_lobster | 169,370 | 50,905 | 2.44 | 0.001 | Below target |
+| Major_hurricane_2030 | parrotfish_2 | 513,196 | 32,518 | 2.84 | 0.000 | Below target |
+| Major_hurricane_2030 | surgeonfishes | 393,000 | 4,178 | 2.76 | 0.000 | Below target |
+| Major_hurricane_2030 | queen_triggerfish | 31,421 | 7,486 | 2.15 | 0.000 | Below target |
+| Major_hurricane_2030 | grunts | 47,801 | 2,880 | 2.52 | 0.000 | Below target |
+| Major_hurricane_2030 | snappers_shallow | 33,601 | 8,680 | 1.88 | 0.006 | Below target |
+| Major_hurricane_2030 | groupers_shallow | 72,404 | 7,628 | 2.29 | 0.000 | Below target |
+| Major_hurricane_2030 | squirrelfishes | 153,214 | 746.5 | 3.02 | 0.000 | Below target |
+| Major_hurricane_2030 | goatfishes | 29,624 | 1,549 | 2.82 | 0.000 | Below target |
+| Major_hurricane_2030 | boxfishes | 10,464 | 1,057 | 2.68 | 0.000 | Below target |
+| Major_hurricane_2030 | angelfishes | 18,500 | 982.1 | 2.47 | 0.000 | Below target |
+| Major_hurricane_2030 | wrasses_hogfish | 3,943 | 109.6 | 2.50 | 0.000 | Below target |
+| Major_hurricane_2030 | porgies | 635.2 | 291.1 | 2.05 | 0.042 | Below target |
+| Trap_effort_plus30 | spiny_lobster | 169,862 | 53,547 | 2.50 | 0.001 | Below target |
+| Trap_effort_plus30 | parrotfish_2 | 516,565 | 38,073 | 2.86 | 0.000 | Below target |
+| Trap_effort_plus30 | surgeonfishes | 393,884 | 4,995 | 2.80 | 0.000 | Below target |
+| Trap_effort_plus30 | queen_triggerfish | 31,481 | 8,081 | 2.21 | 0.000 | Below target |
+| Trap_effort_plus30 | grunts | 48,087 | 3,578 | 2.57 | 0.000 | Below target |
+| Trap_effort_plus30 | snappers_shallow | 33,770 | 9,686 | 1.90 | 0.006 | Below target |
+| Trap_effort_plus30 | groupers_shallow | 72,633 | 8,924 | 2.32 | 0.000 | Below target |
+| Trap_effort_plus30 | squirrelfishes | 153,487 | 898.6 | 3.03 | 0.000 | Below target |
+| Trap_effort_plus30 | goatfishes | 29,705 | 1,943 | 2.85 | 0.000 | Below target |
+| Trap_effort_plus30 | boxfishes | 10,505 | 1,361 | 2.67 | 0.000 | Below target |
+| Trap_effort_plus30 | angelfishes | 18,593 | 1,271 | 2.52 | 0.000 | Below target |
+| Trap_effort_plus30 | wrasses_hogfish | 3,952 | 123.2 | 2.59 | 0.000 | Below target |
+| Trap_effort_plus30 | porgies | 638.1 | 341.6 | 1.96 | 0.095 | Below target |
+| Trap_reduction_minus25 | spiny_lobster | 169,864 | 51,958 | 2.52 | 0.001 | Below target |
+| Trap_reduction_minus25 | parrotfish_2 | 516,999 | 28,454 | 2.89 | 0.000 | Below target |
+| Trap_reduction_minus25 | surgeonfishes | 393,939 | 3,535 | 2.80 | 0.000 | Below target |
+| Trap_reduction_minus25 | queen_triggerfish | 31,482 | 7,502 | 2.22 | 0.000 | Below target |
+| Trap_reduction_minus25 | grunts | 48,095 | 2,437 | 2.60 | 0.000 | Below target |
+| Trap_reduction_minus25 | snappers_shallow | 33,773 | 8,099 | 1.95 | 0.004 | Below target |
+| Trap_reduction_minus25 | groupers_shallow | 72,645 | 6,973 | 2.35 | 0.000 | Below target |
+| Trap_reduction_minus25 | squirrelfishes | 153,499 | 621.9 | 3.03 | 0.000 | Below target |
+| Trap_reduction_minus25 | goatfishes | 29,705 | 1,249 | 2.88 | 0.000 | Below target |
+| Trap_reduction_minus25 | boxfishes | 10,506 | 810.4 | 2.72 | 0.000 | Below target |
+| Trap_reduction_minus25 | angelfishes | 18,593 | 786.5 | 2.56 | 0.000 | Below target |
+| Trap_reduction_minus25 | wrasses_hogfish | 3,952 | 105.1 | 2.59 | 0.000 | Below target |
+| Trap_reduction_minus25 | porgies | 638.1 | 252.5 | 2.17 | 0.029 | Below target |
+| Coral_disease_SCTLD | spiny_lobster | 169,607 | 52,398 | 2.50 | 0.001 | Below target |
+| Coral_disease_SCTLD | parrotfish_2 | 509,551 | 32,549 | 2.87 | 0.000 | Below target |
+| Coral_disease_SCTLD | surgeonfishes | 392,305 | 4,204 | 2.80 | 0.000 | Below target |
+| Coral_disease_SCTLD | queen_triggerfish | 31,413 | 7,720 | 2.21 | 0.000 | Below target |
+| Coral_disease_SCTLD | grunts | 47,469 | 2,934 | 2.59 | 0.000 | Below target |
+| Coral_disease_SCTLD | snappers_shallow | 33,394 | 8,832 | 1.92 | 0.006 | Below target |
+| Coral_disease_SCTLD | groupers_shallow | 72,018 | 7,728 | 2.34 | 0.000 | Below target |
+| Coral_disease_SCTLD | squirrelfishes | 152,707 | 744.0 | 3.02 | 0.000 | Below target |
+| Coral_disease_SCTLD | goatfishes | 29,704 | 1,560 | 2.87 | 0.000 | Below target |
+| Coral_disease_SCTLD | boxfishes | 10,443 | 1,065 | 2.70 | 0.000 | Below target |
+| Coral_disease_SCTLD | angelfishes | 18,449 | 985.7 | 2.53 | 0.000 | Below target |
+| Coral_disease_SCTLD | wrasses_hogfish | 3,949 | 112.7 | 2.59 | 0.000 | Below target |
+| Coral_disease_SCTLD | porgies | 637.7 | 294.6 | 2.07 | 0.043 | Below target |
+| Combined_stress | spiny_lobster | 129,596 | 38,373 | 2.45 | 0.001 | Below target |
+| Combined_stress | parrotfish_2 | 278,852 | 19,229 | 2.83 | 0.000 | Below target |
+| Combined_stress | surgeonfishes | 313,514 | 3,895 | 2.76 | 0.000 | Below target |
+| Combined_stress | queen_triggerfish | 25,436 | 6,582 | 2.32 | 0.000 | Below target |
+| Combined_stress | grunts | 32,918 | 2,296 | 2.59 | 0.000 | Below target |
+| Combined_stress | snappers_shallow | 27,188 | 8,290 | 2.05 | 0.026 | Below target |
+| Combined_stress | groupers_shallow | 56,133 | 7,118 | 2.43 | 0.001 | Below target |
+| Combined_stress | squirrelfishes | 134,890 | 781.5 | 3.04 | 0.000 | Below target |
+| Combined_stress | goatfishes | 24,223 | 1,523 | 2.79 | 0.000 | Below target |
+| Combined_stress | boxfishes | 8,149 | 1,032 | 2.65 | 0.000 | Below target |
+| Combined_stress | angelfishes | 14,739 | 996.9 | 2.47 | 0.000 | Below target |
+| Combined_stress | wrasses_hogfish | 3,199 | 96.1 | 2.61 | 0.000 | Below target |
+| Combined_stress | porgies | 494.8 | 279.5 | 1.98 | 0.115 | Below target |
+| MPA_expansion | spiny_lobster | 169,864 | 47,187 | 2.56 | 0.001 | Below target |
+| MPA_expansion | parrotfish_2 | 516,997 | 28,631 | 2.89 | 0.000 | Below target |
+| MPA_expansion | surgeonfishes | 393,938 | 3,654 | 2.80 | 0.000 | Below target |
+| MPA_expansion | queen_triggerfish | 31,482 | 6,882 | 2.23 | 0.000 | Below target |
+| MPA_expansion | grunts | 48,094 | 2,694 | 2.60 | 0.000 | Below target |
+| MPA_expansion | snappers_shallow | 33,774 | 8,198 | 1.95 | 0.004 | Below target |
+| MPA_expansion | groupers_shallow | 72,646 | 6,939 | 2.35 | 0.000 | Below target |
+| MPA_expansion | squirrelfishes | 153,498 | 682.3 | 3.03 | 0.000 | Below target |
+| MPA_expansion | goatfishes | 29,705 | 1,437 | 2.87 | 0.000 | Below target |
+| MPA_expansion | boxfishes | 10,506 | 958.3 | 2.71 | 0.000 | Below target |
+| MPA_expansion | angelfishes | 18,593 | 860.0 | 2.55 | 0.000 | Below target |
+| MPA_expansion | wrasses_hogfish | 3,952 | 99.0 | 2.59 | 0.000 | Below target |
+| MPA_expansion | porgies | 638.1 | 275.1 | 2.13 | 0.033 | Below target |
+| Open_access_effort | spiny_lobster | 169,864 | 105,652 | 2.04 | 0.108 | Below target |
+| Open_access_effort | parrotfish_2 | 516,499 | 70,853 | 2.78 | 0.000 | Below target |
+| Open_access_effort | surgeonfishes | 393,779 | 9,579 | 2.78 | 0.000 | Below target |
+| Open_access_effort | queen_triggerfish | 31,477 | 15,436 | 2.08 | 0.089 | Below target |
+| Open_access_effort | grunts | 48,092 | 5,312 | 2.55 | 0.000 | Below target |
+| Open_access_effort | snappers_shallow | 33,736 | 15,060 | 1.79 | 0.095 | Below target |
+| Open_access_effort | groupers_shallow | 72,638 | 14,542 | 2.27 | 0.018 | Below target |
+| Open_access_effort | squirrelfishes | 153,477 | 1,305 | 3.02 | 0.000 | Below target |
+| Open_access_effort | goatfishes | 29,704 | 3,276 | 2.75 | 0.000 | Below target |
+| Open_access_effort | boxfishes | 10,504 | 2,133 | 2.58 | 0.005 | Below target |
+| Open_access_effort | angelfishes | 18,592 | 2,052 | 2.49 | 0.001 | Below target |
+| Open_access_effort | wrasses_hogfish | 3,951 | 257.4 | 2.53 | 0.000 | Below target |
+| Open_access_effort | porgies | 638.0 | 444.8 | 1.82 | 0.188 | Below target |
+| Parrotfish_harvest_plus50 | spiny_lobster | 169,862 | 70,391 | 2.33 | 0.002 | Below target |
+| Parrotfish_harvest_plus50 | parrotfish_2 | 516,546 | 40,060 | 2.86 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | surgeonfishes | 393,870 | 4,983 | 2.80 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | queen_triggerfish | 31,480 | 10,008 | 2.15 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | grunts | 48,085 | 3,088 | 2.58 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | snappers_shallow | 33,766 | 9,659 | 1.90 | 0.006 | Below target |
+| Parrotfish_harvest_plus50 | groupers_shallow | 72,625 | 8,562 | 2.33 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | squirrelfishes | 153,485 | 752.8 | 3.03 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | goatfishes | 29,705 | 1,704 | 2.86 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | boxfishes | 10,505 | 1,066 | 2.70 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | angelfishes | 18,593 | 1,060 | 2.53 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | wrasses_hogfish | 3,952 | 152.4 | 2.58 | 0.000 | Below target |
+| Parrotfish_harvest_plus50 | porgies | 638.1 | 294.9 | 2.07 | 0.043 | Below target |
+| Seagrass_loss_Halophila | spiny_lobster | 148,625 | 44,308 | 2.45 | 0.001 | Below target |
+| Seagrass_loss_Halophila | parrotfish_2 | 457,569 | 29,052 | 2.93 | 0.000 | Below target |
+| Seagrass_loss_Halophila | surgeonfishes | 388,236 | 4,173 | 2.81 | 0.000 | Below target |
+| Seagrass_loss_Halophila | queen_triggerfish | 30,492 | 7,615 | 2.25 | 0.000 | Below target |
+| Seagrass_loss_Halophila | grunts | 37,016 | 2,377 | 2.75 | 0.000 | Below target |
+| Seagrass_loss_Halophila | snappers_shallow | 27,518 | 7,949 | 2.12 | 0.018 | Below target |
+| Seagrass_loss_Halophila | groupers_shallow | 71,775 | 7,799 | 2.35 | 0.000 | Below target |
+| Seagrass_loss_Halophila | squirrelfishes | 153,529 | 753.1 | 3.03 | 0.000 | Below target |
+| Seagrass_loss_Halophila | goatfishes | 26,735 | 1,455 | 2.90 | 0.000 | Below target |
+| Seagrass_loss_Halophila | boxfishes | 9,946 | 1,009 | 2.73 | 0.000 | Below target |
+| Seagrass_loss_Halophila | angelfishes | 18,599 | 1,009 | 2.53 | 0.000 | Below target |
+| Seagrass_loss_Halophila | wrasses_hogfish | 3,569 | 103.5 | 2.69 | 0.000 | Below target |
+| Seagrass_loss_Halophila | porgies | 582.4 | 280.6 | 2.13 | 0.054 | Below target |
 
 
 ![Figure (fig03). Scenario status matrix, 2043–2045.](../../Projects/StCroix_Trap/output/figures/fig03_scenario_status.png){width=100%}
@@ -1875,20 +1957,32 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | held_out | benchmark_lb | pred_p05 | pred_p50 | pred_p95 | PIT | inside90 | ratio_pred_to_benchmark | ess |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spiny_lobster OFL | 163,823 | 229,141 | 774,435 | 2,167,595 | 0.020 | FALSE | 4.727 | 96.4 |
-| queen_triggerfish OFL | 22,773 | 10,311 | 16,442 | 47,933 | 0.656 | TRUE | 0.722 | 17.0 |
+| spiny_lobster MSY_proxy | 127,000 | 83,997 | 256,627 | 975,692 | 0.152 | TRUE | 2.021 | 655.8 |
+| queen_triggerfish MSY_proxy | 22,025 | 32,132 | 72,008 | 175,086 | 4.73e-03 | FALSE | 3.269 | 2,888 |
 
 
 ![Figure (fig13). Leave-one-benchmark-out predictions.](../../Projects/StCroix_Trap/output/figures/fig13_loo_benchmarks.png){width=100%}
 
 
-**Table. Held-out index validation (placeholder series).**
+**Table. Held-out index validation.**
 
 | index | group | mode | n_obs | coverage50 | coverage90 | rmse_log | MASE_vs_naive | cor_anomaly |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SEDAR57_lobster_trap_CPUE | spiny_lobster | scale-free anomalies (whole series held out) | 10.0 | 0.900 | 1.000 | 0.166 | 1.108 | 0.135 |
-| SEDAR80_QT_trap_CPUE | queen_triggerfish | scale-free anomalies (whole series held out) | 35.0 | 0.914 | 1.000 | 0.177 | 1.160 | 0.096 |
-| NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | scale-free anomalies (whole series held out) | 6.000 | 0.833 | 1.000 | 0.145 | 1.043 | 0.347 |
+| RVC_QT_standardized | queen_triggerfish | scale-free anomalies (whole series held out) | 15.0 | 0.467 | 0.933 | 0.385 | 1.156 | -0.516 |
+| CPUE_QT_nominal | queen_triggerfish | scale-free anomalies (whole series held out) | 22.0 | 1.000 | 1.000 | 0.096 | 0.921 | 0.585 |
+| CPUE_lobster_nominal | spiny_lobster | scale-free anomalies (whole series held out) | 34.0 | 0.618 | 1.000 | 0.281 | 1.847 | -0.275 |
+| NCRMP_abs_parrotfish_2 | parrotfish_2 | absolute survey biomass (held-out year) | 1.000 | 1.000 | 1.000 | 0.355 |  |  |
+| NCRMP_abs_surgeonfishes | surgeonfishes | absolute survey biomass (held-out year) | 1.000 | 1.000 | 1.000 | 0.049 |  |  |
+| NCRMP_abs_queen_triggerfish | queen_triggerfish | absolute survey biomass (held-out year) | 1.000 | 0.000 | 0.000 | 1.595 |  |  |
+| NCRMP_abs_grunts | grunts | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 0.929 |  |  |
+| NCRMP_abs_snappers_shallow | snappers_shallow | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 0.830 |  |  |
+| NCRMP_abs_groupers_shallow | groupers_shallow | absolute survey biomass (held-out year) | 1.000 | 1.000 | 1.000 | 0.198 |  |  |
+| NCRMP_abs_squirrelfishes | squirrelfishes | absolute survey biomass (held-out year) | 1.000 | 1.000 | 1.000 | 0.398 |  |  |
+| NCRMP_abs_goatfishes | goatfishes | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 0.614 |  |  |
+| NCRMP_abs_boxfishes | boxfishes | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 1.253 |  |  |
+| NCRMP_abs_angelfishes | angelfishes | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 0.967 |  |  |
+| NCRMP_abs_wrasses_hogfish | wrasses_hogfish | absolute survey biomass (held-out year) | 1.000 | 1.000 | 1.000 | 0.094 |  |  |
+| NCRMP_abs_porgies | porgies | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 1.579 |  |  |
 
 
 ![Figure (fig12). Held-out index validation.](../../Projects/StCroix_Trap/output/figures/fig12_validation.png){width=100%}
@@ -1898,69 +1992,147 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | group | median_rel_error | MARE | coverage50 | coverage90 | median_ess |
 | --- | --- | --- | --- | --- | --- |
-| angelfishes | -0.007 | 0.641 | 0.39 | 0.79 | 33.0 |
-| boxfishes | -0.188 | 0.572 | 0.44 | 0.85 | 33.0 |
-| goatfishes | -0.103 | 0.395 | 0.58 | 0.91 | 33.0 |
-| groupers_shallow | 0.122 | 0.449 | 0.43 | 0.86 | 33.0 |
-| grunts | -0.165 | 0.466 | 0.47 | 0.90 | 33.0 |
-| parrotfish_2 | 0.003 | 0.477 | 0.59 | 0.88 | 33.0 |
-| porgies | -0.114 | 0.445 | 0.45 | 0.80 | 33.0 |
-| queen_triggerfish | 0.000 | 0.190 | 0.54 | 0.89 | 33.0 |
-| snappers_shallow | 0.031 | 0.361 | 0.50 | 0.88 | 33.0 |
-| spiny_lobster | -0.065 | 0.217 | 0.49 | 0.87 | 33.0 |
-| squirrelfishes | 0.024 | 0.474 | 0.52 | 0.87 | 33.0 |
-| surgeonfishes | -0.152 | 0.397 | 0.52 | 0.93 | 33.0 |
-| wrasses_hogfish | -0.101 | 0.372 | 0.41 | 0.83 | 33.0 |
+| angelfishes | 0.015 | 0.192 | 0.56 | 0.89 | 1,134 |
+| boxfishes | -0.091 | 0.328 | 0.56 | 0.89 | 1,134 |
+| goatfishes | -0.004 | 0.382 | 0.52 | 0.90 | 1,134 |
+| groupers_shallow | 0.016 | 0.268 | 0.59 | 0.93 | 1,134 |
+| grunts | -0.089 | 0.277 | 0.55 | 0.91 | 1,134 |
+| parrotfish_2 | -0.006 | 0.297 | 0.61 | 0.93 | 1,134 |
+| porgies | -0.079 | 0.316 | 0.50 | 0.93 | 1,134 |
+| queen_triggerfish | -0.011 | 0.159 | 0.44 | 0.92 | 1,134 |
+| snappers_shallow | -0.008 | 0.236 | 0.49 | 0.93 | 1,134 |
+| spiny_lobster | -0.011 | 0.142 | 0.52 | 0.88 | 1,134 |
+| squirrelfishes | 0.073 | 0.450 | 0.50 | 0.93 | 1,134 |
+| surgeonfishes | 0.073 | 0.458 | 0.51 | 0.93 | 1,134 |
+| wrasses_hogfish | 0.205 | 0.431 | 0.52 | 0.92 | 1,134 |
 
 
-## Sensitivity and structural uncertainty
+## Formal sensitivity analysis by data source
+
+Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY, from 6,600 model evaluations (N = 300 base samples × 22 runs) with survey anchoring applied in every evaluation. The methods are described in the chapter on uncertainty, calibration, validation and robustness. The full per-unit tables, with public and private data sources for every FMP unit, are in Appendix F.
+
+**Table. Sobol' first-order (S1) and total-order (ST) indices for log total trap-focus MMSY, by data source.**
+
+| Rank | Data source (factor) | S1 | S1 90% CI | ST | ST 90% CI |
+| --- | --- | --- | --- | --- | --- |
+| 1.000 | biomass surveys | 0.450 | 0.38–0.51 | 0.539 | 0.46–0.61 |
+| 2.000 | natural mortality | 0.143 | 0.06–0.22 | 0.180 | 0.15–0.21 |
+| 3.000 | life history x | 0.155 | 0.09–0.22 | 0.165 | 0.14–0.19 |
+| 4.000 | biomass competitors | 0.013 | 0.00–0.07 | 0.078 | 0.06–0.11 |
+| 5.000 | transfer efficiency | 0.058 | 0.02–0.09 | 0.054 | 0.04–0.07 |
+| 6.000 | benthic npp | 0.052 | 0.01–0.10 | 0.051 | 0.04–0.07 |
+| 7.000 | production biomass | 0.040 | 0.00–0.07 | 0.042 | 0.03–0.05 |
+| 8.000 | food web fraction | 0.000 | 0.00–0.01 | 0.033 | 0.02–0.04 |
+| 9.000 | environment | 0.034 | 0.00–0.07 | 0.032 | 0.01–0.06 |
+| 10.0 | process error | 0.000 | 0.00–0.00 | 0.024 | 0.02–0.03 |
+| 11.0 | landings | 0.008 | 0.00–0.04 | 0.021 | 0.02–0.03 |
+| 12.0 | habitat preference | 0.000 | 0.00–0.02 | 0.016 | 0.01–0.02 |
+| 13.0 | habitat areas | 0.009 | 0.00–0.03 | 0.012 | 0.01–0.02 |
+| 14.0 | disturbance | 0.000 | 0.00–0.01 | 0.010 | 0.01–0.01 |
+| 15.0 | carbon conversion | 0.020 | 0.00–0.04 | 0.007 | 0.01–0.01 |
+| 16.0 | diet | 0.000 | 0.00–0.01 | 0.005 | 0.00–0.01 |
+| 17.0 | pelagic npp | 0.003 | 0.00–0.01 | 0.001 | 0.00–0.00 |
+| 18.0 | initial depletion | 0.000 | 0.00–0.00 | 0.000 | 0.00–0.00 |
+| 19.0 | recruitment supply | 0.000 | 0.00–0.00 | 0.000 | 0.00–0.00 |
+| 20.0 | coral herbivory | 0.000 | 0.00–0.00 | 0.000 | 0.00–0.00 |
+
+
+![Figure (fig19). Sobol' first-order (S1) and total-order (ST) sensitivity indices by data source, with 90% bootstrap intervals.](../../Projects/StCroix_Trap/output/figures/fig19_sobol.png){width=100%}
+
+
+**Table. The three most influential data sources for each harvested FMP group (Sobol' ST of log group MMSY).**
+
+| Group | Top data source | ST1 | Second | ST2 | Third | ST3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| spiny_lobster | biomass surveys | 0.28 | biomass competitors | 0.17 | benthic npp | 0.12 |
+| queen_conch | biomass surveys | 0.55 | biomass competitors | 0.10 | production biomass | 0.07 |
+| parrotfish_2 | biomass surveys | 0.56 | life history x | 0.25 | natural mortality | 0.24 |
+| surgeonfishes | biomass surveys | 0.60 | natural mortality | 0.22 | life history x | 0.14 |
+| queen_triggerfish | biomass surveys | 0.63 | process error | 0.18 | natural mortality | 0.11 |
+| grunts | biomass surveys | 0.56 | natural mortality | 0.19 | life history x | 0.11 |
+| snappers_shallow | landings | 0.31 | biomass surveys | 0.31 | process error | 0.29 |
+| yellowtail_snapper | transfer efficiency | 0.28 | biomass surveys | 0.22 | production biomass | 0.19 |
+| snappers_deep | biomass surveys | 0.38 | transfer efficiency | 0.25 | food web fraction | 0.08 |
+| groupers_shallow | biomass surveys | 0.49 | process error | 0.32 | natural mortality | 0.17 |
+| squirrelfishes | biomass surveys | 0.53 | life history x | 0.22 | natural mortality | 0.21 |
+| goatfishes | biomass surveys | 0.63 | natural mortality | 0.24 | life history x | 0.12 |
+| boxfishes | biomass surveys | 0.64 | life history x | 0.37 | natural mortality | 0.15 |
+| angelfishes | biomass surveys | 0.31 | landings | 0.31 | natural mortality | 0.20 |
+| wrasses_hogfish | biomass surveys | 0.53 | natural mortality | 0.19 | process error | 0.10 |
+| jacks | transfer efficiency | 0.33 | production biomass | 0.21 | biomass surveys | 0.13 |
+| porgies | biomass surveys | 0.75 | natural mortality | 0.15 | life history x | 0.08 |
+| pelagics | biomass surveys | 0.35 | transfer efficiency | 0.31 | production biomass | 0.19 |
+
+
+**Table. Posterior data influence: effect of removing each data source from the calibration (largest effect per source).**
+
+| Data source removed | Most-affected group | Median MMSY shift | Interval width ratio | ESS without |
+| --- | --- | --- | --- | --- |
+| Assessment benchmark: queen_triggerfish | queen_triggerfish | +157% | 7.33 | 2,564.1 |
+| Assessment benchmark: spiny_lobster | spiny_lobster | +79% | 7.97 | 586.6 |
+| Landings (catch feasibility): all groups | goatfishes | -6% | 0.99 | 313.2 |
+| Landings (catch feasibility): snappers_shallow | surgeonfishes | -6% | 1.06 | 220.3 |
+| Landings (catch feasibility): angelfishes | grunts | +6% | 0.97 | 205.9 |
+| Landings (catch feasibility): groupers_shallow | wrasses_hogfish | +3% | 1.00 | 181.0 |
+| Landings (catch feasibility): porgies | porgies | -3% | 1.00 | 173.4 |
+| Landings (catch feasibility): grunts | surgeonfishes | -3% | 1.00 | 173.7 |
+| Landings (catch feasibility): spiny_lobster | surgeonfishes | +2% | 1.00 | 178.1 |
+| NCRMP survey (anchoring residual): snappers_shallow | surgeonfishes | +2% | 1.00 | 181.8 |
+| NCRMP survey (anchoring residual): grunts | surgeonfishes | -1% | 1.00 | 168.6 |
+| NCRMP survey (anchoring residual): queen_triggerfish | surgeonfishes | -1% | 1.00 | 167.8 |
+| NCRMP survey (anchoring residual): groupers_shallow | angelfishes | -1% | 0.99 | 178.1 |
+| Landings (catch feasibility): queen_triggerfish | goatfishes | +1% | 1.00 | 168.5 |
+| NCRMP survey (anchoring residual): porgies | goatfishes | +1% | 1.00 | 168.4 |
+
+
+## Rank-regression sensitivity and structural uncertainty
 
 **Table. Global sensitivity: six most influential inputs per output.**
 
 | output | input | SRRC | PRCC | R2_rank_model |
 | --- | --- | --- | --- | --- |
-| MMSY_groupers_shallow | partition:groupers_shallow | 0.498 | 0.762 | 0.823 |
-| MMSY_groupers_shallow | pb:groupers_shallow | 0.381 | 0.669 | 0.823 |
-| MMSY_groupers_shallow | tte:colonized_pavement | 0.350 | 0.637 | 0.823 |
-| MMSY_groupers_shallow | x_msy:groupers_shallow | 0.234 | 0.483 | 0.823 |
-| MMSY_groupers_shallow | npp:colonized_pavement | 0.204 | 0.434 | 0.823 |
-| MMSY_groupers_shallow | fwf:colonized_pavement | 0.167 | 0.367 | 0.823 |
-| MMSY_grunts | partition:grunts | 0.530 | 0.779 | 0.820 |
-| MMSY_grunts | pb:grunts | 0.418 | 0.700 | 0.820 |
-| MMSY_grunts | partition:benthic_predatory_inverts | -0.300 | -0.575 | 0.820 |
-| MMSY_grunts | x_msy:grunts | 0.239 | 0.490 | 0.820 |
-| MMSY_grunts | tte:colonized_pavement | 0.209 | 0.440 | 0.820 |
-| MMSY_grunts | npp:colonized_pavement | 0.166 | 0.363 | 0.820 |
-| MMSY_parrotfish_2 | partition:parrotfish_2 | 0.531 | 0.767 | 0.805 |
-| MMSY_parrotfish_2 | partition:benthic_detritivores_filter | -0.357 | -0.627 | 0.805 |
-| MMSY_parrotfish_2 | x_msy:parrotfish_2 | 0.340 | 0.607 | 0.805 |
-| MMSY_parrotfish_2 | pb:parrotfish_2 | 0.272 | 0.522 | 0.805 |
-| MMSY_parrotfish_2 | npp:colonized_pavement | 0.224 | 0.450 | 0.805 |
-| MMSY_parrotfish_2 | fwf:colonized_pavement | 0.184 | 0.382 | 0.805 |
-| MMSY_queen_triggerfish | partition:queen_triggerfish | 0.515 | 0.765 | 0.814 |
-| MMSY_queen_triggerfish | tte:colonized_pavement | 0.362 | 0.641 | 0.814 |
-| MMSY_queen_triggerfish | pb:queen_triggerfish | 0.318 | 0.592 | 0.814 |
-| MMSY_queen_triggerfish | partition:benthic_predatory_inverts | -0.294 | -0.562 | 0.814 |
-| MMSY_queen_triggerfish | npp:colonized_pavement | 0.251 | 0.501 | 0.814 |
-| MMSY_queen_triggerfish | x_msy:queen_triggerfish | 0.221 | 0.455 | 0.814 |
-| MMSY_snappers_shallow | pb:snappers_shallow | 0.490 | 0.761 | 0.828 |
-| MMSY_snappers_shallow | partition:snappers_shallow | 0.467 | 0.745 | 0.828 |
-| MMSY_snappers_shallow | tte:colonized_pavement | 0.277 | 0.553 | 0.828 |
-| MMSY_snappers_shallow | x_msy:snappers_shallow | 0.239 | 0.497 | 0.828 |
-| MMSY_snappers_shallow | tte:pelagic | 0.213 | 0.455 | 0.828 |
-| MMSY_snappers_shallow | npp:colonized_pavement | 0.164 | 0.366 | 0.828 |
-| MMSY_spiny_lobster | partition:spiny_lobster | 0.542 | 0.772 | 0.803 |
-| MMSY_spiny_lobster | partition:benthic_predatory_inverts | -0.369 | -0.638 | 0.803 |
-| MMSY_spiny_lobster | tte:colonized_pavement | 0.258 | 0.501 | 0.803 |
-| MMSY_spiny_lobster | x_msy:spiny_lobster | 0.244 | 0.481 | 0.803 |
-| MMSY_spiny_lobster | npp:colonized_pavement | 0.236 | 0.468 | 0.803 |
-| MMSY_spiny_lobster | pb:spiny_lobster | 0.219 | 0.441 | 0.803 |
-| total_focus_MMSY | partition:benthic_predatory_inverts | -0.355 | -0.582 | 0.758 |
-| total_focus_MMSY | tte:colonized_pavement | 0.336 | 0.562 | 0.758 |
-| total_focus_MMSY | npp:colonized_pavement | 0.315 | 0.537 | 0.758 |
-| total_focus_MMSY | fwf:colonized_pavement | 0.256 | 0.460 | 0.758 |
-| total_focus_MMSY | npp:coral_reef | 0.210 | 0.390 | 0.758 |
-| total_focus_MMSY | partition:spiny_lobster | 0.192 | 0.361 | 0.758 |
+| MMSY_groupers_shallow | partition:groupers_shallow | 1.219 | 0.779 | 0.705 |
+| MMSY_groupers_shallow | pb:groupers_shallow | 0.425 | 0.551 | 0.705 |
+| MMSY_groupers_shallow | x_msy:groupers_shallow | 0.336 | 0.518 | 0.705 |
+| MMSY_groupers_shallow | partition:snappers_shallow | -0.272 | -0.224 | 0.705 |
+| MMSY_groupers_shallow | tte:colonized_pavement | 0.223 | 0.295 | 0.705 |
+| MMSY_groupers_shallow | catch_expansion | 0.192 | 0.283 | 0.705 |
+| MMSY_grunts | partition:grunts | 1.135 | 0.754 | 0.718 |
+| MMSY_grunts | pb:grunts | 0.486 | 0.578 | 0.718 |
+| MMSY_grunts | x_msy:grunts | 0.376 | 0.571 | 0.718 |
+| MMSY_grunts | catch_expansion | 0.191 | 0.287 | 0.718 |
+| MMSY_grunts | partition:angelfishes | -0.161 | -0.127 | 0.718 |
+| MMSY_grunts | M:grunts | 0.159 | 0.261 | 0.718 |
+| MMSY_parrotfish_2 | partition:parrotfish_2 | 0.874 | 0.728 | 0.717 |
+| MMSY_parrotfish_2 | x_msy:parrotfish_2 | 0.497 | 0.677 | 0.717 |
+| MMSY_parrotfish_2 | partition:benthic_detritivores_filter | -0.305 | -0.442 | 0.717 |
+| MMSY_parrotfish_2 | pb:parrotfish_2 | 0.259 | 0.401 | 0.717 |
+| MMSY_parrotfish_2 | M:parrotfish_2 | 0.181 | 0.297 | 0.717 |
+| MMSY_parrotfish_2 | npp:colonized_pavement | 0.139 | 0.207 | 0.717 |
+| MMSY_queen_triggerfish | partition:queen_triggerfish | 1.267 | 0.810 | 0.725 |
+| MMSY_queen_triggerfish | pb:queen_triggerfish | 0.381 | 0.538 | 0.725 |
+| MMSY_queen_triggerfish | x_msy:queen_triggerfish | 0.354 | 0.555 | 0.725 |
+| MMSY_queen_triggerfish | tte:colonized_pavement | 0.210 | 0.288 | 0.725 |
+| MMSY_queen_triggerfish | partition:angelfishes | -0.176 | -0.141 | 0.725 |
+| MMSY_queen_triggerfish | partition:wrasses_hogfish | -0.144 | -0.159 | 0.725 |
+| MMSY_snappers_shallow | partition:snappers_shallow | 0.960 | 0.609 | 0.672 |
+| MMSY_snappers_shallow | pb:snappers_shallow | 0.490 | 0.503 | 0.672 |
+| MMSY_snappers_shallow | catch_expansion | 0.348 | 0.452 | 0.672 |
+| MMSY_snappers_shallow | x_msy:snappers_shallow | 0.339 | 0.495 | 0.672 |
+| MMSY_snappers_shallow | partition:groupers_shallow | -0.225 | -0.212 | 0.672 |
+| MMSY_snappers_shallow | M:snappers_shallow | 0.195 | 0.307 | 0.672 |
+| MMSY_spiny_lobster | partition:spiny_lobster | 0.536 | 0.845 | 0.887 |
+| MMSY_spiny_lobster | x_msy:spiny_lobster | 0.235 | 0.570 | 0.887 |
+| MMSY_spiny_lobster | pb:spiny_lobster | 0.216 | 0.538 | 0.887 |
+| MMSY_spiny_lobster | partition:angelfishes | -0.213 | -0.260 | 0.887 |
+| MMSY_spiny_lobster | partition:boxfishes | -0.108 | -0.199 | 0.887 |
+| MMSY_spiny_lobster | pb:angelfishes | -0.107 | -0.199 | 0.887 |
+| total_focus_MMSY | partition:parrotfish_2 | 0.396 | 0.385 | 0.623 |
+| total_focus_MMSY | partition:surgeonfishes | 0.380 | 0.383 | 0.623 |
+| total_focus_MMSY | x_msy:parrotfish_2 | 0.262 | 0.387 | 0.623 |
+| total_focus_MMSY | partition:spiny_lobster | 0.258 | 0.384 | 0.623 |
+| total_focus_MMSY | partition:benthic_detritivores_filter | -0.250 | -0.330 | 0.623 |
+| total_focus_MMSY | partition:angelfishes | -0.211 | -0.144 | 0.623 |
 
 
 ![Figure (fig11). Global sensitivity of total focus-group MMSY.](../../Projects/StCroix_Trap/output/figures/fig11_sensitivity_total_focus_MMSY.png){width=100%}
@@ -2086,19 +2258,19 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | group | CMSY_p05_lb | CMSY_p50_lb | CMSY_p95_lb | r_p50 | n_viable | resilience | MMSY_p05_lb | MMSY_p50_lb | MMSY_p95_lb | OFL_lb | ratio_TTM_to_catch_only |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| angelfishes | 4,397 | 6,975 | 9,878 | 0.10 | 5,552 | low | 29,389 | 134,861 | 487,461 |  | 19.34 |
-| boxfishes | 10,777 | 12,774 | 15,078 | 0.94 | 4,322 | high | 13,577 | 33,743 | 135,635 |  | 2.64 |
-| goatfishes | 7,906 | 9,708 | 11,571 | 0.37 | 4,355 | medium | 6,805 | 23,597 | 68,086 |  | 2.43 |
-| groupers_shallow | 16,106 | 25,433 | 36,332 | 0.11 | 5,783 | low | 19,718 | 55,711 | 143,712 |  | 2.19 |
-| grunts | 30,655 | 37,216 | 43,454 | 0.36 | 3,727 | medium | 83,145 | 315,880 | 881,866 |  | 8.49 |
-| parrotfish_2 | 107,311 | 125,517 | 144,330 | 0.92 | 3,815 | high | 64,134 | 155,615 | 570,872 |  | 1.24 |
-| porgies | 4,591 | 5,574 | 6,575 | 0.37 | 4,072 | medium | 2,698 | 5,890 | 21,926 |  | 1.06 |
-| queen_triggerfish | 23,634 | 28,427 | 33,145 | 0.36 | 3,678 | medium | 12,541 | 23,497 | 37,329 | 22,773 | 0.83 |
-| snappers_shallow | 13,470 | 21,643 | 30,084 | 0.11 | 5,909 | low | 44,124 | 187,034 | 467,583 |  | 8.64 |
-| spiny_lobster | 169,373 | 205,478 | 238,957 | 0.36 | 3,534 | medium | 120,321 | 249,798 | 441,273 | 163,823 | 1.22 |
-| squirrelfishes | 14,132 | 16,823 | 19,890 | 0.94 | 4,351 | high | 18,253 | 57,639 | 222,069 |  | 3.43 |
-| surgeonfishes | 44,152 | 49,359 | 54,674 | 0.88 | 2,671 | high | 53,671 | 124,686 | 501,952 |  | 2.53 |
-| wrasses_hogfish | 6,818 | 10,920 | 15,500 | 0.11 | 6,046 | low | 4,157 | 8,201 | 26,263 |  | 0.75 |
+| angelfishes | 11,379 | 17,598 | 25,836 | 0.08 | 3,329 | low | 9,382 | 16,475 | 26,990 |  | 0.94 |
+| boxfishes |  |  |  |  | 1.000 | high | 4,142 | 9,119 | 29,900 |  |  |
+| goatfishes | 1,422 | 1,909 | 2,488 | 0.38 | 6,245 | medium | 8,236 | 25,399 | 70,963 |  | 13.30 |
+| groupers_shallow | 27,350 | 42,814 | 63,614 | 0.08 | 3,354 | low | 30,417 | 64,011 | 135,133 |  | 1.50 |
+| grunts | 32,564 | 35,156 | 39,219 | 0.23 | 243.0 | medium | 22,279 | 41,002 | 112,398 |  | 1.17 |
+| parrotfish_2 |  |  |  |  | 2.000 | high | 187,396 | 421,225 | 1,126,919 |  |  |
+| porgies | 366.2 | 445.6 | 504.9 | 0.33 | 2,941 | medium | 273.5 | 551.3 | 1,584 |  | 1.24 |
+| queen_triggerfish | 18,226 | 28,317 | 41,431 | 0.08 | 3,385 | low | 21,116 | 27,927 | 39,505 | 22,773 | 0.99 |
+| snappers_shallow | 25,951 | 40,576 | 60,102 | 0.08 | 3,452 | low | 14,084 | 28,858 | 60,253 |  | 0.71 |
+| spiny_lobster | 101,536 | 117,477 | 131,970 | 0.25 | 798.0 | medium | 94,740 | 137,717 | 200,312 | 163,823 | 1.17 |
+| squirrelfishes | 1,392 | 1,620 | 1,826 | 0.86 | 3,187 | high | 43,644 | 147,735 | 431,894 |  | 91.19 |
+| surgeonfishes |  |  |  |  | 3.000 | high | 129,561 | 351,763 | 877,740 |  |  |
+| wrasses_hogfish | 86.2 | 139.1 | 191.6 | 0.11 | 5,735 | low | 1,184 | 3,479 | 8,297 |  | 25.01 |
 
 
 ![Figure (fig16). TTM MMSY vs catch-only MSY and OFLs.](../../Projects/StCroix_Trap/output/figures/fig16_method_comparison.png){width=100%}
@@ -2110,21 +2282,21 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | output | data_stream | S1_max | S1_sum | top_input |
 | --- | --- | --- | --- | --- |
-| total_focus_MMSY | Biomass surveys (NCRMP / assessment B0) | 0.128 | 0.240 | partition:benthic_predatory_inverts |
-| total_focus_MMSY | Primary-production measurements | 0.116 | 0.176 | npp:colonized_pavement |
-| total_focus_MMSY | Trophic transfer efficiency | 0.121 | 0.176 | tte:colonized_pavement |
-| total_focus_MMSY | Food-web / detritus flows | 0.071 | 0.095 | fwf:colonized_pavement |
-| total_focus_MMSY | Production/biomass (Ecopath) | 0.012 | 0.034 | pb:grunts |
-| total_focus_MMSY | Other | 0.030 | 0.030 | c_to_ww |
-| total_focus_MMSY | Life history (growth, maturity, selectivity) | 0.009 | 0.028 | x_msy:spiny_lobster |
-| total_focus_MMSY | Habitat mapping | 0.016 | 0.022 | area:colonized_pavement |
-| total_focus_MMSY | Hurricane and trap-loss impacts | 0.020 | 0.020 | dist_loss_mult |
-| total_focus_MMSY | Natural mortality (life history / tagging) | 0.001 | 0.003 | M:surgeonfishes |
-| total_focus_MMSY | Lionfish / Sargassum effects | 0.001 | 0.003 | env:lionfish:grunts |
-| total_focus_MMSY | Historical CPUE (1980s depletion) | 0.001 | 0.003 | init_dep:wrasses_hogfish |
-| total_focus_MMSY | Coral and herbivory dynamics | 0.000 | 0.001 | herbivory_elasticity |
+| total_focus_MMSY | Biomass surveys (NCRMP / assessment B0) | 0.075 | 0.592 | partition:spiny_lobster |
+| total_focus_MMSY | Natural mortality (life history / tagging) | 0.057 | 0.120 | M:parrotfish_2 |
+| total_focus_MMSY | Life history (growth, maturity, selectivity) | 0.052 | 0.116 | x_msy:parrotfish_2 |
+| total_focus_MMSY | Trophic transfer efficiency | 0.021 | 0.031 | tte:colonized_pavement |
+| total_focus_MMSY | Primary-production measurements | 0.019 | 0.028 | npp:colonized_pavement |
+| total_focus_MMSY | Catch monitoring (landings, expansion) | 0.017 | 0.017 | catch_expansion |
+| total_focus_MMSY | Food-web / detritus flows | 0.012 | 0.016 | fwf:colonized_pavement |
+| total_focus_MMSY | Production/biomass (Ecopath) | 0.010 | 0.011 | pb:spiny_lobster |
+| total_focus_MMSY | Habitat mapping | 0.003 | 0.005 | area:colonized_pavement |
+| total_focus_MMSY | Lionfish / Sargassum effects | 0.003 | 0.004 | env:lionfish:parrotfish_2 |
+| total_focus_MMSY | Other | 0.003 | 0.003 | c_to_ww |
+| total_focus_MMSY | Historical CPUE (1980s depletion) | 0.001 | 0.002 | init_dep:squirrelfishes |
+| total_focus_MMSY | Hurricane and trap-loss impacts | 0.000 | 0.000 | dist_loss_mult |
+| total_focus_MMSY | Coral and herbivory dynamics | 0.000 | 0.000 | herbivory_elasticity |
 | total_focus_MMSY | Larval connectivity / settlement | 0.000 | 0.000 | open_rec:spiny_lobster |
-| total_focus_MMSY | Catch monitoring (landings, expansion) | 0.000 | 0.000 | catch_expansion |
 
 
 ![Figure (fig17). Value of information by data stream.](../../Projects/StCroix_Trap/output/figures/fig17_value_of_information.png){width=100%}
@@ -2136,82 +2308,82 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | procedure | P_any_focus_overfished | annual_P_any_focus_overfished | min_BBmsy_p05 | min_BBmsy_p50 | focus_catch_lb_p50 | catch_AAV_p50 | effort_mult_p50 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Status_quo | 0.333 | 0.309 | 0.00 | 0.90 | 354,802 | 0.049 | 1.00 |
-| Trap_minus25 | 0.307 | 0.299 | 0.00 | 0.99 | 314,801 | 0.050 | 0.88 |
-| SPF_ceiling | 0.307 | 0.295 | 0.00 | 0.94 | 395,035 | 0.084 | 1.33 |
-| SPF_ceiling_biased | 0.407 | 0.359 | 0.00 | 0.65 | 595,070 | 0.084 | 2.06 |
-| CPUE_HCR | 0.413 | 0.356 | 0.00 | 0.72 | 492,301 | 0.066 | 1.48 |
+| Status_quo | 0.133 | 0.133 | 0.00 | 1.20 | 119,073 | 0.051 | 1.02 |
+| Trap_minus25 | 0.133 | 0.133 | 0.00 | 1.20 | 109,570 | 0.054 | 0.96 |
+| SPF_ceiling | 0.153 | 0.153 | 0.00 | 1.08 | 235,828 | 0.090 | 2.46 |
+| SPF_ceiling_biased | 0.180 | 0.163 | 0.00 | 0.98 | 312,973 | 0.089 | 3.16 |
+| CPUE_HCR | 0.147 | 0.145 | 0.00 | 1.13 | 189,770 | 0.061 | 1.63 |
 
 
 **Table. MSE: probability each focus group falls below 0.5 B_MSY.**
 
 | procedure | group | P_overfished | min_BBmsy_p50 |
 | --- | --- | --- | --- |
-| Status_quo | spiny_lobster | 0.007 | 1.63 |
-| Status_quo | parrotfish_2 | 0.020 | 2.05 |
-| Status_quo | surgeonfishes | 0.007 | 2.13 |
-| Status_quo | queen_triggerfish | 0.167 | 1.39 |
-| Status_quo | grunts | 0.000 | 2.08 |
-| Status_quo | snappers_shallow | 0.000 | 1.95 |
-| Status_quo | groupers_shallow | 0.013 | 1.71 |
-| Status_quo | squirrelfishes | 0.000 | 2.39 |
-| Status_quo | goatfishes | 0.000 | 2.13 |
-| Status_quo | boxfishes | 0.000 | 2.14 |
-| Status_quo | angelfishes | 0.000 | 2.19 |
-| Status_quo | wrasses_hogfish | 0.127 | 1.49 |
-| Status_quo | porgies | 0.060 | 1.54 |
-| Trap_minus25 | spiny_lobster | 0.007 | 1.67 |
-| Trap_minus25 | parrotfish_2 | 0.020 | 2.11 |
-| Trap_minus25 | surgeonfishes | 0.000 | 2.17 |
-| Trap_minus25 | queen_triggerfish | 0.160 | 1.50 |
-| Trap_minus25 | grunts | 0.000 | 2.09 |
-| Trap_minus25 | snappers_shallow | 0.000 | 1.96 |
-| Trap_minus25 | groupers_shallow | 0.013 | 1.72 |
-| Trap_minus25 | squirrelfishes | 0.000 | 2.44 |
-| Trap_minus25 | goatfishes | 0.000 | 2.18 |
-| Trap_minus25 | boxfishes | 0.000 | 2.20 |
-| Trap_minus25 | angelfishes | 0.000 | 2.20 |
-| Trap_minus25 | wrasses_hogfish | 0.113 | 1.54 |
-| Trap_minus25 | porgies | 0.053 | 1.61 |
-| SPF_ceiling | spiny_lobster | 0.007 | 1.55 |
-| SPF_ceiling | parrotfish_2 | 0.020 | 2.07 |
-| SPF_ceiling | surgeonfishes | 0.000 | 2.19 |
-| SPF_ceiling | queen_triggerfish | 0.153 | 1.41 |
-| SPF_ceiling | grunts | 0.000 | 2.11 |
-| SPF_ceiling | snappers_shallow | 0.000 | 1.93 |
-| SPF_ceiling | groupers_shallow | 0.013 | 1.72 |
-| SPF_ceiling | squirrelfishes | 0.000 | 2.39 |
-| SPF_ceiling | goatfishes | 0.000 | 2.15 |
-| SPF_ceiling | boxfishes | 0.000 | 2.19 |
-| SPF_ceiling | angelfishes | 0.000 | 2.20 |
-| SPF_ceiling | wrasses_hogfish | 0.100 | 1.58 |
-| SPF_ceiling | porgies | 0.060 | 1.56 |
-| SPF_ceiling_biased | spiny_lobster | 0.007 | 1.34 |
-| SPF_ceiling_biased | parrotfish_2 | 0.020 | 1.84 |
-| SPF_ceiling_biased | surgeonfishes | 0.007 | 2.06 |
-| SPF_ceiling_biased | queen_triggerfish | 0.200 | 1.14 |
-| SPF_ceiling_biased | grunts | 0.000 | 2.07 |
-| SPF_ceiling_biased | snappers_shallow | 0.000 | 1.90 |
-| SPF_ceiling_biased | groupers_shallow | 0.013 | 1.60 |
-| SPF_ceiling_biased | squirrelfishes | 0.000 | 2.27 |
-| SPF_ceiling_biased | goatfishes | 0.000 | 2.01 |
-| SPF_ceiling_biased | boxfishes | 0.000 | 2.08 |
-| SPF_ceiling_biased | angelfishes | 0.000 | 2.18 |
-| SPF_ceiling_biased | wrasses_hogfish | 0.153 | 1.22 |
-| SPF_ceiling_biased | porgies | 0.113 | 1.24 |
-| CPUE_HCR | spiny_lobster | 0.020 | 1.40 |
-| CPUE_HCR | parrotfish_2 | 0.020 | 1.89 |
-| CPUE_HCR | surgeonfishes | 0.007 | 2.05 |
-| CPUE_HCR | queen_triggerfish | 0.233 | 1.15 |
-| CPUE_HCR | grunts | 0.000 | 2.06 |
-| CPUE_HCR | snappers_shallow | 0.000 | 1.93 |
-| CPUE_HCR | groupers_shallow | 0.013 | 1.63 |
-| CPUE_HCR | squirrelfishes | 0.000 | 2.34 |
-| CPUE_HCR | goatfishes | 0.000 | 2.04 |
-| CPUE_HCR | boxfishes | 0.000 | 2.08 |
-| CPUE_HCR | angelfishes | 0.000 | 2.18 |
-| CPUE_HCR | wrasses_hogfish | 0.187 | 1.28 |
-| CPUE_HCR | porgies | 0.073 | 1.41 |
+| Status_quo | spiny_lobster | 0.000 | 1.93 |
+| Status_quo | parrotfish_2 | 0.007 | 2.50 |
+| Status_quo | surgeonfishes | 0.000 | 2.35 |
+| Status_quo | queen_triggerfish | 0.000 | 1.74 |
+| Status_quo | grunts | 0.000 | 2.23 |
+| Status_quo | snappers_shallow | 0.080 | 1.60 |
+| Status_quo | groupers_shallow | 0.007 | 1.73 |
+| Status_quo | squirrelfishes | 0.000 | 2.53 |
+| Status_quo | goatfishes | 0.000 | 2.36 |
+| Status_quo | boxfishes | 0.000 | 2.30 |
+| Status_quo | angelfishes | 0.047 | 2.03 |
+| Status_quo | wrasses_hogfish | 0.000 | 2.10 |
+| Status_quo | porgies | 0.000 | 1.79 |
+| Trap_minus25 | spiny_lobster | 0.000 | 1.94 |
+| Trap_minus25 | parrotfish_2 | 0.007 | 2.51 |
+| Trap_minus25 | surgeonfishes | 0.000 | 2.35 |
+| Trap_minus25 | queen_triggerfish | 0.000 | 1.75 |
+| Trap_minus25 | grunts | 0.000 | 2.24 |
+| Trap_minus25 | snappers_shallow | 0.080 | 1.61 |
+| Trap_minus25 | groupers_shallow | 0.007 | 1.73 |
+| Trap_minus25 | squirrelfishes | 0.000 | 2.54 |
+| Trap_minus25 | goatfishes | 0.000 | 2.37 |
+| Trap_minus25 | boxfishes | 0.000 | 2.33 |
+| Trap_minus25 | angelfishes | 0.047 | 2.04 |
+| Trap_minus25 | wrasses_hogfish | 0.000 | 2.11 |
+| Trap_minus25 | porgies | 0.000 | 1.85 |
+| SPF_ceiling | spiny_lobster | 0.000 | 1.69 |
+| SPF_ceiling | parrotfish_2 | 0.007 | 2.44 |
+| SPF_ceiling | surgeonfishes | 0.000 | 2.33 |
+| SPF_ceiling | queen_triggerfish | 0.000 | 1.58 |
+| SPF_ceiling | grunts | 0.000 | 2.19 |
+| SPF_ceiling | snappers_shallow | 0.093 | 1.47 |
+| SPF_ceiling | groupers_shallow | 0.007 | 1.66 |
+| SPF_ceiling | squirrelfishes | 0.000 | 2.52 |
+| SPF_ceiling | goatfishes | 0.000 | 2.31 |
+| SPF_ceiling | boxfishes | 0.007 | 2.26 |
+| SPF_ceiling | angelfishes | 0.047 | 2.00 |
+| SPF_ceiling | wrasses_hogfish | 0.000 | 2.08 |
+| SPF_ceiling | porgies | 0.000 | 1.59 |
+| SPF_ceiling_biased | spiny_lobster | 0.000 | 1.56 |
+| SPF_ceiling_biased | parrotfish_2 | 0.007 | 2.39 |
+| SPF_ceiling_biased | surgeonfishes | 0.000 | 2.33 |
+| SPF_ceiling_biased | queen_triggerfish | 0.000 | 1.51 |
+| SPF_ceiling_biased | grunts | 0.000 | 2.16 |
+| SPF_ceiling_biased | snappers_shallow | 0.093 | 1.44 |
+| SPF_ceiling_biased | groupers_shallow | 0.007 | 1.60 |
+| SPF_ceiling_biased | squirrelfishes | 0.000 | 2.52 |
+| SPF_ceiling_biased | goatfishes | 0.000 | 2.27 |
+| SPF_ceiling_biased | boxfishes | 0.007 | 2.21 |
+| SPF_ceiling_biased | angelfishes | 0.047 | 1.99 |
+| SPF_ceiling_biased | wrasses_hogfish | 0.000 | 2.08 |
+| SPF_ceiling_biased | porgies | 0.033 | 1.45 |
+| CPUE_HCR | spiny_lobster | 0.000 | 1.77 |
+| CPUE_HCR | parrotfish_2 | 0.007 | 2.44 |
+| CPUE_HCR | surgeonfishes | 0.000 | 2.34 |
+| CPUE_HCR | queen_triggerfish | 0.000 | 1.69 |
+| CPUE_HCR | grunts | 0.000 | 2.22 |
+| CPUE_HCR | snappers_shallow | 0.093 | 1.52 |
+| CPUE_HCR | groupers_shallow | 0.007 | 1.70 |
+| CPUE_HCR | squirrelfishes | 0.000 | 2.53 |
+| CPUE_HCR | goatfishes | 0.000 | 2.30 |
+| CPUE_HCR | boxfishes | 0.000 | 2.28 |
+| CPUE_HCR | angelfishes | 0.047 | 2.02 |
+| CPUE_HCR | wrasses_hogfish | 0.000 | 2.10 |
+| CPUE_HCR | porgies | 0.000 | 1.66 |
 
 
 ![Figure (fig18). Closed-loop management strategy evaluation.](../../Projects/StCroix_Trap/output/figures/fig18_mse.png){width=100%}
@@ -2223,14 +2395,14 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 | year | ryther_p50 | ryther_p05 | ryther_p95 | fogarty_permil_p50 | fogarty_permil_p05 | fogarty_permil_p95 | ryther_status | fogarty_status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1,985 | 0.753 | 0.487 | 1.177 | 0.607 | 0.373 | 0.982 | below | caution |
-| 1,995 | 0.526 | 0.343 | 0.806 | 0.467 | 0.279 | 0.793 | below | caution |
-| 2,005 | 0.827 | 0.577 | 1.315 | 0.725 | 0.461 | 1.270 | below | caution |
-| 2,015 | 0.679 | 0.473 | 1.039 | 0.588 | 0.373 | 0.978 | below | caution |
-| 2,022 | 0.646 | 0.398 | 0.977 | 0.569 | 0.335 | 0.939 | below | caution |
-| 2,023 | 0.665 | 0.427 | 1.005 | 0.596 | 0.340 | 0.966 | below | caution |
-| 2,024 | 0.606 | 0.395 | 0.927 | 0.557 | 0.353 | 0.939 | below | caution |
-| 2,045 | 0.728 | 0.479 | 1.119 | 0.605 | 0.375 | 0.957 | below | caution |
+| 1,985 | 0.313 | 0.190 | 0.432 | 0.259 | 0.152 | 0.446 | below | caution |
+| 1,995 | 0.494 | 0.325 | 0.699 | 0.467 | 0.274 | 0.768 | below | caution |
+| 2,005 | 1.106 | 0.670 | 1.608 | 1.033 | 0.619 | 1.746 | caution | above |
+| 2,015 | 0.375 | 0.225 | 0.539 | 0.347 | 0.205 | 0.587 | below | caution |
+| 2,022 | 0.210 | 0.130 | 0.304 | 0.204 | 0.123 | 0.331 | below | below |
+| 2,023 | 0.204 | 0.111 | 0.304 | 0.200 | 0.103 | 0.368 | below | below |
+| 2,024 | 0.198 | 0.121 | 0.302 | 0.198 | 0.118 | 0.334 | below | below |
+| 2,045 | 0.241 | 0.138 | 0.380 | 0.215 | 0.123 | 0.394 | below | below |
 
 
 ![Figure (fig14). Ecosystem-overfishing indices.](../../Projects/StCroix_Trap/output/figures/fig14_eco_indices.png){width=100%}
@@ -2242,26 +2414,21 @@ Queen triggerfish (0.17), hogfish (0.13) and porgies (0.06) account for the risk
 
 ## Interpretation of the St. Croix results
 
-**Theory changes the answer.** Two changes give the trap bycatch groups much less headroom than the original SEDAR103-DW-20 formulation did:
+**Real data change the answer.** With published landings, the trap fishery is lightly exploited relative to the productivity that the energy budget and the NCRMP surveys imply. Every calibrated group is at about 2–3.4× B_MSY, and the median effort ceilings are about twice current trap and hook-and-line effort. The placeholder version of this case study identified hogfish, porgies and queen triggerfish as choke groups at current effort. That result came from placeholder landings: real wrasse landings are about 100 lb yr⁻¹, not thousands. The lesson for the framework is that the choke-group analysis is only as good as the species-by-gear landings it uses.
 
-* replacing x = 0.5 on Ecopath P/B with per-recruit x on natural mortality;
-* replacing Schaefer with Pella–Tomlinson production.
+**Surveys now set the scale of the reef-fish complexes, and their detectability is the key unknown.** Anchoring the energy partition on NCRMP biomass replaced 1980s Ecopath priors with modern, stratified, design-based estimates. In the Sobol' analysis, the survey factor explains about half of the variance in total MMSY. Within it, the detectability prior (the share of each stock on the hard-bottom frame and visible to divers, CV 0.5) dominates the sampling error. The queen triggerfish comparison shows why this matters. Its survey biomass implies an MMSY 3.3× the assessment's equilibrium yield. A diver–trap or video calibration, and surveys of the deeper shelf, would address the largest single source of uncertainty in the model.
 
-Under the earlier form, every trap group was "Below target" with P(overfishing) of at most 3.4%. Under the theory-consistent form, hogfish, porgies and queen triggerfish carry overfishing probabilities of 16–35% at current (placeholder) catch. Fish-trap and dive effort are at their multispecies ceilings.
+**Theory still matters.** The per-recruit x on natural mortality gives yield fractions of 0.17–0.32, not Gulland's 0.5. Natural mortality and the life-history x together explain about a third of the variance in total MMSY. St. Croix otolith ages and TIP length data would therefore improve the estimates for every unit, not only the assessed ones.
 
-This direction of change is what fisheries theory predicts. Gulland's x = 0.5 is an upper bound for species whose gear selectivity, maturity and steepness keep F_MSY below M (Beddington & Cooke 1983; Zhou et al. 2012). The `gulland_PB` structural variant quantifies the change.
+**Lobster scale rests on its assessment.** Lobster has no survey. Its MMSY is set by the energy budget (NPP, transfer efficiency, competitor biomass) and calibrated by its MSY proxy. Without the proxy, the predictive interval is very wide (84,000–976,000 lb). Lobster density surveys would give an independent constraint.
 
-**The binding constraint is bycatch, not lobster.** Lobster and Parrotfish 2 dominate the value of the trap fishery and have substantial headroom. The groups that limit fish-trap and dive effort are small, slow-turnover bycatch species. This matches the logic of the SEDAR 103 framework: in a multispecies, non-selective fishery, effort ceilings are set by the weakest stock the gear catches. Management options that protect choke groups without cutting all effort would raise sustainable value. Examples include escape gaps or mesh changes for small fishes, and spatial closures where those species concentrate. The model can evaluate such options as scenarios once their effect on group-specific catchability is specified.
-
-**The lobster anchor matters most.** Lobster MMSY is 1.5× the OFL. The catch-only comparator lies between the two. Without its OFL, the energy budget overestimates lobster scale several-fold. Lobster is a large-bodied invertivore that shares the invertivore pools with abundant benthic predatory invertebrates, and the biomass of those competitors is the single largest driver of total MMSY. Fishery-independent estimates of lobster and invertebrate-competitor biomass, and the SEDAR 57 CPUE as a fitted index, are therefore the most valuable additions for the trap fishery.
-
-**Climate effects are large but uncertain.** Projected MMSY declines of 16–43% under SSP5-8.5 come mainly from the thermal-performance curves. These are realized-niche curves, so the magnitudes are assumptions (Appendix B, A18). They are tested by the `no_thermal` ensemble variant. The direction is robust: every focus group has an optimum near or below current St. Croix temperatures. The magnitude would benefit from physiological thermal-performance data for the key species.
+**Climate effects are large but uncertain.** Projected MMSY declines of about 20–46% under SSP5-8.5 come mainly from the thermal-performance curves. These are realized-niche curves, so their magnitudes are assumptions (Appendix B, A18). They are tested by the `no_thermal` ensemble variant. The direction is robust.
 
 **Management procedures.**
 
-* The closed-loop results caution against relying on catch-rate rules for this fishery. CPUE in a multispecies trap fishery is dominated by the abundant groups, so it can stay high while choke groups decline.
-* The SPF effort-ceiling rule tracks the choke groups and performs better, but only with unbiased assessments.
-* In none of the procedures tested is the risk to queen triggerfish and hogfish below about 10–15%. Achieving that would need lower effort on the gears that catch them, or gear and area measures that reduce their catchability.
+* Under current conditions, effort could roughly double before a calibrated group is overfished. The binding groups (porgies for traps and hook-and-line, lobster for diving) are the least well surveyed, so expanding effort should follow better data on them.
+* The SPF effort-ceiling rule roughly doubles focus-group catch at a small increase in risk, and an optimistic assessment adds further risk.
+* Residual risk in all procedures comes from shallow snappers and angelfishes in a minority of operating models. Trap management does not change it, so it calls for better landings and survey data for those units rather than tighter trap limits.
 
 
 ## What the model can and cannot say
@@ -2330,86 +2497,44 @@ The data needed are grouped by type. Each is listed with the file and column to 
 
 
 
-Every input in the St. Croix project has a value, so the model runs end to end. The items below are **placeholders** (flagged `PLACEHOLDER` in the `data_status` column) or **approximations** that should be replaced with real data before results are used for management. They are grouped by data type, with the file and columns to update and a suggested source.
+The St. Croix project now uses **public data** in place of almost all earlier placeholders: published landings, effort, expansion factors, survey biomass, assessment benchmarks and life history. This page records what was replaced, what remains assumed, and what is still needed.
 
-Priority: **H** = strongly affects MMSY scale or status; **M** = affects dynamics, scenarios or allocation; **L** = minor or sensitivity only.
+The full list of requirements, with likely public and private sources for every FMP unit and the model's formal (Sobol') sensitivity to each source, is in **Data Requirements, Sources and Model Sensitivity**. Priorities below follow that analysis.
 
-### A. Fishery-dependent data (confidential; no public API)
+### A. Replaced with public data
 
-| # | Item | File / columns | Current placeholder | Suggested source | Priority |
-|---|---|---|---|---|---|
-| A1 | Commercial landings by year × gear × FMP group, 1983–2024 | `landings.csv: landings_lb` | synthetic series scaled to recent ACL-era magnitudes (only queen conch 2021 = 30,535 lb is real) | SEFSC Caribbean Commercial Landings (CCL) / St. Croix trip tickets, species mapped to FMP complexes | **H** |
-| A2 | Landings observation error | `landings.csv: cv` or `settings: landings_cv` (0.2) | assumed 0.2 | CCL vs TIP or MER Consultants catch-validation comparisons | M |
-| A3 | Reporting expansion factor | `settings: catch_expansion` (1.5 ± 25%) | assumed (Puerto Rico ≈ 2.0; USVI unquantified) | SEFSC expansion studies; MER Consultants Sampling and Catch Validation Project | **H** |
-| A4 | Effort by gear (trips; ideally trap-hauls, soak days, dive hours) | `effort.csv: effort` | synthetic trips per gear | CCL trip tickets; TIP | **H** (projections, gear allocation) |
-| A5 | Effort observation error | `effort.csv: cv` or `settings: effort_cv` (0.1) | assumed | trip-ticket audits | L |
-| A6 | Gear split of each group's landings (fish trap vs lobster trap vs dive vs hook-and-line) | implicit in A1 | assumed splits (e.g., lobster 30/15/55 lobster-trap/fish-trap/dive) | CCL gear codes; TIP | **H** (choke groups) |
-| A7 | Recreational / subsistence removals | add to `landings.csv` (gear = `recreational`) | none | MRIP-equivalent surveys if available; household surveys | M |
+| Input | Now from | Years |
+|---|---|---|
+| Lobster landings by gear | SEDAR91-DW-09 | 1975–2023 |
+| Queen triggerfish landings and trips by gear | SEDAR80-WP-10 (Martinez-Rivera et al. 2022) | 1998–2019 |
+| All-species landings and trips by gear | SEDAR80-WP-10 Tables 7–8 | 1998–2019 |
+| Landings by FMP unit | NOAA ACL monitoring (historical Reef Fish and Queen Conch FMPs; St. Croix FMP) | 2012–2024 |
+| Reporting expansion factor | SEDAR80-RD17 (Valle-Esquivel & Díaz 2004): 1.41 ± 32% | 1974–2002 |
+| Fishery-independent biomass, 12 reef-fish units | NCRMP St. Croix fish surveys, stratified estimator (NCEI 0224406, 0176080, 0216069, 0270582) | 2015–2021 |
+| Coral cover | NCRMP St. Croix benthic surveys (NCEI 0176081, 0215460, 0270849) | 2017–2021 |
+| Lionfish density | NCRMP St. Croix fish surveys | 2015–2021 |
+| No-take share of reef and pavement | NCRMP sample frame (Buck Island Reef NM; East End MP) | static |
+| Assessment benchmarks | Equilibrium MSY proxies: lobster 127,000 lb (SEDAR 57 update), QT 22,025 lb (QT SAR 2024) | — |
+| Validation indices | QT standardized visual survey (SEDAR80-WP-08), QT and lobster nominal CPUE | QT 1998–2019 (survey 2001–2019); lobster 1990–2023 |
+| QT life history | St. Croix QT SAR 2024 (M 0.18, K 0.15, L∞ 43 cm, L50 21.4 cm) | — |
+| Pelagic NPP | PFEG MODIS/VIIRS NPP ensemble (API); checks the computed index | satellite era |
 
-### B. Assessment indices and benchmarks (published; transcribe from reports)
+### B. Still assumed (flagged in `data_status`)
 
-| # | Item | File / columns | Current placeholder | Suggested source | Priority |
-|---|---|---|---|---|---|
-| B1 | St. Croix spiny lobster standardized trap CPUE | `indices.csv` (`SEDAR57_lobster_trap_CPUE`) | synthetic 2012–2021 | SEDAR 57 / SEDAR 57 Update (SEDAR91-RD20). Leave-one-out validation shows lobster scale is not identified without assessment information, so this is the top-priority item | **H** |
-| B2 | St. Croix queen triggerfish commercial trap index | `indices.csv` (`SEDAR80_QT_trap_CPUE`) | synthetic 1985–2019 | SEDAR 80 Stock Assessment Report | **H** |
-| B3 | Yellowtail snapper index / reference points | `indices.csv`, `benchmarks.csv` | none | SEDAR 84 (St. Croix yellowtail snapper) | M |
-| B4 | Spiny lobster and queen triggerfish B₀ / SSB₀ (for `fixed_biomass` partitioning) | `groups.csv: B0_fixed_t` | not used (biomass priors instead) | SEDAR 57 Update; SEDAR 80 | M |
-| B5 | Natural mortality / P/B for assessed stocks | `groups.csv: pb` | lobster 0.8, queen triggerfish 0.6 | SEDAR 57 (M ≈ 0.34 + F); SEDAR 80 | M |
-
-Already real: lobster OFL/ABC/ACL, queen triggerfish OFL/ABC/ACL, Parrotfish 2, Snapper 1–3, queen conch and dolphinfish ACLs (`benchmarks.csv`).
-
-### C. Fishery-independent biological data
-
-| # | Item | File / columns | Current placeholder | Suggested source | Priority |
-|---|---|---|---|---|---|
-| C1 | Biomass density (t km⁻² = g m⁻²) by FMP group and habitat, for partitioning | `groups.csv: partition_value` | **now derived** from Opitz (1996) VI species biomass × mass-balance factor; conch, pelagics and deepwater snappers still placeholders | NCRMP St. Croix fish surveys: the ingestion pipeline (`ncrmp_fish` method, stratified estimator) is built and tested; NCEI downloads were unavailable (HTTP 503) during development | **H** |
-| C2 | Parrotfish biomass density index | `indices.csv` (`NCRMP_parrotfish_density`) | synthetic biennial 2013–2023 | NCRMP St. Croix Scaridae density | M |
-| C3 | Queen conch density / abundance surveys | `indices.csv`, `groups.csv` | none | St. Croix conch surveys (DPNR / SEFSC) | M |
-| C4 | Non-fishery competitor biomass | `groups.csv: partition_value` | **now from** Opitz (1996) balanced 50-box model | local invertebrate surveys to update | M |
-| C5 | P/B for unassessed groups | `groups.csv: pb`, `pb_cv` | **now** geometric mean of Opitz (1996) P/B and FishBase M (Then et al. 2015) | SEDAR-specific M where available | L |
-| C6 | Diet composition by trophic-level pool | `diet.csv` | **now** matched to FishBase trophic levels | stable isotopes for St. Croix | L |
-| C7 | Habitat preferences | `habitat_preference.csv` | expert-informed | NCRMP occupancy by habitat stratum; telemetry studies | M |
-| C8 | Refuge dependence on coral habitat quality | `groups.csv: refuge_dependence` | expert guesses (0–0.7) | NCRMP fish–rugosity relationships | M |
-| C9 | x_msy (MMSY fraction) by group | `groups.csv: x_msy` | 0.5 (0.4 conch) | literature on reef MSY/M·B₀ ratios; sensitivity runs | M |
-| C10 | Initial depletion in 1983 | `groups.csv: init_depletion` | assumed 0.4–0.8 | historical CPUE; earliest SEDAR biomass estimates | M |
-| C11 | Immigration / connectivity | `groups.csv: immigration_t` | 25 t yr⁻¹ for pelagics only | larval connectivity models; Greater Caribbean model | L |
-
-### D. Habitat and primary production
-
-| # | Item | File / columns | Current value | Suggested source | Priority |
-|---|---|---|---|---|---|
-| D1 | Deeper-shelf habitat | `habitats.csv` (`deep_hardbottom`) | **resolved**: 41.4 km² at 30–100 m from ETOPO 2022 (the 388 km² NCCOS "Unknown" class was mostly off-shelf); NPP light-limited (~165 t C km⁻² yr⁻¹, CV 0.6). The 2017 NCCOS shelf map covers St. Thomas/St. John only | mesophotic surveys of Lang Bank for composition | M |
-| D2 | St. Croix-specific benthic net production by habitat | `habitats.csv: npp_value` | Caribbean literature values (Adey & Steneck 1985 is St. Croix) | local metabolism studies; Buck Island / East End measurements | M |
-| D3 | Food-web fraction of NPP by habitat | `food_web_fraction` | 0.2–0.5 assumed (tested in the structural ensemble ×0.67/×1.5) | Ecopath detritus/EE flows (Opitz 1996) | **H** |
-| D4 | Trophic transfer efficiency | `tte` | 0.15 ± 20% (SEDAR103-DW-20 default) | sensitivity 0.10–0.20 | **H** |
-| D5 | Coral cover before 2000 | `env_covariates.csv: coral_cover` | PLACEHOLDER 1983–1999 (0.22 → 0.13 after Hugo/Marilyn) | historical St. Croix reef surveys (Buck Island NPS, Rogers et al.), TCRMP baseline | M |
-| D6 | Coral cover 2000–2024 (exact values) | `coral_cover` | approximate (TCRMP / NCRMP magnitudes) | TCRMP and NCRMP St. Croix benthic data | M |
-| D7 | Coral growth, bleaching mortality per DHW, SCTLD mortality | `settings`, `scenarios.csv` | literature-typical | NCRMP / TCRMP before–after bleaching surveys | M |
-
-### E. Environmental drivers and disturbances
-
-All environmental covariates are now acquired from APIs (Section F). What remains are the *effects* of the drivers:
-
-| # | Item | File / columns | Current placeholder | Suggested source | Priority |
-|---|---|---|---|---|---|
-| E1 | Thermal sensitivities of groups | `env_response.csv` | **now** AquaMaps temperature preferences (FishBase); lobster and conch have none (SeaLifeBase pending) | physiological thermal-performance studies | M |
-| E2 | Hurricane loss magnitudes (NPP, coral, trap effort, lobster production) and recovery half-lives | `disturbances.csv` templates | 25% NPP, 15% coral, 60% trap loss, half-lives 1.5–2 years | post-Hugo/Marilyn/Maria damage surveys; trap-loss reports; disaster-assistance records | M |
-| E3 | Future bleaching frequency and DHW magnitude | `scenarios.csv` (`cov_set dhw`) | assumed event years | Coral Reef Watch / CMIP6-based bleaching projections (e.g., van Hooidonk et al.) | M |
-| E4 | Pelagic NPP absolute level | `habitats.csv: npp_value` (pelagic) | 85 g C m⁻² yr⁻¹ (SEDAR103-DW-20 regional magnitude); the computed shelf ensemble is ~130–240 (shelf chlorophyll is likely biased high by bottom reflectance) | St. Croix-domain extraction of the Ryan-Keogh et al. (2023) ensemble | M |
-
-### G. Ecological-process magnitudes added in the theory review (placeholders; see Ecological Review)
-
-| # | Item | File / columns | Current placeholder | Suggested source | Priority |
-|---|---|---|---|---|---|
-| G1 | Spiny lobster open-recruitment fraction and larval-supply index | `groups.csv: open_recruitment`, `recruit_covariate` | 0.8 ± 25%; no supply index | biophysical connectivity model output (Kough et al. 2013 framework); puerulus collector time series | **H** |
-| G2 | No-take (MPA) share of each habitat | `habitats.csv: closed_fraction` | approximate (reef 0.25, pavement 0.15, …) | GIS overlay of Buck Island Reef NM and East End Marine Park no-take zones on the NCCOS habitat map | M |
-| G3 | Nursery dependence of each group | `groups.csv: nursery_habitat`, `nursery_dependence` | 0.2–0.5 expert-informed | structured expert elicitation; juvenile surveys; Nagelkerken-type nursery-value studies | M |
-| G4 | Herbivory–coral feedback strength | `settings: herbivory_elasticity` | 1 ± 50% | coral recruitment / macroalgae vs parrotfish biomass (NCRMP benthic + fish) | M |
-| G5 | Ghost-trap efficiency and decay | `settings: ghost_efficiency`, `ghost_half_life` | 0.2, 1.5 yr | USVI derelict-trap studies (Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014); trap-loss reports after Maria | L |
-| G6 | Lionfish invasion timeline and effect | `env_covariates.csv: lionfish`; `env_response.csv` | timeline 2009–2012; −10% / −5% K | NCRMP lionfish densities; fishers' LEK timelines | M |
-| G7 | Sargassum before 2016 and its effects | `env_covariates.csv: sargassum` (2011–2015); `env_response.csv` | Wang et al. 2019 relative magnitudes; −3% K per index unit | USF SaWS monthly bulletins (2011–2015); nursery-habitat surveys after inundation | L |
-| G8 | Trap selectivity (L50) by group | `data-raw/build_life_history_priors.R` | 15 cm TL (cap 0.6 L∞), CV 0.3 | trap selectivity studies for USVI mesh; TIP length compositions | M |
-| G9 | CPUE hyperstability and creep | `indices.csv: hyperstability, creep` | β = 1, creep 2% yr⁻¹ | SEDAR 57 / 80 standardization diagnostics | M |
+| # | Item | Current assumption | What would replace it | Priority (Sobol') |
+|---|---|---|---|---|
+| B1 | Survey detectability / availability | share of habitat use on the hard-bottom frame, CV 0.5 | paired visual–trap or video calibration; deep-shelf (30–100 m) surveys | **H** (survey factor ST 0.54 on total MMSY) |
+| B2 | Biomass of lobster, conch, deepwater snappers, yellowtail, pelagics | Opitz (1996) priors | DPNR/UVI lobster and conch surveys; SEAMAP-C; deepwater snapper index | **H** for those units |
+| B3 | Natural mortality and growth of unassessed units | FishBase (Then et al. 2015) | St. Croix otolith ages (SEFSC); TIP lengths | **H** (M ST 0.18; x ST 0.16) |
+| B4 | Landings by unit before 2012 (except lobster and QT) | all-species totals × 2012–2016 composition; 1983–1997 from expansion-report totals | SEFSC Caribbean Commercial Landings by species (confidential) | **H** for shallow snappers and angelfish (ST 0.3) |
+| B5 | Gear split of reef-fish landings (except lobster, QT) | expert shares | SEFSC CCL gear codes | M (choke-group allocation) |
+| B6 | Non-monitored groups after 2019 (boxfish, goatfish, wrasses, jacks, porgies) | 2016–2019 mean | SEFSC CCL | L |
+| B7 | Effort outside 1998–2019 | derived from landings per trip | DPNR/SEFSC trip reports | L |
+| B8 | Trap selectivity | L50 15 cm TL | TIP length compositions; mesh studies | M |
+| B9 | Benthic NPP, food-web fraction, transfer efficiency | literature values | St. Croix metabolism and food-web studies | M (lobster, deepwater units) |
+| B10 | East End Marine Park no-take share | 0.3 | GIS overlay of no-take zones | L |
+| B11 | Ecological-process magnitudes (nursery, herbivory, lionfish and Sargassum effects, ghost fishing, hurricane losses) | expert-informed | see Ecological Review | L for MMSY; M for projections |
+| B12 | Recreational and subsistence removals | none | household or recreational surveys | M |
 
 ### F. Already acquired automatically (no action needed; refresh with `acquire_project_data()`)
 
@@ -2428,26 +2553,26 @@ Optional sources that are configured but disabled, because they need credentials
 
 * GLORYS12 bottom temperature (Copernicus Marine; free account).
 * MOM6-NWA12 (NOAA CEFI THREDDS).
-* Pre-computed PFEG NPP products.
+* Pre-computed PFEG NPP products. *(Now enabled: used to check the computed pelagic NPP index, r = 0.95.)*
 
 
 # Conclusions
 
 
-1. CaribTTM provides a habitat-resolved, energetically bounded and theory-consistent estimate of multispecies sustainable yield for every functional group, guild and gear in an island fishery. It carries full uncertainty propagation and the diagnostics a CIE review expects.
+1. CaribTTM provides a habitat-resolved, energetically bounded and theory-consistent estimate of multispecies sustainable yield for every functional group, guild and gear in an island fishery. It carries full uncertainty propagation and the diagnostics a CIE review expects, including a formal Sobol' sensitivity analysis by data source.
 
-2. The data pipeline is automated and reproducible for every input that has a public source: temperature, bleaching stress, chlorophyll, water clarity, primary production, climate projections, habitat areas, bathymetry, hurricanes, *Sargassum* and species traits. The model can therefore be applied to St. Thomas/St. John, Puerto Rico or other regions by changing a bounding box and a few input tables.
+2. The data pipeline is reproducible for every input that has a public source. That now includes the St. Croix landings, effort and expansion factors published in SEDAR documents and NOAA ACL monitoring, and the NCRMP reef-fish and benthic surveys, as well as the environmental products. The model can be applied to St. Thomas/St. John or Puerto Rico by changing a bounding box and a few input tables.
 
-3. For St. Croix, the model reproduces the two assessed stocks within their uncertainty. Queen triggerfish passes out-of-sample validation. The model identifies small trap-bycatch groups (hogfish, porgies, queen triggerfish) as the binding constraints on fish-trap, dive and lobster-trap effort.
+3. For St. Croix with public data, the trap fishery is lightly exploited: every calibrated group is at about 2–3.4× B_MSY. The model reproduces the lobster MSY proxy. Its survey-anchored estimate for queen triggerfish exceeds the assessment's, which points to survey detectability as the key uncertainty.
 
-4. Climate warming is the largest projected stressor. Nursery loss, open-access effort and optimistic assessments are the main avoidable risks.
+4. Climate warming is the largest projected stressor. Open-access effort, nursery loss and optimistic assessments are the main avoidable risks.
 
-5. The results are conditional on placeholder landings, effort and indices and on several expert-judgement process magnitudes. All are documented and tested. The highest-value next steps are:
-   * enter the confidential landings and effort by gear;
-   * fit the SEDAR 57 and SEDAR 80 standardized CPUE;
-   * ingest NCRMP fish and invertebrate surveys, including as absolute biomass indices;
-   * obtain St. Croix-specific benthic production and transfer-efficiency estimates;
-   * replace the placeholder process magnitudes through structured expert elicitation and fishers' knowledge.
+5. The highest-value data, ranked by formal sensitivity and detailed by FMP unit in *Data Requirements, Sources and Model Sensitivity*, are:
+   * calibration of NCRMP detectability, and surveys of the deeper shelf;
+   * biomass surveys for lobster, conch and deepwater snappers;
+   * St. Croix otolith ages and TIP lengths, for natural mortality, growth and selectivity;
+   * confidential species-level landings by gear (SEFSC Caribbean Commercial Landings), to replace the pre-2012 composition reconstruction;
+   * St. Croix benthic production and transfer-efficiency estimates, for the units without surveys.
 
 
 
@@ -2527,6 +2652,15 @@ Optional sources that are configured but disabled, because they need credentials
 * NOAA NCCOS (2001). Benthic Habitat Maps of the U.S. Virgin Islands – St. Croix, prepared by visual interpretation from remote sensing imagery collected by NOAA, 1999.
 * NOAA National Coral Reef Monitoring Program (NCRMP). Status of coral reefs in the U.S. Virgin Islands (benthic and fish monitoring, 2013–2023).
 * NOAA Coral Reef Watch. Degree Heating Week products.
+* Martinez-Rivera, S., et al. (2022). Commercial fishery landings of queen triggerfish (*Balistes vetula*) in the United States Caribbean, 1983–2019 (draft). SEDAR80-WP-10. SEDAR, North Charleston, SC. *(St. Croix QT landings and trips by gear, 1998–2019; all-species trips by gear)*
+* Valle-Esquivel, M., Díaz, G. A. (2004). Preliminary estimation of reported landings, expansion factors and expanded landings for the commercial fisheries of the United States Virgin Islands. SEDAR80-RD17. *(St. Croix expansion factors 1974–2002)*
+* SEDAR (2022). SEDAR80-WP-08. Fishery-independent reef fish visual survey population density and length composition for queen triggerfish in the U.S. Caribbean. *(standardized St. Croix QT index)*
+* SEDAR (2022). SEDAR80-WP-06. Queen triggerfish commercial Trip Interview Program length compositions, St. Croix.
+* SEFSC (2024). St. Croix Queen Triggerfish Stock Assessment Report (SAR), presented to the CFMC SSC, April 2024. *(M, growth, maturity; yield at F_SPR40%)*
+* SEDAR (2025). SEDAR91-DW-09. Commercial landings of Caribbean spiny lobster in St. Croix. *(landings by gear, 1975–2023)*
+* NOAA Fisheries. Historical annual catch limit monitoring under the Reef Fish and Queen Conch Fishery Management Plans, 2012–2019 (web pages).
+* NOAA NCRMP (2016–2023). National Coral Reef Monitoring Program: USVI reef fish surveys, St. Croix 2015, 2017, 2019, 2021. NOAA NCEI accessions 0224406, 0176080, 0216069, 0270582; benthic surveys 0176081, 0215460, 0270849.
+* Antoni (2017), on queen triggerfish genetic connectivity, as cited in the St. Croix QT SAR (SEFSC 2024). *(full reference not verified here; supports open recruitment for QT)*
 
 ### Ocean models
 
@@ -2548,6 +2682,9 @@ Optional sources that are configured but disabled, because they need credentials
 * NOAA NCEI (2022). ETOPO 2022 15 Arc-Second Global Relief Model. doi:10.25921/fd45-gt74.
 * Owen, A., Zhou, Y. (2000). Safe and effective importance sampling. J. Am. Stat. Assoc. 95: 135–143.
 * Saltelli, A., et al. (2008). Global Sensitivity Analysis: The Primer. Wiley.
+* Saltelli, A., Annoni, P., Azzini, I., Campolongo, F., Ratto, M., Tarantola, S. (2010). Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index. Comput. Phys. Commun. 181: 259–270.
+* Jansen, M. J. W. (1999). Analysis of variance designs for model output. Comput. Phys. Commun. 117: 35–43.
+* Jacques, J., Lavergne, C., Devictor, N. (2006). Sensitivity analysis in presence of model uncertainty and correlated inputs. Reliab. Eng. Syst. Saf. 91: 1126–1134. *(grouped Sobol' indices)*
 * Sathyendranath, S., et al. (2019). An ocean-colour time series for use in climate studies: the experience of the Ocean-Colour Climate Change Initiative (OC-CCI). Sensors 19: 4285.
 * Then, A. Y., Hoenig, J. M., Hall, N. G., Hewitt, D. A. (2015). Evaluating the predictive performance of empirical estimators of natural mortality rate using information on over 200 fish species. ICES J. Mar. Sci. 72: 82–92.
 * Vehtari, A., Simpson, D., Gelman, A., Yao, Y., Gabry, J. (2024). Pareto smoothed importance sampling. J. Mach. Learn. Res. 25(72): 1–58 (arXiv:1507.02646, 2015).
@@ -2697,10 +2834,10 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 
 | ID | Assumption | Value / form | Basis | Type | Tested / replaced by |
 |---|---|---|---|---|---|
-| B1 | Reported landings understate removals by a constant factor | 1.5 ± 25% | Puerto Rico ≈ 2.0; USVI unquantified (SEDAR103-DW-20) | L/E | CV; VOI; data need A3 |
+| B1 | Reported landings understate removals by a constant factor | 1.41 ± 32% | St. Croix expansion factors 1974–2002 (SEDAR80-RD17, Valle-Esquivel & Díaz 2004); assumed constant after 2002 | D/E | CV; Sobol' factor `landings`; data need A3 |
 | B2 | Landings and effort records have lognormal observation error | CV 0.2 / 0.1 | Expert judgement for self-reported trip tickets | E | CV |
 | B3 | Catchability is constant and estimated from the last 3 historical years; projected F = qE | — | Standard effort-driven projection | S/E | MSE robustness |
-| B4 | No-take areas remove a fixed share of each habitat from fishing. Historical catch is capped at 90% of fishable biomass per month, implicitly allowing spillover. | reef 0.25, pavement 0.15, … | Placeholder approximating Buck Island Reef NM and East End Marine Park no-take zones | P | Scenario MPA_expansion; data need G2 |
+| B4 | No-take areas remove a fixed share of each habitat from fishing. Historical catch is capped at 90% of fishable biomass per month, implicitly allowing spillover. | from the NCRMP sample frame | Buck Island Reef NM is all no-take (data). The no-take share of the East End Marine Park is assumed to be 0.3. | D/E | Scenario MPA_expansion; data need G2 |
 | B5 | Derelict traps keep fishing | efficiency 0.2 ± 50%; half-life 1.5 yr; chronic loss 10% yr⁻¹; storm losses from disturbance templates | Chronic loss: Clark et al. (2012) data. Ghost fishing observed: Renchen et al. (2010); Arthur et al. (2014). Efficiency and half-life are placeholders. | D/P | ens: no_ghost_fishing; data need G5 |
 | B6 | Fishery-dependent CPUE has catchability creep, and CPUE may be hyperstable | creep 2% yr⁻¹; β = 1 | Palomares & Pauly (2019); Harley et al. (2001) | L/E | Data need G9 |
 | B7 | Initial (1983) depletion | B/K = 0.4–0.8 by group, CV 0.2–0.3 | Expert judgement | E | GSA; data need C10 |
@@ -2711,7 +2848,7 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 
 | ID | Assumption | Value / form | Basis | Type | Tested / replaced by |
 |---|---|---|---|---|---|
-| C1 | **An assessment OFL is treated as an observation of MMSY** (2022–2024 mean) with lognormal CV 0.4 | lobster 163,823 lb; queen triggerfish 22,773 lb | An OFL is F_MSY × current biomass, which equals MSY only at B = B_MSY. CV 0.4 absorbs the mismatch. | S/E | Leave-one-benchmark-out validation |
+| C1 | **An equilibrium MSY proxy from each assessment is treated as an observation of MMSY** (2022–2024 mean) with lognormal CV 0.25 | lobster 127,000 lb (SEDAR 57 update); queen triggerfish 22,025 lb (yield at F_SPR40%, QT SAR 2024) | These are equilibrium quantities, unlike OFLs (F_MSY × current biomass), which are kept for comparison only. The SPR40% proxy for queen triggerfish is itself an assumption of the assessment. | S/E | Leave-one-benchmark-out validation; `data_influence()` |
 | C2 | Historical landings must be supportable (stock-reduction logic) | penalty on the largest annual shortfall, CV 0.25 | Kimura & Tagart (1982); Walters et al. (2006); Martell & Froese (2013) | T | Self-test; feasibility diagnostics |
 | C3 | Only trap-fishery groups and assessed stocks constrain calibration; others are carried but not calibrated | 13 + 2 groups | Project scope | E | Reported as "Outside focus (uncalibrated)" |
 | C4 | 1980s Opitz (1996) Ecopath biomasses, scaled by the mass-balance factor 0.239, centre the 1983 partition priors | lognormal CV 0.5 (1.0 where weak) | Opitz (1996) | L/E | Wide CVs; VOI; data need C1 |
@@ -2719,7 +2856,11 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 | C6 | The posterior is represented by importance-weighted prior draws | adaptive factorized proposals; Pareto smoothing, or truncation when k ≥ 0.7 | Owen & Zhou (2000); Vehtari et al. (2024); Ionides (2008) | S | ESS, Pareto k and raw ESS reported |
 | C7 | Reference period and management percentile | 2022–2024; P* = 0.40 | SEDAR103-DW-20 example | E | Settings |
 | C8 | Status thresholds | overfished if B < 0.5 B_MSY; Ryther ≈ 1 (3 extreme) t km⁻² yr⁻¹; Fogarty 0.22–0.92‰ | MSST proxy; Link & Watson (2019) | L | — |
-| C9 | Placeholder indices are held out (role = validate) rather than fitted | — | Avoids fitting synthetic data | S | Replace with SEDAR 57/80 CPUE |
+| C9 | Fishery-dependent CPUE (QT, lobster) and the standardized QT survey index are held out (role = validate), not fitted | — | Hyperstability and creep make CPUE a weak abundance index; holding it out allows an honest validation | S | Out-of-sample validation |
+| C10 | **NCRMP absolute biomass anchors the energy partition of surveyed groups** (2015–2019; 2021 held out) | detectability q ~ lognormal(habitat-use share on the survey frame, CV 0.5) | Stratified estimator (Cochran 1977). The detectability prior (share of habitat use on reef and pavement, full detectability within the frame) is an assumption. | D/E | Sobol' factor `biomass_surveys`; 2021 validation; residual misfit penalized (SD 0.1) |
+| C11 | The 2017 NCRMP survey uses the 2019 sample frame (NTOT) | — | The 2017 data package has no NTOT table | E | Small effect: frames differ by < 2% (2015 231.5 km², 2019 and 2021 235.3 km²) |
+| C12 | Landings composition before 2012 equals the 2012–2016 species-group shares. Totals for 1983–1997 come from expansion-report totals; non-monitored groups after 2019 equal their 2016–2019 mean. | — | No species-level public landings before 2012 (except QT and lobster) | E | Sobol' factor `landings`; data need A1 |
+| C13 | Gear split of reef-fish landings (other than QT and lobster) | expert shares by group | No public gear split by species group | E | Data need A1 |
 
 ### D. Decision tools
 
@@ -2727,6 +2868,7 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 |---|---|---|---|---|
 | D1 | Catch-only comparator: Schaefer dynamics; resilience range from M; start depletion 0.5–0.9; end depletion 0.2–0.8 | — | Martell & Froese (2013); Froese et al. (2017) defaults | L/E |
 | D2 | Value of information uses first-order (main-effect) variance shares; interactions are ignored | 20 quantile bins, bias-corrected | Saltelli et al. (2008); Oakley & O'Hagan (2004) | S |
+| D5 | Sobol' indices are computed over the prior (with survey anchoring) for grouped factors, one per data source; outputs are log MMSY | N base samples × (20 + 2) runs; bootstrap intervals | Saltelli et al. (2010); Jansen (1999); Jacques et al. (2006). Grouping inputs by data source is a modelling choice. | S |
 | D3 | MSE assessment error and decision rules | MMSY CV 0.3 (and a +50% bias case); every 3 years; ±25% change cap; P* = 0.4 | Expert judgement; typical of data-limited MSE | E |
 | D4 | MSE operating models are the SIR-retained draws under the Baseline scenario | 150 draws | — | S |
 
@@ -2759,11 +2901,11 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | substeps | 12 | Monthly Euler steps for biomass dynamics |
 | c_to_ww | 9 | g wet weight per g C (Pauly & Christensen 1995) |
 | c_to_ww_cv | 0.1 | ASSUMPTION: 10% uncertainty on the C:WW conversion |
-| n_draws | 12000 | Monte Carlo draws per sampling round (prior + adaptive rounds) |
+| n_draws | 6000 | Monte Carlo draws per sampling round (prior + adaptive rounds) |
 | seed | 103 | Random seed (SEDAR 103) |
 | diet_concentration | 40 | Dirichlet concentration for diet uncertainty |
-| catch_expansion | 1.5 | Reported-to-total landings expansion (PR logbook expansion ~2.0; USVI unquantified - SEDAR103-DW-20) |
-| catch_expansion_cv | 0.25 | ASSUMPTION: +/-25% on the unquantified USVI expansion factor |
+| catch_expansion | 1.41 | Mean St. Croix expansion factor EF1 1983-2002 = 1.41 (SEDAR80-RD17 Table 21; EF1 understates non-reporting) |
+| catch_expansion_cv | 0.32 | CV of annual EF1 1983-2002 (SEDAR80-RD17) |
 | fishing_feedback | TRUE | Remove previous-year catch from TL pools |
 | pstar | 0.40 | Percentile of MMSY used as management target (SEDAR103-DW-20 example) |
 | gear_alloc_method | catch_share | catch_share or slide |
@@ -2794,7 +2936,7 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | ryther_high | 3 | Extreme Ryther threshold (3 t/km2/yr; Link & Watson 2019) |
 | fogarty_low | 0.22 | Fogarty ratio thresholds (per mil; Link & Watson 2019) |
 | fogarty_high | 0.92 | Upper Fogarty threshold (0.92 per mil; Link & Watson 2019) |
-| sir_adaptive_rounds | 4 | Adaptive importance-sampling rounds (proposal refit on partition priors; exact mixture correction) |
+| sir_adaptive_rounds | 2 | Adaptive importance-sampling rounds (proposal refit on partition priors; exact mixture correction) |
 | sir_feasibility_groups | trap | Calibration focuses on the trap fishery: only trap-relevant groups (and assessed stocks) constrain the posterior |
 | cores | 4 | Parallel cores for Stage-1 draws |
 | effort_creep | 0.02 | Annual catchability creep applied to fishery-dependent CPUE indices (~2%/yr; Palomares & Pauly 2019) |
@@ -2802,25 +2944,26 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | ghost_efficiency | 0.2 | PLACEHOLDER: lost-trap catch rate relative to active traps (derelict traps in USVI kept fishing: Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014) |
 | ghost_efficiency_cv | 0.5 | ASSUMPTION: wide (50%) uncertainty on ghost-trap efficiency |
 | ghost_half_life | 1.5 | ASSUMPTION: years for half of lost traps to stop fishing (trap degradation; replace with USVI decay data) |
-| ghost_gears | trap_fish;trap_lobster | Gears whose lost traps keep fishing |
+| ghost_gears | trap | Gears whose lost traps keep fishing |
 | herbivore_groups | parrotfish_1;parrotfish_2;surgeonfishes | Grazers controlling coral recovery (Mumby et al. 2006) |
 | herbivory_elasticity | 1 | Coral growth x (grazing/reference)^gamma in projections (PLACEHOLDER magnitude) |
 | herbivory_elasticity_cv | 0.5 | ASSUMPTION: wide (50%) uncertainty on herbivory elasticity |
 | psis | TRUE | Pareto-smoothed importance weights |
 | ghost_background_loss | 0.10 | Annual trap loss outside storms ~10% (about 650 of 6,500 traps per year in St. Thomas/St. John; Clark et al. 2012) |
+| anchor_misfit_sd | 0.1 | SD (log scale) of the residual survey misfit left after survey-anchored partitioning; penalized in the SIR weights |
 
 ### habitats.csv
 
 | habitat | type | area_km2 | area_cv | npp_value | npp_unit | npp_cv | food_web_fraction | food_web_fraction_cv | tte | tte_cv | quality_model | quality_covariate | quality_ref | init_quality | p1_quality_elasticity | npp_covariate | closed_fraction | data_status | reference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| coral_reef | benthic |  |  | 1500 | t_C_km2_yr | 0.5 | 0.35 | 0.3 | 0.15 | 0.2 | coral | coral_cover | 0.08 | 0.14 | 0 |  | 0.25 | area from NCCOS API; NPP published range; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | NPP: Caribbean reef net production 986-4108 t C (Adey & Steneck 1985 St. Croix); 1200-3000 for Indian Ocean reefs (Nair & Pillai 1972) |
-| colonized_pavement | benthic |  |  | 181 | mmol_O2_m2_d | 0.4 | 0.35 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 |  | 0.15 | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Turf/macroalgae-dominated hardbottom; lagoon-wide Pn 181 +/- 28 mmol O2 m-2 d-1 (Naumann et al. 2013) |
+| coral_reef | benthic |  |  | 1500 | t_C_km2_yr | 0.5 | 0.35 | 0.3 | 0.15 | 0.2 | coral | coral_cover | 0.08 | 0.14 | 0 |  | 0.249 | area from NCCOS API; NPP published range; closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION) | NPP: Caribbean reef net production 986-4108 t C (Adey & Steneck 1985 St. Croix); 1200-3000 for Indian Ocean reefs (Nair & Pillai 1972) |
+| colonized_pavement | benthic |  |  | 181 | mmol_O2_m2_d | 0.4 | 0.35 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 |  | 0.171 | area from NCCOS API; NPP published; closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION); closed_fraction derived: NCRMP frame (Buck Island NM all no-take; East End MP no-take share 0.3 = ASSUMPTION) | Turf/macroalgae-dominated hardbottom; lagoon-wide Pn 181 +/- 28 mmol O2 m-2 d-1 (Naumann et al. 2013) |
 | seagrass | benthic |  |  | 4.2 | g_DW_m2_d | 0.5 | 0.35 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 | light_seagrass | 0.1 | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Thalassia production 4.2 g DW m-2 d-1, annual mean of 3.9-4.9 (Juman 2005a, Tobago; nutrient-enriched lagoon, so the high end of the CARICOMP range - ASSUMPTION that it applies to St. Croix; CV 0.5); CARICOMP <200->2000 g DW m-2 yr-1 (van Tussenbroek et al. 2014); annual NPP index from bottom light (OC-CCI Kd490; build_light_index.R; depth ASSUMPTION) |
 | macroalgae | benthic |  |  | 582 | mmol_O2_m2_d | 0.5 | 0.25 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 | light_macroalgae | 0.15 | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Caribbean macroalgal beds Pn 582 mmol O2 m-2 d-1 (Wanders 1976 via Naumann et al. 2013); annual NPP index from bottom light (OC-CCI Kd490; build_light_index.R; depth ASSUMPTION) |
 | sand | benthic |  |  | 7 | mmol_O2_m2_d | 0.6 | 0.5 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 |  | 0.2 | area from NCCOS API; NPP published; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Microphytobenthos Pn 7 +/- 4 mmol O2 m-2 d-1 (Naumann et al. 2013) |
 | mangrove | benthic |  |  | 400 | mmol_O2_m2_d | 0.3 | 0.2 | 0.4 | 0.15 | 0.2 | none |  | 1 | 1 | 0 |  | 0 | area from NCCOS API; NPP published | Caribbean mangrove Pn 400 +/- 83 mmol O2 m-2 d-1 (Gattuso et al. 1998); food_web_fraction = litter export |
 | deep_hardbottom | benthic |  |  |  |  |  | 0.35 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 |  | 0.1 | API: area from ETOPO 30-100 m; NPP light-limited from Kd490 + PAR; closed_fraction PLACEHOLDER (approximate BIRNM + EEMP no-take share; replace with GIS overlay) | Mesophotic hardbottom 30-100 m (incl. Lang Bank). NPP = colonized pavement NPP scaled by light at depth (Morel et al. 2007 KdPAR; tanh P-I curve) |
-| pelagic | pelagic | 1500 | 0.2 | 85 | g_C_m2_yr | 0.25 | 0.4 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 | npp_pelagic_index | 0 | area PLACEHOLDER; NPP derived | Shelf + 10 km buffer; regional satellite NPP ensemble (SEDAR103-DW-20 App. A; Ryan-Keogh et al. 2023) ~70-100 g C m-2 yr-1 |
+| pelagic | pelagic | 1500 | 0.2 |  | g_C_m2_yr |  | 0.4 | 0.3 | 0.15 | 0.2 | none |  | 1 | 1 | 0 | npp_pelagic_index | 0 | area PLACEHOLDER (shelf + 10 km buffer); NPP API: satellite NPP ensemble (MODIS VGPM + VIIRS SNPP/NOAA-20, PFEG ERDDAP) | Domain mean of the pre-computed satellite NPP ensemble (102 g C m-2 yr-1, CV 0.21); SEDAR103-DW-20 regional value 85 lies within the range; annual index from VGPM/Eppley-VGPM |
 
 ### groups.csv
 
@@ -2831,7 +2974,7 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | parrotfish_1 | Parrotfish 1 (blue midnight rainbow) | Herbivores | fmp | TRUE | FALSE | TRUE | 3 | 0.36 | 0.25 | 0.18 | 0.2 | biomass | 18 | 0.5 |  |  | 0.8 | 0.15 | 0.5 | 0 | 0.1 | 4.5 |  |  |  | mangrove;seagrass | 0.4 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 75.31 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.38, FishBase M_Then 0.34); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 | 0.339 | 0.3 | 0.346 |
 | parrotfish_2 | Parrotfish 2 | Herbivores | fmp | TRUE | TRUE | TRUE | 2 | 0.926 | 0.25 | 0.226 | 0.29 | biomass | 7.62 | 0.5 |  |  | 0.6 | 0.25 | 0.5 | 0 | 0.1 | 4.5 |  |  |  | seagrass | 0.2 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 31.93 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 1.05, FishBase M_Then 0.82); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 | 0.73 | 0.3 | 0.328 |
 | surgeonfishes | Surgeonfish | Herbivores | fmp | TRUE | TRUE | TRUE | 3 | 0.79 | 0.25 | 0.214 | 0.23 | biomass | 2.94 | 0.5 |  |  | 0.7 | 0.2 | 0.4 | 0 | 0.1 | 4.5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 12.30 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.71, FishBase M_Then 0.88); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.78 | 0.3 | 0.352 |
-| queen_triggerfish | Triggerfish (queen triggerfish) | Invertivores | fmp | TRUE | TRUE | TRUE | 1 | 0.442 | 0.31 | 0.189 | 0.2 | biomass | 0.219 | 0.5 |  |  | 0.6 | 0.25 | 0.3 | 0 | 0.12 | 4.5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 0.92 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.60, FishBase M_Then 0.33); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.325 | 0.3 | 0.352 |
+| queen_triggerfish | Triggerfish (queen triggerfish) | Invertivores | fmp | TRUE | TRUE | TRUE | 1 | 0.442 | 0.31 | 0.26 | 0.2 | biomass | 0.219 | 0.5 |  |  | 0.6 | 0.25 | 0.3 | 0 | 0.12 | 4.5 | 0.5 | 0.4 |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history); open_recruitment PLACEHOLDER magnitude | Opitz 1996 Table 3.6 (raw 0.92 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.60, FishBase M_Then 0.33); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0; M, growth, maturity from the St. Croix QT SAR (SEFSC 2024); open recruitment 0.5 (regional connectivity, Antoni 2017; SAR steepness 0.99) | 0.18 | 0.2 | 0.332 |
 | grunts | Grunts | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 0.677 | 0.39 | 0.221 | 0.2 | biomass | 6.4 | 0.5 |  |  | 0.6 | 0.2 | 0.6 | 0 | 0.1 | 4.5 |  |  |  | seagrass;mangrove | 0.5 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 26.80 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 1.00, FishBase M_Then 0.46); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 | 0.4 | 0.3 | 0.361 |
 | snappers_shallow | Snapper 3 (lane gray mutton schoolmaster) | Mesopredators | fmp | TRUE | TRUE | TRUE | 3 | 0.378 | 0.53 | 0.177 | 0.2 | biomass | 6.04 | 0.5 |  |  | 0.5 | 0.25 | 0.5 | 0 | 0.12 | 5 |  |  |  | mangrove;seagrass | 0.4 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 25.32 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.64, FishBase M_Then 0.22); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 | 0.206 | 0.3 | 0.356 |
 | yellowtail_snapper | Snapper 4 (yellowtail) | Mesopredators | fmp | TRUE | TRUE | FALSE | 2 | 0.414 | 0.44 | 0.255 | 0.2 | biomass | 6.04 | 0.5 |  |  | 0.6 | 0.25 | 0.3 | 0 | 0.12 | 5 |  |  |  | seagrass | 0.3 | derived: Opitz (1996) VI species biomass x mass-balance factor; nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 25.33 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.64, FishBase M_Then 0.27); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 | 0.268 | 0.3 | 0.349 |
@@ -2839,7 +2982,7 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | groupers_shallow | Groupers (red hind coney graysby) | Piscivores | fmp | TRUE | TRUE | TRUE | 2 | 0.314 | 0.38 | 0.174 | 0.2 | biomass | 2.08 | 0.5 |  |  | 0.4 | 0.25 | 0.7 | 0 | 0.15 | 5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 8.72 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.46, FishBase M_Then 0.21); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.236 | 0.3 | 0.352 |
 | squirrelfishes | Squirrelfish | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 1.03 | 0.25 | 0.249 | 0.32 | biomass | 0.666 | 0.5 |  |  | 0.7 | 0.2 | 0.6 | 0 | 0.1 | 4.5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 2.79 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.90, FishBase M_Then 1.19); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.973 | 0.3 | 0.328 |
 | goatfishes | Goatfish | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 0.699 | 0.36 | 0.214 | 0.2 | biomass | 0.528 | 0.5 |  |  | 0.7 | 0.2 | 0.2 | 0 | 0.1 | 4.5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 2.21 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 1.00, FishBase M_Then 0.49); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.541 | 0.3 | 0.344 |
-| boxfishes | Boxfish | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 0.8 | 0.25 | 0.214 | 0.4 | biomass | 0.708 | 0.5 |  |  | 0.7 | 0.2 | 0.2 | 0 | 0.1 | 4 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/bmsy_k ASSUMPTION (median of other groups) | Opitz 1996 Table 3.6 (raw 2.97 g/m2) x 0.239 (Table 3.22 balance); x_msy: median per-recruit prior of other groups (no FishBase growth data) |  |  | 0.352 |
+| boxfishes | Boxfish | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 0.8 | 0.25 | 0.221 | 0.4 | biomass | 0.708 | 0.5 |  |  | 0.7 | 0.2 | 0.2 | 0 | 0.1 | 4 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/bmsy_k ASSUMPTION (median of other groups) | Opitz 1996 Table 3.6 (raw 2.97 g/m2) x 0.239 (Table 3.22 balance); x_msy: median per-recruit prior of other groups (no FishBase growth data) |  |  | 0.349 |
 | angelfishes | Angelfish | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 0.411 | 0.53 | 0.192 | 0.2 | biomass | 3.54 | 0.5 |  |  | 0.7 | 0.2 | 0.5 | 0 | 0.1 | 4.5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 14.85 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.70, FishBase M_Then 0.24); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.284 | 0.3 | 0.363 |
 | wrasses_hogfish | Wrasses (hogfish) | Invertivores | fmp | TRUE | TRUE | TRUE | 3 | 0.515 | 0.44 | 0.198 | 0.2 | biomass | 0.0475 | 1 |  |  | 0.5 | 0.25 | 0.3 | 0 | 0.1 | 4.5 |  |  |  | seagrass | 0.2 | derived: Opitz (1996) VI species biomass x mass-balance factor; wide prior (floor-density or no direct data); nursery_dependence PLACEHOLDER; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 0.20 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 0.80, FishBase M_Then 0.33); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); nursery dependence expert-informed (Nagelkerken et al. 2002; Mumby et al. 2004; Adams et al. 2006) - PLACEHOLDER magnitude; bmsy_k = per-recruit B_MSY/B0 | 0.284 | 0.3 | 0.356 |
 | jacks | Jacks | Piscivores | fmp | TRUE | TRUE | FALSE | 3 | 0.481 | 0.73 | 0.26 | 0.2 | biomass | 7.89 | 0.5 |  |  | 0.6 | 0.25 | 0 | 0 | 0.15 | 5.5 |  |  |  |  |  | derived: Opitz (1996) VI species biomass x mass-balance factor; x_msy/M derived (life-history) | Opitz 1996 Table 3.6 (raw 33.05 g/m2) x 0.239 (Table 3.22 balance); P/B = geomean(Opitz 1.00, FishBase M_Then 0.23); x_msy, M: per-recruit life-history prior (data-raw/build_life_history_priors.R); bmsy_k = per-recruit B_MSY/B0 | 0.275 | 0.3 | 0.379 |
@@ -2928,10 +3071,10 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 
 | gear | description | effort_units |
 | --- | --- | --- |
-| trap_fish | Fish traps (chevron/wire; reef fish complexes) | trips |
-| trap_lobster | Lobster traps (often mixed with fish traps in TIP records) | trips |
+| trap | Pots and traps (fish and lobster traps combined, as reported in USVI logbooks) | trips |
 | dive | Free/SCUBA diving (spear and hand) | trips |
-| hook_line | Hook and line (handline rod-and-reel bottom and troll) | trips |
+| hook_line | Hook and line (handline, rod and reel, troll) | trips |
+| other | Other gears (nets, seines, longline) | trips |
 
 ### env_response.csv
 
@@ -2975,17 +3118,17 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 
 | year | event | intensity | habitat | p1_loss | quality_loss | half_life_yr | gear | effort_loss | effort_half_life_yr | group | production_loss | data_status | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  | major_hurricane | 1 | coral_reef;colonized_pavement;seagrass;macroalgae;mangrove | 0.25 | 0.15 | 2 | trap_fish;trap_lobster | 0.6 | 1.5 | spiny_lobster | 0.2 | template | Template used by scenarios (year supplied by scenario) |
-|  | major_hurricane_other_gears | 1 | none | 0 | 0 | 1 | dive;hook_line | 0.3 | 1 |  | 0 | template | Template used by scenarios |
+|  | major_hurricane | 1 | coral_reef;colonized_pavement;seagrass;macroalgae;mangrove | 0.25 | 0.15 | 2 | trap | 0.6 | 1.5 | spiny_lobster | 0.2 | template | Template used by scenarios (year supplied by scenario) |
+|  | major_hurricane_other_gears | 1 | none | 0 | 0 | 1 | dive;hook_line;other | 0.3 | 1 |  | 0 | template | Template used by scenarios |
 
 ### benchmarks.csv
 
 | group | metric | value_lb | use_in_sir | sir_cv | year | data_status | reference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| spiny_lobster | OFL | 163823 | TRUE | 0.4 | 2024 | published | SEDAR 57 Update; Federal Register 2024-09227 (St. Croix FMP) |
+| spiny_lobster | OFL | 163823 | FALSE | 0.4 | 2024 | published | SEDAR 57 Update; Federal Register 2024-09227 (St. Croix FMP) |
 | spiny_lobster | ABC | 144478 | FALSE |  | 2024 | published | SEDAR 57 Update; Federal Register 2024-09227 |
 | spiny_lobster | ACL | 137254 | FALSE |  | 2024 | published | Framework action (2024-2026) St. Croix spiny lobster ACL |
-| queen_triggerfish | OFL | 22773 | TRUE | 0.4 | 2025 | published | SEDAR 80; CFMC SSC April 2024 meeting summary |
+| queen_triggerfish | OFL | 22773 | FALSE | 0.4 | 2025 | published | SEDAR 80; CFMC SSC April 2024 meeting summary |
 | queen_triggerfish | ABC | 18808 | FALSE |  | 2025 | published | SEDAR 80; CFMC SSC April 2024 (Tier 3b) |
 | queen_triggerfish | ACL | 18808 | FALSE |  | 2026 | published | Framework Action 3 final rule (Federal Register 2026-05251) |
 | parrotfish_2 | ACL | 72365 | FALSE |  | 2022 | published | St. Croix FMP final rule (Federal Register 2022-19409) |
@@ -2993,6 +3136,8 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | snappers_deep | ACL | 69366 | FALSE |  | 2022 | published | St. Croix FMP: Snapper 1 (61455) + Snapper 2 (7911) |
 | queen_conch | ACL | 50000 | FALSE |  | 2021 | published | NOAA ACL monitoring page (St. Croix FMP) |
 | pelagics | ACL | 86633 | FALSE |  | 2021 | published | NOAA ACL monitoring page (dolphinfish only) |
+| spiny_lobster | MSY_proxy | 127000 | TRUE | 0.25 | 2021 | published | SEDAR 57 St. Croix update (SEDAR91-RD20) Table 4.2: equilibrium retained yield at SPR30% proxy, SD 14,900 lb |
+| queen_triggerfish | MSY_proxy | 22025 | TRUE | 0.25 | 2027 | published | St. Croix queen triggerfish SAR (SEFSC 2024) Table 10: long-term yield at F_SPR40% (reference model) |
 
 ### scenarios.csv
 
@@ -3010,15 +3155,15 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | Climate_SSP585 | cov_set | dhw | 2043 | 2043 | 16 | Bleaching year (PLACEHOLDER) |
 | Major_hurricane_2030 | disturbance | major_hurricane | 2030 | 2030 | 1 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
 | Major_hurricane_2030 | disturbance | major_hurricane_other_gears | 2030 | 2030 | 1 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
-| Trap_effort_plus30 | effort_mult | trap_fish;trap_lobster | 2025 | 2045 | 1.3 | Unmanaged trap effort surge |
-| Trap_reduction_minus25 | effort_mult | trap_fish;trap_lobster | 2025 | 2045 | 0.75 | Trap reduction program (cf. St. Thomas) |
+| Trap_effort_plus30 | effort_mult | trap | 2025 | 2045 | 1.3 | Unmanaged trap effort surge |
+| Trap_reduction_minus25 | effort_mult | trap | 2025 | 2045 | 0.75 | Trap reduction program (cf. St. Thomas) |
 | Coral_disease_SCTLD | coral_disease | coral_reef | 2025 | 2032 | 0.08 | Continued SCTLD-driven coral loss (PLACEHOLDER rate) |
 | Combined_stress | cov_from | sst=sst_ssp585 | 2025 | 2045 |  | CMIP6 SSP5-8.5 delta projection (API) |
 | Combined_stress | cov_from | npp_pelagic_index=npp_pelagic_index_ssp585 | 2025 | 2045 |  | CMIP6 SSP5-8.5 delta projection (API) |
 | Combined_stress | cov_set | dhw | 2030 | 2030 | 12 | Bleaching year (PLACEHOLDER magnitude) |
 | Combined_stress | disturbance | major_hurricane | 2033 | 2033 | 1 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
 | Combined_stress | disturbance | major_hurricane_other_gears | 2033 | 2033 | 1 | Hurricane template from disturbances.csv (PLACEHOLDER loss magnitudes) |
-| Combined_stress | effort_mult | trap_fish;trap_lobster | 2025 | 2045 | 1.3 | Trap effort x1.3 (hypothetical) |
+| Combined_stress | effort_mult | trap | 2025 | 2045 | 1.3 | Trap effort x1.3 (hypothetical) |
 | MPA_expansion | closed_fraction | coral_reef | 2026 | 2045 | 0.4 | No-take reef area raised to 40% (from 25%) |
 | MPA_expansion | closed_fraction | colonized_pavement | 2026 | 2045 | 0.3 | No-take pavement raised to 30% (from 15%) |
 | Open_access_effort | effort_response | all | 2025 | 2045 | 0.5 | Effort follows catch rate (elasticity 0.5; Smith 1969 open-access dynamics) |
@@ -3029,57 +3174,54 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 
 | group | gear | mean_landings_lb_2022_2024 |
 | --- | --- | --- |
-| angelfishes | dive | 425 |
-| angelfishes | trap_fish | 3332 |
-| boxfishes | trap_fish | 5706 |
-| boxfishes | trap_lobster | 674 |
-| goatfishes | dive | 987 |
-| goatfishes | trap_fish | 4156 |
-| groupers_shallow | dive | 3003 |
-| groupers_shallow | hook_line | 3952 |
-| groupers_shallow | trap_fish | 6652 |
-| grunts | dive | 1999 |
-| grunts | hook_line | 3777 |
-| grunts | trap_fish | 13662 |
-| jacks | dive | 2188 |
-| jacks | hook_line | 12079 |
-| jacks | trap_fish | 4279 |
-| parrotfish_1 | trap_fish | 0 |
-| parrotfish_2 | dive | 29453 |
-| parrotfish_2 | trap_fish | 35971 |
-| pelagics | hook_line | 84975 |
-| porgies | hook_line | 984 |
-| porgies | trap_fish | 2087 |
-| queen_conch | dive | 28024 |
-| queen_triggerfish | dive | 1520 |
-| queen_triggerfish | hook_line | 754 |
-| queen_triggerfish | trap_fish | 11253 |
-| queen_triggerfish | trap_lobster | 830 |
-| snappers_deep | hook_line | 44981 |
-| snappers_shallow | dive | 2981 |
-| snappers_shallow | hook_line | 4946 |
-| snappers_shallow | trap_fish | 4807 |
-| spiny_lobster | dive | 58448 |
-| spiny_lobster | trap_fish | 16752 |
-| spiny_lobster | trap_lobster | 32481 |
-| squirrelfishes | hook_line | 2670 |
-| squirrelfishes | trap_fish | 5859 |
-| surgeonfishes | dive | 9686 |
-| surgeonfishes | trap_fish | 14617 |
-| wrasses_hogfish | dive | 4316 |
-| wrasses_hogfish | trap_fish | 2051 |
-| yellowtail_snapper | dive | 2140 |
-| yellowtail_snapper | hook_line | 29141 |
-| yellowtail_snapper | trap_fish | 7530 |
+| angelfishes | dive | 64 |
+| angelfishes | trap | 564 |
+| boxfishes | trap | 856 |
+| goatfishes | dive | 238 |
+| goatfishes | trap | 991 |
+| groupers_shallow | dive | 1384 |
+| groupers_shallow | hook_line | 1980 |
+| groupers_shallow | trap | 3197 |
+| grunts | dive | 224 |
+| grunts | hook_line | 456 |
+| grunts | trap | 1582 |
+| jacks | dive | 292 |
+| jacks | hook_line | 2018 |
+| jacks | trap | 567 |
+| parrotfish_2 | dive | 11942 |
+| parrotfish_2 | trap | 14797 |
+| pelagics | hook_line | 41712 |
+| porgies | hook_line | 72 |
+| porgies | trap | 168 |
+| queen_conch | dive | 31532 |
+| queen_triggerfish | dive | 3955 |
+| queen_triggerfish | hook_line | 265 |
+| queen_triggerfish | other | 627 |
+| queen_triggerfish | trap | 923 |
+| snappers_deep | hook_line | 10021 |
+| snappers_shallow | dive | 1238 |
+| snappers_shallow | hook_line | 2524 |
+| snappers_shallow | trap | 2491 |
+| spiny_lobster | dive | 32573 |
+| spiny_lobster | trap | 2758 |
+| squirrelfishes | hook_line | 207 |
+| squirrelfishes | trap | 482 |
+| surgeonfishes | dive | 1373 |
+| surgeonfishes | trap | 2106 |
+| wrasses_hogfish | dive | 65 |
+| wrasses_hogfish | trap | 28 |
+| yellowtail_snapper | dive | 194 |
+| yellowtail_snapper | hook_line | 2773 |
+| yellowtail_snapper | trap | 769 |
 
 ### effort.csv (summary: mean 2022-2024, trips; PLACEHOLDER)
 
 | gear | effort |
 | --- | --- |
-| dive | 1546 |
-| hook_line | 2074 |
-| trap_fish | 2211 |
-| trap_lobster | 916 |
+| dive | 509 |
+| hook_line | 343 |
+| other | 216 |
+| trap | 151 |
 
 ### env_covariates.csv
 
@@ -3222,11 +3364,11 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | 2009 | coral_cover | 0.1 | proportion | approximate |
 | 2013 | coral_cover | 0.08 | proportion | approximate |
 | 2015 | coral_cover | 0.075 | proportion | approximate |
-| 2017 | coral_cover | 0.065 | proportion | approximate |
-| 2019 | coral_cover | 0.045 | proportion | approximate |
-| 2021 | coral_cover | 0.045 | proportion | approximate |
-| 2023 | coral_cover | 0.035 | proportion | approximate |
-| 2024 | coral_cover | 0.03 | proportion | approximate |
+| 2017 | coral_cover | 0.0653 | proportion | published (NCRMP) |
+| 2019 | coral_cover | 0.0603 | proportion | published (NCRMP) |
+| 2021 | coral_cover | 0.0538 | proportion | published (NCRMP) |
+| 2023 | coral_cover | 0.0481 | proportion | ASSUMPTION (extrapolation) |
+| 2024 | coral_cover | 0.0452 | proportion | ASSUMPTION (extrapolation) |
 | 1983 | lionfish | 0 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
 | 1984 | lionfish | 0 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
 | 1985 | lionfish | 0 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
@@ -3259,16 +3401,16 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 | 2012 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
 | 2013 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
 | 2014 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2015 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2016 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2017 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2018 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2019 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2020 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2021 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2022 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2023 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
-| 2024 | lionfish | 1 | relative invasion stage (0 = absent, 1 = established) | PLACEHOLDER (timeline from first USVI records 2008-2009; Schofield 2010) |
+| 2015 | lionfish | 0.869 | relative invasion stage (0 = absent, 1 = established) | published (NCRMP) |
+| 2016 | lionfish | 1.032 | relative invasion stage (0 = absent, 1 = established) | derived (interpolation) |
+| 2017 | lionfish | 1.195 | relative invasion stage (0 = absent, 1 = established) | published (NCRMP) |
+| 2018 | lionfish | 1.066 | relative invasion stage (0 = absent, 1 = established) | derived (interpolation) |
+| 2019 | lionfish | 0.937 | relative invasion stage (0 = absent, 1 = established) | published (NCRMP) |
+| 2020 | lionfish | 0.614 | relative invasion stage (0 = absent, 1 = established) | derived (interpolation) |
+| 2021 | lionfish | 0.292 | relative invasion stage (0 = absent, 1 = established) | published (NCRMP) |
+| 2022 | lionfish | 0.292 | relative invasion stage (0 = absent, 1 = established) | ASSUMPTION |
+| 2023 | lionfish | 0.292 | relative invasion stage (0 = absent, 1 = established) | ASSUMPTION |
+| 2024 | lionfish | 0.292 | relative invasion stage (0 = absent, 1 = established) | ASSUMPTION |
 | 1983 | light_seagrass | 1 | relative bottom light (1998-2024 mean = 1) | ASSUMPTION |
 | 1984 | light_seagrass | 1 | relative bottom light (1998-2024 mean = 1) | ASSUMPTION |
 | 1985 | light_seagrass | 1 | relative bottom light (1998-2024 mean = 1) | ASSUMPTION |
@@ -3358,57 +3500,124 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 
 | year | index | group | value | cv | lambda | data_status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2012 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 1.047 | 0.35 | 0.5 | PLACEHOLDER |
-| 2013 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.903 | 0.35 | 0.5 | PLACEHOLDER |
-| 2014 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.998 | 0.35 | 0.5 | PLACEHOLDER |
-| 2015 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.993 | 0.35 | 0.5 | PLACEHOLDER |
-| 2016 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 1.035 | 0.35 | 0.5 | PLACEHOLDER |
-| 2017 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 1.008 | 0.35 | 0.5 | PLACEHOLDER |
-| 2018 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.612 | 0.35 | 0.5 | PLACEHOLDER |
-| 2019 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.901 | 0.35 | 0.5 | PLACEHOLDER |
-| 2020 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.933 | 0.35 | 0.5 | PLACEHOLDER |
-| 2021 | SEDAR57_lobster_trap_CPUE | spiny_lobster | 0.995 | 0.35 | 0.5 | PLACEHOLDER |
-| 1985 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.74 | 0.35 | 0.5 | PLACEHOLDER |
-| 1986 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.82 | 0.35 | 0.5 | PLACEHOLDER |
-| 1987 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.785 | 0.35 | 0.5 | PLACEHOLDER |
-| 1988 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.817 | 0.35 | 0.5 | PLACEHOLDER |
-| 1989 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.767 | 0.35 | 0.5 | PLACEHOLDER |
-| 1990 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.238 | 0.35 | 0.5 | PLACEHOLDER |
-| 1991 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.214 | 0.35 | 0.5 | PLACEHOLDER |
-| 1992 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.921 | 0.35 | 0.5 | PLACEHOLDER |
-| 1993 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.919 | 0.35 | 0.5 | PLACEHOLDER |
-| 1994 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.091 | 0.35 | 0.5 | PLACEHOLDER |
-| 1995 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1 | 0.35 | 0.5 | PLACEHOLDER |
-| 1996 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.915 | 0.35 | 0.5 | PLACEHOLDER |
-| 1997 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.826 | 0.35 | 0.5 | PLACEHOLDER |
-| 1998 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.754 | 0.35 | 0.5 | PLACEHOLDER |
-| 1999 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.961 | 0.35 | 0.5 | PLACEHOLDER |
-| 2000 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.168 | 0.35 | 0.5 | PLACEHOLDER |
-| 2001 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.918 | 0.35 | 0.5 | PLACEHOLDER |
-| 2002 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.227 | 0.35 | 0.5 | PLACEHOLDER |
-| 2003 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.968 | 0.35 | 0.5 | PLACEHOLDER |
-| 2004 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.087 | 0.35 | 0.5 | PLACEHOLDER |
-| 2005 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.046 | 0.35 | 0.5 | PLACEHOLDER |
-| 2006 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.063 | 0.35 | 0.5 | PLACEHOLDER |
-| 2007 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.971 | 0.35 | 0.5 | PLACEHOLDER |
-| 2008 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.06 | 0.35 | 0.5 | PLACEHOLDER |
-| 2009 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.748 | 0.35 | 0.5 | PLACEHOLDER |
-| 2010 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.983 | 0.35 | 0.5 | PLACEHOLDER |
-| 2011 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.193 | 0.35 | 0.5 | PLACEHOLDER |
-| 2012 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.045 | 0.35 | 0.5 | PLACEHOLDER |
-| 2013 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.975 | 0.35 | 0.5 | PLACEHOLDER |
-| 2014 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.336 | 0.35 | 0.5 | PLACEHOLDER |
-| 2015 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.902 | 0.35 | 0.5 | PLACEHOLDER |
-| 2016 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.039 | 0.35 | 0.5 | PLACEHOLDER |
-| 2017 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.08 | 0.35 | 0.5 | PLACEHOLDER |
-| 2018 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 0.864 | 0.35 | 0.5 | PLACEHOLDER |
-| 2019 | SEDAR80_QT_trap_CPUE | queen_triggerfish | 1.318 | 0.35 | 0.5 | PLACEHOLDER |
-| 2013 | NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | 1.113 | 0.35 | 0.5 | PLACEHOLDER |
-| 2015 | NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | 0.944 | 0.35 | 0.5 | PLACEHOLDER |
-| 2017 | NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | 0.922 | 0.35 | 0.5 | PLACEHOLDER |
-| 2019 | NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | 0.821 | 0.35 | 0.5 | PLACEHOLDER |
-| 2021 | NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | 1.095 | 0.35 | 0.5 | PLACEHOLDER |
-| 2023 | NCRMP_parrotfish_density | parrotfish_1;parrotfish_2 | 0.764 | 0.35 | 0.5 | PLACEHOLDER |
+| 2001 | RVC_QT_standardized | queen_triggerfish | 0.5 | 0.4836 | 1 | published |
+| 2002 | RVC_QT_standardized | queen_triggerfish | 0.7631 | 0.2948 | 1 | published |
+| 2003 | RVC_QT_standardized | queen_triggerfish | 0.4814 | 0.2 | 1 | published |
+| 2004 | RVC_QT_standardized | queen_triggerfish | 0.2571 | 0.2 | 1 | published |
+| 2005 | RVC_QT_standardized | queen_triggerfish | 0.5393 | 0.2522 | 1 | published |
+| 2006 | RVC_QT_standardized | queen_triggerfish | 0.9398 | 0.2083 | 1 | published |
+| 2007 | RVC_QT_standardized | queen_triggerfish | 0.4882 | 0.2 | 1 | published |
+| 2008 | RVC_QT_standardized | queen_triggerfish | 0.7061 | 0.2 | 1 | published |
+| 2009 | RVC_QT_standardized | queen_triggerfish | 0.5157 | 0.2 | 1 | published |
+| 2010 | RVC_QT_standardized | queen_triggerfish | 0.823 | 0.2 | 1 | published |
+| 2011 | RVC_QT_standardized | queen_triggerfish | 1.0315 | 0.4017 | 1 | published |
+| 2012 | RVC_QT_standardized | queen_triggerfish | 0.7747 | 0.2 | 1 | published |
+| 2015 | RVC_QT_standardized | queen_triggerfish | 0.6459 | 0.2 | 1 | published |
+| 2017 | RVC_QT_standardized | queen_triggerfish | 0.5307 | 0.2 | 1 | published |
+| 2019 | RVC_QT_standardized | queen_triggerfish | 0.7358 | 0.2 | 1 | published |
+| 1998 | CPUE_QT_nominal | queen_triggerfish | 12.295 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1999 | CPUE_QT_nominal | queen_triggerfish | 13.353 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2000 | CPUE_QT_nominal | queen_triggerfish | 12.259 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2001 | CPUE_QT_nominal | queen_triggerfish | 13.003 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2002 | CPUE_QT_nominal | queen_triggerfish | 13.13 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2003 | CPUE_QT_nominal | queen_triggerfish | 12.463 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2004 | CPUE_QT_nominal | queen_triggerfish | 11.897 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2005 | CPUE_QT_nominal | queen_triggerfish | 12.046 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2006 | CPUE_QT_nominal | queen_triggerfish | 12.233 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2007 | CPUE_QT_nominal | queen_triggerfish | 12.49 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2008 | CPUE_QT_nominal | queen_triggerfish | 13.659 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2009 | CPUE_QT_nominal | queen_triggerfish | 13.477 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2010 | CPUE_QT_nominal | queen_triggerfish | 14.215 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2011 | CPUE_QT_nominal | queen_triggerfish | 14.325 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2012 | CPUE_QT_nominal | queen_triggerfish | 13.962 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2013 | CPUE_QT_nominal | queen_triggerfish | 12.996 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2014 | CPUE_QT_nominal | queen_triggerfish | 13.403 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2015 | CPUE_QT_nominal | queen_triggerfish | 15.678 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2016 | CPUE_QT_nominal | queen_triggerfish | 15.788 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2017 | CPUE_QT_nominal | queen_triggerfish | 16.948 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2018 | CPUE_QT_nominal | queen_triggerfish | 19.335 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2019 | CPUE_QT_nominal | queen_triggerfish | 14.198 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1990 | CPUE_lobster_nominal | spiny_lobster | 34.342 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1991 | CPUE_lobster_nominal | spiny_lobster | 34.487 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1992 | CPUE_lobster_nominal | spiny_lobster | 30.146 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1993 | CPUE_lobster_nominal | spiny_lobster | 30.801 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1994 | CPUE_lobster_nominal | spiny_lobster | 31.758 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1995 | CPUE_lobster_nominal | spiny_lobster | 25.333 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1996 | CPUE_lobster_nominal | spiny_lobster | 25.036 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1997 | CPUE_lobster_nominal | spiny_lobster | 25.936 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1998 | CPUE_lobster_nominal | spiny_lobster | 28.171 | 0.3 | 1 | published (nominal, unstandardized) |
+| 1999 | CPUE_lobster_nominal | spiny_lobster | 32.201 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2000 | CPUE_lobster_nominal | spiny_lobster | 34.694 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2001 | CPUE_lobster_nominal | spiny_lobster | 35.491 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2002 | CPUE_lobster_nominal | spiny_lobster | 33.86 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2003 | CPUE_lobster_nominal | spiny_lobster | 31.949 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2004 | CPUE_lobster_nominal | spiny_lobster | 34.934 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2005 | CPUE_lobster_nominal | spiny_lobster | 33.903 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2006 | CPUE_lobster_nominal | spiny_lobster | 35.806 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2007 | CPUE_lobster_nominal | spiny_lobster | 37.548 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2008 | CPUE_lobster_nominal | spiny_lobster | 40.054 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2009 | CPUE_lobster_nominal | spiny_lobster | 38.993 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2010 | CPUE_lobster_nominal | spiny_lobster | 39.47 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2011 | CPUE_lobster_nominal | spiny_lobster | 43.568 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2012 | CPUE_lobster_nominal | spiny_lobster | 42.579 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2013 | CPUE_lobster_nominal | spiny_lobster | 37.498 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2014 | CPUE_lobster_nominal | spiny_lobster | 37.16 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2015 | CPUE_lobster_nominal | spiny_lobster | 44.605 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2016 | CPUE_lobster_nominal | spiny_lobster | 37.868 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2017 | CPUE_lobster_nominal | spiny_lobster | 36.996 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2018 | CPUE_lobster_nominal | spiny_lobster | 35.048 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2019 | CPUE_lobster_nominal | spiny_lobster | 39.8 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2020 | CPUE_lobster_nominal | spiny_lobster | 49.915 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2021 | CPUE_lobster_nominal | spiny_lobster | 43.008 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2022 | CPUE_lobster_nominal | spiny_lobster | 43.33 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2023 | CPUE_lobster_nominal | spiny_lobster | 44.828 | 0.3 | 1 | published (nominal, unstandardized) |
+| 2015 | NCRMP_abs_parrotfish_2 | parrotfish_2 | 878.817 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_surgeonfishes | surgeonfishes | 818.193 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_queen_triggerfish | queen_triggerfish | 327.355 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_grunts | grunts | 127.38 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_snappers_shallow | snappers_shallow | 133.177 | 0.36 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_groupers_shallow | groupers_shallow | 303.798 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_squirrelfishes | squirrelfishes | 174.588 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_goatfishes | goatfishes | 44.901 | 0.481 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_boxfishes | boxfishes | 9.084 | 0.302 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_angelfishes | angelfishes | 49.748 | 0.207 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2015 | NCRMP_abs_wrasses_hogfish | wrasses_hogfish | 21.217 | 0.266 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_parrotfish_2 | parrotfish_2 | 1469.394 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_surgeonfishes | surgeonfishes | 860.826 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_queen_triggerfish | queen_triggerfish | 638.662 | 0.258 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_grunts | grunts | 170.588 | 0.355 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_snappers_shallow | snappers_shallow | 95.612 | 0.305 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_groupers_shallow | groupers_shallow | 480.855 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_squirrelfishes | squirrelfishes | 302.399 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_goatfishes | goatfishes | 42.1 | 0.301 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_boxfishes | boxfishes | 33.032 | 0.337 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_angelfishes | angelfishes | 76.767 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_wrasses_hogfish | wrasses_hogfish | 21.77 | 0.262 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2017 | NCRMP_abs_porgies | porgies | 0.617 | 0.688 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_parrotfish_2 | parrotfish_2 | 771.797 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_surgeonfishes | surgeonfishes | 970.408 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_queen_triggerfish | queen_triggerfish | 452.616 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_grunts | grunts | 125.125 | 0.249 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_snappers_shallow | snappers_shallow | 154.527 | 0.371 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_groupers_shallow | groupers_shallow | 479.493 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_squirrelfishes | squirrelfishes | 360.518 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_goatfishes | goatfishes | 61.108 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_boxfishes | boxfishes | 19.319 | 0.298 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_angelfishes | angelfishes | 64.61 | 0.252 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_wrasses_hogfish | wrasses_hogfish | 26.915 | 0.219 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2019 | NCRMP_abs_porgies | porgies | 4.125 | 0.511 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_parrotfish_2 | parrotfish_2 | 603.054 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_surgeonfishes | surgeonfishes | 733.7 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_queen_triggerfish | queen_triggerfish | 892.46 | 0.38 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_grunts | grunts | 48.61 | 0.382 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_snappers_shallow | snappers_shallow | 68.599 | 0.397 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_groupers_shallow | groupers_shallow | 374.825 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_squirrelfishes | squirrelfishes | 295.268 | 0.488 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_goatfishes | goatfishes | 24.642 | 0.2 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_boxfishes | boxfishes | 4.46 | 0.488 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_angelfishes | angelfishes | 28.138 | 0.259 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_wrasses_hogfish | wrasses_hogfish | 18.616 | 0.248 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
+| 2021 | NCRMP_abs_porgies | porgies | 8.073 | 0.723 | 1 | published: NCRMP St. Croix RVC (NCEI 0224406/0176080/0216069/0270582), stratified biomass |
 
 
 
@@ -3516,7 +3725,421 @@ Before submission to a CIE panel, each should be checked against the PDF for the
 4. Importance sampling can still be weight-limited for 13 constrained groups. Pareto k and the raw ESS are reported, and k ≥ 0.7 triggers truncation and a flag.
 
 
-# Appendix E. Software and reproducibility {-}
+# Appendix F. Data requirements, sources and model sensitivity {-}
+
+
+
+This document lists every data requirement of CaribTTM for the St. Croix trap fishery. For each Fishery Management Plan (FMP) unit it gives the likely **public** and **private (confidential or unpublished)** sources, the **current status** of the input in the model, and the model's **sensitivity** to it. The tables are generated from the project inputs and the model outputs by `docs/data_requirements/build_data_requirements.R`.
+
+**How sensitivity is measured.** Two complementary formal analyses are reported:
+
+1. **Global (prior) sensitivity: Sobol' total-order index (ST).** This is the share of the variance of log reference-year MMSY that a data source's uncertainty explains, including its interactions with other inputs (Saltelli et al. 2010; Jansen 1999). It comes from a grouped Saltelli design with one factor per data source, and 90% bootstrap intervals are shown in parentheses. Values range from 0 (no influence) to 1 (all variance). ST answers the question: **how much uncertainty would remain if we learned everything except this data source?**
+2. **Posterior data influence (leave-one-source-out).** Each likelihood component of the calibrated model is removed in turn: the two assessment MSY proxies and each group's catch-feasibility constraint. The posterior is re-weighted, and the shift of the posterior median MMSY and the change in interval width are reported. This answers: **how much does this data source currently drive the calibrated answer?** NCRMP surveys are not likelihood terms. They set each surveyed group's biomass inside every draw (survey-anchored partitioning), so their influence is measured by the Sobol' `biomass surveys` factor.
+
+The two measures can disagree, and that is informative. A data source can matter a great deal in the prior (large ST) yet already be well constrained in the posterior by another source, or the reverse.
+
+Sobol' runs and settings: `Projects/StCroix_Trap/run_sobol.R`; methods: Technical Memorandum, chapter "Uncertainty, calibration, validation and robustness", and Model Description §21–22.
+
+### Complete list of data requirements
+
+Every input the model uses, grouped by area, with its input file and field, its status in the St. Croix configuration, and the Sobol' factor through which its uncertainty is propagated (total-order index on total trap-focus MMSY). Benchmarks and validation indices enter only the calibration or validation, not the prior.
+
+| # | Area | Data requirement | Model input | Status (St. Croix) | Sobol' ST on total MMSY |
+|---|---|---|---|---|---|
+| 1 | Fishery-dependent | Commercial landings by year, FMP unit and gear (1983–present) | `landings.csv` | Published: lobster (SEDAR91-DW-09) and QT (SEDAR80-WP-10) by gear; other units 2012–2024 from NOAA ACL monitoring; earlier years reconstructed (assumption) | 0.02 (0.02–0.03) |
+| 2 | Fishery-dependent | Reporting expansion factor (unreported share of removals) | `settings.csv: catch_expansion, catch_expansion_cv` | Published: St. Croix 1974–2002 (SEDAR80-RD17), 1.41 ± 32% | 0.02 (0.02–0.03) |
+| 3 | Fishery-dependent | Fishing effort by gear (trips; ideally trap hauls, soak days, dive hours) | `effort.csv` | Published 1998–2019 (all species, by gear); other years derived | 0.02 (0.02–0.03) |
+| 4 | Fishery-dependent | Gear split of each unit's landings | `landings.csv: gear` | Published for lobster and QT; expert shares for other units | 0.02 (0.02–0.03) |
+| 5 | Fishery-dependent | Recreational and subsistence removals | `landings.csv (gear = recreational)` | Not available | posterior only / not modelled |
+| 6 | Fishery-dependent | Length compositions of the catch (TIP) | `data-raw/life_history (selectivity)` | QT published (SEDAR80-WP-06); others not used | 0.16 (0.14–0.19) |
+| 7 | Fishery-independent and assessment | Fishery-independent biomass density by unit and habitat stratum (with survey frame) | `indices.csv (type = absolute, role = anchor)` | NCRMP 2015–2021 for 12 reef-fish units (2021 held out); none for lobster, conch, deepwater snappers, pelagics | 0.54 (0.46–0.61) |
+| 8 | Fishery-independent and assessment | Survey detectability / availability (share of the stock on the survey frame) | `indices.csv: q_prior, q_cv` | Prior from habitat-use share (CV 0.5) | 0.54 (0.46–0.61) |
+| 9 | Fishery-independent and assessment | Assessment benchmarks (equilibrium MSY or proxy, OFL, ABC, ACL) | `benchmarks.csv` | Lobster and QT equilibrium MSY proxies; ACLs for others (comparison only) | posterior only / not modelled |
+| 10 | Fishery-independent and assessment | Standardized CPUE and survey indices (for validation) | `indices.csv (role = validate)` | QT survey index, QT and lobster CPUE (held out) | posterior only / not modelled |
+| 11 | Fishery-independent and assessment | No-take area extent by habitat | `habitats.csv: closed_fraction` | NCRMP sample frame (East End MP no-take share assumed 0.3) | posterior only / not modelled |
+| 12 | Life history and ecology | Natural mortality (M) | `groups.csv: m_nat, m_nat_cv` | Assessments (lobster, QT); FishBase (Then et al. 2015) for others | 0.18 (0.15–0.21) |
+| 13 | Life history and ecology | Growth, length–weight and maturity (per-recruit MSY fraction x) | `groups.csv: x_msy, bmsy_k` | FishBase / assessments; per-recruit priors | 0.16 (0.14–0.19) |
+| 14 | Life history and ecology | Gear selectivity (L50 by unit) | `build_life_history_priors.R` | Assumed 15 cm TL; lobster legal minimum | 0.16 (0.14–0.19) |
+| 15 | Life history and ecology | Production-to-biomass ratio (P/B) | `groups.csv: pb, pb_cv` | Opitz (1996) and FishBase | 0.04 (0.03–0.05) |
+| 16 | Life history and ecology | Diet composition by trophic pool | `diet.csv` | Opitz (1996); Randall (1967); FishBase TL | 0.00 (0.00–0.01) |
+| 17 | Life history and ecology | Habitat use (preference matrix) | `habitat_preference.csv` | Expert-informed (CV 0.2) | 0.02 (0.01–0.02) |
+| 18 | Life history and ecology | Larval supply / open-recruitment share and immigration | `groups.csv: open_recruitment, immigration_t` | Literature magnitudes (Kough et al. 2013; Antoni 2017) | 0.00 (0.00–0.00) |
+| 19 | Habitat and production | Habitat areas (benthic map, bathymetry) | `habitats.csv: area_km2` | NCCOS benthic map; ETOPO 2022 (API) | 0.01 (0.01–0.02) |
+| 20 | Habitat and production | Benthic net primary production by habitat | `habitats.csv: npp_value, npp_cv` | Literature rates; deep shelf from light (API) | 0.05 (0.04–0.07) |
+| 21 | Habitat and production | Pelagic net primary production | `habitats.csv (pelagic); env_covariates: npp_pelagic_index` | Satellite NPP ensemble (API) | 0.00 (0.00–0.00) |
+| 22 | Habitat and production | Food-web fraction of NPP | `habitats.csv: food_web_fraction` | Expert judgement (0.2–0.5) | 0.03 (0.02–0.04) |
+| 23 | Habitat and production | Trophic transfer efficiency | `habitats.csv: tte` | 0.15 ± 20% | 0.05 (0.04–0.07) |
+| 24 | Habitat and production | Biomass of non-fishery competitor groups | `groups.csv (group_type = competitor)` | Opitz (1996) | 0.08 (0.06–0.11) |
+| 25 | Environment and disturbance | Sea-surface temperature, degree heating weeks, light attenuation | `env_covariates.csv` | Public APIs (Coral Reef Watch, OC-CCI, Pathfinder) | 0.03 (0.01–0.06) |
+| 26 | Environment and disturbance | Coral cover, bleaching mortality, coral growth | `env_covariates.csv: coral_cover; settings` | NCRMP 2017–2021; earlier approximate; rates literature-typical | 0.00 (0.00–0.00) |
+| 27 | Environment and disturbance | Sargassum and lionfish indices | `env_covariates.csv; env_response.csv` | AFAI (API); NCRMP lionfish densities | 0.03 (0.01–0.06) |
+| 28 | Environment and disturbance | Hurricane tracks, intensity and damage (NPP, coral, traps) | `disturbances.csv` | HURDAT2 (API); loss magnitudes assumed | 0.01 (0.01–0.01) |
+| 29 | Environment and disturbance | Initial (1983) depletion | `groups.csv: init_depletion` | Expert judgement | 0.00 (0.00–0.00) |
+
+### 1. Overall ranking: which data sources matter most for total trap-fishery MMSY
+
+| Rank | Data source (Sobol' factor) | First-order S1 (90% CI) | Total-order ST (90% CI) |
+|---|---|---|---|
+| 1 | biomass surveys | 0.45 (0.38–0.51) | 0.54 (0.46–0.61) |
+| 2 | natural mortality | 0.14 (0.06–0.22) | 0.18 (0.15–0.21) |
+| 3 | life history x | 0.16 (0.09–0.22) | 0.16 (0.14–0.19) |
+| 4 | biomass competitors | 0.01 (0.00–0.07) | 0.08 (0.06–0.11) |
+| 5 | transfer efficiency | 0.06 (0.02–0.09) | 0.05 (0.04–0.07) |
+| 6 | benthic npp | 0.05 (0.01–0.10) | 0.05 (0.04–0.07) |
+| 7 | production biomass | 0.04 (0.00–0.07) | 0.04 (0.03–0.05) |
+| 8 | food web fraction | 0.00 (0.00–0.01) | 0.03 (0.02–0.04) |
+| 9 | environment | 0.03 (0.00–0.07) | 0.03 (0.01–0.06) |
+| 10 | process error | 0.00 (0.00–0.00) | 0.02 (0.02–0.03) |
+| 11 | landings | 0.01 (0.00–0.04) | 0.02 (0.02–0.03) |
+| 12 | habitat preference | 0.00 (0.00–0.02) | 0.02 (0.01–0.02) |
+| 13 | habitat areas | 0.01 (0.00–0.03) | 0.01 (0.01–0.02) |
+| 14 | disturbance | 0.00 (0.00–0.01) | 0.01 (0.01–0.01) |
+| 15 | carbon conversion | 0.02 (0.00–0.04) | 0.01 (0.01–0.01) |
+| 16 | diet | 0.00 (0.00–0.01) | 0.00 (0.00–0.01) |
+| 17 | pelagic npp | 0.00 (0.00–0.01) | 0.00 (0.00–0.00) |
+| 18 | initial depletion | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| 19 | recruitment supply | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| 20 | coral herbivory | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+
+Design: N = 300 base samples × (20 factors + 2) = 6,600 model evaluations, each with survey anchoring. Output: log of summed 2022–2024 MMSY of the 13 trap-focus groups. Bootstrap: 300 replicates.
+
+### Key findings
+
+1. **Fishery-independent biomass is the most influential data source.** Survey biomass (NCRMP sampling error and detectability, or the biomass prior where no survey exists) explains 54% of the variance of total trap-fishery MMSY (ST 0.54). It is the top-ranked source for 15 of 18 FMP and model units. For surveyed units, the detectability prior dominates this factor by construction. Its CV is 0.5, while the sampling-error CV of the three-survey mean is 0.13–0.19. The prior expresses what share of each unit's stock lies on the hard-bottom survey frame and is seen by divers.
+2. **Life history is second.** Natural mortality (ST 0.18) and the per-recruit MSY fraction x, which depends on growth, maturity and selectivity (ST 0.16), together explain about a third of the variance. MMSY = x·M·K, so these scale yield directly once surveys fix biomass.
+3. **For units without a survey, the energy budget matters.** Benthic NPP, transfer efficiency, food-web fraction, P/B and competitor biomass have a combined ST above 0.3 for: Spiny lobster; Snapper 6; Snapper 1, 2 (deep); Dolphinfish and wahoo and Non-FMP: jacks. For these units, primary-production and food-web studies (or a biomass survey) would reduce uncertainty most.
+4. **Landings data matter where catch is large relative to the stock.** For Snapper 3, 4, 5 (shallow) and Angelfish, the historical landings and expansion factor have ST > 0.1. Their pre-2012 landings are reconstructed from all-species totals and 2012–2016 composition (an assumption), and the reconstructed catch brings the stock close to the collapse threshold in some draws. Species-level confidential landings (SEFSC CCL) would resolve this.
+5. **Process variability matters for** Triggerfish (queen triggerfish); Snapper 3, 4, 5 (shallow); Grouper 3–6 and Angelfish (process-error ST > 0.1). Annual process deviations change the biomass path under the observed landings, and therefore the productivity needed to match the survey biomass. Longer and more frequent survey series would average this out.
+6. **Not priorities for MMSY:** pelagic npp, diet, coral herbivory, recruitment supply, initial depletion (ST < 0.005). Coral–herbivory and recruitment supply act only in projections or leave MMSY = x·M·K unchanged by construction. They still matter for projected status and scenario results.
+7. **In the calibrated posterior, the assessment MSY proxies dominate for the two assessed stocks.** Removing a stock's proxy changes it substantially: Spiny lobster (median +79%, interval ×8.0); Triggerfish (queen triggerfish) (median +157%, interval ×7.3). Each catch-feasibility constraint shifts its unit's median by at most 4%.
+8. **Surveys and the assessment disagree on queen triggerfish scale.** With its MSY proxy withheld, the survey-anchored model predicts 72,000 lb (90% 32,100–175,100) against the assessment's 22,025 lb, about 3.3× higher. Lobster, which has no survey, is predicted at 257,000 lb against 127,000 lb, inside its wide interval. Either NCRMP detectability for queen triggerfish is higher than the habitat-use prior assumes (more of the stock is counted), or the per-recruit yield fraction is lower than the SAR life history implies. A detectability calibration would resolve this directly.
+
+**Recommended data priorities** (by expected variance reduction and feasibility):
+
+1. **Survey detectability and coverage.** Calibrate NCRMP diver counts against an absolute method: paired trap–visual or video surveys, or the share of each unit's habitat that lies beyond the hard-bottom frame (deep shelf, Lang Bank). Extend surveys to 30–100 m.
+2. **Biomass surveys for unsurveyed units.** Lobster and conch density surveys (DPNR/UVI, SEAMAP-C), and deepwater snapper and pelagic indices.
+3. **Life history.** St. Croix otolith ages (SEFSC) and TIP lengths for growth, M and selectivity of the reef-fish units, especially parrotfish, surgeonfish, squirrelfish and goatfish (life-history ST 0.1–0.4).
+4. **Species-level landings.** Confidential SEFSC Caribbean Commercial Landings by species and gear, 1983–2011, to replace the composition reconstruction for snappers, angelfishes and groupers.
+5. **Energy-budget studies.** St. Croix benthic production, transfer efficiency and competitor biomass, which matter mainly for lobster, yellowtail and deepwater snappers, jacks and pelagics.
+
+### 2. Ecosystem-level data requirements
+
+| Data requirement | Public sources | Private / unpublished sources | Sobol' ST on total MMSY (90% CI) | Rank |
+|---|---|---|---|---|
+| Benthic primary production by habitat | Literature rates (Adey & Steneck 1985 St. Croix; Naumann et al. 2013; Juman 2005a; Wanders 1976; Gattuso et al. 1998); deeper shelf from ETOPO 2022 + OC-CCI Kd490 + SeaWiFS/MODIS PAR (APIs) | St. Croix-specific benthic metabolism measurements (UVI, NPS Buck Island; unpublished) | 0.05 (0.04–0.07) | #6 of 20 |
+| Pelagic primary production | Satellite NPP ensemble (MODIS VGPM, VIIRS; NOAA PFEG ERDDAP); computed VGPM/Eppley (OC-CCI, CRW, PAR); CMIP6 projections | — | 0.00 (0.00–0.00) | — |
+| Trophic transfer efficiency | Literature (Pauly & Christensen 1995; SEDAR103-DW-20); Ecopath models (Opitz 1996) | Site-specific Ecopath/EwE updates (unpublished) | 0.05 (0.04–0.07) | #5 of 20 |
+| Food-web (detrital) fraction of NPP | Ecopath detritus flows (Opitz 1996); literature | — | 0.03 (0.02–0.04) | #8 of 20 |
+| Habitat areas and quality (coral cover) | NOAA NCCOS 2002 USVI benthic habitat map (ArcGIS REST); NCRMP sample frame (NTOT); NCRMP benthic surveys (coral cover 2017–2021); ETOPO 2022 | Higher-resolution habitat maps (NCCOS 2017 for STT/STJ only; St. Croix update needed) | 0.01 (0.01–0.02) | #13 of 20 |
+| Biomass of non-fishery competitors | Opitz (1996) balanced model; NCRMP RVC (small reef fish); literature on invertebrate densities | UVI/DPNR invertebrate surveys (unpublished) | 0.54 (0.46–0.61) | #1 of 20 |
+| Diet composition | Randall (1967); Opitz (1996); FishBase trophic levels; stable-isotope studies | Gut-content and isotope data (UVI theses) | 0.00 (0.00–0.01) | — |
+| Habitat use (preferences) | NCRMP occupancy by stratum (public data); FishBase/SeaLifeBase habitat fields | Telemetry (e.g., SEDAR80-RD03 QT home range, St. Croix) | 0.02 (0.01–0.02) | #12 of 20 |
+| Environmental drivers (SST, DHW, Kd490, Sargassum, lionfish) | Coral Reef Watch, Pathfinder, OC-CCI, USF AFAI (NOAA ERDDAP APIs); NCRMP lionfish density (NCEI) | TCRMP temperature loggers (UVI, by request) | 0.03 (0.01–0.06) | #9 of 20 |
+| Hurricanes, trap losses and ghost fishing | NHC HURDAT2 (API); Clark et al. 2012 (NOAA TM NOS NCCOS 147, trap loss); Renchen et al. 2010; Arthur et al. 2014 | DPNR trap-loss reports after hurricanes; disaster-assistance records | 0.01 (0.01–0.01) | #14 of 20 |
+| Coral growth, bleaching and herbivory | NCRMP benthic surveys (NCEI); Mumby et al. 2006, 2007 | TCRMP benthic time series (UVI, by request) | 0.00 (0.00–0.00) | — |
+| Larval supply / connectivity | Kough, Paris & Butler 2013; Antoni 2017 (QT genetics); biophysical connectivity models | CARICOOS/biophysical model output (by request) | 0.00 (0.00–0.00) | — |
+| Initial (1983) depletion | SEDAR assessments (relative biomass trajectories); historical CPUE | — | 0.00 (0.00–0.00) | — |
+| Reporting expansion factor | SEDAR80-RD17 (St. Croix expansion factors 1974–2002) | DPNR license and compliance records | 0.02 (0.02–0.03) | #11 of 20 |
+
+### 3. Data requirements and sources by FMP unit
+
+Sensitivity columns give the Sobol' total-order index of **that unit's** log MMSY to each data source (90% bootstrap interval) and its rank among the 20 data-source factors. For groups without a survey, the `biomass surveys` factor is the uncertainty of the biomass prior that a survey would replace. The last column gives the posterior effect of removing the unit's own catch-feasibility constraint or assessment benchmark from the calibration.
+
+#### Spiny lobster
+
+Species: *Panulirus argus*. Model group: `spiny_lobster`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | SEDAR91-DW-09 (St. Croix lobster landings by gear 1975–2023); NOAA ACL monitoring (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real (published); gear split published | 0.00 (0.00–0.00) | — | -0% median; interval ×1.02 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | none routinely (NCRMP counts fish only); SEAMAP-Caribbean and UVI studies (episodic) | DPNR/UVI survey data (unpublished) | not available (prior only) | 0.28 (0.24–0.33) | #1 of 20 | — |
+| Life history (natural mortality, growth, maturity, selectivity) | SEDAR 57 (M 0.34, growth, maturity, selectivity); SeaLifeBase (AquaMaps thermal range) | SEFSC Caribbean Fisheries Branch otolith ageing data | assessment values | 0.18 (0.15–0.21) | #5 of 20 | — |
+| Assessment reference points / benchmarks | SEDAR 57 St. Croix update (SEDAR91-RD20): MSY proxy 127,000 lb (used in calibration); OFL/ABC/ACL (Federal Register 2024-09227) | — | real (calibration anchor) | not in prior (posterior only) |  | +79% median; interval ×7.97 |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.05 (0.04–0.06) | #8 of 20 | — |
+| Length compositions (catch) | SEDAR 57 / SEDAR 91 data-workshop length data | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.06 (0.05–0.07) | #7 of 20 | — |
+
+#### Queen conch
+
+Species: *Aliger gigas*. Model group: `queen_conch`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring, Queen Conch FMP (2012–2019) and St. Croix FMP (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | — |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | DPNR/UVI conch abundance surveys (reports); SEAMAP-Caribbean conch surveys | DPNR/UVI survey data (unpublished) | not available (prior only) | 0.55 (0.49–0.62) | #1 of 20 | — |
+| Life history (natural mortality, growth, maturity, selectivity) | SeaLifeBase; Stoner & Ray-Culp 2000 (Allee threshold); SEDAR 14 (2007, not accepted) | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.12 (0.10–0.15) | #3 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.03 (0.03–0.04) | #7 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.05 (0.04–0.06) | #5 of 20 | — |
+
+#### Triggerfish (queen triggerfish)
+
+Species: *Balistes vetula*. Model group: `queen_triggerfish`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | SEDAR80-WP-10 (QT landings and trips by gear 1998–2019); NOAA ACL monitoring (2012–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real (published); gear split published | 0.03 (0.02–0.03) | #5 of 20 | +0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.03 (0.02–0.03) | #5 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.63 (0.55–0.71) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | St. Croix QT SAR 2024 (M 0.18, K 0.15, Linf 43 cm, L50 21.4 cm); SEDAR80-RD02 (USVI age and growth) | SEFSC Caribbean Fisheries Branch otolith ageing data | assessment values | 0.22 (0.18–0.27) | #3 of 20 | — |
+| Assessment reference points / benchmarks | St. Croix QT SAR 2024: long-term yield at F_SPR40% 22,025 lb (used in calibration); OFL 22,773 lb | — | real (calibration anchor) | not in prior (posterior only) |  | +157% median; interval ×7.33 |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.01) | — | — |
+| Length compositions (catch) | SEDAR80-WP-06 (St. Croix TIP lengths) | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.10 (0.09–0.12) | #4 of 20 | — |
+
+#### Parrotfish 2
+
+Species: princess, queen, redband, redfin, redtail, stoplight, striped parrotfish. Model group: `parrotfish_2`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.04 (0.03–0.06) | #4 of 20 | -0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.04 (0.03–0.06) | #4 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.56 (0.48–0.65) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.49 (0.41–0.59) | #2 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.25 (0.21–0.30) | #2 of 20 | — |
+
+#### Parrotfish 1 (harvest prohibited)
+
+Species: blue, midnight, rainbow parrotfish. Model group: `parrotfish_1`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | none (harvest prohibited) | — | zero (prohibited) | n/a |  | — |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | n/a |  | — |
+| Fishery-independent abundance / biomass | NCRMP RVC (rare in counts); NCEI 0172377 parrotfish 2001–2016 | TCRMP fish data (UVI, by request) | not available (prior only) | n/a |  | — |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | n/a |  | — |
+| Assessment reference points / benchmarks | none | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | n/a |  | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | n/a |  | — |
+
+#### Surgeonfish
+
+Species: blue tang, doctorfish, ocean surgeonfish. Model group: `surgeonfishes`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | +0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.60 (0.53–0.67) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.36 (0.31–0.41) | #2 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.14 (0.11–0.16) | #3 of 20 | — |
+
+#### Grunts
+
+Species: bluestriped, white grunt. Model group: `grunts`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.07 (0.05–0.08) | #4 of 20 | -0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.07 (0.05–0.08) | #4 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.56 (0.49–0.65) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.31 (0.26–0.37) | #2 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.01) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.11 (0.10–0.14) | #3 of 20 | — |
+
+#### Snapper 3, 4, 5 (shallow)
+
+Species: gray, lane, mutton snapper, schoolmaster. Model group: `snappers_shallow`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.31 (0.26–0.38) | #1 of 20 | -3% median; interval ×0.99 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.31 (0.26–0.38) | #1 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.31 (0.25–0.38) | #2 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.26 (0.21–0.33) | #4 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.02 (0.01–0.04) | #9 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.07 (0.06–0.09) | #5 of 20 | — |
+
+#### Snapper 6
+
+Species: yellowtail snapper. Model group: `yellowtail_snapper`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | — |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP RVC (rarely encountered in point counts) | TCRMP fish data (UVI, by request) | not available (prior only) | 0.22 (0.19–0.27) | #2 of 20 | — |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.24 (0.19–0.28) | #3 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.02 (0.01–0.02) | #11 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.05 (0.04–0.06) | #5 of 20 | — |
+
+#### Snapper 1, 2 (deep)
+
+Species: black, blackfin, silk, vermilion, queen snapper. Model group: `snappers_deep`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | — |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP RVC (rarely encountered in point counts) | TCRMP fish data (UVI, by request) | not available (prior only) | 0.38 (0.32–0.44) | #1 of 20 | — |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.09 (0.07–0.11) | #4 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.01 (0.01–0.02) | #9 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.03 (0.03–0.04) | #5 of 20 | — |
+
+#### Grouper 3–6
+
+Species: coney, graysby, red hind, rock hind, black, red, tiger, yellowfin, misty grouper. Model group: `groupers_shallow`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.09 (0.07–0.11) | #4 of 20 | -2% median; interval ×1.01 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.09 (0.07–0.11) | #4 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.49 (0.42–0.58) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.27 (0.21–0.33) | #3 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.03 (0.01–0.04) | #9 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.08 (0.06–0.10) | #5 of 20 | — |
+
+#### Squirrelfish
+
+Species: longspine squirrelfish. Model group: `squirrelfishes`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | +0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.53 (0.48–0.60) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.43 (0.36–0.50) | #2 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.22 (0.19–0.26) | #2 of 20 | — |
+
+#### Angelfish
+
+Species: French, gray, queen angelfish. Model group: `angelfishes`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.31 (0.25–0.37) | #2 of 20 | -4% median; interval ×1.08 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.31 (0.25–0.37) | #2 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.31 (0.25–0.38) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.30 (0.25–0.38) | #3 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.01 (0.00–0.01) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.10 (0.08–0.12) | #5 of 20 | — |
+
+#### Dolphinfish and wahoo
+
+Species: *Coryphaena hippurus*, *Acanthocybium solandri*. Model group: `pelagics`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA ACL monitoring, St. Croix FMP (dolphinfish, wahoo 2020–2024) | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | — |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | none (highly migratory); ICCAT/regional CPUE | TCRMP fish data (UVI, by request) | not available (prior only) | 0.35 (0.30–0.42) | #1 of 20 | — |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.22 (0.18–0.25) | #3 of 20 | — |
+| Assessment reference points / benchmarks | ACL only (Federal Register 2022-19409); no assessment | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.01 (0.01–0.01) | #10 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.03 (0.02–0.03) | #5 of 20 | — |
+
+#### Non-FMP trap bycatch: boxfishes
+
+Species: trunkfishes, cowfishes. Model group: `boxfishes`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA historical ACL monitoring, Reef Fish FMP (2012–2019); not monitored after 2019 | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2019; 2020–2024 assumed = 2016–2019 mean; earlier years from all-species totals x composition (assumption); gear split assumed | 0.02 (0.01–0.02) | #5 of 20 | +0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.02 (0.01–0.02) | #5 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.64 (0.54–0.74) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.52 (0.44–0.61) | #2 of 20 | — |
+| Assessment reference points / benchmarks | none | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.37 (0.31–0.43) | #2 of 20 | — |
+
+#### Non-FMP trap bycatch: goatfishes
+
+Species: spotted, yellow goatfish. Model group: `goatfishes`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA historical ACL monitoring, Reef Fish FMP (2012–2019); not monitored after 2019 | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2019; 2020–2024 assumed = 2016–2019 mean; earlier years from all-species totals x composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | +0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.63 (0.57–0.71) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.37 (0.31–0.44) | #2 of 20 | — |
+| Assessment reference points / benchmarks | none | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.12 (0.10–0.15) | #3 of 20 | — |
+
+#### Non-FMP trap bycatch: wrasses
+
+Species: hogfish and other wrasses. Model group: `wrasses_hogfish`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA historical ACL monitoring, Reef Fish FMP (2012–2019); not monitored after 2019 | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2019; 2020–2024 assumed = 2016–2019 mean; earlier years from all-species totals x composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | +0% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.53 (0.47–0.59) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.28 (0.24–0.34) | #2 of 20 | — |
+| Assessment reference points / benchmarks | none | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.09 (0.08–0.11) | #4 of 20 | — |
+
+#### Non-FMP: jacks
+
+Species: bar, horse-eye, crevalle jack and others. Model group: `jacks`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA historical ACL monitoring, Reef Fish FMP (2012–2019); not monitored after 2019 | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2019; 2020–2024 assumed = 2016–2019 mean; earlier years from all-species totals x composition (assumption); gear split assumed | 0.00 (0.00–0.00) | — | — |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.00 (0.00–0.00) | — | — |
+| Fishery-independent abundance / biomass | NCRMP RVC (rarely encountered in point counts) | TCRMP fish data (UVI, by request) | not available (prior only) | 0.13 (0.11–0.16) | #3 of 20 | — |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.26 (0.21–0.30) | #2 of 20 | — |
+| Assessment reference points / benchmarks | none | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.01 (0.01–0.02) | #11 of 20 | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.04 (0.03–0.05) | #5 of 20 | — |
+
+#### Non-FMP trap bycatch: porgies
+
+Species: jolthead, saucereye porgy and others. Model group: `porgies`.
+
+| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |
+|---|---|---|---|---|---|---|
+| Commercial landings by year and gear | NOAA historical ACL monitoring, Reef Fish FMP (2012–2019); not monitored after 2019 | SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records | real 2012–2019; 2020–2024 assumed = 2016–2019 mean; earlier years from all-species totals x composition (assumption); gear split assumed | 0.07 (0.06–0.09) | #4 of 20 | -3% median; interval ×1.00 |
+| Fishing effort (trips, traps hauled, soak time, dive hours) | SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019) | SEFSC/DPNR commercial trip reports; DPNR licenses | real 1998–2019 (all species); other years derived from landings (assumption) | 0.07 (0.06–0.09) | #4 of 20 | — |
+| Fishery-independent abundance / biomass | NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670) | TCRMP fish data (UVI, by request) | real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation | 0.75 (0.67–0.83) | #1 of 20 | survey anchors biomass in every draw (see Sobol') |
+| Life history (natural mortality, growth, maturity, selectivity) | FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis | SEFSC Caribbean Fisheries Branch otolith ageing data | FishBase-derived priors (per-recruit x, M) | 0.23 (0.19–0.29) | #2 of 20 | — |
+| Assessment reference points / benchmarks | none | — | comparison only | not in prior (posterior only) |  | — |
+| Habitat use and diet | Randall (1967); FishBase/SeaLifeBase; NCRMP strata | Telemetry and gut-content studies (unpublished) | expert-informed preferences (CV 0.2); Opitz/Randall diets | 0.00 (0.00–0.00) | — | — |
+| Length compositions (catch) | SEDAR data-workshop summaries where assessed | SEFSC TIP database (confidential) | used only to derive selectivity (assumption 15 cm) | 0.08 (0.06–0.10) | #3 of 20 | — |
+
+### 4. Summary matrix: Sobol' total-order index by FMP unit and data type
+
+| FMP unit | Biomass surveys | Life history (x, M, P/B) | Landings and expansion | Habitat use and diet | Primary production and transfer |
+|---|---|---|---|---|---|
+| Spiny lobster | 0.28 (0.24–0.33) | 0.18 (0.15–0.21) | 0.00 (0.00–0.00) | 0.05 (0.04–0.06) | 0.31 (0.26–0.37) |
+| Queen conch | 0.55 (0.49–0.62) | 0.12 (0.10–0.15) | 0.00 (0.00–0.00) | 0.03 (0.03–0.04) | 0.11 (0.09–0.14) |
+| Triggerfish (queen triggerfish) | 0.63 (0.55–0.71) | 0.22 (0.18–0.27) | 0.03 (0.02–0.03) | 0.00 (0.00–0.01) | 0.01 (0.00–0.01) |
+| Parrotfish 2 | 0.56 (0.48–0.65) | 0.49 (0.41–0.59) | 0.04 (0.03–0.06) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| Parrotfish 1 (harvest prohibited) | n/a | n/a | n/a | n/a | n/a |
+| Surgeonfish | 0.60 (0.53–0.67) | 0.36 (0.31–0.41) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| Grunts | 0.56 (0.49–0.65) | 0.31 (0.26–0.37) | 0.07 (0.05–0.08) | 0.00 (0.00–0.01) | 0.01 (0.00–0.01) |
+| Snapper 3, 4, 5 (shallow) | 0.31 (0.25–0.38) | 0.26 (0.21–0.33) | 0.31 (0.26–0.38) | 0.02 (0.01–0.04) | 0.03 (0.02–0.05) |
+| Snapper 6 | 0.22 (0.19–0.27) | 0.24 (0.19–0.28) | 0.00 (0.00–0.00) | 0.02 (0.01–0.02) | 0.40 (0.35–0.47) |
+| Snapper 1, 2 (deep) | 0.38 (0.32–0.44) | 0.09 (0.07–0.11) | 0.00 (0.00–0.00) | 0.01 (0.01–0.02) | 0.33 (0.28–0.40) |
+| Grouper 3–6 | 0.49 (0.42–0.58) | 0.27 (0.21–0.33) | 0.09 (0.07–0.11) | 0.03 (0.01–0.04) | 0.04 (0.02–0.06) |
+| Squirrelfish | 0.53 (0.48–0.60) | 0.43 (0.36–0.50) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| Angelfish | 0.31 (0.25–0.38) | 0.30 (0.25–0.38) | 0.31 (0.25–0.37) | 0.01 (0.00–0.01) | 0.00 (0.00–0.01) |
+| Dolphinfish and wahoo | 0.35 (0.30–0.42) | 0.22 (0.18–0.25) | 0.00 (0.00–0.00) | 0.01 (0.01–0.01) | 0.40 (0.34–0.45) |
+| Non-FMP trap bycatch: boxfishes | 0.64 (0.54–0.74) | 0.52 (0.44–0.61) | 0.02 (0.01–0.02) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| Non-FMP trap bycatch: goatfishes | 0.63 (0.57–0.71) | 0.37 (0.31–0.44) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| Non-FMP trap bycatch: wrasses | 0.53 (0.47–0.59) | 0.28 (0.24–0.34) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+| Non-FMP: jacks | 0.13 (0.11–0.16) | 0.26 (0.21–0.30) | 0.00 (0.00–0.00) | 0.01 (0.01–0.02) | 0.45 (0.38–0.52) |
+| Non-FMP trap bycatch: porgies | 0.75 (0.67–0.83) | 0.23 (0.19–0.29) | 0.07 (0.06–0.09) | 0.00 (0.00–0.00) | 0.00 (0.00–0.00) |
+
+Notes: indices of grouped factors are summed (an upper bound on their joint total effect). Groups outside the trap focus (queen conch, yellowtail, deepwater snappers, jacks, pelagics) are carried in the food web but not calibrated, so their sensitivities describe prior uncertainty only.
+
+
+
+# Appendix G. Software and reproducibility {-}
 
 CaribTTM is an R package. Its source files and exported functions are listed below.
 
@@ -3529,11 +4152,12 @@ CaribTTM is an R package. Its source files and exported functions are listed bel
 * `life_history.R`: lm_from_linf, per_recruit_xmsy, life_history_xmsy, pt_shape
 * `ncrmp.R`: read_ncrmp_fish, ncrmp_stratified_biomass, ncrmp_to_inputs
 * `parameters.R`: rlnorm_cv, rbeta_cv, draw_parameters, group_trophic_level
-* `plots.R`: ttm_palette, ttm_status_palette, plot_energy_budget, plot_reference_points, plot_scenario_status, plot_trajectories, plot_effort_ceilings, plot_habitat_drivers, plot_sir, save_standard_plots, plot_environment, plot_disturbances, plot_sensitivity, plot_validation, plot_loo_benchmarks, plot_eco_indices, plot_ensemble, plot_method_comparison, plot_voi, plot_mse
+* `plots.R`: ttm_palette, ttm_status_palette, plot_energy_budget, plot_reference_points, plot_scenario_status, plot_trajectories, plot_effort_ceilings, plot_habitat_drivers, plot_sir, save_standard_plots, plot_environment, plot_disturbances, plot_sensitivity, plot_validation, plot_loo_benchmarks, plot_eco_indices, plot_ensemble, plot_method_comparison, plot_voi, plot_mse, plot_sobol
 * `psis.R`: psis_smooth
 * `robustness.R`: sensitivity_analysis, sir_diagnostics, self_test, ecosystem_overfishing_indices, run_structural_ensemble, default_structural_variants
 * `run.R`: run_ttm, focus_groups, has_driver_uncertainty, index_nll, benchmark_nll, catch_feasibility_nll, apply_sir, prior_results, prior_reference_points, print.ttm_results
 * `simulate.R`: simulate_ttm
+* `sobol.R`: sobol_factors, sobol_analysis, sobol_estimate, data_influence
 * `summaries.R`: get_metric, summarize_timeseries, reference_points, aggregate_mmsy, gear_allocation, ecosystem_indicators, benchmark_comparison, write_spf_inputs, process_diagnostics
 * `units.R`: productivity_units, convert_productivity, t_to_lb, lb_to_t
 * `validation.R`: validate_out_of_sample, loo_benchmarks, retrospective_peel
