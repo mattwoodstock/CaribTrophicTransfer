@@ -452,3 +452,19 @@ Anchored groups are excluded from the adaptive proposal. Survey uncertainty (sam
 * **`data_influence()`** removes each likelihood component of the calibrated posterior in turn (each benchmark, each index, the catch-feasibility constraint), re-weights, and reports the shift in median MMSY and the change in interval width.
 
 Together they answer two different questions: which data would most reduce *prior* uncertainty, and which data currently drive the *calibrated* answer. Results for St. Croix are in `docs/data_requirements.md`.
+
+## 23. Recruitment variability conditioned on survey trends
+
+The biomass-dynamic core is a low-pass filter: environmental change acts on carrying capacity, and biomass relaxes toward it at the population growth rate (about 4xM, 0.2–0.3 yr⁻¹ for most reef groups). Recruitment variability, which dominates the inter-annual dynamics of short-lived reef fishes and lobster, is added explicitly:
+
+* **Deviations.** Annual log recruitment deviations $d_{i,t}$ follow a stationary AR(1) process, with marginal SD $\sigma_i$ (`rec_sd`, default 0.6) and autocorrelation $\rho$ (`rec_ar1`, default 0.4). These are typical magnitudes in meta-analyses of marine fish recruitment (Thorson et al. 2014).
+* **Biomass effect.** At the end of each year, biomass is multiplied by $1 + m_i\,(e^{d_{i,t} - \sigma_i^2/2} - 1)$, where $m_i = \min(1, M_i)$. The deviation scales the recruitment that replaces natural deaths, so short-lived groups (high M) fluctuate more than long-lived ones. The white-noise process error is reduced to a residual SD of 0.05.
+* **Conditioning on survey trends** (`condition_rec_devs()`). In each draw, for every group with survey data (role `anchor` or `trend`):
+  1. The log survey residuals $y$ relative to the model path without deviations are linear in the deviations, to first order: $y \approx H d + e$. $H$ comes from finite differences of a one-group recursion that reproduces the model's biomass update.
+  2. Within-series contrasts remove the survey level (catchability).
+  3. The observation variance is the survey CV plus an inter-annual availability SD (`index_avail_sd`, 0.2).
+  4. With the AR(1) prior, the deviations are sampled from their Gaussian conditional distribution given $y$. The marginal likelihood $p(y\mid\theta)$ enters the SIR weights as component `trend_<group>`, so the importance sampler stays exact up to the linearization.
+  5. After the last observed year, the deviations continue the AR(1) process.
+
+  The survey-anchored partition is then re-solved with the deviations in place.
+* **Uncertainty and sensitivity.** Groups without survey trends keep prior deviations. The Sobol' analysis has a factor `recruitment_variability`.

@@ -103,6 +103,7 @@
 * Owen, A., Zhou, Y. (2000). Safe and effective importance sampling. J. Am. Stat. Assoc. 95: 135–143.
 * Saltelli, A., et al. (2008). Global Sensitivity Analysis: The Primer. Wiley.
 * Saltelli, A., Annoni, P., Azzini, I., Campolongo, F., Ratto, M., Tarantola, S. (2010). Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index. Comput. Phys. Commun. 181: 259–270.
+* Thorson, J. T., Jensen, O. P., Zipkin, E. F. (2014). How variable is recruitment for exploited marine fishes? A hierarchical model for testing life history theory. Can. J. Fish. Aquat. Sci. 71: 973–983.
 * Jansen, M. J. W. (1999). Analysis of variance designs for model output. Comput. Phys. Commun. 117: 35–43.
 * Jacques, J., Lavergne, C., Devictor, N. (2006). Sensitivity analysis in presence of model uncertainty and correlated inputs. Reliab. Eng. Syst. Saf. 91: 1126–1134. *(grouped Sobol' indices)*
 * Sathyendranath, S., et al. (2019). An ocean-colour time series for use in climate studies: the experience of the Ocean-Colour Climate Change Initiative (OC-CCI). Sensors 19: 4285.

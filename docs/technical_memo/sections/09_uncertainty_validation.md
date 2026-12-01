@@ -52,6 +52,16 @@ Some draws cannot reach the survey target at all: under the observed landings, t
 
 Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
 
+### Recruitment variability conditioned on survey trends
+
+The biomass-dynamic core damps inter-annual change. Environmental effects act on carrying capacity, and biomass relaxes toward it at the population growth rate (about 4xM). Recruitment variability is therefore added explicitly. Annual log recruitment deviations follow an AR(1) process: SD 0.6, autocorrelation 0.4 (Thorson et al. 2014). Each year's deviation scales the recruitment that replaces natural deaths, so biomass is multiplied by $1 + \min(1, M_i)\,(e^{d_{i,t}-\sigma^2/2}-1)$, and short-lived groups fluctuate more.
+
+In every draw, the deviations of each surveyed group are conditioned on its survey trends:
+* the NCRMP 2015–2019 anomalies;
+* for queen triggerfish, also the standardized visual-survey index of 2001–2019.
+
+The log residuals relative to the deterministic path are linearized in the deviations through numerically computed impulse responses. The survey level is removed by within-series contrasts. Observation error is the survey CV plus an availability SD of 0.2. The deviations are sampled from their Gaussian conditional distribution, and the marginal likelihood enters the importance weights. The 2021 NCRMP survey and the two fishery-dependent CPUE series remain held out to test whether the conditioned dynamics predict data they have not seen.
+
 ### Adaptive importance sampling
 
 Plain sampling-importance-resampling (SIR) from wide priors fails when many groups must be feasible at once. A draw must satisfy all 15 focus groups simultaneously, so the joint acceptance probability is the product of the per-group probabilities. CaribTTM therefore uses **adaptive factorized importance sampling**:

@@ -126,6 +126,11 @@ checklist <- data.frame(
              "habitat_areas", "benthic_npp", "pelagic_npp", "food_web_fraction", "transfer_efficiency", "biomass_competitors",
              "environment", "coral_herbivory", "environment", "disturbance", "initial_depletion"),
   stringsAsFactors = FALSE)
+checklist <- rbind(checklist[1:11, ], data.frame(area = "Fishery-independent and assessment",
+  req = "Annual abundance series for recruitment variability (survey trends; recruit or puerulus surveys)",
+  input = "indices.csv (role = anchor or trend); settings: rec_sd, rec_ar1",
+  status = "NCRMP 2015–2019 and the QT visual survey 2001–2019 condition the recruitment deviations of 12 groups; none for lobster, conch or deepwater snappers",
+  factor = "recruitment_variability", stringsAsFactors = FALSE), checklist[-(1:11), ])
 st_tot <- vapply(checklist$factor, function(f) if (!nzchar(f)) "posterior only / not modelled" else fmt_si("total", f), "")
 out <- c(out, "## Complete list of data requirements", "",
   "Every input the model uses, grouped by area, with its input file and field, its status in the St. Croix configuration, and the Sobol' factor through which its uncertainty is propagated (total-order index on total trap-focus MMSY). Benchmarks and validation indices enter only the calibration or validation, not the prior.", "",
