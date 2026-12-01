@@ -20,7 +20,7 @@
   * lionfish and *Sargassum* drivers;
   * effort dynamics.
 * **Full uncertainty.** Every parameter CV is sampled, along with observation error in covariates, landings, effort and disturbance intensities.
-  * SIR uses abundance indices (with hyperstability, catchability creep or absolute-survey observation models), assessment OFLs and a stock-reduction catch-feasibility constraint.
+  * SIR uses abundance indices (with hyperstability, catchability creep or absolute-survey observation models), assessment MSY proxies and a stock-reduction catch-feasibility constraint. Absolute surveys can instead anchor each group's energy partition in every draw (survey-anchored partitioning). A formal Sobol' analysis (`sobol_analysis()`) ranks data sources by their effect on MMSY.
   * Sampling uses adaptive importance sampling with Pareto smoothing.
 * **Review tools.**
   * out-of-sample validation (held-out indices, leave-one-benchmark-out, retrospective peel);
@@ -81,12 +81,12 @@ Rscript Projects/StCroix_Trap/run_stcroix.R
 
 Build the documentation as a book with `cd docs && quarto render`.
 
-> **Status.** The St. Croix case study combines real public data with clearly flagged placeholders.
+> **Status.** The St. Croix case study uses public data throughout, with the remaining assumptions flagged.
 >
-> * **Real public data:** NCCOS habitat areas, Coral Reef Watch SST/DHW, satellite NPP, HURDAT2 hurricanes, SEDAR 57/80 OFLs, FMP ACLs and literature productivity rates.
-> * **Placeholders:** confidential trip-ticket landings and effort, assessment indices, and several biological priors. Every input row carries a `data_status` flag.
+> * **Public data:** published landings, effort and expansion factors (SEDAR documents; NOAA ACL monitoring); NCRMP reef-fish and benthic surveys; assessment MSY proxies; NCCOS habitat areas; Coral Reef Watch SST/DHW; satellite NPP; HURDAT2 hurricanes.
+> * **Still assumed:** pre-2012 landings composition, reef-fish gear splits, survey detectability and several ecological process magnitudes. Every input row carries a `data_status` flag.
 >
-> Results illustrate the method and are **not** management advice until the placeholders are replaced (see the case-study checklist).
+> Data requirements and likely public and private sources by FMP unit, with the model's sensitivity to each, are in [Data Requirements](docs/data_requirements.md). Results are **not** management advice.
 
 ## Legacy proof-of-concept
 

@@ -13,7 +13,8 @@
 | [Ecological Review](ecological_review.md) | theory, expert and stakeholder gaps; processes added; what remains |
 | [Assumptions Register](assumptions.md) | every assumption: value, basis (citation or expert judgement), type, how tested |
 | [Code and Report Review](code_review.md) | review findings, resolutions, citation verification status |
-| [Data Needs](data_needs.md) | every placeholder still to be replaced, grouped by data type, with priority and suggested source |
+| [Data Needs](data_needs.md) | what was replaced with public data and what is still assumed |
+| [Data Requirements](data_requirements.md) | every data requirement, likely public and private sources by FMP unit, and the model's Sobol' sensitivity to each |
 | [St. Croix Input Values](stcroix_input_values.md) | full input tables (auto-generated) |
 | [References](references.md) | literature cited |
 
