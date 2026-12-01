@@ -82,7 +82,19 @@ The earlier quantile-binning value-of-information analysis agrees: biomass surve
 * The assessment MSY proxies dominate their own stocks. Removing the queen triggerfish proxy raises its median 2.6-fold and widens its interval 7.3×. Removing the lobster proxy raises lobster's median by 79% and widens it 8×.
 * Each catch-feasibility constraint shifts its group's median by less than 7%.
 
-{{ENSEMBLE}}
+**Structural uncertainty.** Each of the 14 structural variants was calibrated separately (1,500 draws in three rounds; 131 minutes on four cores). ESS was 25–42 for every variant except `gulland_PB` (3). The anchored stocks are robust:
+* lobster: pooled MMSY 139,000 lb (90% 92,000–209,000), between-variant CV 0.11;
+* queen triggerfish: 31,000 lb (22,000–62,000), CV 0.27.
+
+The surveyed reef-fish complexes vary more: Parrotfish 2 CV 0.24, shallow snappers 0.39, grunts 0.45. Most of that spread comes from two variants (variant medians against base):
+* **Original form** (`gulland_PB`: x = 0.5 on P/B, Schaefer shape). MMSY rises 1.2× for lobster, 1.7× for Parrotfish 2, 2.1× for queen triggerfish, 2.5–3.4× for snappers, angelfishes, porgies and grunts, and 7× for groupers. This variant has ESS 3, so its medians are imprecise, but the direction is the effect of the theory correction.
+* **No thermal effects.** Parrotfish 2 +74%, shallow snappers +35%, grunts +29%, lobster +11%.
+
+Other variants:
+* x −25% lowers MMSY by 8–25%.
+* A closed lobster population leaves lobster unchanged, because its MSY proxy re-scales it.
+* TTE 0.20 raises lobster MMSY by 35%; transfer efficiency matters most for unsurveyed stocks.
+* Nursery, herbivory, ghost fishing, lionfish/*Sargassum*, Schaefer shape and food-web fraction each change trap-group MMSY by less than 25%. The herbivory feedback acts only in projections.
 
 **Independent comparator.** The catch-only (CMSY-style) analysis agrees with the TTM for the assessed stocks:
 * queen triggerfish: 28,300 lb (TTM 27,900; OFL 22,800);
