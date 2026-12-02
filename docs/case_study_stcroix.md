@@ -34,7 +34,7 @@
 | Expansion factor | 1.41 ± 32% | **published**: St. Croix 1974–2002 (SEDAR80-RD17) |
 | Survey biomass | NCRMP stratified biomass for 12 groups, 2015, 2017, 2019 (anchors) and 2021 (held out); detectability prior = habitat-use share on the survey frame, CV 0.5 | **published**: NCEI 0224406, 0176080, 0216069, 0270582 |
 | Trend and validation indices | QT standardized visual survey 2001–2019 (`role = trend`: conditions recruitment deviations); QT nominal CPUE 1998–2019 and lobster CPUE 1990–2023 (`role = validate`: held out) | published |
-| Benchmarks | MSY proxies: lobster 127,000 lb (SEDAR 57 update), queen triggerfish 22,025 lb (yield at F_SPR40%, QT SAR 2024); CV 0.25. OFLs and ACLs are for comparison only | published |
+| Benchmarks | MSY proxies: lobster 165,852 lb whole weight (SEDAR 91, 2025), queen triggerfish 22,025 lb (yield at F_SPR40%, QT SAR 2024); CV 0.25. OFLs and ACLs are for comparison only | published |
 | Uncertainty | 3 adaptive importance-sampling rounds × 6,000 = 18,000 prior draws (4 cores); every input CV and observation error sampled; survey anchoring and AR(1) recruitment deviations (σ 0.6, ρ 0.4) conditioned on survey trends in every draw; SIR on MSY proxies, catch feasibility and residual survey misfit; Pareto-smoothed weights | — |
 
 ### Why surveys anchor the partition

@@ -65,7 +65,7 @@ Management measures relevant to the trap fishery:
 
 Two stocks have assessments whose equilibrium yield estimates anchor the model's absolute scale:
 
-* **Caribbean spiny lobster** (*Panulirus argus*), St. Croix: MSY proxy 127,000 lb (SEDAR 57 update, SEDAR91-RD20); OFL 163,823 lb (Federal Register 2024-09227).
+* **Caribbean spiny lobster** (*Panulirus argus*), St. Croix: MSY proxy 165,852 lb whole weight, SEDAR 91 (2025). Status: SSB₂₀₂₃/SSB_SPR30% = 2.83 and F/F_SPR30% = 0.12. OFL 210,977 lb, ABC 186,063 lb, proposed ACL 176,760 lb (Framework Action 4, proposed rule FR 2026-21205). The earlier SEDAR 57 update gave an OFL of 163,823 lb.
 * **Queen triggerfish** (*Balistes vetula*), St. Croix: long-term yield at F_SPR40% of 22,025 lb (St. Croix QT SAR 2024); OFL 22,773 lb (CFMC Scientific and Statistical Committee, April 2024).
 
 The calibration uses the equilibrium proxies; OFLs are kept for comparison. NCRMP reef-fish surveys (2015–2021) anchor the biomass of 12 further trap groups.

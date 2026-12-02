@@ -171,6 +171,8 @@ One row per functional group.
 | `open_recruitment`, `open_recruitment_cv` | 0–1, CV | | 0, 0.25 | fraction of production from externally supplied recruits. St. Croix: spiny lobster 0.8 (Kough, Paris & Butler 2013) |
 | `recruit_covariate` | covariate name | | – | optional larval-supply index for open recruitment |
 | `nursery_habitat`, `nursery_dependence` | habitat list, exponent | | –, 0 | nursery habitats and elasticity of K to their area × quality. St. Croix (placeholder magnitudes): grunts and conch 0.5 (seagrass, mangrove); shallow snappers and Parrotfish 1 0.4; yellowtail and lobster 0.3; Parrotfish 2 and hogfish 0.2 |
+| `landings_conversion`, `landings_conversion_cv`, `landings_conversion_from` | multiplier, CV, year | | –, 0, – | converts reported landings to the model weight basis from the given year (e.g. queen conch cleaned meat → soft tissue ×1.5 from 2004, SEDAR 14) |
+| `allee_threshold`, `allee_threshold_cv` | fraction of K, CV | | 0, 0 | depensation: surplus production × (B/K)²/((B/K)² + θ²). St. Croix: queen conch θ = 0.2 (CV 0.5; Stoner & Ray-Culp 2000) |
 | `immigration_cv` | CV | | 0 | uncertainty on immigration |
 | `process_sd` | log-sd | | 0.1 | annual process error |
 | `energy_density_kJ_g` | kJ g⁻¹ WW | | 5 | for energy-based reporting |
@@ -333,10 +335,10 @@ St. Croix values (published):
 
 | group | metric | lb | SIR | source |
 |---|---|---|---|---|
-| spiny_lobster | MSY_proxy | 127,000 | ✔ (CV 0.25) | SEDAR 57 update (SEDAR91-RD20), equilibrium MSY proxy |
-| spiny_lobster | OFL | 163,823 | | SEDAR 57 Update; Fed. Reg. 2024-09227 |
-| spiny_lobster | ABC | 144,478 | | same |
-| spiny_lobster | ACL | 137,254 | | 2024–2026 framework action |
+| spiny_lobster | MSY_proxy | 165,852 | ✔ (CV 0.25) | SEDAR 91 St. Croix (2025), lb whole weight (Framework Action 4, Table 1.1) |
+| spiny_lobster | OFL | 210,977 | | SEDAR 91 constant-catch OFL (Framework Action 4, Table 1.2) |
+| spiny_lobster | ABC | 186,063 | | SEDAR 91 (sigma 0.5, P* 0.45) |
+| spiny_lobster | ACL | 176,760 | | proposed: Framework Action 4 (95% of ABC) |
 | queen_triggerfish | MSY_proxy | 22,025 | ✔ (CV 0.25) | St. Croix QT SAR 2024: long-term yield at F_SPR40% |
 | queen_triggerfish | OFL | 22,773 | | SEDAR 80; CFMC SSC Apr 2024 (2025 value) |
 | queen_triggerfish | ABC / ACL | 18,808 | | SEDAR 80; Fed. Reg. 2026-05251 |
