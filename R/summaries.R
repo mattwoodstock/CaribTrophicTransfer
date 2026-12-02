@@ -280,7 +280,14 @@ benchmark_comparison <- function(res, scenario = "Baseline") {
   rp <- reference_points(res, scenario)
   bm <- merge(bm, rp[, c("group", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb", "target_lb", "catch_lb")],
               by = "group", all.x = TRUE)
-  bm$ratio_MMSYp50_to_benchmark <- bm$MMSY_p50_lb / bm$value_lb
+  # benchmarks are in reported-landings units; convert to the model's weight basis where landings
+  # are converted (e.g. cleaned conch meat -> soft-tissue weight)
+  g <- res$proj$groups
+  cf <- if ("landings_conversion" %in% names(g)) g$landings_conversion[match(bm$group, g$group)] else rep(NA, nrow(bm))
+  y0 <- if ("landings_conversion_from" %in% names(g)) g$landings_conversion_from[match(bm$group, g$group)] else rep(NA, nrow(bm))
+  cf[is.na(cf) | (!is.na(y0) & !is.na(bm$year) & bm$year < y0)] <- 1
+  bm$value_model_lb <- bm$value_lb * cf
+  bm$ratio_MMSYp50_to_benchmark <- bm$MMSY_p50_lb / bm$value_model_lb
   bm
 }
 

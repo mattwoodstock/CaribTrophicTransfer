@@ -624,7 +624,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = content("Group MMSY with current catch and management benchmarks", S2);
   figure(s, "fig02_group_mmsy.png", 0.5, 1.35, 7.6, 5.55, "Group MMSY intervals");
   card(s, 8.4, 1.35, 4.4, 5.3);
-  stat(s, fmtK(num(lob.MMSY_p50_lb)) + " lb", "spiny lobster median MMSY (MSY proxy 127k lb; OFL 164k)", 8.65, 1.5, 4.0);
+  stat(s, fmtK(num(lob.MMSY_p50_lb)) + " lb", "spiny lobster median MMSY (SEDAR 91 MSY proxy 166k lb; OFL 211k)", 8.65, 1.5, 4.0);
   stat(s, fmtK(num(qt.MMSY_p50_lb)) + " lb", "queen triggerfish median MMSY (MSY proxy 22k lb; OFL 23k)", 8.65, 3.0, 4.0, HEX.accent2);
   txt(s, "Reef-fish scale is anchored on NCRMP survey biomass. Current catch is far below MMSY for every calibrated group. Conch, yellowtail, deep snappers, jacks and pelagics are outside the trap focus and are not calibrated.", { x: 8.65, y: 4.6, w: 4.0, h: 1.9, fontSize: 13, color: "34474F" });
 

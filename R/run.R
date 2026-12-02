@@ -251,10 +251,9 @@ focus_groups <- function(proj) {
   g <- proj$groups; st <- proj$settings
   sel <- if (is.null(st$sir_feasibility_groups) || is.na(st$sir_feasibility_groups)) "all" else st$sir_feasibility_groups
   harv <- g$group[g$harvest_allowed & g$group_type == "fmp"]
-  out <- switch(sel,
-    all = harv,
-    trap = g$group[g$trap_relevant & g$harvest_allowed],
-    intersect(strsplit(sel, ";")[[1]], g$group))
+  tok <- trimws(strsplit(sel, ";")[[1]])
+  out <- unique(c(if ("all" %in% tok) harv, if ("trap" %in% tok) g$group[g$trap_relevant & g$harvest_allowed],
+                  intersect(tok, g$group)))
   bm <- proj$benchmarks
   if (!is.null(bm) && "use_in_sir" %in% names(bm))
     out <- union(out, unlist(strsplit(bm$group[as.logical(bm$use_in_sir) %in% TRUE], ";")))

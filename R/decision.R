@@ -27,6 +27,9 @@ catch_msy <- function(proj, groups = focus_groups(proj), n = 20000,
   do.call(rbind, lapply(groups, function(gi) {
     x <- L[L$group == gi & L$year %in% yrs, ]
     if (!nrow(x)) return(NULL)
+    cf <- if ("landings_conversion" %in% names(g) && !is.na(g$landings_conversion[g$group == gi])) g$landings_conversion[g$group == gi] else 1
+    y0 <- if ("landings_conversion_from" %in% names(g)) g$landings_conversion_from[g$group == gi] else NA
+    x$landings_lb <- x$landings_lb * ifelse(is.na(y0) | x$year >= y0, cf, 1)
     C <- tapply(lb_to_t(x$landings_lb), factor(x$year, levels = yrs), sum)
     C[is.na(C)] <- 0; C <- as.numeric(C) * st$catch_expansion
     M <- g$m_nat[g$group == gi]; if (is.na(M)) M <- g$pb[g$group == gi]

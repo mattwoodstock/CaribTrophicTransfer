@@ -16,7 +16,8 @@
 #   7. Biomass dynamics   dB/dt = (1-phi) g(B) + phi 2xM (K s_t - B) - C - G + I
 #                         g = Pella-Tomlinson production with MSY = x M K and B_MSY/K = bmsy_k
 #                         (Schaefer when bmsy_k = 0.5); phi = open-recruitment fraction, s_t supply index;
-#                         G = unaccounted ghost-trap mortality after trap losses.
+#                         G = unaccounted ghost-trap mortality after trap losses. Optional depensation:
+#                         g scaled by (B/K)^2 / ((B/K)^2 + theta^2) (Allee threshold theta, fraction of K).
 #                         Exact logistic + exact linear sub-steps (`substeps`), catch removed
 #                         after each sub-step, from the fishable (non-MPA) fraction only.
 #      Recruitment: B is multiplied each year by 1 + min(1, M) (exp(d_t - sd^2/2) - 1),
@@ -120,6 +121,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   r <- nshape^(nshape / (nshape - 1)) * x * mnat     # = 4 x M for the Schaefer shape
   phi <- if (is.null(par$open_rec)) rep(0, ng) else par$open_rec
   mu_open <- 2 * x * mnat
+  allee <- if (is.null(par$allee)) rep(0, ng) else par$allee; any_allee <- any(allee > 0)
   gears <- proj$gear_names; nge <- length(gears)
   S <- max(1, st$substeps)
   env <- env_multipliers(proj, drv, par)
@@ -131,6 +133,12 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   } else eps <- matrix(0, ny, ng)
 
   # ---- historical catch (t) by year x gear x group -------------------------
+  conv_from <- if ("landings_conversion_from" %in% names(g)) setNames(g$landings_conversion_from, gn) else setNames(rep(NA, ng), gn)
+  conv_fac <- function(grp, yr) {
+    if (is.null(par$landings_conv)) return(1)
+    f <- par$landings_conv[[grp]]; y0 <- conv_from[[grp]]
+    if (is.na(y0) || yr >= y0) f else 1
+  }
   Chist <- array(0, c(ny, max(1, nge), ng), dimnames = list(yc, if (nge) gears else "none", gn))
   L <- proj$landings
   if (!is.null(L) && nrow(L)) {
@@ -138,7 +146,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     for (j in seq_len(nrow(L)))
       Chist[as.character(L$year[j]), L$gear[j], L$group[j]] <-
         Chist[as.character(L$year[j]), L$gear[j], L$group[j]] + lb_to_t(L$landings_lb[j]) * par$catch_expansion *
-        (if (is.null(par$landings_mult)) 1 else par$landings_mult[j])
+        (if (is.null(par$landings_mult)) 1 else par$landings_mult[j]) * conv_fac(L$group[j], L$year[j])
   }
   # ---- effort (relative) ---------------------------------------------------
   Eff <- matrix(1, ny, max(1, nge), dimnames = list(yc, if (nge) gears else "none"))
@@ -299,7 +307,9 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
       }
     }
     step_bio <- function(B, dt) {
-      B <- .pt_step(B, K, (1 - phi) * r, nshape, dt)
+      # depensation: production scaled by (B/K)^2 / ((B/K)^2 + theta^2) (sigmoid, Allee effect)
+      dep <- if (any_allee) { z <- pmax(B, 0) / K; ifelse(allee > 0, z^2 / (z^2 + allee^2), 1) } else 1
+      B <- .pt_step(B, K, (1 - phi) * r * dep, nshape, dt)
       op <- phi > 0
       if (op_any) B[op] <- K[op] * sup[op] + (B[op] - K[op] * sup[op]) * exp(-phi[op] * mu_open[op] * dt)
       if (any_ghost) B * exp(-Fghost * dt) else B
