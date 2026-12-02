@@ -23,7 +23,7 @@ Drivers are rebuilt for every draw, so the observation errors propagate. The dra
 Draws are weighted by the likelihood of the data that inform the calibration.
 
 1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster and queen triggerfish is compared with each stock's equilibrium MSY proxy under lognormal error with CV 0.25:
-   * spiny lobster: 127,000 lb, the SEDAR 57 St. Croix update (SEDAR91-RD20);
+   * spiny lobster: 165,852 lb whole weight, the SEDAR 91 St. Croix assessment (2025);
    * queen triggerfish: 22,025 lb, the long-term yield at F_SPR40% (St. Croix QT SAR 2024).
 
    Equilibrium proxies replace the OFLs used in earlier versions. An OFL is the catch at F_MSY given *current* biomass, so it equals MSY only near B_MSY. OFLs are kept for comparison only (Appendix B).
@@ -50,7 +50,7 @@ Every draw therefore carries survey uncertainty, both sampling error and detecta
 
 Some draws cannot reach the survey target at all: under the observed landings, the stock is already collapsed by the survey years whatever its partition. For these, the residual misfit $r$ is penalized as survey misfit, $0.5\,(r/0.1)^2$ (`settings$anchor_misfit_sd`). Without this penalty, about 5% of retained draws were collapsed stocks that still supplied every year's landings, and those draws produced spurious collapses in the management strategy evaluation.
 
-Calibration is restricted to the trap fishery: the 13 trap groups and the two assessed stocks.
+Calibration covers the trap fishery (the 13 trap groups and the two assessed stocks) and queen conch, the main dive fishery. Conch is anchored on the 2010–2011 NOAA density survey of northeastern St. Croix (Doerr & Hill 2018). Its landings are converted from cleaned meat to soft-tissue weight (×1.5 from 2004; SEDAR 14), and its production is depensatory below 0.2 K (Stoner & Ray-Culp 2000).
 
 ### Recruitment variability conditioned on survey trends
 

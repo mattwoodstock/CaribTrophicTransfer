@@ -59,30 +59,32 @@ ncrmp_groups <- c("parrotfish_2", "surgeonfishes", "grunts", "snappers_shallow",
 src <- function(g) {
   pub_land <- if (g == "spiny_lobster") "SEDAR91-DW-09 (St. Croix lobster landings by gear 1975–2023); NOAA ACL monitoring (2020–2024)"
     else if (g == "queen_triggerfish") "SEDAR80-WP-10 (QT landings and trips by gear 1998–2019); NOAA ACL monitoring (2012–2024)"
-    else if (g == "queen_conch") "NOAA ACL monitoring, Queen Conch FMP (2012–2019) and St. Croix FMP (2020–2024)"
+    else if (g == "queen_conch") "NOAA ACL monitoring, Queen Conch FMP (2012–2019) and St. Croix FMP (2020–2024); SEDAR 14 (landings reported as cleaned meat from 2004; ×1.5 to uncleaned/soft tissue)"
     else if (g == "pelagics") "NOAA ACL monitoring, St. Croix FMP (dolphinfish, wahoo 2020–2024)"
     else if (g == "parrotfish_1") "none (harvest prohibited)"
     else if (g %in% c("boxfishes", "goatfishes", "wrasses_hogfish", "jacks", "porgies")) "NOAA historical ACL monitoring, Reef Fish FMP (2012–2019); not monitored after 2019"
     else "NOAA ACL monitoring: historical Reef Fish FMP units (2012–2019) and St. Croix FMP units (2020–2024)"
   stat_land <- if (g %in% c("spiny_lobster", "queen_triggerfish")) "real (published); gear split published"
+    else if (g == "queen_conch") "real 2012–2024; converted to soft-tissue weight (×1.5 from 2004, CV 0.15); earlier years from composition (assumption); all dive"
     else if (g == "parrotfish_1") "zero (prohibited)"
     else if (g %in% c("boxfishes", "goatfishes", "wrasses_hogfish", "jacks", "porgies")) "real 2012–2019; 2020–2024 assumed = 2016–2019 mean; earlier years from all-species totals x composition (assumption); gear split assumed"
     else "real 2012–2024 (complex level); 1983–2011 from all-species totals x 2012–2016 composition (assumption); gear split assumed"
   fi_pub <- if (g %in% ncrmp_groups) "NCRMP St. Croix reef visual census (NCEI 0224406, 0176080, 0216069, 0270582; biennial 2015–2021, 2023+ pending); NCCOS biogeography surveys 2001–2012 (NCEI 0206670)"
-    else if (g == "spiny_lobster") "none routinely (NCRMP counts fish only); SEAMAP-Caribbean and UVI studies (episodic)"
-    else if (g == "queen_conch") "DPNR/UVI conch abundance surveys (reports); SEAMAP-Caribbean conch surveys"
+    else if (g == "spiny_lobster") "none accepted: SEDAR 91 rejected the UVI/SEFSC and NPS fishery-independent studies as indices (short series, small samples); NCRMP counts fish only"
+    else if (g == "queen_conch") "NOAA SEFSC radial surveys NE St. Croix 2010–2011 (Doerr & Hill 2018: 68.5 adults and 233.5 juveniles per ha); SEAMAP-C and DPNR conch surveys (Gordon 2002, 2010)"
     else if (g == "pelagics") "none (highly migratory); ICCAT/regional CPUE"
     else if (g == "parrotfish_1") "NCRMP RVC (rare in counts); NCEI 0172377 parrotfish 2001–2016"
     else "NCRMP RVC (rarely encountered in point counts)"
   fi_stat <- if (g %in% ncrmp_groups) "real: NCRMP 2015–2019 anchor the energy share; 2021 held out for validation"
+    else if (g == "queen_conch") "real: 2010–2011 survey anchors biomass (266 t soft tissue; island expansion an assumption, q CV 0.7)"
     else if (g == "queen_triggerfish") "real" else "not available (prior only)"
-  lh_pub <- if (g == "spiny_lobster") "SEDAR 57 (M 0.34, growth, maturity, selectivity); SeaLifeBase (AquaMaps thermal range)"
+  lh_pub <- if (g == "spiny_lobster") "SEDAR 91 St. Croix data workshop (M 0.34; L∞ 184 mm CL, K 0.24; L50 91–92 mm CL; St. Croix TIP length–weight); SeaLifeBase (AquaMaps thermal range)"
     else if (g == "queen_triggerfish") "St. Croix QT SAR 2024 (M 0.18, K 0.15, Linf 43 cm, L50 21.4 cm); SEDAR80-RD02 (USVI age and growth)"
-    else if (g == "queen_conch") "SeaLifeBase; Stoner & Ray-Culp 2000 (Allee threshold); SEDAR 14 (2007, not accepted)"
+    else if (g == "queen_conch") "SEDAR 14 (St. Croix growth L∞ 241.7 mm, K 0.42; meat weight–length; adult M 0.52 at 4.25 yr); Stoner & Ray-Culp 2000 (mating ceases below ~50 adults/ha)"
     else "FishBase v24.07 (growth, length-weight, Then et al. M, AquaMaps thermal range); SEDAR80-RD08 life-history synthesis"
   private <- if (g == "parrotfish_1") "—"
     else "SEFSC Caribbean Commercial Landings (USVI DPNR/DFW commercial catch reports: species x gear x trip, confidential under the rule of three); SEFSC Trip Interview Program (TIP) length and weight samples; DPNR license and reporting-compliance records"
-  bench <- if (g == "spiny_lobster") "SEDAR 57 St. Croix update (SEDAR91-RD20): MSY proxy 127,000 lb (used in calibration); OFL/ABC/ACL (Federal Register 2024-09227)"
+  bench <- if (g == "spiny_lobster") "SEDAR 91 St. Croix (2025): MSY proxy 165,852 lb whole weight (used in calibration), SSB/SSB_SPR30% 2.83, F/F_SPR30% 0.12; OFL 210,977, ABC 186,063, proposed ACL 176,760 lb (Framework Action 4)"
     else if (g == "queen_triggerfish") "St. Croix QT SAR 2024: long-term yield at F_SPR40% 22,025 lb (used in calibration); OFL 22,773 lb"
     else if (g %in% c("pelagics", "queen_conch", "parrotfish_2", "snappers_shallow", "snappers_deep", "yellowtail_snapper", "grunts", "groupers_shallow", "squirrelfishes", "surgeonfishes", "angelfishes")) "ACL only (Federal Register 2022-19409); no assessment"
     else "none"
@@ -235,11 +237,11 @@ for (u in units) {
             "Fishery-independent abundance / biomass", "Life history (natural mortality, growth, maturity, selectivity)",
             "Assessment reference points / benchmarks", "Habitat use and diet", "Length compositions (catch)"),
     pub = c(s$pub_land, "SEDAR80-WP-10 Table 8 (all-species trips by gear, 1998–2019)", s$fi_pub, s$lh_pub, s$bench,
-            "Randall (1967); FishBase/SeaLifeBase; NCRMP strata", if (g == "queen_triggerfish") "SEDAR80-WP-06 (St. Croix TIP lengths)" else if (g == "spiny_lobster") "SEDAR 57 / SEDAR 91 data-workshop length data" else "SEDAR data-workshop summaries where assessed"),
+            "Randall (1967); FishBase/SeaLifeBase; NCRMP strata", if (g == "queen_triggerfish") "SEDAR80-WP-06 (St. Croix TIP lengths)" else if (g == "spiny_lobster") "SEDAR 91 St. Croix TIP lengths (21,100 carapace lengths 1981–2023; no size difference among gears)" else if (g == "queen_conch") "SEDAR 14; Doerr & Hill (2018) shell length and lip thickness" else "SEDAR data-workshop summaries where assessed"),
     priv = c(s$private, "SEFSC/DPNR commercial trip reports; DPNR licenses", if (g %in% c("spiny_lobster", "queen_conch")) "DPNR/UVI survey data (unpublished)" else "TCRMP fish data (UVI, by request)",
              "SEFSC Caribbean Fisheries Branch otolith ageing data", "—", "Telemetry and gut-content studies (unpublished)", "SEFSC TIP database (confidential)"),
     status = c(s$stat_land, "real 1998–2019 (all species); other years derived from landings (assumption)", s$fi_stat,
-               if (g %in% c("spiny_lobster", "queen_triggerfish")) "assessment values" else "FishBase-derived priors (per-recruit x, M)",
+               if (g %in% c("spiny_lobster", "queen_triggerfish")) "assessment values" else if (g == "queen_conch") "SEDAR 14 values (per-recruit x 0.28, M 0.4); maturity length and Allee threshold 0.2 K assumed" else "FishBase-derived priors (per-recruit x, M)",
                if (g %in% c("spiny_lobster", "queen_triggerfish")) "real (calibration anchor)" else "comparison only",
                "expert-informed preferences (CV 0.2); Opitz/Randall diets", "used only to derive selectivity (assumption 15 cm)"),
     fac = I(list("landings", "landings", "biomass_surveys", c("life_history_x", "natural_mortality", "production_biomass"),

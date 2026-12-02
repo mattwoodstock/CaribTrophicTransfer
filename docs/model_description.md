@@ -468,3 +468,8 @@ The biomass-dynamic core is a low-pass filter: environmental change acts on carr
 
   The survey-anchored partition is then re-solved with the deviations in place.
 * **Uncertainty and sensitivity.** Groups without survey trends keep prior deviations. The Sobol' analysis has a factor `recruitment_variability`.
+
+## 24. Landings conversion and depensation
+
+* **Landings conversion.** Reported landings can be in a different weight basis from model biomass. For example, queen conch is reported as cleaned meat, while the model holds soft-tissue weight. The group columns `landings_conversion`, `landings_conversion_cv` and `landings_conversion_from` give a multiplier, its uncertainty and the first year it applies. The multiplier is drawn once per draw and applied to historical catch and the catch-only comparator. `benchmark_comparison()` converts benchmarks such as ACLs to the same basis (`value_model_lb`).
+* **Depensation (Allee effect).** For groups with `allee_threshold` θ > 0 (fraction of K; CV `allee_threshold_cv`), surplus production in each sub-step is scaled by $(B/K)^2/((B/K)^2 + θ^2)$. This sigmoid form lets production collapse at low density, as for queen conch, where mating ceases below a critical adult density (Stoner & Ray-Culp 2000).

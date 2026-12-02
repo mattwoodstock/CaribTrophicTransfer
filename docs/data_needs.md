@@ -17,7 +17,7 @@ The full list of requirements, with likely public and private sources for every 
 | Coral cover | NCRMP St. Croix benthic surveys (NCEI 0176081, 0215460, 0270849) | 2017–2021 |
 | Lionfish density | NCRMP St. Croix fish surveys | 2015–2021 |
 | No-take share of reef and pavement | NCRMP sample frame (Buck Island Reef NM; East End MP) | static |
-| Assessment benchmarks | Equilibrium MSY proxies: lobster 127,000 lb (SEDAR 57 update), QT 22,025 lb (QT SAR 2024) | — |
+| Assessment benchmarks | Equilibrium MSY proxies: lobster 165,852 lb (SEDAR 91, 2025), QT 22,025 lb (QT SAR 2024) | — |
 | Validation indices | QT standardized visual survey (SEDAR80-WP-08), QT and lobster nominal CPUE | QT 1998–2019 (survey 2001–2019); lobster 1990–2023 |
 | QT life history | St. Croix QT SAR 2024 (M 0.18, K 0.15, L∞ 43 cm, L50 21.4 cm) | — |
 | Pelagic NPP | PFEG MODIS/VIIRS NPP ensemble (API); checks the computed index | satellite era |

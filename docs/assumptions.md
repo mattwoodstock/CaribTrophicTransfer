@@ -73,9 +73,9 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 
 | ID | Assumption | Value / form | Basis | Type | Tested / replaced by |
 |---|---|---|---|---|---|
-| C1 | **An equilibrium MSY proxy from each assessment is treated as an observation of MMSY** (2022–2024 mean) with lognormal CV 0.25 | lobster 127,000 lb (SEDAR 57 update); queen triggerfish 22,025 lb (yield at F_SPR40%, QT SAR 2024) | These are equilibrium quantities, unlike OFLs (F_MSY × current biomass), which are kept for comparison only. The SPR40% proxy for queen triggerfish is itself an assumption of the assessment. | S/E | Leave-one-benchmark-out validation; `data_influence()` |
+| C1 | **An equilibrium MSY proxy from each assessment is treated as an observation of MMSY** (2022–2024 mean) with lognormal CV 0.25 | lobster 165,852 lb (SEDAR 91, 2025); queen triggerfish 22,025 lb (yield at F_SPR40%, QT SAR 2024) | These are equilibrium quantities, unlike OFLs (F_MSY × current biomass), which are kept for comparison only. The SPR40% proxy for queen triggerfish is itself an assumption of the assessment. | S/E | Leave-one-benchmark-out validation; `data_influence()` |
 | C2 | Historical landings must be supportable (stock-reduction logic) | penalty on the largest annual shortfall, CV 0.25 | Kimura & Tagart (1982); Walters et al. (2006); Martell & Froese (2013) | T | Self-test; feasibility diagnostics |
-| C3 | Only trap-fishery groups and assessed stocks constrain calibration; others are carried but not calibrated | 13 + 2 groups | Project scope | E | Reported as "Outside focus (uncalibrated)" |
+| C3 | Only trap-fishery groups, the assessed stocks and queen conch constrain calibration; others are carried but not calibrated | 13 trap groups + queen conch | Project scope | E | Reported as "Outside focus (uncalibrated)" |
 | C4 | 1980s Opitz (1996) Ecopath biomasses, scaled by the mass-balance factor 0.239, centre the 1983 partition priors | lognormal CV 0.5 (1.0 where weak) | Opitz (1996) | L/E | Wide CVs; VOI; data need C1 |
 | C5 | Group P/B is the geometric mean of Opitz (1996) P/B and FishBase M | CV = max(0.25, \|log ratio\| / 2) | Opitz (1996); Then et al. (2015) | L | CV |
 | C6 | The posterior is represented by importance-weighted prior draws | adaptive factorized proposals; Pareto smoothing, or truncation when k ≥ 0.7 | Owen & Zhou (2000); Vehtari et al. (2024); Ionides (2008) | S | ESS, Pareto k and raw ESS reported |
@@ -86,6 +86,10 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 | C11 | The 2017 NCRMP survey uses the 2019 sample frame (NTOT) | — | The 2017 data package has no NTOT table | E | Small effect: frames differ by < 2% (2015 231.5 km², 2019 and 2021 235.3 km²) |
 | C12 | Landings composition before 2012 equals the 2012–2016 species-group shares. Totals for 1983–1997 come from expansion-report totals; non-monitored groups after 2019 equal their 2016–2019 mean. | — | No species-level public landings before 2012 (except QT and lobster) | E | Sobol' factor `landings`; data need A1 |
 | C13 | Gear split of reef-fish landings (other than QT and lobster) | expert shares by group | No public gear split by species group | E | Data need A1 |
+| C14 | Queen conch landings are cleaned meat from 2004 and are converted to soft-tissue (uncleaned meat) weight by ×1.5 | CV 0.15 | SEDAR 14 (cleaned → uncleaned 1.5); DPNR 3 cleaned or 2 uncleaned meats per lb. Some landings are still reported uncleaned (Regulatory Amendment 2, 2013). | D/E | Sobol' factor `landings` |
+| C15 | The 2010–2011 NE St. Croix conch survey represents island-wide conch habitat | soft bottom 2.53, hard bottom 0.22 t km⁻² (soft tissue); 266 t; q prior 1, CV 0.7 | Doerr & Hill (2018). The study area includes Buck Island Reef NM, where densities are higher, so island-wide biomass may be lower. Expanding to the island is an assumption. | D/E | Survey anchor; data need: island-wide conch survey |
+| C16 | Queen conch reproduction is depensatory: surplus production is scaled by (B/K)²/((B/K)² + θ²) | θ = 0.2 K, CV 0.5 | Mating ceases below ~50 adults ha⁻¹ (Stoner & Ray-Culp 2000). θ as a fraction of K is an assumption. | L/E | Allee option; data need |
+| C17 | Spiny lobster absolute scale is calibrated to the SEDAR 91 St. Croix MSY proxy | 165,852 lb whole weight, CV 0.25 | SEDAR 91 (2025), Framework Action 4. No fishery-independent lobster index was accepted. | S/E | Leave-one-benchmark-out |
 
 ## D. Decision tools
 

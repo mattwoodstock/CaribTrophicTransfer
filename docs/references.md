@@ -68,6 +68,12 @@
 * SEFSC (2022). SEDAR 57 Stock Assessment Update – St. Croix Caribbean Spiny Lobster (SEDAR91-RD20); OFL/ABC adopted in Federal Register 2024-09227 (30 Apr 2024).
 * SEDAR (2024). SEDAR 80 – U.S. Caribbean Queen Triggerfish. CFMC SSC April 2024 meeting summary (OFL/ABC); Framework Action 3 final rule, Federal Register 2026-05251 (18 Mar 2026).
 * SEDAR (2025). SEDAR 84 – U.S. Caribbean Yellowtail Snapper, St. Croix.
+* SEDAR (2007). SEDAR 14 Stock Assessment Report: Caribbean Queen Conch. SEDAR, North Charleston, SC. *(USVI landings reported as cleaned meat from 2004; cleaned → uncleaned factor 1.5; St. Croix growth from Berg 1976; meat weight–length; natural mortality)*
+* Doerr, J. C., Hill, R. L. (2018). Spatial distribution, density, and habitat associations of queen conch *Strombus gigas* in St. Croix, US Virgin Islands. Mar. Ecol. Prog. Ser. 594: 119–133. *(2010–2011 radial surveys)*
+* Caribbean Fishery Management Council (2013). Regulatory Amendment 2 to the FMP for the Queen Conch Resources of Puerto Rico and the USVI: compatibility of trip and bag limits in St. Croix. *(reporting of cleaned and uncleaned meat; DPNR conversion)*
+* Appeldoorn, R. S. (1988). Ontogenetic changes in natural mortality rate of queen conch, *Strombus gigas* (Mollusca: Mesogastropoda). Bull. Mar. Sci. 42: 159–165.
+* SEDAR (2025). SEDAR 91 US Caribbean Spiny Lobster St. Croix: Data Workshop Report (Section II). SEDAR, North Charleston, SC. *(M, growth, maturity L50 91–92 mm CL, St. Croix length–weight; no accepted index)*
+* Caribbean Fishery Management Council (2026). Framework Action 4 to the USVI FMPs: Spiny Lobster ACLs based on SEDAR 91 stock assessments. Proposed rule, Federal Register 2026-21205 (16 Oct 2026). *(St. Croix MSY proxy 165,852 lb; OFL 210,977; ABC 186,063; SSB/SSB_SPR30% 2.83)*
 * NOAA Fisheries. Annual Catch Limit Monitoring under the St. Croix Fishery Management Plan (web page; queen conch and pelagic ACLs and landings).
 * NOAA NCCOS (2001). Benthic Habitat Maps of the U.S. Virgin Islands – St. Croix, prepared by visual interpretation from remote sensing imagery collected by NOAA, 1999.
 * NOAA National Coral Reef Monitoring Program (NCRMP). Status of coral reefs in the U.S. Virgin Islands (benthic and fish monitoring, 2013–2023).
