@@ -18,8 +18,11 @@ pd <- "Projects/StCroix_Trap"
 sp <- read.csv(file.path(pd, "data-raw/fishbase/fishbase_species_traits.csv"))
 sp <- data.frame(group = sp$group, species = sp$species, M = sp$M_then, K = sp$K, linf = sp$Linf_used,
                  a = sp$a, b = sp$b, weight = sp$weight, lm = NA)
-lob <- data.frame(group = "spiny_lobster", species = "Panulirus argus", M = 0.34, K = 0.24, linf = 18.5,
-                  a = 0.0035, b = 2.75, weight = 1, lm = 8.0)   # SEDAR 57: M 0.34; CL (cm) growth/maturity
+# SEDAR 91 St. Croix data workshop (Jan 2025): M 0.34 (Table/sec. 2.4), VB L_inf 184 mm CL, K 0.24 (Leon et al. 2005,
+# Table 2.3), L50 maturity 91-92 mm CL (Die 2005), St. Croix TIP length-weight W(kg) = 1.821e-5 L(mm)^2.339 (Table 2.2)
+# -> in g and cm: a = 1.821e-5 * 1000 * 10^2.339 = 3.975, b = 2.339
+lob <- data.frame(group = "spiny_lobster", species = "Panulirus argus", M = 0.34, K = 0.24, linf = 18.4,
+                  a = 3.975, b = 2.339, weight = 1, lm = 9.15)
 sp <- rbind(sp, lob)
 # queen triggerfish: St. Croix assessment life history (SEFSC 2024 SAR Tables 1-3, 5): M = 0.18 (Lorenzen-scaled
 # 0.171), K = 0.15, Linf = 43 cm FL, L50 maturity = 21.4 cm, W = 4.08e-5 L^2.87 (kg) -> replaces FishBase traits
@@ -42,8 +45,8 @@ print(lh, digits = 3)
 
 # open population (spiny lobster): recruitment largely imported, so local steepness -> 1;
 # blend open (h = 0.99) and local (h = 0.75) per-recruit x with the open-recruitment fraction 0.8
-lo <- per_recruit_xmsy(0.34, 0.24, 18.5, lc = 8.9, lm = 8, h = 0.99, a = 0.0035, b = 2.75)
-lc_ <- per_recruit_xmsy(0.34, 0.24, 18.5, lc = 8.9, lm = 8, h = 0.75, a = 0.0035, b = 2.75)
+lo <- per_recruit_xmsy(0.34, 0.24, 18.4, lc = 8.9, lm = 9.15, h = 0.99, a = 3.975, b = 2.339)
+lc_ <- per_recruit_xmsy(0.34, 0.24, 18.4, lc = 8.9, lm = 9.15, h = 0.75, a = 3.975, b = 2.339)
 k <- lh$group == "spiny_lobster"
 lh$x_msy[k] <- 0.8 * lo$x + 0.2 * lc_$x; lh$x_msy_cv[k] <- 0.15
 lh$Bmsy_over_B0[k] <- lc_$Bmsy_over_B0     # shape of the local (closed) production component

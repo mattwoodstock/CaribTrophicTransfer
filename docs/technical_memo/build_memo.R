@@ -101,7 +101,7 @@ if (!is.null(sc)) {
     `P(overfishing)` = s1$P_overfishing, Status = s1$status, check.names = FALSE), digits = list(`B/B_MSY` = 2, `P(overfishing)` = 3),
     caption = "Table. Scenario results for calibrated trap groups, 2043–2045.")
 }
-auto$res_bench <- tab(rd("benchmark_comparison.csv")[, c("group", "metric", "value_lb", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb", "ratio_MMSYp50_to_benchmark")], digits = list(ratio_MMSYp50_to_benchmark = 2), caption = "Table. Comparison with management benchmarks.")
+auto$res_bench <- tab(rd("benchmark_comparison.csv")[, intersect(c("group", "metric", "value_lb", "value_model_lb", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb", "ratio_MMSYp50_to_benchmark"), names(rd("benchmark_comparison.csv")))], digits = list(ratio_MMSYp50_to_benchmark = 2), caption = "Table. Comparison with management benchmarks (value_model_lb: benchmark in the model weight basis; queen conch in soft-tissue weight).")
 auto$res_selftest <- tab(rd("self_test_summary.csv"), digits = list(median_rel_error = 3, MARE = 3, coverage50 = 2, coverage90 = 2), caption = "Table. Simulation self-test (100 replicates).")
 auto$res_loo <- tab(rd("validation_loo_benchmarks.csv"), caption = "Table. Leave-one-benchmark-out validation.")
 auto$res_oos <- tab(rd("validation_out_of_sample.csv"), caption = "Table. Held-out index validation.")

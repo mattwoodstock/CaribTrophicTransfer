@@ -78,8 +78,10 @@ draw_rec_devs <- function(proj) {
     K <- out$K[t, i]; sup <- if (is.null(out$supply)) 1 else out$supply[t, i]
     Ct <- out$C[t, i] / S; imm <- if (is.null(out$imm)) 0 else out$imm[t, i] / S
     fo <- out$fopen[t, i]; floor_ <- 1e-6 * out$K0[t, i]
+    al <- if (is.null(par$allee)) 0 else par$allee[i]
     for (s in seq_len(S)) {
-      B <- .pt_step(B, K, (1 - phi) * r, n, 1 / S)
+      dep <- if (al > 0) { z <- pmax(B, 0) / K; z^2 / (z^2 + al^2) } else 1
+      B <- .pt_step(B, K, (1 - phi) * r * dep, n, 1 / S)
       if (phi > 0) B <- K * sup + (B - K * sup) * exp(-phi * mu_o / S)
       B <- pmax(B - pmin(Ct, 0.9 * fo * B) + imm, floor_)
     }

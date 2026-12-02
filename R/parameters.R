@@ -115,6 +115,14 @@ draw_parameters <- function(proj, stochastic = TRUE) {
   # natural mortality (K and MMSY basis), open recruitment, feedback parameters
   mn <- ifelse(is.na(g$m_nat), NA, rlnorm_cv(ng, ifelse(is.na(g$m_nat), 1, g$m_nat), cv0(g$m_nat_cv)))
   par$m_nat <- setNames(ifelse(is.na(mn), par$pb, mn), g$group)
+  # reported-landings conversion to model (live/soft-tissue) weight, e.g. cleaned conch meat
+  lc0 <- if ("landings_conversion" %in% names(g)) ifelse(is.na(g$landings_conversion), 1, g$landings_conversion) else rep(1, ng)
+  lcc <- if ("landings_conversion_cv" %in% names(g)) ifelse(is.na(g$landings_conversion_cv), 0, g$landings_conversion_cv) else rep(0, ng)
+  par$landings_conv <- setNames(rlnorm_cv(ng, lc0, cv0(lcc)), g$group)
+  # depensation (Allee) threshold as a fraction of K (0 = none)
+  al0 <- if ("allee_threshold" %in% names(g)) ifelse(is.na(g$allee_threshold), 0, g$allee_threshold) else rep(0, ng)
+  alc <- if ("allee_threshold_cv" %in% names(g)) ifelse(is.na(g$allee_threshold_cv), 0, g$allee_threshold_cv) else rep(0, ng)
+  par$allee <- setNames(ifelse(al0 > 0, rlnorm_cv(ng, pmax(al0, 1e-6), cv0(alc)), 0), g$group)
   par$open_rec <- setNames(ifelse(g$open_recruitment > 0,
                                   if (stochastic) rbeta_cv(ng, pmax(g$open_recruitment, 1e-3), g$open_recruitment_cv)
                                   else g$open_recruitment, 0), g$group)
