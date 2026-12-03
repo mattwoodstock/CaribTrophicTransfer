@@ -1,0 +1,22 @@
+# Re-run the closed-loop MSE from saved results (parameters regenerated from each draw's stream)
+#   Rscript Projects/StCroix_Trap/rerun_mse.R [cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (requireNamespace("CaribTTM", quietly = TRUE)) library(CaribTTM) else devtools::load_all(".", quiet = TRUE)
+cores <- if (length(args)) as.integer(args[1]) else 4
+od <- "Projects/StCroix_Trap/output"; td <- file.path(od, "tables"); fd <- file.path(od, "figures")
+res <- readRDS(file.path(od, "ttm_results.rds"))
+t0 <- Sys.time()
+res$pars <- regenerate_pars(res, cores = cores)
+message(sprintf("Parameters regenerated for %d draws in %.1f min", length(res$pars), as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+# reproducibility check: regenerated partitions equal the stored ones (driver observation errors are
+# redrawn by build_drivers(), so biomass paths are compared through run_mse() outputs instead)
+pc <- paste0("partition:", res$proj$groups$group)
+pm <- t(vapply(res$pars, function(p) p$partition_value[res$proj$groups$group], numeric(nrow(res$proj$groups))))
+err <- max(abs(log(pm / res$stage1$params[res$keep, pc])), na.rm = TRUE)
+message(sprintf("Max |log| difference of regenerated partitions from stored values: %.2e", err))
+mse <- run_mse(res, n = 150)
+write.csv(mse$summary, file.path(td, "mse_performance.csv"), row.names = FALSE)
+write.csv(mse$by_group, file.path(td, "mse_performance_by_group.csv"), row.names = FALSE)
+ggplot2::ggsave(file.path(fd, "fig18_mse.png"), plot_mse(mse), width = 10, height = 6, dpi = 200, bg = "#fcfcfb")
+print(mse$summary, row.names = FALSE)
+print(mse$by_group[mse$by_group$procedure == "Status_quo", ], row.names = FALSE)
