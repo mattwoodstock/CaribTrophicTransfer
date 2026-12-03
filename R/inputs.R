@@ -151,7 +151,7 @@ read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
     disturbances = f("disturbances.csv"),
     indices = f("indices.csv"),
     benchmarks = f("benchmarks.csv"),
-    scenarios = f("scenarios.csv")
+    scenarios = f("scenarios.csv"),
     life_history_draws = f("life_history_draws.csv")
   )
   class(proj) <- "ttm_project"

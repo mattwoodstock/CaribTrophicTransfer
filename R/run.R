@@ -312,12 +312,13 @@ benchmark_nll <- function(res) {
   bm <- bm[as.logical(bm$use_in_sir) %in% TRUE, , drop = FALSE]
   if (!nrow(bm)) return(NULL)
   MM <- res$stage1$MMSY_ref
+  bm_model_lb <- .benchmark_model_lb(bm, res$proj$groups)
   nll <- matrix(0, nrow(MM), nrow(bm), dimnames = list(NULL, paste(bm$group, bm$metric, sep = "_")))
   for (j in seq_len(nrow(bm))) {
     grp <- strsplit(bm$group[j], ";")[[1]]
     pred <- t_to_lb(rowSums(MM[, grp, drop = FALSE]))
     sig <- sqrt(log(1 + ifelse(is.na(bm$sir_cv[j]), 0.5, bm$sir_cv[j])^2))
-    nll[, j] <- log(sig) + 0.5 * ((log(bm$value_lb[j]) - log(pred)) / sig)^2
+    nll[, j] <- log(sig) + 0.5 * ((log(bm_model_lb[j]) - log(pred)) / sig)^2
   }
   nll
 }

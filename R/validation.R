@@ -69,14 +69,15 @@
   nll
 }
 
-.bench_nll_rows <- function(MM_ref, bm) {
+.bench_nll_rows <- function(MM_ref, bm, groups = NULL) {
   if (is.null(bm) || !nrow(bm)) return(matrix(0, nrow(MM_ref), 0))
+  bm_model_lb <- if (is.null(groups)) as.numeric(bm$value_lb) else .benchmark_model_lb(bm, groups)
   nll <- matrix(0, nrow(MM_ref), nrow(bm), dimnames = list(NULL, paste(bm$group, bm$metric, sep = "_")))
   for (j in seq_len(nrow(bm))) {
     grp <- strsplit(bm$group[j], ";")[[1]]
     pred <- t_to_lb(rowSums(MM_ref[, grp, drop = FALSE]))
     sig <- sqrt(log(1 + ifelse(is.na(bm$sir_cv[j]), 0.5, bm$sir_cv[j])^2))
-    nll[, j] <- log(sig) + 0.5 * ((log(bm$value_lb[j]) - log(pred)) / sig)^2
+    nll[, j] <- log(sig) + 0.5 * ((log(bm_model_lb[j]) - log(pred)) / sig)^2
   }
   nll
 }
@@ -96,19 +97,28 @@
 }
 
 .total_nll <- function(res, idx, bm, survey = TRUE) {
-  s1 <- res$stage1; st <- res$proj$settings
-  tot <- if (survey) .survey_nll(s1, st) else rep(0, nrow(s1$MMSY_ref))
-  ni <- .index_nll_rows(s1$B, idx, st$index_min_cv)
-  if (ncol(ni)) {
-    lam <- if ("lambda" %in% names(idx)) tapply(idx$lambda, idx$index, function(z) z[1])[colnames(ni)] else rep(1, ncol(ni))
-    lam[is.na(lam)] <- 1
-    tot <- tot + as.vector(ni %*% lam)
+  s1 <- res$stage1
+  n_draws <- nrow(s1$MMSY_ref)
+  tot <- rep(0, n_draws)
+  
+  if (!is.null(idx) && length(idx) > 0 && !is.null(s1$catch_nll)) {
+    cn <- s1$catch_nll[, idx, drop = FALSE]
+    if (ncol(cn) > 0) tot <- tot + rowSums(cn)
   }
-  nb <- .bench_nll_rows(s1$MMSY_ref, bm)
-  if (ncol(nb)) tot <- tot + rowSums(nb)
-  cf <- catch_feasibility_nll(res)
-  if (!is.null(cf)) tot <- tot + rowSums(cf)
-  if (!is.null(s1$log_is_correction)) tot <- tot - s1$log_is_correction
+  
+  if (isTRUE(survey) && !is.null(s1$survey_nll) && ncol(s1$survey_nll) > 0) {
+    tot <- tot + rowSums(s1$survey_nll)
+  }
+  
+  if (!is.null(s1$prior_nll) && ncol(s1$prior_nll) > 0) {
+    tot <- tot + rowSums(s1$prior_nll)
+  }
+  
+  nb <- .bench_nll_rows(s1$MMSY_ref, bm, res$proj$groups)
+  if (!is.null(nb) && ncol(nb) > 0) {
+    tot <- tot + rowSums(nb)
+  }
+  
   tot
 }
 

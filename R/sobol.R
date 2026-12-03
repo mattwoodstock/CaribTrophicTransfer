@@ -133,9 +133,17 @@ sobol_estimate <- function(raw, n_boot = 200, seed = 1) {
   n <- nrow(FA); outs <- colnames(FA); fac <- dimnames(FAB)[[3]]
   est <- function(ii) {
     V <- colMeans((FA[ii, , drop = FALSE] - FB[ii, , drop = FALSE])^2) / 2
-    S1 <- sapply(fac, function(f) 1 - colMeans((FB[ii, , drop = FALSE] - FAB[ii, , f])^2) / (2 * V))
-    ST <- sapply(fac, function(f) colMeans((FA[ii, , drop = FALSE] - FAB[ii, , f])^2) / (2 * V))
-    list(S1 = matrix(S1, length(outs), dimnames = list(outs, fac)), ST = matrix(ST, length(outs), dimnames = list(outs, fac)))
+    S1 <- vapply(seq_along(fac), function(idx) {
+      1 - colMeans((FB[ii, , drop = FALSE] - FAB[ii, , idx])^2) / (2 * V)
+    }, numeric(length(outs)))
+    ST <- vapply(seq_along(fac), function(idx) {
+      colMeans((FA[ii, , drop = FALSE] - FAB[ii, , idx])^2) / (2 * V)
+    }, numeric(length(outs)))
+    if (length(outs) == 1L) {
+      S1 <- matrix(S1, nrow = 1L); ST <- matrix(ST, nrow = 1L)
+    }
+    dimnames(S1) <- dimnames(ST) <- list(outs, fac)
+    list(S1 = S1, ST = ST)
   }
   full <- est(seq_len(n))
   set.seed(seed)

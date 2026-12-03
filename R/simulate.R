@@ -134,7 +134,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     eps <- matrix(stats::rnorm(ny * ng), ny, ng) * rep(g$process_sd, each = ny)
     if (!is.null(old)) assign(".Random.seed", old, envir = .GlobalEnv)
   } else eps <- matrix(0, ny, ng)
-
+  
   # ---- historical catch (t) by year x gear x group -------------------------
   conv_from <- if ("landings_conversion_from" %in% names(g)) setNames(g$landings_conversion_from, gn) else setNames(rep(NA, ng), gn)
   conv_fac <- function(grp, yr) {
@@ -190,7 +190,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   graze <- rep(NA_real_, ny); graze_ref <- NA_real_
   ghost_eff <- if (is.null(par$ghost_eff)) 0 else par$ghost_eff
   Fgear_prev <- NULL
-
+  
   # ---- containers ----------------------------------------------------------
   mat <- function() matrix(NA_real_, ny, ng, dimnames = list(yc, gn))
   out <- list(B = mat(), K = mat(), K0 = mat(), BMSY = mat(), PB = mat(),
@@ -203,7 +203,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   out$eps <- eps; dimnames(out$eps) <- list(yc, gn)
   rec_on <- !is.null(par$rec_dev) && all(yc %in% rownames(par$rec_dev))
   if (rec_on) { rsd <- .rec_sd(proj); mrec <- pmin(1, mnat) }
-
+  
   # ---- habitat quality state ----------------------------------------------
   Qstate <- h$init_quality
   cov <- drv$cov
@@ -213,12 +213,12 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     if (is.null(ec) || is.na(v)) return(numeric(0))
     ec$year[ec$variable == v]
   }
-
+  
   # ---- weights (with fixed-biomass calibration at first year, no fishing) --
   w <- .base_weights(proj, par)
   fixed <- which(g$partition_method == "fixed_biomass")
   Rzero_b <- matrix(0, length(bi), 4); Rzero_p <- matrix(0, length(pi_), 4)
-
+  
   B <- NULL; Cprev <- rep(0, ng); fopen_ref <- NULL; cpue_ref <- NULL
   hist_target <- hist_taken <- max_short <- setNames(numeric(ng), gn)
   for (t in seq_len(ny)) {
@@ -239,7 +239,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
             cg <- cg * min(2, (graze[t - 1] / graze_ref)^gam_h)
           cc <- cc + cg * cc * (1 - cc / st$coral_max_cover)
           cc <- cc * (1 - bleach) * (1 - min(0.95, drv$coral_disease[t, j])) *
-                (1 - drv$coral_loss[t, j])
+            (1 - drv$coral_loss[t, j])
           Qstate[j] <- max(1e-4, cc)
         }
         out$Q[t, j] <- Qstate[j] / h$quality_ref[j] * drv$quality_mult[t, j]
@@ -251,7 +251,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     area <- par$area * drv$area_mult[t, ]
     # 2. primary production
     P1 <- area * par$npp * drv$npp_index[t, ] * drv$p1_mult[t, ] *
-          Q^h$p1_quality_elasticity * par$fwf * par$c_to_ww
+      Q^h$p1_quality_elasticity * par$fwf * par$c_to_ww
     out$P1[t, ] <- P1
     tte <- pmin(0.5, par$tte * drv$tte_mult[t, ])
     # 3. removals (previous-year catch) by habitat and TL
@@ -336,7 +336,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
       scale <- ifelse(Ctot_target > 0, Ctake / Ctot_target, 0)
       out$Cg[t, , ] <- sweep(Cg_target, 2, scale, "*")
       out$C[t, ] <- Ctake
-      out$F[t, ] <- -log(pmax(1e-9, 1 - pmin(0.99, Ctake / pmax((Bstart + B) / 2, 1e-9))))
+      out$F[t, ] <- Ctake / pmax((Bstart + B) / 2, 1e-9)
     } else {
       if (is.null(q)) q <- .estimate_q(out, Eff, years, qy, gears, gn)
       if (is.null(fopen_ref)) fopen_ref <- colMeans(out$fopen[as.character(qy), , drop = FALSE])

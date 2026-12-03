@@ -1,14 +1,14 @@
-"group","metric","value_lb","use_in_sir","sir_cv","year","data_status","reference"
-"queen_triggerfish","OFL",22773,FALSE,0.4,2025,"published","SEDAR 80; CFMC SSC April 2024 meeting summary"
-"queen_triggerfish","ABC",18808,FALSE,,2025,"published","SEDAR 80; CFMC SSC April 2024 (Tier 3b)"
-"queen_triggerfish","ACL",18808,FALSE,,2026,"published","Framework Action 3 final rule (Federal Register 2026-05251)"
-"parrotfish_2","ACL",72365,FALSE,,2022,"published","St. Croix FMP final rule (Federal Register 2022-19409)"
-"snappers_shallow","ACL",14156,FALSE,,2022,"published","St. Croix FMP final rule (Snapper 3)"
-"snappers_deep","ACL",69366,FALSE,,2022,"published","St. Croix FMP: Snapper 1 (61455) + Snapper 2 (7911)"
-"queen_conch","ACL",50000,FALSE,,2021,"published","NOAA ACL monitoring page (St. Croix FMP)"
-"pelagics","ACL",86633,FALSE,,2021,"published","NOAA ACL monitoring page (dolphinfish only)"
-"queen_triggerfish","MSY_proxy",22025,TRUE,0.25,2027,"published","St. Croix queen triggerfish SAR (SEFSC 2024) Table 10: long-term yield at F_SPR40% (reference model)"
-"spiny_lobster","MSY_proxy",165852,TRUE,0.25,2025,"published","SEDAR 91 St. Croix (2025): MSY proxy, lb whole weight (Framework Action 4, Table 1.1)"
-"spiny_lobster","OFL",210977,FALSE,,2026,"published","SEDAR 91 constant-catch OFL (Framework Action 4, Table 1.2)"
-"spiny_lobster","ABC",186063,FALSE,,2026,"published","SEDAR 91 ABC, sigma 0.5, P* 0.45 (Framework Action 4, Table 1.2)"
-"spiny_lobster","ACL",176760,FALSE,,2026,"proposed","Framework Action 4 preferred alternative, 95% of ABC (proposed rule FR 2026-21205)"
+group,metric,value_lb,basis,use_in_sir,sir_cv,year,data_status,reference
+queen_triggerfish,OFL,22773,model,False,0.4,2025,published,SEDAR 80; CFMC SSC April 2024 meeting summary
+queen_triggerfish,ABC,18808,model,False,,2025,published,SEDAR 80; CFMC SSC April 2024 (Tier 3b)
+queen_triggerfish,ACL,18808,model,False,,2026,published,Framework Action 3 final rule (Federal Register 2026-05251)
+parrotfish_2,ACL,72365,model,False,,2022,published,St. Croix FMP final rule (Federal Register 2022-19409)
+snappers_shallow,ACL,14156,model,False,,2022,published,St. Croix FMP final rule (Snapper 3)
+snappers_deep,ACL,69366,model,False,,2022,published,St. Croix FMP: Snapper 1 (61455) + Snapper 2 (7911)
+queen_conch,ACL,50000,reported,False,,2021,published,NOAA ACL monitoring page (St. Croix FMP)
+pelagics,ACL,86633,model,False,,2021,published,NOAA ACL monitoring page (dolphinfish only)
+queen_triggerfish,MSY_proxy,22025,model,True,0.25,2027,published,St. Croix queen triggerfish SAR (SEFSC 2024) Table 10: long-term yield at F_SPR40% (reference model)
+spiny_lobster,MSY_proxy,165852,model,True,0.25,2025,published,"SEDAR 91 St. Croix (2025): MSY proxy, lb whole weight (Framework Action 4, Table 1.1)"
+spiny_lobster,OFL,210977,model,False,,2026,published,"SEDAR 91 constant-catch OFL (Framework Action 4, Table 1.2)"
+spiny_lobster,ABC,186063,model,False,,2026,published,"SEDAR 91 ABC, sigma 0.5, P* 0.45 (Framework Action 4, Table 1.2)"
+spiny_lobster,ACL,176760,model,False,,2026,proposed,"Framework Action 4 preferred alternative, 95% of ABC (proposed rule FR 2026-21205)"

@@ -1,6 +1,35 @@
 # ==============================================================================
 # Reference points, guild aggregation, gear allocation and SPF hand-off tables
 # ==============================================================================
+.benchmark_model_lb <- function(bm, groups) {
+  val <- as.numeric(bm$value_lb)
+  if (is.null(bm) || !nrow(bm)) return(val)
+  cf <- if (!is.null(groups) && "landings_conversion" %in% names(groups)) {
+    as.numeric(groups$landings_conversion[match(bm$group, groups$group)])
+  } else {
+    rep(NA_real_, nrow(bm))
+  }
+  y0 <- if (!is.null(groups) && "landings_conversion_from" %in% names(groups)) {
+    as.numeric(groups$landings_conversion_from[match(bm$group, groups$group)])
+  } else {
+    rep(NA_real_, nrow(bm))
+  }
+  active <- !is.na(cf) & is.finite(cf) & cf > 0
+  if ("year" %in% names(bm)) {
+    active <- active & (is.na(y0) | is.na(bm$year) | as.numeric(bm$year) >= y0)
+  } else {
+    active <- active & is.na(y0)
+  }
+  basis <- if ("basis" %in% names(bm)) {
+    b <- tolower(trimws(as.character(bm$basis)))
+    ifelse(is.na(b) | b == "", "reported", b)
+  } else {
+    rep("reported", nrow(bm))
+  }
+  apply_conv <- active & (basis %in% c("reported", "landings", "meat", "tail"))
+  val[apply_conv] <- val[apply_conv] * cf[apply_conv]
+  val
+}
 
 .probs <- c(p05 = 0.05, p25 = 0.25, p50 = 0.50, p75 = 0.75, p95 = 0.95)
 
@@ -73,7 +102,8 @@ summarize_timeseries <- function(res, metric = "MMSY", scenarios = res$scenarios
 #' @param scenario scenario
 #' @param years reference years (default last `ref_years` of history)
 #' @export
-reference_points <- function(res, scenario = "Baseline", years = NULL) {
+reference_points <- function(res, scenario = "Baseline", years = NULL, basis = c("model", "reported")) {
+  basis <- match.arg(basis)
   proj <- res$proj; g <- proj$groups; st <- proj$settings
   yy <- .ref_years(res, years)
   m <- function(metric) apply(get_metric(res, metric, scenario)[, yy, , drop = FALSE], c(1, 3), mean)
@@ -110,12 +140,20 @@ reference_points <- function(res, scenario = "Baseline", years = NULL) {
   calibrated <- if (is.null(res$sir)) rep(TRUE, nrow(rp)) else rp$group %in% focus_groups(res$proj)
   rp$calibrated <- calibrated
   rp$status <- with(rp, ifelse(!harvest_allowed, "Prohibited",
-                       ifelse(!calibrated, "Outside focus (uncalibrated)",
-                       ifelse(B_over_BMSY < st$bbmsy_overfished, "Overfished",
-                       ifelse(catch_t > OFL_proxy_t, "Overfishing",
-                       ifelse(catch_t > target_t, "Caution", "Below target"))))))
+                               ifelse(!calibrated, "Outside focus (uncalibrated)",
+                                      ifelse(B_over_BMSY < st$bbmsy_overfished, "Overfished",
+                                             ifelse(catch_t > OFL_proxy_t, "Overfishing",
+                                                    ifelse(catch_t > target_t, "Caution", "Below target"))))))
   lb <- grep("_t$", names(rp), value = TRUE)
   for (nm in lb) rp[[sub("_t$", "_lb", nm)]] <- t_to_lb(rp[[nm]])
+  rp$basis <- basis
+  if (basis == "reported" && "landings_conversion" %in% names(g)) {
+    cf <- as.numeric(g$landings_conversion[match(rp$group, g$group)])
+    ok <- !is.na(cf) & is.finite(cf) & cf > 0
+    for (nm in grep("_(t|lb)$", names(rp), value = TRUE)) {
+      rp[[nm]][ok] <- rp[[nm]][ok] / cf[ok]
+    }
+  }
   rp
 }
 
@@ -277,16 +315,16 @@ ecosystem_indicators <- function(res, scenarios = res$scenarios) {
 benchmark_comparison <- function(res, scenario = "Baseline") {
   bm <- res$proj$benchmarks
   if (is.null(bm)) return(NULL)
-  rp <- reference_points(res, scenario)
+  rp <- reference_points(res, scenario, basis = "model")
   bm <- merge(bm, rp[, c("group", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb", "target_lb", "catch_lb")],
               by = "group", all.x = TRUE)
-  # benchmarks are in reported-landings units; convert to the model's weight basis where landings
-  # are converted (e.g. cleaned conch meat -> soft-tissue weight)
-  g <- res$proj$groups
-  cf <- if ("landings_conversion" %in% names(g)) g$landings_conversion[match(bm$group, g$group)] else rep(NA, nrow(bm))
-  y0 <- if ("landings_conversion_from" %in% names(g)) g$landings_conversion_from[match(bm$group, g$group)] else rep(NA, nrow(bm))
-  cf[is.na(cf) | (!is.na(y0) & !is.na(bm$year) & bm$year < y0)] <- 1
-  bm$value_model_lb <- bm$value_lb * cf
+  bm$basis <- if ("basis" %in% names(bm)) {
+    b <- tolower(trimws(as.character(bm$basis)))
+    ifelse(is.na(b) | b == "", "reported", b)
+  } else {
+    rep("reported", nrow(bm))
+  }
+  bm$value_model_lb <- .benchmark_model_lb(bm, res$proj$groups)
   bm$ratio_MMSYp50_to_benchmark <- bm$MMSY_p50_lb / bm$value_model_lb
   bm
 }
