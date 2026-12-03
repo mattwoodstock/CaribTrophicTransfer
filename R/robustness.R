@@ -15,17 +15,14 @@
     c_to_ww = par$c_to_ww, catch_expansion = par$catch_expansion,
     bleach_mort = par$bleach_mort_per_dhw,
     coral_growth = if (is.null(par$coral_growth)) NA else par$coral_growth,
-    setNames(par$pb[fmp], paste0("pb:", g$group[fmp])),
+    setNames(par$m_nat[fmp], paste0("M:", g$group[fmp])),
     setNames(par$x_msy[fmp], paste0("x_msy:", g$group[fmp])),
+    setNames(if (is.null(par$bmsy_k)) g$bmsy_k[fmp] else par$bmsy_k[fmp], paste0("bmsy_k:", g$group[fmp])),
     setNames(par$partition_value, paste0("partition:", g$group)),
     setNames(par$init_depletion[fmp], paste0("init_dep:", g$group[fmp])))
   if (!is.null(par$landings_mult)) v["landings_obs_err"] <- exp(mean(log(par$landings_mult)))
   if (!is.null(par$dist_loss_mult)) v["dist_loss_mult"] <- par$dist_loss_mult
   if (!is.null(par$dist_intensity_mult)) v["dist_intensity_err"] <- exp(mean(log(par$dist_intensity_mult)))
-  if (!is.null(par$m_nat)) {
-    mv <- par$m_nat[fmp]; keep <- !is.na(g$m_nat[fmp])
-    if (any(keep)) v <- c(v, setNames(mv[keep], paste0("M:", g$group[fmp][keep])))
-  }
   if (!is.null(par$open_rec) && any(par$open_rec > 0))
     v <- c(v, setNames(par$open_rec[par$open_rec > 0], paste0("open_rec:", g$group[par$open_rec > 0])))
   if (!is.null(par$ghost_eff) && par$ghost_eff > 0) v["ghost_efficiency"] <- par$ghost_eff
@@ -312,11 +309,20 @@ default_structural_variants <- function() {
   id <- function(p) p
   list(
     base = id,
-    gulland_PB = function(p) {   # original SEDAR103-DW-20 form: x = 0.5 on P/B (no per-recruit, no M basis)
-      f <- p$groups$group_type == "fmp"; p$groups$x_msy[f] <- 0.5; p$groups$x_msy_cv[f] <- 0.2; p$groups$m_nat[f] <- NA; p$groups$bmsy_k[f] <- 0.5
+    gulland_PB = function(p) {   # original SEDAR103-DW-20 form: x = 0.5 (no per-recruit, Schaefer)
+      f <- p$groups$group_type == "fmp"
+      p$groups$x_msy[f] <- 0.5; p$groups$x_msy_cv[f] <- 0.2; p$groups$bmsy_k[f] <- 0.5
+      p$life_history_draws <- NULL
       validate_ttm_project(p) },
-    schaefer_shape = function(p) { p$groups$bmsy_k <- 0.5; validate_ttm_project(p) },
-    x_msy_low = function(p) { f <- p$groups$group_type == "fmp"; p$groups$x_msy[f] <- 0.75 * p$groups$x_msy[f]; validate_ttm_project(p) },
+    schaefer_shape = function(p) {
+      p$groups$bmsy_k <- 0.5
+      if (!is.null(p$life_history_draws)) p$life_history_draws$bmsy_k <- 0.5
+      validate_ttm_project(p) },
+    x_msy_low = function(p) {
+      f <- p$groups$group_type == "fmp"
+      p$groups$x_msy[f] <- 0.75 * p$groups$x_msy[f]
+      if (!is.null(p$life_history_draws)) p$life_history_draws$x_msy <- 0.75 * p$life_history_draws$x_msy
+      validate_ttm_project(p) },
     closed_population = function(p) { p$groups$open_recruitment <- 0; validate_ttm_project(p) },
     no_nursery = function(p) { p$groups$nursery_dependence <- 0; validate_ttm_project(p) },
     no_herbivory_feedback = function(p) { p$settings$herbivory_elasticity <- 0; p },

@@ -65,8 +65,12 @@ draw_rec_devs <- function(proj) {
 # of states (columns = perturbation scenarios); pulses[t, col] = deviation applied at end of t
 .rec_paths <- function(out, par, proj, i, pulses, t_end) {
   g <- proj$groups; S <- max(1, proj$settings$substeps)
-  mn <- if (is.null(par$m_nat)) par$pb[i] else par$m_nat[i]
-  x <- par$x_msy[i]; n <- pt_shape(if (is.null(g$bmsy_k)) 0.5 else g$bmsy_k[i])
+  mn <- par$m_nat[i]
+  x <- par$x_msy[i]
+  bk <- if (is.null(par$bmsy_k)) {
+    if (is.null(g$bmsy_k)) 0.5 else g$bmsy_k[i]
+  } else par$bmsy_k[i]
+  n <- pt_shape(bk)
   r <- n^(n / (n - 1)) * x * mn
   phi <- if (is.null(par$open_rec)) 0 else par$open_rec[i]; mu_o <- 2 * x * mn
   m <- min(1, mn); s2 <- .rec_sd(proj)[i]^2

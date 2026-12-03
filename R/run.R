@@ -2,7 +2,7 @@
 # Monte Carlo driver and Sampling-Importance-Resampling (SIR)
 # ==============================================================================
 
-.metrics <- c("B", "K", "K0", "P", "P0", "MMSY", "MMSY0", "C", "F", "fopen", "ghost", "nursery")
+.metrics <- c("B", "K", "K0", "BMSY", "PB", "P", "P0", "MMSY", "MMSY0", "C", "F", "fopen", "ghost", "nursery")
 
 #' Run the TTM over Monte Carlo draws and scenarios
 #'

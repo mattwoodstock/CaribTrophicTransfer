@@ -81,8 +81,10 @@ method_comparison <- function(res, cm = NULL) {
     partition = "Biomass surveys (NCRMP / assessment B0)",
     npp = "Primary-production measurements", fwf = "Food-web / detritus flows",
     tte = "Trophic transfer efficiency", area = "Habitat mapping",
-    pb = "Production/biomass (Ecopath)", M = "Natural mortality (life history / tagging)",
-    x_msy = "Life history (growth, maturity, selectivity)", init_dep = "Historical CPUE (1980s depletion)",
+    M = "Natural mortality (life history / tagging)",
+    x_msy = "Life history (growth, maturity, selectivity)",
+    bmsy_k = "Life history (growth, maturity, selectivity)",
+    init_dep = "Historical CPUE (1980s depletion)",
     open_rec = "Larval connectivity / settlement", env = "Lionfish / Sargassum effects",
     if (input %in% c("catch_expansion", "landings_obs_err")) "Catch monitoring (landings, expansion)" else
     if (input %in% c("dist_loss_mult", "dist_intensity_err", "ghost_efficiency")) "Hurricane and trap-loss impacts" else
@@ -276,8 +278,6 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
   foc <- intersect(focus_groups(proj), g$group[g$harvest_allowed])
   set.seed(st$seed + 7)
   rows <- sample(res$row_of_draw[res$draws], n, replace = TRUE)
-  # dynamic B0: the same operating model with no fishing at any time (same recruitment and
-  # environment), so recruitment- and environment-driven dips are not counted as overfishing
   proj0 <- proj; if (!is.null(proj0$landings)) proj0$landings$landings_lb <- 0
   bk <- g$bmsy_k[match(foc, g$group)]
   B0dyn <- lapply(seq_len(n), function(i) {
@@ -297,10 +297,11 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
       mp_i <- mps[[mn]](seed = st$seed * 1000 + i)
       mpw <- function(year, state) { state$focus <- foc; mp_i(year, state) }
       o <- simulate_ttm(proj, par, drv, mp = mpw)
-      bb <- sweep(o$B[ey, foc, drop = FALSE] / o$K[ey, foc, drop = FALSE], 2, g$bmsy_k[match(foc, g$group)], "/")
+      bb <- o$B[ey, foc, drop = FALSE] / o$BMSY[ey, foc, drop = FALSE]
       ct <- rowSums(o$C[ey, foc, drop = FALSE])
       anyy <- apply(bb < st$bbmsy_overfished, 1, any)
-      bbd <- sweep(o$B[ey, foc, drop = FALSE] / pmax(B0dyn[[i]], 1e-12), 2, bk, "/")
+      bk_i <- if (is.null(par$bmsy_k)) bk else par$bmsy_k[foc]
+      bbd <- sweep(o$B[ey, foc, drop = FALSE] / pmax(B0dyn[[i]], 1e-12), 2, bk_i, "/")
       perf[i, ] <- c(min(bb), as.numeric(any(anyy)), mean(anyy), mean(ct),
                      mean(abs(diff(ct))) / max(mean(ct), 1e-9),
                      mean(o$Eff[ey, ] / matrix(o$Eff[as.character(st$hist_end), ], length(ey), ncol(o$Eff), byrow = TRUE)),

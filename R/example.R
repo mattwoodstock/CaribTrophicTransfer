@@ -28,7 +28,7 @@ ttm_example_project <- function(n_draws = 50) {
     group_type = c("fmp", "fmp", "fmp", "nonfishery", "nonfishery"),
     harvest_allowed = c(TRUE, TRUE, TRUE, FALSE, FALSE),
     trap_relevant = c(TRUE, TRUE, TRUE, FALSE, FALSE),
-    pb = c(0.8, 1.0, 0.6, 3, 30), partition_method = "biomass",
+    m_nat = c(0.8, 1.0, 0.6, 3, 30), partition_method = "biomass",
     partition_value = c(0.6, 3, 1, 40, 6), init_depletion = c(0.5, 0.6, 0.5, 0.95, 0.95),
     init_depletion_cv = c(0.2, 0.2, 0.2, 0.02, 0.02), refuge_dependence = c(0.5, 0.5, 0.3, 0, 0),
     stringsAsFactors = FALSE)

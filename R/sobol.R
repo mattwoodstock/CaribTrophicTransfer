@@ -32,27 +32,25 @@ sobol_factors <- function(proj) {
   ben <- h$habitat[h$type == "benthic"]; pel <- h$habitat[h$type == "pelagic"]
   fmp <- g$group[g$group_type == "fmp"]; comp <- g$group[g$group_type != "fmp"]
   list(
-    benthic_npp        = list(list(el = "npp", idx = ben)),
-    pelagic_npp        = list(list(el = "npp", idx = pel)),
+    benthic_npp         = list(list(el = "npp", idx = ben)),
+    pelagic_npp         = list(list(el = "npp", idx = pel)),
     transfer_efficiency = list(list(el = "tte")),
-    food_web_fraction  = list(list(el = "fwf")),
-    carbon_conversion  = list(list(el = "c_to_ww")),
-    habitat_areas      = list(list(el = "area")),
-    biomass_surveys    = list(list(el = "partition_value", idx = fmp), list(el = "anchor_z")),
+    food_web_fraction   = list(list(el = "fwf")),
+    carbon_conversion   = list(list(el = "c_to_ww")),
+    habitat_areas       = list(list(el = "area")),
+    biomass_surveys     = list(list(el = "partition_value", idx = fmp), list(el = "anchor_z")),
     biomass_competitors = list(list(el = "partition_value", idx = comp)),
-    production_biomass = list(list(el = "pb")),
-    natural_mortality  = list(list(el = "m_nat")),
-    life_history_x     = list(list(el = "x_msy")),
-    diet               = list(list(el = "diet")),
-    habitat_preference = list(list(el = "pref")),
-    landings           = list(list(el = "landings_mult"), list(el = "catch_expansion")),
-    environment        = list(list(el = "env_covariates"), list(el = "env_sens")),
-    disturbance        = list(list(el = "dist_intensity_mult"), list(el = "dist_loss_mult"), list(el = "ghost_eff")),
-    coral_herbivory    = list(list(el = "bleach_mort_per_dhw"), list(el = "coral_growth"), list(el = "herbivory_elasticity")),
-    recruitment_supply = list(list(el = "open_rec"), list(el = "immigration")),
-    initial_depletion  = list(list(el = "init_depletion")),
+    life_history        = list(list(el = "m_nat"), list(el = "x_msy"), list(el = "bmsy_k")),
+    diet                = list(list(el = "diet")),
+    habitat_preference  = list(list(el = "pref")),
+    landings            = list(list(el = "landings_mult"), list(el = "catch_expansion")),
+    environment         = list(list(el = "env_covariates"), list(el = "env_sens")),
+    disturbance         = list(list(el = "dist_intensity_mult"), list(el = "dist_loss_mult"), list(el = "ghost_eff")),
+    coral_herbivory     = list(list(el = "bleach_mort_per_dhw"), list(el = "coral_growth"), list(el = "herbivory_elasticity")),
+    recruitment_supply  = list(list(el = "open_rec"), list(el = "immigration")),
+    initial_depletion   = list(list(el = "init_depletion")),
     recruitment_variability = list(list(el = "rec_dev")),
-    process_error      = list(list(el = "process_dev_seed")))
+    process_error       = list(list(el = "process_dev_seed")))
 }
 
 .swap_factor <- function(A, B, comps) {

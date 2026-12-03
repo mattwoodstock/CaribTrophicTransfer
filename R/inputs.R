@@ -152,6 +152,7 @@ read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
     indices = f("indices.csv"),
     benchmarks = f("benchmarks.csv"),
     scenarios = f("scenarios.csv")
+    life_history_draws = f("life_history_draws.csv")
   )
   class(proj) <- "ttm_project"
   if (is.null(use_acquired)) use_acquired <- !isFALSE(st$use_acquired)
@@ -191,20 +192,28 @@ validate_ttm_project <- function(proj) {
   benthic <- h$habitat[h$type == "benthic"]
 
   # ---- groups ---------------------------------------------------------------
+# ---- groups ---------------------------------------------------------------
   g <- proj$groups
-  need <- c("group", "pb")
+  if (!"m_nat" %in% names(g) && "pb" %in% names(g)) {
+    warning("groups.csv uses deprecated 'pb' column; copying to 'm_nat'")
+    g$m_nat <- g$pb
+    if ("pb_cv" %in% names(g) && !"m_nat_cv" %in% names(g)) g$m_nat_cv <- g$pb_cv
+  } else if ("pb" %in% names(g) && any(is.na(g$m_nat))) {
+    g$m_nat[is.na(g$m_nat)] <- g$pb[is.na(g$m_nat)]
+  }
+  need <- c("group", "m_nat")
   miss <- setdiff(need, names(g))
   if (length(miss)) stop("groups.csv missing columns: ", paste(miss, collapse = ", "))
   g <- .fill_col(g, "include", TRUE)
   g$include <- as.logical(g$include)
   g <- g[g$include, , drop = FALSE]
-  defaults <- list(group_type = "fmp", fmp_complex = NA, pb_cv = 0.2, x_msy = 0.5,
+  defaults <- list(group_type = "fmp", fmp_complex = NA, x_msy = 0.5,
                    x_msy_cv = 0.2, partition_method = "uniform_pb", partition_value = 1,
                    partition_cv = 0.3, B0_fixed_t = NA, B0_fixed_cv = 0.3,
                    init_depletion = 0.6, init_depletion_cv = 0.2, refuge_dependence = 0,
                    immigration_t = 0, immigration_cv = 0, process_sd = 0.1, energy_density_kJ_g = 5,
                    harvest_allowed = TRUE, trap_relevant = FALSE, data_tier = 3,
-                   m_nat = NA, m_nat_cv = 0.25, bmsy_k = 0.5, open_recruitment = 0, open_recruitment_cv = 0.25,
+                   m_nat_cv = 0.25, bmsy_k = 0.5, open_recruitment = 0, open_recruitment_cv = 0.25,
                    recruit_covariate = NA, nursery_habitat = NA, nursery_dependence = 0)
   for (nm in names(defaults)) g <- .fill_col(g, nm, defaults[[nm]])
   g$harvest_allowed <- as.logical(g$harvest_allowed)

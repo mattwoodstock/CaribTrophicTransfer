@@ -40,12 +40,12 @@
   w <- numeric(nrow(g))
   for (i in seq_len(nrow(g))) {
     w[i] <- switch(g$partition_method[i],
-      uniform_pb = par$pb[i],
-      biomass = par$partition_value[i] * par$pb[i],
-      catch_proportion = par$partition_value[i] * par$pb[i],
-      landings_proportion = par$partition_value[i] * par$pb[i],
+      uniform_pb = par$m_nat[i],
+      biomass = par$partition_value[i] * par$m_nat[i],
+      catch_proportion = par$partition_value[i] * par$m_nat[i],
+      landings_proportion = par$partition_value[i] * par$m_nat[i],
       weight = par$partition_value[i],
-      fixed_biomass = par$pb[i])
+      fixed_biomass = par$m_nat[i])
   }
   setNames(pmax(w, 1e-12), g$group)
 }
@@ -115,9 +115,12 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   tl <- group_trophic_level(D); names(tl) <- gn
   WTL <- .tl_weights(tl)
   bfrac <- rowSums(D[, 1:4, drop = FALSE])
-  pb <- par$pb; x <- par$x_msy
-  mnat <- if (is.null(par$m_nat)) pb else par$m_nat
-  nshape <- pt_shape(if (is.null(g$bmsy_k)) rep(0.5, ng) else g$bmsy_k)
+  x <- par$x_msy
+  mnat <- par$m_nat
+  bmsy_k <- if (is.null(par$bmsy_k)) {
+    if (is.null(g$bmsy_k)) rep(0.5, ng) else g$bmsy_k
+  } else par$bmsy_k
+  nshape <- pt_shape(bmsy_k)
   r <- nshape^(nshape / (nshape - 1)) * x * mnat     # = 4 x M for the Schaefer shape
   phi <- if (is.null(par$open_rec)) rep(0, ng) else par$open_rec
   mu_open <- 2 * x * mnat
@@ -190,8 +193,8 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
 
   # ---- containers ----------------------------------------------------------
   mat <- function() matrix(NA_real_, ny, ng, dimnames = list(yc, gn))
-  out <- list(B = mat(), K = mat(), K0 = mat(), P = mat(), P0 = mat(), MMSY = mat(),
-              MMSY0 = mat(), C = mat(), F = mat())
+  out <- list(B = mat(), K = mat(), K0 = mat(), BMSY = mat(), PB = mat(),
+              P = mat(), P0 = mat(), MMSY = mat(), MMSY0 = mat(), C = mat(), F = mat())
   out$Cg <- array(0, dim(Chist), dimnames = dimnames(Chist))
   out$P1 <- matrix(NA_real_, ny, nrow(h), dimnames = list(yc, h$habitat))
   out$Q <- out$P1
@@ -290,6 +293,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     K0 <- pmax(P0 * envP / mnat * hab_k * env$K[t, ] * nmult, 1e-9)
     out$P[t, ] <- P * envP; out$P0[t, ] <- P0 * envP
     out$K[t, ] <- K; out$K0[t, ] <- K0
+    out$BMSY[t, ] <- bmsy_k * K
     out$MMSY[t, ] <- x * mnat * K; out$MMSY0[t, ] <- x * mnat * K0
     if (t == 1) B <- par$init_depletion * K0
     # 6. catch + biomass dynamics
@@ -366,6 +370,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     # recruitment pulse: deviation scales the recruitment that replaces natural deaths
     if (rec_on) B <- B * pmax(0.01, 1 + mrec * (exp(par$rec_dev[yc[t], ] - rsd^2 / 2) - 1))
     out$B[t, ] <- Bstart
+    out$PB[t, ] <- mnat + out$F[t, ]
     out$imm[t, ] <- imm; out$supply[t, ] <- supply[t, ]
     out$ghost[t, ] <- Fghost * (Bstart + B) / 2
     Cprev <- out$C[t, ]

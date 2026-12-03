@@ -60,8 +60,28 @@ draw_parameters <- function(proj, stochastic = TRUE) {
   par$fwf[h$food_web_fraction >= 1 & h$food_web_fraction_cv <= 0] <- 1
   par$tte    <- setNames(if (stochastic) rbeta_cv(nh, h$tte, h$tte_cv) else h$tte, h$habitat)
   par$c_to_ww <- rlnorm_cv(1, st$c_to_ww, cv0(st$c_to_ww_cv))
-  par$pb     <- setNames(rlnorm_cv(ng, g$pb, cv0(g$pb_cv)), g$group)
+
+  # ---- life history: coupled (m_nat, x_msy, bmsy_k) draws ------------------
+  par$m_nat  <- setNames(rlnorm_cv(ng, g$m_nat, cv0(g$m_nat_cv)), g$group)
   par$x_msy  <- setNames(if (stochastic) rbeta_cv(ng, g$x_msy, g$x_msy_cv) else g$x_msy, g$group)
+  par$bmsy_k <- setNames(g$bmsy_k, g$group)
+  lhd <- proj$life_history_draws
+  if (!is.null(lhd) && nrow(lhd)) {
+    for (gi in intersect(unique(lhd$group), g$group)) {
+      sub <- lhd[lhd$group == gi, , drop = FALSE]
+      if (stochastic) {
+        row <- sub[sample.int(nrow(sub), 1), ]
+        par$m_nat[[gi]]  <- row$M
+        par$x_msy[[gi]]  <- row$x_msy
+        par$bmsy_k[[gi]] <- row$bmsy_k
+      } else {
+        par$m_nat[[gi]]  <- mean(sub$M)
+        par$x_msy[[gi]]  <- mean(sub$x_msy)
+        par$bmsy_k[[gi]] <- stats::median(sub$bmsy_k)
+      }
+    }
+  }
+
   par$init_depletion <- setNames(if (stochastic) rbeta_cv(ng, g$init_depletion, g$init_depletion_cv)
                                  else g$init_depletion, g$group)
   par$partition_value <- setNames(rlnorm_cv(ng, g$partition_value, cv0(g$partition_cv)), g$group)
@@ -77,6 +97,7 @@ draw_parameters <- function(proj, stochastic = TRUE) {
     par$env_sens <- rlnorm_cv(nrow(er), abs(ifelse(is.na(er$sensitivity), 0, er$sensitivity)),
                               cv0(er$sensitivity_cv)) * sign(ifelse(is.na(er$sensitivity), 0, er$sensitivity))
   }
+
   # ---- observation error in data inputs ------------------------------------
   # covariates: value ~ N(value, sd) for rows with an `sd` column
   ec <- proj$env_covariates
@@ -112,9 +133,7 @@ draw_parameters <- function(proj, stochastic = TRUE) {
   par$immigration <- setNames(rlnorm_cv(ng, g$immigration_t, cv0(g$immigration_cv)), g$group)
   par$coral_growth <- rlnorm_cv(1, st$coral_growth, cv0(st$coral_growth_cv))
   par$dist_loss_mult <- rlnorm_cv(1, 1, cv0(if (is.null(st$disturbance_loss_cv)) 0 else st$disturbance_loss_cv))
-  # natural mortality (K and MMSY basis), open recruitment, feedback parameters
-  mn <- ifelse(is.na(g$m_nat), NA, rlnorm_cv(ng, ifelse(is.na(g$m_nat), 1, g$m_nat), cv0(g$m_nat_cv)))
-  par$m_nat <- setNames(ifelse(is.na(mn), par$pb, mn), g$group)
+
   # reported-landings conversion to model (live/soft-tissue) weight, e.g. cleaned conch meat
   lc0 <- if ("landings_conversion" %in% names(g)) ifelse(is.na(g$landings_conversion), 1, g$landings_conversion) else rep(1, ng)
   lcc <- if ("landings_conversion_cv" %in% names(g)) ifelse(is.na(g$landings_conversion_cv), 0, g$landings_conversion_cv) else rep(0, ng)

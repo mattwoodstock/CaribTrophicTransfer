@@ -65,7 +65,8 @@ per_recruit_xmsy <- function(M, K, linf, lc = 0, lm = NULL, h = 0.75, a = 0.01, 
        Bmsy_over_B0 = e[["B"]] / p0[["bpr"]])
 }
 
-#' Group-level x_msy prior by Monte Carlo over species, traits and steepness
+#' Group-level life-history priors (M, x_msy, bmsy_k) by Monte Carlo over
+#' species, traits and steepness
 #'
 #' @param species data frame with columns `group`, `M`, `K`, `linf`, optional
 #'   `lm`, `a`, `b`, `weight` (species weight within its group)
@@ -74,34 +75,79 @@ per_recruit_xmsy <- function(M, K, linf, lc = 0, lm = NULL, h = 0.75, a = 0.01, 
 #'   (Myers et al. 1999; Shertzer & Conn 2012 for reef fishes)
 #' @param trait_cv lognormal CV applied to M and K in each draw
 #' @param n draws per group
-#' @return data frame group, x_msy (mean), x_msy_cv, x_p05, x_p95, Fmsy_over_M, Bmsy_over_B0
+#' @return data frame `group`, `M_mean`, `M_cv`, `x_msy` (mean), `x_msy_cv`,
+#'   `x_p05`, `x_p95`, `Fmsy_over_M`, `Bmsy_over_B0`, `n_species`, with
+#'   attribute `"draws"` holding the joint per-draw table (`group`, `M`,
+#'   `x_msy`, `Fmsy_over_M`, `bmsy_k`) for coupled sampling in [draw_parameters()].
 #' @export
-life_history_xmsy <- function(species, lc = NULL, h_mean = 0.75, h_sd = 0.1, trait_cv = 0.2, n = 500) {
+life_history_xmsy <- function(species, lc = NULL, h_mean = 0.75, h_sd = 0.1,
+                              trait_cv = 0.2, n = 500) {
   if (!"weight" %in% names(species)) species$weight <- 1
   if (!"a" %in% names(species)) species$a <- 0.01
   if (!"b" %in% names(species)) species$b <- 3
   if (!"lm" %in% names(species)) species$lm <- NA
-  do.call(rbind, lapply(split(species, species$group), function(sp) {
+
+  parts <- lapply(split(species, species$group), function(sp) {
     sp <- sp[is.finite(sp$M) & is.finite(sp$K) & is.finite(sp$linf), , drop = FALSE]
     if (!nrow(sp)) return(NULL)
     gi <- sp$group[1]
-    lcg <- if (!is.null(lc) && gi %in% lc$group) lc[lc$group == gi, ] else data.frame(lc = 0, lc_cv = 0)
+    lcg <- if (!is.null(lc) && gi %in% lc$group) {
+      lc[lc$group == gi, , drop = FALSE][1, , drop = FALSE]
+    } else {
+      data.frame(lc = 0, lc_cv = 0)
+    }
+    lc_val <- if (is.finite(lcg$lc)) lcg$lc else 0
+    lc_cv  <- if ("lc_cv" %in% names(lcg) && is.finite(lcg$lc_cv)) lcg$lc_cv else 0
     w <- ifelse(is.finite(sp$weight) & sp$weight > 0, sp$weight, 1)
+
     res <- t(vapply(seq_len(n), function(i) {
       j <- sample.int(nrow(sp), 1, prob = w)
       h <- min(0.99, max(0.25, stats::rnorm(1, h_mean, h_sd)))
-      M <- rlnorm_cv(1, sp$M[j], trait_cv); K <- rlnorm_cv(1, sp$K[j], trait_cv)
-      L <- rlnorm_cv(1, lcg$lc, lcg$lc_cv)
-      r <- per_recruit_xmsy(M, K, sp$linf[j], lc = L, lm = sp$lm[j], h = h,
-                            a = ifelse(is.finite(sp$a[j]), sp$a[j], 0.01), b = ifelse(is.finite(sp$b[j]), sp$b[j], 3))
-      c(r$x, r$Fmsy_over_M, r$Bmsy_over_B0)
-    }, numeric(3)))
-    x <- res[, 1]
-    data.frame(group = gi, x_msy = mean(x), x_msy_cv = stats::sd(x) / mean(x),
-               x_p05 = stats::quantile(x, 0.05, names = FALSE), x_p95 = stats::quantile(x, 0.95, names = FALSE),
-               Fmsy_over_M = stats::median(res[, 2]), Bmsy_over_B0 = stats::median(res[, 3]),
-               n_species = nrow(sp))
-  }))
+      M <- rlnorm_cv(1, sp$M[j], trait_cv)
+      K <- rlnorm_cv(1, sp$K[j], trait_cv)
+      L <- if (lc_val > 0) rlnorm_cv(1, lc_val, lc_cv) else 0
+      r <- per_recruit_xmsy(
+        M, K, sp$linf[j], lc = L, lm = sp$lm[j], h = h,
+        a = ifelse(is.finite(sp$a[j]), sp$a[j], 0.01),
+        b = ifelse(is.finite(sp$b[j]), sp$b[j], 3)
+      )
+      c(M = M, x_msy = r$x, Fmsy_over_M = r$Fmsy_over_M, bmsy_k = r$Bmsy_over_B0)
+    }, numeric(4)))
+
+    M_vec <- res[, "M"]
+    x_vec <- res[, "x_msy"]
+
+    list(
+      summary = data.frame(
+        group       = gi,
+        M_mean      = mean(M_vec),
+        M_cv        = stats::sd(M_vec) / mean(M_vec),
+        x_msy       = mean(x_vec),
+        x_msy_cv    = stats::sd(x_vec) / mean(x_vec),
+        x_p05       = stats::quantile(x_vec, 0.05, names = FALSE),
+        x_p95       = stats::quantile(x_vec, 0.95, names = FALSE),
+        Fmsy_over_M = stats::median(res[, "Fmsy_over_M"]),
+        Bmsy_over_B0 = stats::median(res[, "bmsy_k"]),
+        n_species   = nrow(sp),
+        stringsAsFactors = FALSE
+      ),
+      draws = data.frame(
+        group       = gi,
+        M           = M_vec,
+        x_msy       = x_vec,
+        Fmsy_over_M = res[, "Fmsy_over_M"],
+        bmsy_k      = res[, "bmsy_k"],
+        stringsAsFactors = FALSE
+      )
+    )
+  })
+
+  parts <- parts[!vapply(parts, is.null, logical(1))]
+  out <- do.call(rbind, lapply(parts, `[[`, "summary"))
+  rownames(out) <- NULL
+  attr(out, "draws") <- do.call(rbind, lapply(parts, `[[`, "draws"))
+  rownames(attr(out, "draws")) <- NULL
+  out
 }
 
 #' Pella-Tomlinson shape parameter for a given B_MSY / K
