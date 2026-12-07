@@ -71,14 +71,14 @@ test_that("acquired data merge respects user overrides and placeholders", {
   write.csv(rbind(data.frame(year = 2017, event = "API storm", intensity = 0.9),
                   data.frame(year = 2012, event = "API storm 2", intensity = 0.3)),
             file.path(td, "acquired", "disturbances.csv"), row.names = FALSE)
-  p <- read_ttm_project(td)
+  p <- read_ttm_project(td, use_acquired = TRUE)
   expect_equal(p$habitats$area_km2[p$habitats$habitat == "reef"], 50)       # user value wins
   expect_equal(p$habitats$area_km2[p$habitats$habitat == "seagrass"], 42)   # blank filled
   expect_true(all(p$env_covariates$value[p$env_covariates$variable == "sst"] == 29))  # placeholder replaced
   expect_true(all(p$env_covariates$value[p$env_covariates$variable == "dhw"] == cv$value[cv$variable == "dhw"]))
   expect_false("API storm" %in% p$disturbances$event)                       # user year 2017 kept
   expect_true("API storm 2" %in% p$disturbances$event)
-  expect_error(read_ttm_project(td, use_acquired = FALSE), "blank")
+  expect_error(read_ttm_project(td, use_acquired = FALSE), "area_km2")
 })
 
 test_that("observation error in data inputs propagates to simulations", {

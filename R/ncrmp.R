@@ -24,8 +24,9 @@
 #' @param area_m2 sampled area per station (default 177 m2, 7.5 m radius)
 #' @return data frame year, psu, station, strat, species_cd, num, len, area_m2
 #' @export
-read_ncrmp_fish <- function(file, area_m2) {
-  if (missing(area_m2) || is.null(area_m2) || length(area_m2) != 1L || !is.finite(area_m2) || area_m2 <= 0) {
+read_ncrmp_fish <- function(file, area_m2 = pi * 7.5^2) {
+  # default: NCRMP reef-fish visual census cylinder of 7.5 m radius (177 m2)
+  if (is.null(area_m2) || length(area_m2) != 1L || !is.finite(area_m2) || area_m2 <= 0) {
     stop("Missing or invalid 'area_m2' in read_ncrmp_fish(). Supply the positive sampled area (m^2) per station in 'area_m2'.")
   }
   x <- utils::read.csv(file, stringsAsFactors = FALSE, check.names = FALSE)
@@ -117,8 +118,8 @@ ncrmp_stratified_biomass <- function(fish, species_map, strata) {
 #' @param min_cv floor applied to survey CVs
 #' @return list(indices = rows for indices.csv, priors = group mean density)
 #' @export
-ncrmp_to_inputs <- function(dens, role, min_cv) {
-  if (missing(role) || is.null(role) || !nzchar(as.character(role)) || is.na(role)) {
+ncrmp_to_inputs <- function(dens, role = "validate", min_cv) {
+  if (is.null(role) || !nzchar(as.character(role)) || is.na(role)) {
     stop("Missing 'role' in ncrmp_to_inputs(). Supply an explicit index role (e.g., 'fit', 'validate', or 'anchor') in 'role'.")
   }
   if (missing(min_cv) || is.null(min_cv) || length(min_cv) != 1L || !is.finite(min_cv) || min_cv < 0) {

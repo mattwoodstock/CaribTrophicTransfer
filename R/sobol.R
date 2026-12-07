@@ -84,7 +84,7 @@ sobol_factors <- function(proj) {
 #' @param seed random seed
 #' @return data frame output, factor, S1, S1_lo, S1_hi, ST, ST_lo, ST_hi, plus attribute `runs`
 #' @export
-sobol_analysis <- function(proj, N, factors = sobol_factors(proj), groups = NULL, n_boot = 200,
+sobol_analysis <- function(proj, N = 500, factors = sobol_factors(proj), groups = NULL, n_boot = 200,
                            cores = proj$settings$cores, seed = proj$settings$seed) {
   if (is.null(N) || length(N) != 1L || !is.finite(N) || N < 1) {
     stop("Missing or invalid 'N' in sobol_analysis(). Supply a positive integer for base sample size 'N'.")
@@ -159,7 +159,7 @@ sobol_analysis <- function(proj, N, factors = sobol_factors(proj), groups = NULL
 #' @param n_boot bootstrap replicates (90% intervals)
 #' @param seed random seed for the bootstrap
 #' @export
-sobol_estimate <- function(raw, n_boot, seed) {
+sobol_estimate <- function(raw, n_boot = 200, seed = 1) {
   if (is.null(raw) || !all(c("FA", "FB", "FAB") %in% names(raw))) {
     stop("Invalid 'raw' argument in sobol_estimate(). Supply a list containing 'FA', 'FB', and 'FAB'.")
   }

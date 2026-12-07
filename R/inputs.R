@@ -421,8 +421,29 @@ validate_ttm_project <- function(proj) {
     if (any(is.na(proj$indices$cv))) {
       stop("Missing 'cv' values in 'indices.csv'. Add explicit observation 'cv' values in 'indices.csv'.")
     }
+    # Observation-model columns. Blank hyperstability means a proportional index (beta = 1);
+    # catchability creep applies to fishery-dependent indices only and comes from the
+    # 'effort_creep' setting unless given per index; type defaults to a relative index.
+    ix <- proj$indices
+    if (!"fishery_dependent" %in% names(ix)) ix$fishery_dependent <- NA
+    fd <- as.logical(ix$fishery_dependent)
+    fd[is.na(fd)] <- grepl("CPUE", ix$index[is.na(fd)], ignore.case = TRUE)
+    ix$fishery_dependent <- fd
+    if (!"hyperstability" %in% names(ix)) ix$hyperstability <- NA
+    ix$hyperstability[is.na(ix$hyperstability)] <- 1
+    if (!"creep" %in% names(ix)) ix$creep <- NA
+    if (any(fd & is.na(ix$creep))) {
+      .require_setting(st, "effort_creep", "required for fishery-dependent indices without a 'creep' value")
+      ix$creep[fd & is.na(ix$creep)] <- st$effort_creep
+    }
+    ix$creep[!fd] <- 0
+    if (!"type" %in% names(ix)) ix$type <- NA
+    ix$type[is.na(ix$type) | ix$type == ""] <- "relative"
+    if (!"lambda" %in% names(ix)) ix$lambda <- NA
+    ix$lambda[is.na(ix$lambda)] <- 1                      # equal likelihood weight
+    proj$indices <- ix
   }
-  
+
   proj$years <- seq(st$hist_start, st$proj_end)
   proj$hist_years <- seq(st$hist_start, st$hist_end)
   proj
