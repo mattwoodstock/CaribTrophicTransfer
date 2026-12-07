@@ -13,7 +13,7 @@ if (requireNamespace("CaribTTM", quietly = TRUE)) library(CaribTTM) else devtool
 n_draws <- if (length(args) >= 1) as.integer(args[1]) else 500
 cores <- if (length(args) >= 2) as.integer(args[2]) else max(1, parallel::detectCores() - 1)
 
-proj <- read_ttm_project("Projects/StCroix_Trap")
+proj <- read_ttm_project("Projects/StCroix_Trap", data_dir = Sys.getenv("TTM_DATA_DIR", "data_assumed"))
 proj$settings$sir_adaptive_rounds <- 2   # survey anchoring makes draws ~5x costlier; 3 x 500 draws per variant
 proj$settings$cores <- 1   # parallelism is across variants
 proj$settings$sir_resample <- 1000

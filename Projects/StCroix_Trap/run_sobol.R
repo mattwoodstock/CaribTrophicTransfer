@@ -6,7 +6,7 @@ args <- commandArgs(trailingOnly = TRUE)
 if (requireNamespace("CaribTTM", quietly = TRUE)) library(CaribTTM) else devtools::load_all(".", quiet = TRUE)
 N <- if (length(args) >= 1) as.integer(args[1]) else 400
 cores <- if (length(args) >= 2) as.integer(args[2]) else 4
-proj <- read_ttm_project("Projects/StCroix_Trap")
+proj <- read_ttm_project("Projects/StCroix_Trap", data_dir = Sys.getenv("TTM_DATA_DIR", "data_assumed"))
 t0 <- Sys.time()
 s <- sobol_analysis(proj, N = N, cores = cores, n_boot = 300)
 message(sprintf("Sobol' analysis: %d model evaluations in %.1f min", attr(s, "runs"),

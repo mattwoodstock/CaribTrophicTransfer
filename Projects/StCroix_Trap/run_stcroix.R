@@ -5,6 +5,11 @@
 #   Rscript Projects/StCroix_Trap/run_stcroix.R            # full run (settings n_draws)
 #   Rscript Projects/StCroix_Trap/run_stcroix.R 100        # quick run with 100 draws
 #
+# Inputs: data_assumed/ (complete; includes expert-judgement values, reconstructed
+# series and placeholder CVs listed in data_assumed/assumption_register.csv) is used by
+# default. To run on documented values only, fill the blanks in data/ and set
+#   TTM_DATA_DIR=data Rscript Projects/StCroix_Trap/run_stcroix.R
+#
 # Outputs (Projects/StCroix_Trap/output/):
 #   tables/  SPF hand-off tables, reference points, indicators, benchmark check
 #   figures/ standard figure set
@@ -19,7 +24,7 @@ if (requireNamespace("CaribTTM", quietly = TRUE)) {
 
 proj_dir <- "Projects/StCroix_Trap"
 out_dir  <- file.path(proj_dir, "output")
-proj <- read_ttm_project(proj_dir)
+proj <- read_ttm_project(proj_dir, data_dir = Sys.getenv("TTM_DATA_DIR", "data_assumed"))
 if (length(args)) proj$settings$n_draws <- proj$settings$sir_resample <- as.integer(args[1])
 print(proj)
 

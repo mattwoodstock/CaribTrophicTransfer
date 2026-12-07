@@ -137,17 +137,22 @@ ttm_default_settings <- function() {
 
 #' Read a TTM project directory
 #'
-#' @param dir directory containing the project CSV files (or a `data/`
-#'   sub-directory containing them).
+#' @param dir directory containing the project CSV files, or a project directory
+#'   whose `data_dir` sub-directory contains them.
+#' @param data_dir sub-directory used when `dir` is a project directory: `"data"`
+#'   (documented values only; blanks where no source exists) or `"data_assumed"`
+#'   (complete set including expert-judgement values, reconstructed series and
+#'   placeholder CVs). Default: the `TTM_DATA_DIR` environment variable, else `"data"`.
 #' @param use_acquired merge API-acquired data from `data/acquired/`
 #'   ([acquire_project_data()]) where the user left blanks. Default:
 #'   `settings$use_acquired` (TRUE). User-entered values always take precedence.
 #' @param validate validate and complete the project (FALSE returns raw tables).
 #' @return a `ttm_project` list.
 #' @export
-read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
-  if (dir.exists(file.path(dir, "data")) && !file.exists(file.path(dir, "settings.csv")))
-    dir <- file.path(dir, "data")
+read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE,
+                             data_dir = Sys.getenv("TTM_DATA_DIR", "data")) {
+  if (dir.exists(file.path(dir, data_dir)) && !file.exists(file.path(dir, "settings.csv")))
+    dir <- file.path(dir, data_dir)
   f <- function(x, req = FALSE) .read_csv(file.path(dir, x), required = req, label = x)
   
   s_df <- f("settings.csv", TRUE)
