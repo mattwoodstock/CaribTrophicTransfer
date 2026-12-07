@@ -14,50 +14,92 @@
 
 .fit_indices <- function(proj) {
   idx <- proj$indices
-  if (is.null(idx) || !nrow(idx)) return(NULL)
-  if (!"role" %in% names(idx)) idx$role <- "fit"
-  idx$role[is.na(idx$role) | idx$role == ""] <- "fit"
+  if (is.null(idx)) {
+    message("No 'indices.csv' data found; skipping fitting index selection.")
+    return(NULL)
+  }
+  if (!nrow(idx)) {
+    message("'indices.csv' has no rows; skipping fitting index selection.")
+    return(NULL)
+  }
+  .require_cols(idx, c("year", "group", "value", "cv", "role"), "indices.csv")
+  if (any(is.na(idx$role) | trimws(idx$role) == "")) {
+    stop("Missing 'role' in 'indices.csv'. Add explicit 'role' values ('fit', 'validate', 'anchor', or 'trend') in 'indices.csv'.")
+  }
+  if (any(is.na(idx$cv) | !is.finite(idx$cv) | idx$cv <= 0)) {
+    stop("Missing or non-positive 'cv' in 'indices.csv'. Add positive 'cv' values in 'indices.csv'.")
+  }
+  min_cv <- .require_setting(proj$settings, "index_min_cv")
   hy <- proj$settings$holdout_from_year
   if (!is.null(hy) && !is.na(hy)) idx$role[idx$year >= hy] <- "validate"
-  idx <- .fill_col(idx, "cv", proj$settings$index_min_cv)
+  idx$cv <- pmax(idx$cv, min_cv)
   idx[idx$role == "fit" & idx$year %in% proj$hist_years, , drop = FALSE]
 }
 
 .validate_indices <- function(proj) {
   idx <- proj$indices
-  if (is.null(idx) || !nrow(idx)) return(NULL)
-  if (!"role" %in% names(idx)) idx$role <- "fit"
-  idx$role[is.na(idx$role) | idx$role == ""] <- "fit"
+  if (is.null(idx)) {
+    message("No 'indices.csv' data found; skipping validation index selection.")
+    return(NULL)
+  }
+  if (!nrow(idx)) {
+    message("'indices.csv' has no rows; skipping validation index selection.")
+    return(NULL)
+  }
+  .require_cols(idx, c("year", "group", "value", "cv", "role"), "indices.csv")
+  if (any(is.na(idx$role) | trimws(idx$role) == "")) {
+    stop("Missing 'role' in 'indices.csv'. Add explicit 'role' values ('fit', 'validate', 'anchor', or 'trend') in 'indices.csv'.")
+  }
+  if (any(is.na(idx$cv) | !is.finite(idx$cv) | idx$cv <= 0)) {
+    stop("Missing or non-positive 'cv' in 'indices.csv'. Add positive 'cv' values in 'indices.csv'.")
+  }
+  min_cv <- .require_setting(proj$settings, "index_min_cv")
   hy <- proj$settings$holdout_from_year
   if (!is.null(hy) && !is.na(hy)) idx$role[idx$year >= hy] <- "validate"
-  idx <- .fill_col(idx, "cv", proj$settings$index_min_cv)
+  idx$cv <- pmax(idx$cv, min_cv)
   idx[idx$role == "validate" & idx$year %in% proj$hist_years, , drop = FALSE]
 }
 
 # NLL of every prior draw for a given set of index rows (lognormal, analytic q)
 .index_nll_rows <- function(B, idx, min_cv) {
   if (is.null(idx) || !nrow(idx)) return(matrix(0, dim(B)[1], 0))
+  .require_cols(idx, c("index", "group", "year", "value", "cv", "hyperstability", "creep", "type"), "indices.csv")
   names_i <- unique(idx$index)
   nll <- matrix(0, dim(B)[1], length(names_i), dimnames = list(NULL, names_i))
   for (nm in names_i) {
     x <- idx[idx$index == nm, ]
     grp <- strsplit(x$group[1], ";")[[1]]
+    if (any(is.na(x$cv) | !is.finite(x$cv))) {
+      stop("Missing 'cv' in 'indices.csv' for index '", nm, "'. Add explicit 'cv' values in 'indices.csv'.")
+    }
     sig <- sqrt(log(1 + pmax(x$cv, min_cv)^2)); wv <- 1 / sig^2
-    Bs <- matrix(B[, as.character(x$year), grp, drop = FALSE], nrow = dim(B)[1])
     Bs <- if (length(grp) > 1) {
       a <- B[, as.character(x$year), grp, drop = FALSE]; apply(a, c(1, 2), sum)
     } else matrix(B[, as.character(x$year), grp], nrow = dim(B)[1])
     # observation model: I_t = q (1 + creep)^(t - t0) B_t^beta  (hyperstability beta < 1;
     # catchability creep for fishery-dependent CPUE; Harley et al. 2001, Maunder & Punt 2004)
-    beta <- if ("hyperstability" %in% names(x) && is.finite(x$hyperstability[1])) x$hyperstability[1] else 1
-    creep <- if ("creep" %in% names(x) && is.finite(x$creep[1])) x$creep[1] else 0
+    if (is.na(x$hyperstability[1]) || !is.finite(x$hyperstability[1])) {
+      stop("Missing 'hyperstability' in 'indices.csv' for index '", nm, "'. Add a numeric 'hyperstability' value in 'indices.csv'.")
+    }
+    if (is.na(x$creep[1]) || !is.finite(x$creep[1])) {
+      stop("Missing 'creep' in 'indices.csv' for index '", nm, "'. Add a numeric 'creep' value in 'indices.csv'.")
+    }
+    beta <- x$hyperstability[1]
+    creep <- x$creep[1]
     lcreep <- log(1 + creep) * (x$year - min(x$year))
     lr <- sweep(-beta * log(pmax(Bs, 1e-12)), 2, log(x$value) - lcreep, "+")
-    absolute <- "type" %in% names(x) && identical(tolower(x$type[1]), "absolute")
+    absolute <- identical(tolower(x$type[1]), "absolute")
     if (absolute) {
       # absolute biomass index (t): q is detectability / availability with a lognormal prior
-      q0 <- if ("q_prior" %in% names(x) && is.finite(x$q_prior[1])) x$q_prior[1] else 1
-      sq <- sqrt(log(1 + (if ("q_cv" %in% names(x) && is.finite(x$q_cv[1])) x$q_cv[1] else 0.5)^2))
+      .require_cols(x, c("q_prior", "q_cv"), "indices.csv", paste0("absolute index '", nm, "'"))
+      if (is.na(x$q_prior[1]) || !is.finite(x$q_prior[1]) || x$q_prior[1] <= 0) {
+        stop("Missing or non-positive 'q_prior' in 'indices.csv' for absolute index '", nm, "'. Add positive 'q_prior' in 'indices.csv'.")
+      }
+      if (is.na(x$q_cv[1]) || !is.finite(x$q_cv[1]) || x$q_cv[1] < 0) {
+        stop("Missing or negative 'q_cv' in 'indices.csv' for absolute index '", nm, "'. Add non-negative 'q_cv' in 'indices.csv'.")
+      }
+      q0 <- x$q_prior[1]
+      sq <- sqrt(log(1 + x$q_cv[1]^2))
       wq <- 1 / sq^2
       lq <- (as.vector(lr %*% wv) + wq * log(q0)) / (sum(wv) + wq)
       nll[, nm] <- sum(log(sig)) + 0.5 * rowSums(sweep((lr - lq)^2, 2, wv, "*")) + 0.5 * wq * (lq - log(q0))^2
@@ -71,12 +113,17 @@
 
 .bench_nll_rows <- function(MM_ref, bm, groups = NULL) {
   if (is.null(bm) || !nrow(bm)) return(matrix(0, nrow(MM_ref), 0))
+  .require_cols(bm, c("group", "metric", "value_lb", "sir_cv"), "benchmarks.csv")
   bm_model_lb <- if (is.null(groups)) as.numeric(bm$value_lb) else .benchmark_model_lb(bm, groups)
   nll <- matrix(0, nrow(MM_ref), nrow(bm), dimnames = list(NULL, paste(bm$group, bm$metric, sep = "_")))
   for (j in seq_len(nrow(bm))) {
     grp <- strsplit(bm$group[j], ";")[[1]]
+    if (is.na(bm$sir_cv[j]) || !is.finite(bm$sir_cv[j]) || bm$sir_cv[j] <= 0) {
+      stop("Missing or non-positive 'sir_cv' in 'benchmarks.csv' for row ", j,
+           " (group='", bm$group[j], "', metric='", bm$metric[j], "'). Add positive 'sir_cv' in 'benchmarks.csv'.")
+    }
     pred <- t_to_lb(rowSums(MM_ref[, grp, drop = FALSE]))
-    sig <- sqrt(log(1 + ifelse(is.na(bm$sir_cv[j]), 0.5, bm$sir_cv[j])^2))
+    sig <- sqrt(log(1 + bm$sir_cv[j]^2))
     nll[, j] <- log(sig) + 0.5 * ((log(bm_model_lb[j]) - log(pred)) / sig)^2
   }
   nll
@@ -88,7 +135,10 @@
 .survey_nll <- function(s1, st) {
   tot <- rep(0, nrow(s1$MMSY_ref))
   if (!is.null(s1$anchor_misfit)) {
-    sa <- st$anchor_misfit_sd; if (is.null(sa) || is.na(sa)) sa <- 0.1
+    sa <- .require_setting(st, "anchor_misfit_sd", "required when survey anchor indices are present")
+    if (!is.finite(sa) || sa <= 0) {
+      stop("Invalid 'anchor_misfit_sd' in 'settings.csv'. Set 'anchor_misfit_sd' > 0 in 'settings.csv'.")
+    }
     an <- 0.5 * (pmin(abs(s1$anchor_misfit), 20) / sa)^2; an[!is.finite(an)] <- 0.5 * (20 / sa)^2
     tot <- tot + rowSums(an)
   }
@@ -96,30 +146,14 @@
   tot
 }
 
-.total_nll <- function(res, idx, bm, survey = TRUE) {
-  s1 <- res$stage1
-  n_draws <- nrow(s1$MMSY_ref)
-  tot <- rep(0, n_draws)
-  
-  if (!is.null(idx) && length(idx) > 0 && !is.null(s1$catch_nll)) {
-    cn <- s1$catch_nll[, idx, drop = FALSE]
-    if (ncol(cn) > 0) tot <- tot + rowSums(cn)
+.sir_bm <- function(proj) {
+  bm <- proj$benchmarks
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping SIR benchmark selection.")
+    return(NULL)
   }
-  
-  if (isTRUE(survey) && !is.null(s1$survey_nll) && ncol(s1$survey_nll) > 0) {
-    tot <- tot + rowSums(s1$survey_nll)
-  }
-  
-  if (!is.null(s1$prior_nll) && ncol(s1$prior_nll) > 0) {
-    tot <- tot + rowSums(s1$prior_nll)
-  }
-  
-  nb <- .bench_nll_rows(s1$MMSY_ref, bm, res$proj$groups)
-  if (!is.null(nb) && ncol(nb) > 0) {
-    tot <- tot + rowSums(nb)
-  }
-  
-  tot
+  .require_cols(bm, "use_in_sir", "benchmarks.csv")
+  bm[as.logical(bm$use_in_sir) %in% TRUE, , drop = FALSE]
 }
 
 .sir_bm <- function(proj) {
@@ -148,6 +182,7 @@
 validate_out_of_sample <- function(res, idx_fit = .fit_indices(res$proj), idx_val = .validate_indices(res$proj),
                                    bm = .sir_bm(res$proj)) {
   if (is.null(idx_val) || !nrow(idx_val)) stop("No held-out index observations (set role = 'validate' or settings$holdout_from_year)")
+  .require_cols(idx_val, c("index", "group", "year", "value", "cv", "hyperstability", "creep", "type"), "indices.csv")
   s1 <- res$stage1; st <- res$proj$settings
   nll <- .total_nll(res, idx_fit, bm)
   w <- exp(-(nll - min(nll))); w <- w / sum(w)
@@ -161,16 +196,29 @@ validate_out_of_sample <- function(res, idx_fit = .fit_indices(res$proj), idx_va
       a <- s1$B[draw, as.character(yrs), grp, drop = FALSE]
       matrix(apply(a, c(1, 2), sum), nrow = length(draw))
     }
-    beta <- if ("hyperstability" %in% names(v) && is.finite(v$hyperstability[1])) v$hyperstability[1] else 1
-    creep <- if ("creep" %in% names(v) && is.finite(v$creep[1])) v$creep[1] else 0
+    if (is.na(v$hyperstability[1]) || !is.finite(v$hyperstability[1])) {
+      stop("Missing 'hyperstability' in 'indices.csv' for validation index '", nm, "'. Add a numeric 'hyperstability' value in 'indices.csv'.")
+    }
+    if (is.na(v$creep[1]) || !is.finite(v$creep[1])) {
+      stop("Missing 'creep' in 'indices.csv' for validation index '", nm, "'. Add a numeric 'creep' value in 'indices.csv'.")
+    }
+    beta <- v$hyperstability[1]
+    creep <- v$creep[1]
     y0 <- min(c(v$year, if (!is.null(f)) f$year))
     cf <- function(yrs) (1 + creep)^(yrs - y0)
     Bv <- sweep(Bsum(v$year)^beta, 2, cf(v$year), "*")
     sig_v <- sqrt(log(1 + pmax(v$cv, st$index_min_cv)^2))
-    absolute <- "type" %in% names(v) && identical(tolower(v$type[1]), "absolute")
+    absolute <- identical(tolower(v$type[1]), "absolute")
     if (absolute) {
       # absolute survey (e.g., NCRMP biomass, t): predicted = q x B, q ~ lognormal(q_prior, q_cv), plus survey error
-      q0 <- if (is.finite(v$q_prior[1])) v$q_prior[1] else 1; sq <- sqrt(log(1 + (if (is.finite(v$q_cv[1])) v$q_cv[1] else 0.5)^2))
+      .require_cols(v, c("q_prior", "q_cv"), "indices.csv", paste0("absolute validation index '", nm, "'"))
+      if (is.na(v$q_prior[1]) || !is.finite(v$q_prior[1]) || v$q_prior[1] <= 0) {
+        stop("Missing or non-positive 'q_prior' in 'indices.csv' for absolute index '", nm, "'. Add positive 'q_prior' in 'indices.csv'.")
+      }
+      if (is.na(v$q_cv[1]) || !is.finite(v$q_cv[1]) || v$q_cv[1] < 0) {
+        stop("Missing or negative 'q_cv' in 'indices.csv' for absolute index '", nm, "'. Add non-negative 'q_cv' in 'indices.csv'.")
+      }
+      q0 <- v$q_prior[1]; sq <- sqrt(log(1 + v$q_cv[1]^2))
       qd <- q0 * exp(stats::rnorm(nrow(Bv), -sq^2 / 2, sq))
       pred <- sweep(Bv, 1, qd, "*") * exp(matrix(stats::rnorm(length(Bv), 0, rep(sig_v, each = nrow(Bv))), nrow = nrow(Bv)))
       obs <- v$value; naive <- rep(NA_real_, nrow(v))
@@ -214,7 +262,15 @@ validate_out_of_sample <- function(res, idx_fit = .fit_indices(res$proj), idx_va
 #' @export
 loo_benchmarks <- function(res) {
   bm <- .sir_bm(res$proj)
-  if (is.null(bm) || !nrow(bm)) stop("No SIR benchmarks")
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping leave-one-benchmark-out validation.")
+    return(NULL)
+  }
+  if (!nrow(bm)) {
+    message("No SIR benchmarks (use_in_sir=TRUE) in 'benchmarks.csv'; skipping leave-one-benchmark-out validation.")
+    return(NULL)
+  }
+  .require_cols(bm, c("group", "metric", "value_lb"), "benchmarks.csv")
   idx <- .fit_indices(res$proj); s1 <- res$stage1
   do.call(rbind, lapply(seq_len(nrow(bm)), function(j) {
     nll <- .total_nll(res, idx, bm[-j, , drop = FALSE])
@@ -242,12 +298,17 @@ retrospective_peel <- function(res, peels = c(3, 6, 9)) {
   g <- res$proj$groups; grp <- intersect(focus_groups(res$proj), g$group[g$harvest_allowed])
   base_w <- { n <- .total_nll(res, idx, bm); w <- exp(-(n - min(n))); w / sum(w) }
   base <- vapply(grp, function(gi) .wquantile(s1$MMSY_ref[, gi], base_w, 0.5), numeric(1))
-  ty <- if (is.null(idx)) NA else max(idx$year)
+  if (is.null(idx) || !nrow(idx)) {
+    message("No fitting index observations available; skipping retrospective data peels.")
+    ty <- NA_integer_
+  } else {
+    ty <- max(idx$year)
+  }
   do.call(rbind, lapply(peels, function(pk) {
-    ii <- if (is.null(idx)) NULL else idx[idx$year <= ty - pk, ]
+    ii <- if (is.na(ty)) NULL else idx[idx$year <= ty - pk, ]
     n <- .total_nll(res, ii, bm); w <- exp(-(n - min(n))); w <- w / sum(w)
     est <- vapply(grp, function(gi) .wquantile(s1$MMSY_ref[, gi], w, 0.5), numeric(1))
-    data.frame(peel_years = pk, terminal_index_year = ty - pk, group = grp, rel_change_MMSY = est / base - 1,
-               row.names = NULL)
+    data.frame(peel_years = pk, terminal_index_year = if (is.na(ty)) NA_integer_ else ty - pk,
+               group = grp, rel_change_MMSY = est / base - 1, row.names = NULL)
   }))
 }

@@ -2,8 +2,15 @@
 # Reference points, guild aggregation, gear allocation and SPF hand-off tables
 # ==============================================================================
 .benchmark_model_lb <- function(bm, groups) {
+  if (is.null(bm) || !nrow(bm)) return(numeric(0))
+  .require_cols(bm, c("group", "value_lb", "basis"), "benchmarks.csv")
   val <- as.numeric(bm$value_lb)
-  if (is.null(bm) || !nrow(bm)) return(val)
+  if (any(is.na(val) | !is.finite(val))) {
+    stop("Missing or non-finite 'value_lb' in 'benchmarks.csv'. Add numeric 'value_lb' values in 'benchmarks.csv'.")
+  }
+  if (any(is.na(bm$basis) | trimws(as.character(bm$basis)) == "")) {
+    stop("Missing 'basis' in 'benchmarks.csv'. Set 'basis' to 'reported' or 'model' in 'benchmarks.csv'.")
+  }
   cf <- if (!is.null(groups) && "landings_conversion" %in% names(groups)) {
     as.numeric(groups$landings_conversion[match(bm$group, groups$group)])
   } else {
@@ -20,12 +27,7 @@
   } else {
     active <- active & is.na(y0)
   }
-  basis <- if ("basis" %in% names(bm)) {
-    b <- tolower(trimws(as.character(bm$basis)))
-    ifelse(is.na(b) | b == "", "reported", b)
-  } else {
-    rep("reported", nrow(bm))
-  }
+  basis <- tolower(trimws(as.character(bm$basis)))
   apply_conv <- active & (basis %in% c("reported", "landings", "meat", "tail"))
   val[apply_conv] <- val[apply_conv] * cf[apply_conv]
   val
@@ -45,7 +47,13 @@
 #' @param scenario scenario name
 #' @export
 get_metric <- function(res, metric, scenario = "Baseline") {
+  if (is.null(res$results[[scenario]])) {
+    stop("Scenario '", scenario, "' not found in simulation results. Run run_ttm() with scenario '", scenario, "'.")
+  }
   a <- res$results[[scenario]][[metric]]
+  if (is.null(a)) {
+    stop("Metric '", metric, "' not found in simulation results for scenario '", scenario, "'.")
+  }
   rows <- if (is.null(res$row_of_draw)) res$draws else res$row_of_draw[res$draws]
   idx <- c(list(rows), rep(list(TRUE), length(dim(a)) - 1))
   do.call(`[`, c(list(a), idx, list(drop = FALSE)))
@@ -53,7 +61,11 @@ get_metric <- function(res, metric, scenario = "Baseline") {
 
 .ref_years <- function(res, years = NULL) {
   st <- res$proj$settings
-  if (is.null(years)) years <- seq(st$hist_end - st$ref_years + 1, st$hist_end)
+  if (is.null(years)) {
+    hist_end <- .require_setting(st, "hist_end")
+    ref_yrs <- .require_setting(st, "ref_years")
+    years <- seq(hist_end - ref_yrs + 1, hist_end)
+  }
   as.character(years)
 }
 
@@ -65,13 +77,16 @@ get_metric <- function(res, metric, scenario = "Baseline") {
 #' @param groups optional subset of groups
 #' @export
 summarize_timeseries <- function(res, metric = "MMSY", scenarios = res$scenarios, groups = NULL) {
+  if (is.null(scenarios) || !length(scenarios)) {
+    stop("No scenarios supplied to summarize_timeseries(). Pass 'scenarios' or define scenarios in 'scenarios.csv'.")
+  }
   out <- list()
   for (s in scenarios) {
     a <- switch(metric,
-      BBmsy = get_metric(res, "B", s) / get_metric(res, "BMSY", s),
-      U = get_metric(res, "C", s) / get_metric(res, "MMSY", s),
-      EU = get_metric(res, "C", s) / get_metric(res, "P", s),
-      get_metric(res, metric, s))
+                BBmsy = get_metric(res, "B", s) / get_metric(res, "BMSY", s),
+                U = get_metric(res, "C", s) / get_metric(res, "MMSY", s),
+                EU = get_metric(res, "C", s) / get_metric(res, "P", s),
+                get_metric(res, metric, s))
     yrs <- dimnames(a)[[2]]; gr <- dimnames(a)[[3]]
     if (!is.null(groups)) gr <- intersect(gr, groups)
     for (gi in gr) for (y in yrs) {
@@ -105,16 +120,23 @@ summarize_timeseries <- function(res, metric = "MMSY", scenarios = res$scenarios
 reference_points <- function(res, scenario = "Baseline", years = NULL, basis = c("model", "reported")) {
   basis <- match.arg(basis)
   proj <- res$proj; g <- proj$groups; st <- proj$settings
+  pstar <- .require_setting(st, "pstar")
+  bbmsy_thr <- .require_setting(st, "bbmsy_overfished")
+  .require_cols(g, c("group", "fmp_complex", "guild", "group_type", "trap_relevant", "harvest_allowed", "data_tier"),
+                "groups.csv")
   yy <- .ref_years(res, years)
   m <- function(metric) apply(get_metric(res, metric, scenario)[, yy, , drop = FALSE], c(1, 3), mean)
   MMSY <- m("MMSY"); MMSY0 <- m("MMSY0"); K <- m("K"); K0 <- m("K0")
   BMSY <- m("BMSY"); B <- m("B"); C <- m("C"); P <- m("P")
   TL <- res$TL[res$draws, , drop = FALSE]
+  if (is.null(res$catch_shortfall)) {
+    message("No 'catch_shortfall' data found in results; setting landings_shortfall to NA.")
+  }
   rows <- lapply(g$group, function(gi) {
     mm <- .q(MMSY[, gi])
     data.frame(
       scenario = scenario, group = gi, fmp_complex = g[gi, "fmp_complex"],
-      guild = if ("guild" %in% names(g)) g[gi, "guild"] else NA,
+      guild = g[gi, "guild"],
       group_type = g[gi, "group_type"], trap_relevant = g[gi, "trap_relevant"],
       harvest_allowed = g[gi, "harvest_allowed"], data_tier = g[gi, "data_tier"],
       TL = stats::median(TL[, gi]),
@@ -125,14 +147,14 @@ reference_points <- function(res, scenario = "Baseline", years = NULL, basis = c
       MMSY_cv = stats::sd(MMSY[, gi]) / mean(MMSY[, gi]),
       MMSY0_p50_t = stats::median(MMSY0[, gi]),
       OFL_proxy_t = mm[["p50"]],
-      target_t = unname(stats::quantile(MMSY[, gi], st$pstar)),
+      target_t = unname(stats::quantile(MMSY[, gi], pstar)),
       production_p50_t = stats::median(P[, gi]),
       catch_t = stats::median(C[, gi]),
       EU = stats::median(C[, gi] / P[, gi]),
       U_catch_over_MMSY = stats::median(C[, gi] / MMSY[, gi]),
       P_overfishing = mean(C[, gi] > MMSY[, gi]),
-      P_overfished = mean(B[, gi] / BMSY[, gi] < st$bbmsy_overfished),
-      landings_shortfall = if (is.null(res$catch_shortfall)) NA else
+      P_overfished = mean(B[, gi] / BMSY[, gi] < bbmsy_thr),
+      landings_shortfall = if (is.null(res$catch_shortfall)) NA_real_ else
         round(stats::median(res$catch_shortfall[res$draws, gi]), 4),
       stringsAsFactors = FALSE)
   })
@@ -141,7 +163,7 @@ reference_points <- function(res, scenario = "Baseline", years = NULL, basis = c
   rp$calibrated <- calibrated
   rp$status <- with(rp, ifelse(!harvest_allowed, "Prohibited",
                                ifelse(!calibrated, "Outside focus (uncalibrated)",
-                                      ifelse(B_over_BMSY < st$bbmsy_overfished, "Overfished",
+                                      ifelse(B_over_BMSY < bbmsy_thr, "Overfished",
                                              ifelse(catch_t > OFL_proxy_t, "Overfishing",
                                                     ifelse(catch_t > target_t, "Caution", "Below target"))))))
   lb <- grep("_t$", names(rp), value = TRUE)
@@ -169,7 +191,10 @@ reference_points <- function(res, scenario = "Baseline", years = NULL, basis = c
 #' @export
 aggregate_mmsy <- function(res, by = "guild", scenario = "Baseline", years = NULL, fmp_only = TRUE) {
   g <- res$proj$groups
-  if (!by %in% names(g)) stop("Column not in groups.csv: ", by)
+  if (!by %in% names(g)) {
+    stop("Column '", by, "' not found in 'groups.csv'. Add column '", by, "' to 'groups.csv' or choose another grouping column.")
+  }
+  pstar <- .require_setting(res$proj$settings, "pstar")
   yy <- .ref_years(res, years)
   MMSY <- apply(get_metric(res, "MMSY", scenario)[, yy, , drop = FALSE], c(1, 3), mean)
   C <- apply(get_metric(res, "C", scenario)[, yy, , drop = FALSE], c(1, 3), mean)
@@ -181,7 +206,7 @@ aggregate_mmsy <- function(res, by = "guild", scenario = "Baseline", years = NUL
     qq <- .q(tot)
     data.frame(scenario = scenario, level = by, name = l, n_groups = length(gi),
                MMSY_p05_t = qq[["p05"]], MMSY_p50_t = qq[["p50"]], MMSY_p95_t = qq[["p95"]],
-               target_t = unname(stats::quantile(tot, res$proj$settings$pstar)),
+               target_t = unname(stats::quantile(tot, pstar)),
                catch_t = stats::median(ct), P_overfishing = mean(ct > tot),
                MMSY_p50_lb = t_to_lb(qq[["p50"]]), catch_lb = t_to_lb(stats::median(ct)))
   }))
@@ -211,9 +236,13 @@ gear_allocation <- function(res, scenario = "Baseline", years = NULL,
                             method = res$proj$settings$gear_alloc_method, stat = "MMSY",
                             focus_only = TRUE) {
   proj <- res$proj; g <- proj$groups; gears <- proj$gear_names
+  if (is.null(method) || !nzchar(as.character(method)) || is.na(method)) {
+    stop("Missing 'gear_alloc_method' in 'settings.csv' and gear_allocation(). Add 'gear_alloc_method' ('catch_share' or 'slide') to 'settings.csv'.")
+  }
+  pstar <- .require_setting(proj$settings, "pstar")
   # choke candidates: SIR-calibrated (focus) groups only, unless focus_only = FALSE
   cand <- if (focus_only && !is.null(res$sir)) g$group %in% focus_groups(proj) else rep(TRUE, nrow(g))
-  if (!length(gears)) stop("No gears defined (gears.csv / landings.csv)")
+  if (!length(gears)) stop("No gears defined in 'gears.csv' or 'landings.csv'. Add gear definitions to 'gears.csv'.")
   yy <- .ref_years(res, years)
   MMSY <- apply(get_metric(res, stat, scenario)[, yy, , drop = FALSE], c(1, 3), mean)
   Cg <- apply(get_metric(res, "Cg", scenario)[, yy, , , drop = FALSE], c(1, 3, 4), mean)
@@ -226,7 +255,11 @@ gear_allocation <- function(res, scenario = "Baseline", years = NULL,
     a <- if (method == "slide") {
       W <- cg / pmax(rowSums(cg), 1e-12)
       sweep(W, 1, Eff[d, ] / sum(Eff[d, ]), "*")
-    } else sweep(cg, 2, pmax(colSums(cg), 1e-12), "/")
+    } else if (method == "catch_share") {
+      sweep(cg, 2, pmax(colSums(cg), 1e-12), "/")
+    } else {
+      stop("Unknown 'gear_alloc_method' ('", method, "'). Set 'gear_alloc_method' in 'settings.csv' to 'catch_share' or 'slide'.")
+    }
     alloc[d, , ] <- sweep(a, 2, MMSY[d, ], "*")
   }
   targeting <- do.call(rbind, lapply(gears, function(ge) {
@@ -240,8 +273,8 @@ gear_allocation <- function(res, scenario = "Baseline", years = NULL,
     qq <- .q(alloc[, ge, gi]); cc <- stats::median(Cg[, ge, gi])
     data.frame(gear = ge, group = gi, MMSY_gear_p05_t = qq[["p05"]], MMSY_gear_p50_t = qq[["p50"]],
                MMSY_gear_p95_t = qq[["p95"]],
-               MMSY_gear_target_t = unname(stats::quantile(alloc[, ge, gi], proj$settings$pstar)),
-               catch_t = cc, ratio_MMSY_to_catch = ifelse(cc > 0, qq[["p50"]] / cc, NA),
+               MMSY_gear_target_t = unname(stats::quantile(alloc[, ge, gi], pstar)),
+               catch_t = cc, ratio_MMSY_to_catch = ifelse(cc > 0, qq[["p50"]] / cc, NA_real_),
                MMSY_gear_p50_lb = t_to_lb(qq[["p50"]]), catch_lb = t_to_lb(cc))
   }))))
   gear_mmsy <- gear_mmsy[gear_mmsy$catch_t > 0 | gear_mmsy$MMSY_gear_p50_t > 0, ]
@@ -249,7 +282,7 @@ gear_allocation <- function(res, scenario = "Baseline", years = NULL,
     m <- numeric(nd); choke <- character(nd)
     for (d in seq_len(nd)) {
       cc <- Cg[d, ge, ]; ok <- cc > 1e-9 & g$harvest_allowed & cand
-      if (!any(ok)) { m[d] <- NA; choke[d] <- NA; next }
+      if (!any(ok)) { m[d] <- NA_real_; choke[d] <- NA_character_; next }
       rr <- alloc[d, ge, ok] / cc[ok]
       m[d] <- min(rr); choke[d] <- g$group[ok][which.min(rr)]
     }
@@ -258,12 +291,12 @@ gear_allocation <- function(res, scenario = "Baseline", years = NULL,
     data.frame(gear = ge, effort_ref = stats::median(Eff[, ge]),
                effort_multiplier_p05 = mq[["p05"]], effort_multiplier_p50 = mq[["p50"]],
                effort_multiplier_p95 = mq[["p95"]],
-               effort_multiplier_target = unname(stats::quantile(m, proj$settings$pstar, na.rm = TRUE)),
+               effort_multiplier_target = unname(stats::quantile(m, pstar, na.rm = TRUE)),
                effort_ceiling_p50 = mq[["p50"]] * stats::median(Eff[, ge]),
-               effort_ceiling_target = unname(stats::quantile(m, proj$settings$pstar, na.rm = TRUE)) *
+               effort_ceiling_target = unname(stats::quantile(m, pstar, na.rm = TRUE)) *
                  stats::median(Eff[, ge]),
-               choke_group = if (length(tab)) names(tab)[1] else NA,
-               P_choke = if (length(tab)) as.numeric(tab[1]) / nd else NA,
+               choke_group = if (length(tab)) names(tab)[1] else NA_character_,
+               P_choke = if (length(tab)) as.numeric(tab[1]) / nd else NA_real_,
                choke_alternatives = paste(sprintf("%s (%.0f%%)", names(tab), 100 * tab / nd), collapse = "; "))
   }))
   list(targeting = targeting, gear_mmsy = gear_mmsy, effort_ceilings = ceil, draws = alloc,
@@ -278,7 +311,11 @@ gear_allocation <- function(res, scenario = "Baseline", years = NULL,
 #' @param scenarios scenarios
 #' @export
 ecosystem_indicators <- function(res, scenarios = res$scenarios) {
+  if (is.null(scenarios) || !length(scenarios)) {
+    stop("No scenarios supplied to ecosystem_indicators(). Pass 'scenarios' or define scenarios in 'scenarios.csv'.")
+  }
   g <- res$proj$groups; fmp <- g$group_type == "fmp"; h <- res$proj$habitats
+  .require_cols(h, "type", "habitats.csv")
   TL <- res$TL[res$draws, , drop = FALSE]; bf <- res$bfrac[res$draws, , drop = FALSE]
   out <- list()
   for (s in scenarios) {
@@ -314,16 +351,18 @@ ecosystem_indicators <- function(res, scenarios = res$scenarios) {
 #' @export
 benchmark_comparison <- function(res, scenario = "Baseline") {
   bm <- res$proj$benchmarks
-  if (is.null(bm)) return(NULL)
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping benchmark comparison.")
+    return(NULL)
+  }
+  .require_cols(bm, c("group", "value_lb", "basis"), "benchmarks.csv")
+  if (any(is.na(bm$basis) | trimws(as.character(bm$basis)) == "")) {
+    stop("Missing 'basis' in 'benchmarks.csv'. Set 'basis' to 'reported' or 'model' in 'benchmarks.csv'.")
+  }
   rp <- reference_points(res, scenario, basis = "model")
   bm <- merge(bm, rp[, c("group", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb", "target_lb", "catch_lb")],
               by = "group", all.x = TRUE)
-  bm$basis <- if ("basis" %in% names(bm)) {
-    b <- tolower(trimws(as.character(bm$basis)))
-    ifelse(is.na(b) | b == "", "reported", b)
-  } else {
-    rep("reported", nrow(bm))
-  }
+  bm$basis <- tolower(trimws(as.character(bm$basis)))
   bm$value_model_lb <- .benchmark_model_lb(bm, res$proj$groups)
   bm$ratio_MMSYp50_to_benchmark <- bm$MMSY_p50_lb / bm$value_model_lb
   bm
@@ -355,10 +394,14 @@ write_spf_inputs <- function(res, dir, scenario = "Baseline") {
   rp <- reference_points(res, scenario)
   w(cbind(years = paste(range(ry), collapse = "-"), rp), "spf_group_reference_points.csv")
   st <- res$proj$settings
-  if (!is.null(st$proj_end) && st$proj_end > st$hist_end) {
-    py <- seq(max(st$hist_end + 1, st$proj_end - 2), st$proj_end)
+  hist_end <- .require_setting(st, "hist_end")
+  proj_end <- .require_setting(st, "proj_end")
+  if (proj_end > hist_end) {
+    py <- seq(max(hist_end + 1, proj_end - 2), proj_end)
     rs <- do.call(rbind, lapply(res$scenarios, function(s) reference_points(res, s, py)))
     w(cbind(years = paste(range(py), collapse = "-"), rs), "spf_scenario_reference_points.csv")
+  } else {
+    message("No projection years beyond 'hist_end' (", hist_end, "); skipping 'spf_scenario_reference_points.csv'.")
   }
   gl <- rbind(aggregate_mmsy(res, "guild", scenario), aggregate_mmsy(res, "fmp_complex", scenario))
   w(gl, "spf_guild_mmsy.csv")
@@ -367,6 +410,8 @@ write_spf_inputs <- function(res, dir, scenario = "Baseline") {
     w(ga$targeting, "spf_gear_targeting_matrix.csv")
     w(ga$gear_mmsy, "spf_gear_mmsy.csv")
     w(ga$effort_ceilings, "spf_gear_effort_ceilings.csv")
+  } else {
+    message("No gear definitions found; skipping gear SPF output tables.")
   }
   yy <- .ref_years(res)
   MM <- apply(get_metric(res, "MMSY", scenario)[, yy, , drop = FALSE], c(1, 3), mean)
@@ -379,6 +424,8 @@ write_spf_inputs <- function(res, dir, scenario = "Baseline") {
     keep <- which(res$sir$weights > 1e-6 * max(res$sir$weights))
     d <- data.frame(draw = keep, weight = res$sir$weights[keep], res$sir$nll[keep, , drop = FALSE])
     w(d[order(-d$weight), ], "sir_diagnostics.csv")
+  } else {
+    message("No SIR results found; skipping 'sir_diagnostics.csv'.")
   }
   invisible(list.files(dir, full.names = TRUE))
 }
@@ -393,21 +440,24 @@ write_spf_inputs <- function(res, dir, scenario = "Baseline") {
 #' @param groups groups to report (default: focus groups)
 #' @export
 process_diagnostics <- function(res, groups = intersect(focus_groups(res$proj), res$proj$groups$group)) {
-  st <- res$proj$settings; yrs <- as.character(res$proj$years)
-  hy <- yrs[as.numeric(yrs) <= st$hist_end]; py <- yrs[as.numeric(yrs) > st$hist_end]
+  st <- res$proj$settings
+  hist_end <- .require_setting(st, "hist_end")
+  proj_end <- .require_setting(st, "proj_end")
+  yrs <- as.character(res$proj$years)
+  hy <- yrs[as.numeric(yrs) <= hist_end]
   med <- function(a, yy, f = mean) apply(a[, yy, groups, drop = FALSE], 3, function(z) stats::median(apply(z, 1, f)))
   out <- data.frame(group = groups,
-    fishable_fraction = med(get_metric(res, "fopen"), as.character(st$hist_end)),
-    nursery_index_hist_end = med(get_metric(res, "nursery"), as.character(st$hist_end)),
-    nursery_index_proj_end = med(get_metric(res, "nursery"), as.character(st$proj_end)),
-    ghost_removals_hist_lb = t_to_lb(med(get_metric(res, "ghost"), hy, sum)),
-    landings_hist_lb = t_to_lb(med(get_metric(res, "C"), hy, sum)), row.names = NULL)
+                    fishable_fraction = med(get_metric(res, "fopen"), as.character(hist_end)),
+                    nursery_index_hist_end = med(get_metric(res, "nursery"), as.character(hist_end)),
+                    nursery_index_proj_end = med(get_metric(res, "nursery"), as.character(proj_end)),
+                    ghost_removals_hist_lb = t_to_lb(med(get_metric(res, "ghost"), hy, sum)),
+                    landings_hist_lb = t_to_lb(med(get_metric(res, "C"), hy, sum)), row.names = NULL)
   out$ghost_share_of_catch <- out$ghost_removals_hist_lb / pmax(out$landings_hist_lb, 1e-9)
   cq <- vapply(res$scenarios, function(s) {
     Q <- res$results[[s]]$Q
     if (is.null(Q) || !"coral_reef" %in% dimnames(Q)[[3]]) return(NA_real_)
     rows <- if (is.null(res$row_of_draw)) res$draws else res$row_of_draw[res$draws]
-    stats::median(Q[rows, as.character(st$proj_end), "coral_reef"])
+    stats::median(Q[rows, as.character(proj_end), "coral_reef"])
   }, numeric(1))
   attr(out, "coral_quality_proj_end") <- cq
   out

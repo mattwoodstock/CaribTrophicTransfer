@@ -84,12 +84,42 @@ sobol_factors <- function(proj) {
 #' @param seed random seed
 #' @return data frame output, factor, S1, S1_lo, S1_hi, ST, ST_lo, ST_hi, plus attribute `runs`
 #' @export
-sobol_analysis <- function(proj, N = 500, factors = sobol_factors(proj), groups = NULL, n_boot = 200,
-                           cores = if (is.null(proj$settings$cores)) 1 else proj$settings$cores, seed = 2026) {
-  if (is.null(groups)) groups <- proj$groups$group[proj$groups$harvest_allowed & proj$groups$group_type == "fmp"]
+sobol_analysis <- function(proj, N, factors = sobol_factors(proj), groups = NULL, n_boot = 200,
+                           cores = proj$settings$cores, seed = proj$settings$seed) {
+  if (is.null(N) || length(N) != 1L || !is.finite(N) || N < 1) {
+    stop("Missing or invalid 'N' in sobol_analysis(). Supply a positive integer for base sample size 'N'.")
+  }
+  N <- as.integer(N)
+  if (is.null(n_boot) || length(n_boot) != 1L || !is.finite(n_boot) || n_boot < 1) {
+    stop("Missing or invalid 'n_boot' in sobol_analysis(). Supply a positive integer for 'n_boot'.")
+  }
+  n_boot <- as.integer(n_boot)
+  if (is.null(seed) || length(seed) != 1L || !is.finite(seed)) {
+    stop("Missing 'seed' in sobol_analysis() and 'settings.csv'. Add 'seed' in 'settings.csv' or pass 'seed' to sobol_analysis().")
+  }
+  if (is.null(cores) || length(cores) != 1L || !is.finite(cores) || cores < 1) {
+    stop("Missing or invalid 'cores' in sobol_analysis() and 'settings.csv'. Add 'cores' (>= 1) in 'settings.csv' or pass 'cores' to sobol_analysis().")
+  }
+  cores <- as.integer(cores)
+  g <- proj$groups
+  .require_cols(g, c("group", "harvest_allowed", "group_type"), "groups.csv")
+  if (is.null(groups)) {
+    groups <- g$group[as.logical(g$harvest_allowed) & g$group_type == "fmp"]
+  }
+  if (!length(groups)) {
+    stop("No output groups available for sobol_analysis(). Set harvest_allowed=TRUE and group_type='fmp' in 'groups.csv' or pass 'groups'.")
+  }
+  bad_grp <- setdiff(groups, g$group)
+  if (length(bad_grp)) {
+    stop("Unknown group(s) passed to sobol_analysis(): ", paste(bad_grp, collapse = ", "),
+         ". Use group names from 'groups.csv'.")
+  }
   st <- proj$settings
-  years <- as.character(seq(st$hist_end - st$ref_years + 1, st$hist_end))
+  hist_end <- .require_setting(st, "hist_end")
+  ref_years <- .require_setting(st, "ref_years")
+  years <- as.character(seq(hist_end - ref_years + 1, hist_end))
   k <- length(factors)
+  if (!k) stop("No Sobol factors supplied in 'factors'. Provide at least one factor in sobol_factors(proj).")
   spec <- .anchor_spec(proj)
   old_kind <- RNGkind()[1]; RNGkind("L'Ecuyer-CMRG"); on.exit(RNGkind(old_kind), add = TRUE)
   set.seed(seed); s0 <- get(".Random.seed", envir = .GlobalEnv)
@@ -106,6 +136,7 @@ sobol_analysis <- function(proj, N = 500, factors = sobol_factors(proj), groups 
     parallel::mclapply(seq_len(N), one, mc.cores = cores, mc.preschedule = TRUE) else lapply(seq_len(N), one)
   ok <- !vapply(res, inherits, logical(1), "try-error")
   res <- res[ok]; n <- length(res)
+  if (!n) stop("All Sobol base evaluations failed.")
   outs <- names(res[[1]]$fa)
   FA <- t(vapply(res, function(r) r$fa, numeric(length(outs)))); FB <- t(vapply(res, function(r) r$fb, numeric(length(outs))))
   FAB <- array(NA_real_, c(n, length(outs), k), dimnames = list(NULL, outs, names(factors)))
@@ -128,7 +159,17 @@ sobol_analysis <- function(proj, N = 500, factors = sobol_factors(proj), groups 
 #' @param n_boot bootstrap replicates (90% intervals)
 #' @param seed random seed for the bootstrap
 #' @export
-sobol_estimate <- function(raw, n_boot = 200, seed = 1) {
+sobol_estimate <- function(raw, n_boot, seed) {
+  if (is.null(raw) || !all(c("FA", "FB", "FAB") %in% names(raw))) {
+    stop("Invalid 'raw' argument in sobol_estimate(). Supply a list containing 'FA', 'FB', and 'FAB'.")
+  }
+  if (is.null(n_boot) || length(n_boot) != 1L || !is.finite(n_boot) || n_boot < 1) {
+    stop("Missing or invalid 'n_boot' in sobol_estimate(). Supply a positive integer for 'n_boot'.")
+  }
+  if (is.null(seed) || length(seed) != 1L || !is.finite(seed)) {
+    stop("Missing 'seed' in sobol_estimate(). Supply a numeric 'seed'.")
+  }
+  n_boot <- as.integer(n_boot)
   FA <- raw$FA; FB <- raw$FB; FAB <- raw$FAB
   n <- nrow(FA); outs <- colnames(FA); fac <- dimnames(FAB)[[3]]
   est <- function(ii) {
@@ -151,8 +192,8 @@ sobol_estimate <- function(raw, n_boot = 200, seed = 1) {
   q <- function(which, p) apply(simplify2array(lapply(boots, `[[`, which)), c(1, 2), stats::quantile, p, na.rm = TRUE)
   S1lo <- q("S1", 0.05); S1hi <- q("S1", 0.95); STlo <- q("ST", 0.05); SThi <- q("ST", 0.95)
   do.call(rbind, lapply(outs, function(o) data.frame(output = o, factor = fac,
-    S1 = full$S1[o, ], S1_lo = S1lo[o, ], S1_hi = S1hi[o, ], ST = full$ST[o, ], ST_lo = STlo[o, ], ST_hi = SThi[o, ],
-    row.names = NULL)))
+                                                     S1 = full$S1[o, ], S1_lo = S1lo[o, ], S1_hi = S1hi[o, ], ST = full$ST[o, ], ST_lo = STlo[o, ], ST_hi = SThi[o, ],
+                                                     row.names = NULL)))
 }
 
 #' Data-source influence on the calibrated (posterior) results
@@ -166,30 +207,36 @@ sobol_estimate <- function(raw, n_boot = 200, seed = 1) {
 #' @param res `ttm_results` with SIR
 #' @param groups output groups (default focus groups)
 #' @export
-data_influence <- function(res, groups = intersect(focus_groups(res$proj), res$proj$groups$group[res$proj$groups$harvest_allowed])) {
-  if (is.null(res$sir)) stop("SIR results required")
-  nll <- res$sir$nll; lc <- res$stage1$log_is_correction; if (is.null(lc)) lc <- rep(0, nrow(nll))
-  MM <- res$stage1$MMSY_ref[, groups, drop = FALSE]
-  wfun <- function(tot) { lw <- -(tot - min(tot)); ps <- psis_smooth(lw); w <- exp(ps$lw - max(ps$lw)); w / sum(w) }
-  base_tot <- rowSums(nll) - lc; w0 <- wfun(base_tot)
-  summ <- function(w) t(apply(MM, 2, function(x) .wquantile(x, w, c(0.05, 0.5, 0.95))))
-  b0 <- summ(w0)
-  comps <- colnames(nll)
-  # collapse per-index columns by data source
-  src <- ifelse(grepl("^NCRMP_abs_", comps), sub("^NCRMP_abs_", "NCRMP survey: ", comps),
-         ifelse(grepl("^anchor_", comps), sub("^anchor_", "NCRMP survey (anchoring residual): ", comps),
-         ifelse(grepl("^trend_", comps), sub("^trend_", "Survey trends (recruitment deviations): ", comps),
-         ifelse(grepl("^feasibility_", comps), sub("^feasibility_", "Landings (catch feasibility): ", comps),
-         ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps)))))
-  sets <- c(split(seq_along(comps), src),
-            if (sum(grepl("^feasibility_", comps)) > 1) list(`Landings (catch feasibility): all groups` = grep("^feasibility_", comps)))
-  do.call(rbind, lapply(names(sets), function(s) {
-    keep <- !seq_along(comps) %in% sets[[s]]
-    w <- wfun(rowSums(nll[, keep, drop = FALSE]) - lc)
-    b <- summ(w)
-    data.frame(data_source = s, group = groups,
-               shift_median_log = round(log(b[, 2] / b0[, 2]), 3),
-               width_ratio = round((b[, 3] - b[, 1]) / (b0[, 3] - b0[, 1]), 3),
-               ess_without = round(1 / sum(w^2), 1), row.names = NULL)
-  }))
-}
+  data_influence <- function(res, groups = intersect(focus_groups(res$proj), res$proj$groups$group[as.logical(res$proj$groups$harvest_allowed)])) {
+    if (is.null(res$sir)) stop("SIR results ('res$sir') are required for data_influence(). Run apply_sir() or enable SIR in run_ttm().")
+    nll <- res$sir$nll
+    if (is.null(res$stage1$log_is_correction)) {
+      message("No importance-sampling correction ('res$stage1$log_is_correction') found; skipping proposal adjustment in data_influence().")
+      lc <- rep(0, nrow(nll))
+    } else {
+      lc <- res$stage1$log_is_correction
+    }
+    MM <- res$stage1$MMSY_ref[, groups, drop = FALSE]
+    wfun <- function(tot) { lw <- -(tot - min(tot)); ps <- psis_smooth(lw); w <- exp(ps$lw - max(ps$lw)); w / sum(w) }
+    base_tot <- rowSums(nll) - lc; w0 <- wfun(base_tot)
+    summ <- function(w) t(apply(MM, 2, function(x) .wquantile(x, w, c(0.05, 0.5, 0.95))))
+    b0 <- summ(w0)
+    comps <- colnames(nll)
+    # collapse per-index columns by data source
+    src <- ifelse(grepl("^NCRMP_abs_", comps), sub("^NCRMP_abs_", "NCRMP survey: ", comps),
+                  ifelse(grepl("^anchor_", comps), sub("^anchor_", "NCRMP survey (anchoring residual): ", comps),
+                         ifelse(grepl("^trend_", comps), sub("^trend_", "Survey trends (recruitment deviations): ", comps),
+                                ifelse(grepl("^feasibility_", comps), sub("^feasibility_", "Landings (catch feasibility): ", comps),
+                                       ifelse(grepl("_(MSY_proxy|OFL|ABC|ACL)$", comps), paste("Assessment benchmark:", sub("_(MSY_proxy|OFL|ABC|ACL)$", "", comps)), comps)))))
+    sets <- c(split(seq_along(comps), src),
+              if (sum(grepl("^feasibility_", comps)) > 1) list(`Landings (catch feasibility): all groups` = grep("^feasibility_", comps)))
+    do.call(rbind, lapply(names(sets), function(s) {
+      keep <- !seq_along(comps) %in% sets[[s]]
+      w <- wfun(rowSums(nll[, keep, drop = FALSE]) - lc)
+      b <- summ(w)
+      data.frame(data_source = s, group = groups,
+                 shift_median_log = round(log(b[, 2] / b0[, 2]), 3),
+                 width_ratio = round((b[, 3] - b[, 1]) / (b0[, 3] - b0[, 1]), 3),
+                 ess_without = round(1 / sum(w^2), 1), row.names = NULL)
+    }))
+  }

@@ -25,18 +25,41 @@
 
 .rec_sd <- function(proj) {
   g <- proj$groups; st <- proj$settings
-  s0 <- if (is.null(st$rec_sd) || is.na(st$rec_sd)) 0 else st$rec_sd
-  s <- if ("rec_sd" %in% names(g)) ifelse(is.na(g$rec_sd), s0, g$rec_sd) else rep(s0, nrow(g))
+  s0 <- .require_setting(st, "rec_sd", "required for AR(1) recruitment deviation SD")
+  if (!is.finite(s0) || s0 < 0) {
+    stop("Invalid 'rec_sd' in 'settings.csv'. Set 'rec_sd' to a non-negative number (>= 0) in 'settings.csv'.")
+  }
+  if ("rec_sd" %in% names(g)) {
+    if (any(is.na(g$rec_sd) | !is.finite(g$rec_sd) | g$rec_sd < 0)) {
+      stop("Invalid or missing 'rec_sd' in 'groups.csv' for group(s): ",
+           paste(g$group[is.na(g$rec_sd) | !is.finite(g$rec_sd) | g$rec_sd < 0], collapse = ", "),
+           ". Provide non-negative 'rec_sd' values in 'groups.csv'.")
+    }
+    s <- g$rec_sd
+  } else {
+    s <- rep(s0, nrow(g))
+  }
   setNames(s, g$group)
 }
-.rec_rho <- function(proj) { r <- proj$settings$rec_ar1; if (is.null(r) || is.na(r)) 0 else r }
+
+.rec_rho <- function(proj) {
+  r <- .require_setting(proj$settings, "rec_ar1", "required for AR(1) recruitment autocorrelation")
+  if (!is.finite(r) || abs(r) >= 1) {
+    stop("Invalid 'rec_ar1' in 'settings.csv'. Set 'rec_ar1' to a numeric autocorrelation in (-1, 1) in 'settings.csv'.")
+  }
+  r
+}
 
 #' Draw AR(1) recruitment deviations from their prior
 #' @param proj a `ttm_project`
 #' @return years x groups matrix, or NULL when recruitment variability is off
 #' @export
 draw_rec_devs <- function(proj) {
-  sd <- .rec_sd(proj); if (!any(sd > 0)) return(NULL)
+  sd <- .rec_sd(proj)
+  if (!any(sd > 0)) {
+    message("All 'rec_sd' values are 0; skipping AR(1) recruitment deviations.")
+    return(NULL)
+  }
   rho <- .rec_rho(proj); ny <- length(proj$years)
   z <- matrix(stats::rnorm(ny * length(sd)), ny, length(sd))
   d <- z
@@ -49,13 +72,33 @@ draw_rec_devs <- function(proj) {
 # survey-trend data for conditioning: indices with role "anchor" or "trend", >= 2 years
 .trend_spec <- function(proj) {
   ix <- proj$indices
-  if (is.null(ix) || !nrow(ix) || !"role" %in% names(ix)) return(NULL)
+  if (is.null(ix)) {
+    message("No 'indices.csv' data found; skipping survey-trend recruitment conditioning.")
+    return(NULL)
+  }
+  if (!nrow(ix)) {
+    message("'indices.csv' has no rows; skipping survey-trend recruitment conditioning.")
+    return(NULL)
+  }
+  .require_cols(ix, c("year", "index", "group", "value", "cv", "role"), "indices.csv",
+                "survey-trend recruitment conditioning")
+  if (any(is.na(ix$role) | trimws(ix$role) == "")) {
+    stop("Missing 'role' in 'indices.csv'. Add explicit 'role' values ('fit', 'validate', 'anchor', or 'trend') in 'indices.csv'.")
+  }
+  if (any(is.na(ix$cv) | !is.finite(ix$cv) | ix$cv <= 0)) {
+    stop("Missing or non-positive 'cv' in 'indices.csv'. Add positive 'cv' values in 'indices.csv'.")
+  }
   ix <- ix[ix$role %in% c("anchor", "trend") & ix$year %in% proj$hist_years & !grepl(";", ix$group) & ix$value > 0, , drop = FALSE]
   sd <- .rec_sd(proj)
   ix <- ix[ix$group %in% names(sd)[sd > 0], , drop = FALSE]
-  if (!nrow(ix)) return(NULL)
-  av <- proj$settings$index_avail_sd; if (is.null(av) || is.na(av)) av <- 0.2
-  ix$cv[is.na(ix$cv)] <- 0.3
+  if (!nrow(ix)) {
+    message("No 'anchor' or 'trend' index rows match active groups with rec_sd > 0 in 'indices.csv'; skipping survey-trend conditioning.")
+    return(NULL)
+  }
+  av <- .require_setting(proj$settings, "index_avail_sd", "required for survey-trend recruitment conditioning")
+  if (!is.finite(av) || av < 0) {
+    stop("Invalid 'index_avail_sd' in 'settings.csv'. Set 'index_avail_sd' >= 0 in 'settings.csv'.")
+  }
   ix$obs_var <- log(1 + ix$cv^2) + av^2
   sp <- split(ix, ix$index)
   sp[vapply(sp, nrow, 1L) >= 2]
@@ -64,25 +107,44 @@ draw_rec_devs <- function(proj) {
 # one-group biomass recursion reproducing simulate_ttm()'s historical update, for a matrix
 # of states (columns = perturbation scenarios); pulses[t, col] = deviation applied at end of t
 .rec_paths <- function(out, par, proj, i, pulses, t_end) {
-  g <- proj$groups; S <- max(1, proj$settings$substeps)
+  g <- proj$groups; st <- proj$settings
+  S <- .require_setting(st, "substeps")
   mn <- par$m_nat[i]
   x <- par$x_msy[i]
-  bk <- if (is.null(par$bmsy_k)) {
-    if (is.null(g$bmsy_k)) 0.5 else g$bmsy_k[i]
-  } else par$bmsy_k[i]
+  bk <- if (!is.null(par$bmsy_k)) {
+    par$bmsy_k[i]
+  } else {
+    .require_cols(g, "bmsy_k", "groups.csv", "required when par$bmsy_k is not supplied")
+    g$bmsy_k[i]
+  }
+  if (is.na(bk) || !is.finite(bk)) {
+    stop("Missing 'bmsy_k' in 'groups.csv' for group '", g$group[i], "'. Add 'bmsy_k' in 'groups.csv'.")
+  }
   n <- pt_shape(bk)
   r <- n^(n / (n - 1)) * x * mn
-  phi <- if (is.null(par$open_rec)) 0 else par$open_rec[i]; mu_o <- 2 * x * mn
+  phi <- if (!is.null(par$open_rec)) par$open_rec[i] else {
+    stop("Missing 'open_rec' in parameter draw for group '", g$group[i], "'. Supply 'open_recruitment' in 'groups.csv'.")
+  }
+  mu_o <- 2 * x * mn
   m <- min(1, mn); s2 <- .rec_sd(proj)[i]^2
+  .require_cols(g, "process_sd", "groups.csv")
   psd <- g$process_sd[i]
   nc <- ncol(pulses); B <- rep(out$B[1, i], nc)
   Bt <- matrix(NA_real_, t_end, nc)
   for (t in seq_len(t_end)) {
     Bt[t, ] <- B
-    K <- out$K[t, i]; sup <- if (is.null(out$supply)) 1 else out$supply[t, i]
-    Ct <- out$C[t, i] / S; imm <- if (is.null(out$imm)) 0 else out$imm[t, i] / S
-    fo <- out$fopen[t, i]; floor_ <- 1e-6 * out$K0[t, i]
-    al <- if (is.null(par$allee)) 0 else par$allee[i]
+    K <- out$K[t, i]
+    if (is.null(out$supply)) stop("Missing 'supply' in simulation output for recruitment conditioning.")
+    sup <- out$supply[t, i]
+    Ct <- out$C[t, i] / S
+    if (is.null(out$imm)) stop("Missing 'imm' in simulation output for recruitment conditioning.")
+    imm <- out$imm[t, i] / S
+    if (is.null(out$fopen)) stop("Missing 'fopen' in simulation output for recruitment conditioning.")
+    fo <- out$fopen[t, i]
+    floor_ <- 1e-6 * out$K0[t, i]
+    al <- if (!is.null(par$allee)) par$allee[i] else {
+      stop("Missing 'allee' in parameter draw for group '", g$group[i], "'. Supply 'allee_threshold' in 'groups.csv'.")
+    }
     for (s in seq_len(S)) {
       dep <- if (al > 0) { z <- pmax(B, 0) / K; z^2 / (z^2 + al^2) } else 1
       B <- .pt_step(B, K, (1 - phi) * r * dep, n, 1 / S)
@@ -106,7 +168,14 @@ draw_rec_devs <- function(proj) {
 #' @export
 condition_rec_devs <- function(proj, par, spec = .trend_spec(proj), delta = 0.05) {
   dev <- par$rec_dev
-  if (is.null(dev) || is.null(spec) || !length(spec)) return(list(dev = dev, nll = NULL))
+  if (is.null(dev)) {
+    message("No recruitment deviations ('par$rec_dev') present; skipping survey-trend conditioning.")
+    return(list(dev = NULL, nll = NULL))
+  }
+  if (is.null(spec) || !length(spec)) {
+    message("No qualifying survey trend series found; keeping unconditioned 'par$rec_dev'.")
+    return(list(dev = dev, nll = NULL))
+  }
   sd <- .rec_sd(proj); rho <- .rec_rho(proj)
   yrs <- as.character(proj$years); ny <- length(yrs)
   grp <- unique(vapply(spec, function(z) z$group[1], ""))
@@ -151,10 +220,4 @@ condition_rec_devs <- function(proj, par, spec = .trend_spec(proj), delta = 0.05
       dev[t, gi] <- rho * dev[t - 1, gi] + sqrt(1 - rho^2) * sd[gi] * stats::rnorm(1)
   }
   list(dev = dev, nll = nll)
-}
-
-.bdiag <- function(L) {
-  n <- vapply(L, nrow, 1L); M <- matrix(0, sum(n), sum(n)); o <- 0
-  for (k in seq_along(L)) { ii <- o + seq_len(n[k]); M[ii, ii] <- L[[k]]; o <- o + n[k] }
-  M
 }

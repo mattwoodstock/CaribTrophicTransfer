@@ -1,0 +1,63 @@
+key,value,notes
+project_name,St. Croix Trap Fishery,project title
+hist_start,1983,start year of historical simulation
+hist_end,2024,end year of historical simulation
+proj_end,2045,end year of projection period
+ref_years,3,years at end of history used for reference points
+substeps,12,sub-annual integration steps for biomass dynamics
+c_to_ww,9,g WW per g C (Pauly & Christensen 1995)
+c_to_ww_cv,0.1,CV on carbon-to-wet-weight conversion
+n_draws,500,Monte Carlo draws per round
+seed,1,random number seed
+diet_concentration,50,Dirichlet concentration for diet draws
+catch_expansion,1.0,multiplier on reported landings
+catch_expansion_cv,0.0,CV on catch expansion multiplier
+fishing_feedback,TRUE,remove last-year catch from TL pools
+pstar,0.4,percentile of MMSY used as target
+gear_alloc_method,catch_share,gear allocation method
+q_years,3,years used to estimate catchability
+eu_safe,0.6,safe energy-utilization threshold
+eu_caution,0.9,caution energy-utilization threshold
+coral_growth,0.1,intrinsic coral cover growth (yr^-1)
+coral_growth_cv,0.1,CV on intrinsic coral cover growth
+coral_max_cover,0.3,carrying capacity of coral cover (proportion)
+bleach_dhw_threshold,4,DHW threshold (deg C-weeks) for bleaching mortality
+bleach_mort_per_dhw,0.03,proportional coral loss per DHW above threshold
+bleach_mort_cv,0.3,CV on bleaching mortality rate
+dhw_variable,dhw,DHW covariate name in env_covariates.csv
+sir_resample,500,SIR resampled draw count
+sir_adaptive_rounds,1,adaptive importance-sampling rounds
+sir_feasibility_groups,all,groups constraining SIR calibration
+cores,1,parallel cores
+sir_catch_feasibility,TRUE,enable catch-feasibility penalty in SIR
+catch_feasibility_cv,0.1,CV for catch-feasibility penalty
+bbmsy_overfished,0.5,B/BMSY threshold flagging Overfished
+index_min_cv,0.2,minimum observation CV for index likelihood
+anchor_misfit_sd,0.2,SD for survey anchor misfit penalty
+landings_cv,0.1,default landings observation CV
+effort_cv,0.05,default effort observation CV
+pref_cv,0.0,CV on habitat preferences
+disturbance_loss_cv,0.1,CV on disturbance loss multiplier
+holdout_from_year,NA,start year for held-out validation observations
+ryther_low,1,lower Ryther index threshold
+ryther_high,3,upper Ryther index threshold
+fogarty_low,0.22,lower Fogarty ratio threshold
+fogarty_high,0.92,upper Fogarty ratio threshold
+use_acquired,TRUE,merge API-acquired data from data/acquired/
+use_acquired_disturbances,TRUE,controls merging acquired disturbances
+rec_condition,FALSE,condition recruitment deviations on survey trends
+domain_lon_min,NA,western longitude bound
+domain_lon_max,NA,eastern longitude bound
+domain_lat_min,NA,southern latitude bound
+domain_lat_max,NA,northern latitude bound
+effort_creep,0,annual catchability increase on CPUE indices
+effort_response,0,elasticity of projected effort to catch rate
+ghost_efficiency,0,catch rate of lost traps relative to active traps
+ghost_efficiency_cv,0.5,CV on ghost trap efficiency
+ghost_half_life,1.5,half-life (years) for lost traps to stop fishing
+ghost_gears,NA,semicolon-separated trap gears that ghost-fish
+ghost_background_loss,0,annual fraction of traps lost outside storms
+herbivore_groups,NA,semicolon-separated grazers affecting coral recovery
+herbivory_elasticity,0,elasticity of coral recovery to herbivore grazing
+herbivory_elasticity_cv,0.5,CV on herbivory elasticity
+psis,TRUE,use Pareto-smoothed importance weights

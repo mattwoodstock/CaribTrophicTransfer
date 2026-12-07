@@ -15,11 +15,21 @@ erddap_meta <- function(server, dataset_id) {
   if (!is.null(.meta_cache[[key]])) return(.meta_cache[[key]])
   i <- erddap_info(server, dataset_id)
   g <- function(nm) i$Value[i[["Row Type"]] == "attribute" & i[["Variable Name"]] == "NC_GLOBAL" & i[["Attribute Name"]] == nm]
+  cov_start <- g("time_coverage_start")
+  cov_end <- g("time_coverage_end")
+  if (!length(cov_start) || !length(cov_end) || !nzchar(cov_start[1]) || !nzchar(cov_end[1])) {
+    stop("Missing 'time_coverage_start' or 'time_coverage_end' metadata for ERDDAP dataset '", dataset_id,
+         "' on server '", server, "'. Check dataset metadata or supply explicit dates.")
+  }
   lat_dim <- i$Value[i[["Row Type"]] == "dimension" & i[["Variable Name"]] == "latitude"]
   lon_rng <- i$Value[i[["Row Type"]] == "attribute" & i[["Variable Name"]] == "longitude" & i[["Attribute Name"]] == "actual_range"]
-  lon_max <- if (length(lon_rng)) max(as.numeric(strsplit(lon_rng, ",")[[1]])) else 180
-  m <- list(coverage = as.Date(substr(c(g("time_coverage_start"), g("time_coverage_end")), 1, 10)),
-            lat_descending = length(lat_dim) && grepl("averageSpacing=-", lat_dim),
+  if (!length(lon_rng) || !nzchar(lon_rng[1])) {
+    stop("Missing longitude 'actual_range' metadata for ERDDAP dataset '", dataset_id,
+         "' on server '", server, "'. Verify longitude dimension attributes.")
+  }
+  lon_max <- max(as.numeric(strsplit(lon_rng[1], ",")[[1]]))
+  m <- list(coverage = as.Date(substr(c(cov_start[1], cov_end[1]), 1, 10)),
+            lat_descending = length(lat_dim) && grepl("averageSpacing=-", lat_dim[1]),
             lon_0360 = lon_max > 180)
   .meta_cache[[key]] <- m
   m
@@ -40,6 +50,11 @@ erddap_meta <- function(server, dataset_id) {
 fetch_erddap_timeseries <- function(server, dataset_id, variable, years, bbox, extra_dims = NULL,
                                     stride = c(time = 1, lat = 1, lon = 1), chunk_years = 1,
                                     scale = 1, offset = 0, verbose = TRUE) {
+  if (is.null(chunk_years) || length(chunk_years) != 1L || !is.finite(chunk_years) || chunk_years < 1) {
+    stop("Invalid 'chunk_years' in fetch_erddap_timeseries() for dataset '", dataset_id,
+         "'. Supply a positive integer for 'chunk_years' in your args or catalog.")
+  }
+  chunk_years <- as.integer(chunk_years)
   m <- erddap_meta(server, dataset_id)
   b <- .bbox(bbox)
   if (m$lon_0360) b[c("lon_min", "lon_max")] <- b[c("lon_min", "lon_max")] %% 360
@@ -48,7 +63,11 @@ fetch_erddap_timeseries <- function(server, dataset_id, variable, years, bbox, e
   for (ch in chunks) {
     t0 <- max(as.Date(sprintf("%d-01-01", min(ch))), m$coverage[1])
     t1 <- min(as.Date(sprintf("%d-12-31", max(ch))), m$coverage[2])
-    if (t0 > t1) next
+    if (t0 > t1) {
+      message("ERDDAP dataset '", dataset_id, "' does not cover years ", min(ch), "-", max(ch),
+              "; skipping chunk.")
+      next
+    }
     url <- erddap_griddap_url(server, dataset_id, variable, c(paste0(t0, "T00:00:00Z"), paste0(t1, "T23:59:59Z")),
                               b, extra_dims, stride, m$lat_descending)
     if (verbose) message("  ERDDAP ", dataset_id, " ", min(ch), if (length(ch) > 1) paste0("-", max(ch)))
@@ -151,7 +170,13 @@ fetch_vgpm_ensemble <- function(bbox, years, server = "https://oceanwatch.pifsc.
   par1 <- fetch_erddap_timeseries(server, "sw_par_monthly_2018_0", "par", years, b, chunk_years = 14, verbose = verbose)
   par2 <- fetch_erddap_timeseries(server, "aqua_par_monthly_2018_0", "par", years, b, chunk_years = 10, verbose = verbose)
   par <- rbind(par2, par1[!paste(par1$year, par1$month) %in% paste(par2$year, par2$month), ])
-  if (!nrow(chl) || !nrow(sst)) stop("Chlorophyll or SST inputs unavailable")
+  if (!nrow(chl) || !nrow(sst)) {
+    stop("Chlorophyll or SST inputs unavailable in fetch_vgpm_ensemble() for years ",
+         min(years), "-", max(years), ". Check ERDDAP availability or requested 'years'.")
+  }
+  if (!nrow(par)) {
+    stop("No PAR observations retrieved in fetch_vgpm_ensemble() to build monthly PAR climatology.")
+  }
   par_clim <- tapply(par$mean, par$month, mean)
   ym <- chl[, c("year", "month")]
   key <- function(d) paste(d$year, d$month)
@@ -159,7 +184,11 @@ fetch_vgpm_ensemble <- function(bbox, years, server = "https://oceanwatch.pifsc.
   ym$sst <- sst$mean[match(key(ym), key(sst))]
   ym$par <- par$mean[match(key(ym), key(par))]
   ym$par_source <- ifelse(is.na(ym$par), "climatology", "observed")
-  ym$par[is.na(ym$par)] <- par_clim[as.character(ym$month[is.na(ym$par)])]
+  missing_par <- is.na(ym$par)
+  if (any(missing_par)) {
+    message("Filling ", sum(missing_par), " missing monthly PAR values from monthly PAR climatology in fetch_vgpm_ensemble().")
+    ym$par[missing_par] <- par_clim[as.character(ym$month[missing_par])]
+  }
   ym <- ym[is.finite(ym$sst) & is.finite(ym$par), ]
   doy <- as.integer(format(as.Date(sprintf("%d-%02d-15", ym$year, ym$month)), "%j"))
   dl <- day_length(lat0, doy)
@@ -257,10 +286,22 @@ fetch_cmip6_series <- function(model, experiment, variable, bbox, years,
 #' @param scale multiplier applied to model values (unit conversion)
 #' @export
 cmip6_delta_projection <- function(obs, models, experiment, cmip_var, bbox, proj_years,
-                                   baseline_years = 2005:2014, type = c("additive", "ratio"), scale = 1) {
-  type <- match.arg(type)
+                                   baseline_years, type, scale) {
+  if (missing(baseline_years) || is.null(baseline_years) || !length(baseline_years)) {
+    stop("Missing 'baseline_years' in cmip6_delta_projection(). Supply explicit baseline years (e.g., 2005:2014) in 'baseline' arg.")
+  }
+  if (missing(type) || is.null(type) || !nzchar(as.character(type))) {
+    stop("Missing 'type' in cmip6_delta_projection(). Supply 'additive' or 'ratio' in 'type' arg.")
+  }
+  if (missing(scale) || is.null(scale) || length(scale) != 1L || !is.finite(scale)) {
+    stop("Missing or invalid 'scale' in cmip6_delta_projection(). Supply a finite numeric 'scale' in 'scale' arg.")
+  }
+  type <- match.arg(type, c("additive", "ratio"))
   ob <- mean(obs$value[obs$year %in% baseline_years])
-  if (!is.finite(ob)) ob <- mean(utils::tail(obs$value, 10))
+  if (!is.finite(ob)) {
+    stop("No finite observed values in 'obs' during baseline_years (", min(baseline_years), "-", max(baseline_years),
+         "). Provide observed data covering baseline_years or adjust 'baseline' in 'data_sources.csv'.")
+  }
   yrs <- seq(min(baseline_years) - 2, max(proj_years) + 2)
   per <- lapply(models, function(mo) {
     h <- fetch_cmip6_series(mo, "hist", cmip_var, bbox, yrs[yrs <= 2014])
@@ -271,6 +312,10 @@ cmip6_delta_projection <- function(obs, models, experiment, cmip_var, bbox, proj
     x$smooth <- stats::filter(x$value, rep(1 / 5, 5), sides = 2)
     x$smooth[is.na(x$smooth)] <- x$value[is.na(x$smooth)]
     mb <- mean(x$value[x$year %in% baseline_years])
+    if (!is.finite(mb) || (type == "ratio" && mb == 0)) {
+      stop("Invalid model baseline mean for model '", mo, "', experiment '", experiment,
+           "' over baseline_years ", min(baseline_years), "-", max(baseline_years), ".")
+    }
     x$proj <- if (type == "additive") ob + (x$smooth - mb) else ob * x$smooth / mb
     data.frame(year = x$year, model = mo, proj = as.numeric(x$proj))
   })
@@ -324,10 +369,17 @@ fetch_bathymetry <- function(bbox, server = "https://oceanwatch.pifsc.noaa.gov/e
 #' @param n Monte Carlo samples
 #' @return list with mean, cv, quantiles of the scaled NPP and the depth summary
 #' @export
-light_limited_npp <- function(depths, npp_ref, kd490, par0, ik = 4, z_ref = 10,
-                              kd490_cv = 0.25, par0_cv = 0.1, ik_cv = 0.4, n = 2000) {
+light_limited_npp <- function(depths, npp_ref, kd490, par0, ik, z_ref,
+                              kd490_cv, par0_cv, ik_cv, n = 2000) {
+  if (any(is.na(c(npp_ref, kd490, par0, ik, z_ref, kd490_cv, par0_cv, ik_cv, n))) ||
+      any(!is.finite(c(npp_ref, kd490, par0, ik, z_ref, kd490_cv, par0_cv, ik_cv, n)))) {
+    stop("Missing or non-finite parameter in light_limited_npp(). Supply explicit values for 'npp_ref', 'kd490', 'par0', 'ik', 'z_ref', 'kd490_cv', 'par0_cv', 'ik_cv', and 'n'.")
+  }
   depths <- depths[is.finite(depths) & depths > 0]
-  sims <- vapply(seq_len(n), function(i) {
+  if (!length(depths)) {
+    stop("No positive finite bottom depths in 'depths' for light_limited_npp(). Check bathymetry and depth bounds.")
+  }
+  sims <- vapply(seq_len(as.integer(n)), function(i) {
     k490 <- rlnorm_cv(1, kd490, kd490_cv); p0 <- rlnorm_cv(1, par0, par0_cv); ikk <- rlnorm_cv(1, ik, ik_cv)
     kpar <- 0.0864 + 0.884 * k490 - 0.00137 / k490
     f <- tanh(p0 * exp(-kpar * depths) / ikk) / tanh(p0 * exp(-kpar * z_ref) / ikk)
@@ -359,9 +411,16 @@ light_limited_npp <- function(depths, npp_ref, kd490, par0, ik = 4, z_ref = 10,
 #' @param verbose print progress
 #' @return data frame year, value (fraction of pixels), sd, n_months
 #' @export
-fetch_afai_index <- function(bbox, years, threshold = 5e-4, stride = 3, day = 15,
+fetch_afai_index <- function(bbox, years, threshold, stride, day = 15,
                              server = "https://cwcgom.aoml.noaa.gov/erddap",
                              dataset_id = "noaa_aoml_atlantic_oceanwatch_AFAI_7D", verbose = TRUE) {
+  if (missing(threshold) || is.null(threshold) || length(threshold) != 1L || !is.finite(threshold)) {
+    stop("Missing or invalid 'threshold' in fetch_afai_index(). Supply a finite numeric AFAI threshold.")
+  }
+  if (missing(stride) || is.null(stride) || length(stride) != 1L || !is.finite(stride) || stride < 1) {
+    stop("Missing or invalid 'stride' in fetch_afai_index(). Supply a positive integer spatial stride.")
+  }
+  stride <- as.integer(stride)
   m <- erddap_meta(server, dataset_id)
   out <- list()
   for (yr in sort(unique(years))) {
@@ -378,9 +437,12 @@ fetch_afai_index <- function(bbox, years, threshold = 5e-4, stride = 3, day = 15
       if (length(v) >= 50) fr <- c(fr, mean(v > threshold))
     }
     if (verbose) message("  AFAI ", yr, ": ", length(fr), " months")
-    if (length(fr) >= 3)
+    if (length(fr) >= 3) {
       out[[length(out) + 1]] <- data.frame(year = yr, value = mean(fr), sd = stats::sd(fr) / sqrt(length(fr)),
                                            n_months = length(fr))
+    } else {
+      message("AFAI year ", yr, " has fewer than 3 valid months (", length(fr), "); skipping year.")
+    }
   }
   if (!length(out)) return(data.frame(year = integer(), value = numeric(), sd = numeric(), n_months = integer()))
   do.call(rbind, out)

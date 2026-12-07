@@ -32,11 +32,14 @@ lm_from_linf <- function(linf) 10^(0.8979 * log10(linf) - 0.0782)
 #' @param max_age plus-group age (default: age at which 1% of a cohort survives M)
 #' @return list(x, Fmsy, Fmsy_over_M, Bmsy_over_B0)
 #' @export
-per_recruit_xmsy <- function(M, K, linf, lc = 0, lm = NULL, h = 0.75, a = 0.01, b = 3,
-                             max_age = NULL) {
-  if (is.null(lm) || is.na(lm)) lm <- lm_from_linf(linf)
-  if (is.null(max_age)) max_age <- max(5, ceiling(-log(0.01) / M))
-  ages <- 0:max_age
+per_recruit_xmsy <- function(M, K, linf, lc, lm, h, a, b, max_age = 50L) {
+  if (any(is.na(c(M, K, linf, lc, lm, h, a, b, max_age)) | !is.finite(c(M, K, linf, lc, lm, h, a, b, max_age)))) {
+    stop("Missing or non-finite input in per_recruit_xmsy(). Supply explicit numeric values for 'M', 'K', 'linf', 'lc', 'lm', 'h', 'a', 'b', and 'max_age'.")
+  }
+  if (max_age < 1) {
+    stop("Invalid 'max_age' in per_recruit_xmsy(). Supply an integer 'max_age' >= 1.")
+  }
+  ages <- 0:as.integer(max_age)
   L <- linf * (1 - exp(-K * (ages + 0.5)))
   W <- a * L^b
   mat <- stats::plogis((L - lm) / (0.1 * lm))
@@ -45,7 +48,7 @@ per_recruit_xmsy <- function(M, K, linf, lc = 0, lm = NULL, h = 0.75, a = 0.01, 
     Z <- M + F * sel
     N <- numeric(length(ages)); N[1] <- 1
     for (i in 2:length(ages)) N[i] <- N[i - 1] * exp(-Z[i - 1])
-    N[length(ages)] <- N[length(ages)] / (1 - exp(-Z[length(ages)]))   # plus group
+    N[length(ages)] <- N[length(ages)] / (1 - exp(-Z[length(ages)]))
     Nbar <- N * (1 - exp(-Z)) / Z
     c(spr = sum(N * W * mat), bpr = sum(Nbar * W), ypr = sum(Nbar * W * F * sel))
   }
@@ -55,7 +58,6 @@ per_recruit_xmsy <- function(M, K, linf, lc = 0, lm = NULL, h = 0.75, a = 0.01, 
     R <- max(0, (4 * h * phi - (1 - h)) / ((5 * h - 1) * phi))
     c(Y = R * p[["ypr"]], B = R * p[["bpr"]])
   }
-  # grid search then local refinement (yield is zero beyond the crash F)
   Fg <- seq(0, 6 * M + 1, length.out = 121)
   Yg <- vapply(Fg, function(F) eq(F)[["Y"]], numeric(1))
   k <- which.max(Yg); lo <- Fg[max(1, k - 1)]; hi <- Fg[min(length(Fg), k + 1)]
@@ -80,55 +82,66 @@ per_recruit_xmsy <- function(M, K, linf, lc = 0, lm = NULL, h = 0.75, a = 0.01, 
 #'   attribute `"draws"` holding the joint per-draw table (`group`, `M`,
 #'   `x_msy`, `Fmsy_over_M`, `bmsy_k`) for coupled sampling in [draw_parameters()].
 #' @export
-life_history_xmsy <- function(species, lc = NULL, h_mean = 0.75, h_sd = 0.1,
-                              trait_cv = 0.2, n = 500) {
-  if (!"weight" %in% names(species)) species$weight <- 1
-  if (!"a" %in% names(species)) species$a <- 0.01
-  if (!"b" %in% names(species)) species$b <- 3
-  if (!"lm" %in% names(species)) species$lm <- NA
-
+life_history_xmsy <- function(species, lc, h_mean = 0.75, h_sd = 0.1,
+                              trait_cv = 0.2, n = 400L, max_age = 50L) {
+  .require_cols(species, c("group", "M", "K", "linf", "lm", "a", "b", "weight"), "species table")
+  if (is.null(lc) || !nrow(lc)) {
+    stop("Missing 'lc' table in life_history_xmsy(). Supply a data frame with columns 'group', 'lc', and 'lc_cv'.")
+  }
+  .require_cols(lc, c("group", "lc", "lc_cv"), "lc table")
+  if (any(is.na(c(h_mean, h_sd, trait_cv, n, max_age)))) {
+    stop("Missing argument in life_history_xmsy(). Supply explicit values for 'h_mean', 'h_sd', 'trait_cv', 'n', and 'max_age'.")
+  }
+  
   parts <- lapply(split(species, species$group), function(sp) {
     sp <- sp[is.finite(sp$M) & is.finite(sp$K) & is.finite(sp$linf), , drop = FALSE]
     if (!nrow(sp)) return(NULL)
     gi <- sp$group[1]
-    lcg <- if (!is.null(lc) && gi %in% lc$group) {
-      lc[lc$group == gi, , drop = FALSE][1, , drop = FALSE]
-    } else {
-      data.frame(lc = 0, lc_cv = 0)
+    if (any(is.na(sp$lm) | is.na(sp$a) | is.na(sp$b) | is.na(sp$weight))) {
+      stop("Missing 'lm', 'a', 'b', or 'weight' in species table for group '", gi,
+           "'. Add explicit values for these columns in your species table.")
     }
-    lc_val <- if (is.finite(lcg$lc)) lcg$lc else 0
-    lc_cv  <- if ("lc_cv" %in% names(lcg) && is.finite(lcg$lc_cv)) lcg$lc_cv else 0
-    w <- ifelse(is.finite(sp$weight) & sp$weight > 0, sp$weight, 1)
-
-    res <- t(vapply(seq_len(n), function(i) {
+    if (!gi %in% lc$group) {
+      stop("Missing gear selectivity row for group '", gi,
+           "' in 'lc' table. Add a row for group '", gi, "' with 'lc' and 'lc_cv'.")
+    }
+    lcg <- lc[lc$group == gi, , drop = FALSE][1, , drop = FALSE]
+    if (any(is.na(c(lcg$lc, lcg$lc_cv)))) {
+      stop("Missing 'lc' or 'lc_cv' for group '", gi, "' in 'lc' table. Add explicit numeric values.")
+    }
+    w <- sp$weight
+    if (any(!is.finite(w) | w <= 0) || sum(w) <= 0) {
+      stop("Invalid 'weight' values for group '", gi, "' in species table. Supply positive numeric weights.")
+    }
+    
+    res <- t(vapply(seq_len(as.integer(n)), function(i) {
       j <- sample.int(nrow(sp), 1, prob = w)
       h <- min(0.99, max(0.25, stats::rnorm(1, h_mean, h_sd)))
       M <- rlnorm_cv(1, sp$M[j], trait_cv)
       K <- rlnorm_cv(1, sp$K[j], trait_cv)
-      L <- if (lc_val > 0) rlnorm_cv(1, lc_val, lc_cv) else 0
+      L <- if (lcg$lc > 0) rlnorm_cv(1, lcg$lc, lcg$lc_cv) else 0
       r <- per_recruit_xmsy(
         M, K, sp$linf[j], lc = L, lm = sp$lm[j], h = h,
-        a = ifelse(is.finite(sp$a[j]), sp$a[j], 0.01),
-        b = ifelse(is.finite(sp$b[j]), sp$b[j], 3)
+        a = sp$a[j], b = sp$b[j], max_age = max_age
       )
       c(M = M, x_msy = r$x, Fmsy_over_M = r$Fmsy_over_M, bmsy_k = r$Bmsy_over_B0)
     }, numeric(4)))
-
+    
     M_vec <- res[, "M"]
     x_vec <- res[, "x_msy"]
-
+    
     list(
       summary = data.frame(
-        group       = gi,
-        M_mean      = mean(M_vec),
-        M_cv        = stats::sd(M_vec) / mean(M_vec),
-        x_msy       = mean(x_vec),
-        x_msy_cv    = stats::sd(x_vec) / mean(x_vec),
-        x_p05       = stats::quantile(x_vec, 0.05, names = FALSE),
-        x_p95       = stats::quantile(x_vec, 0.95, names = FALSE),
-        Fmsy_over_M = stats::median(res[, "Fmsy_over_M"]),
+        group        = gi,
+        M_mean       = mean(M_vec),
+        M_cv         = stats::sd(M_vec) / mean(M_vec),
+        x_msy        = mean(x_vec),
+        x_msy_cv     = stats::sd(x_vec) / mean(x_vec),
+        x_p05        = stats::quantile(x_vec, 0.05, names = FALSE),
+        x_p95        = stats::quantile(x_vec, 0.95, names = FALSE),
+        Fmsy_over_M  = stats::median(res[, "Fmsy_over_M"]),
         Bmsy_over_B0 = stats::median(res[, "bmsy_k"]),
-        n_species   = nrow(sp),
+        n_species    = nrow(sp),
         stringsAsFactors = FALSE
       ),
       draws = data.frame(
@@ -141,7 +154,7 @@ life_history_xmsy <- function(species, lc = NULL, h_mean = 0.75, h_sd = 0.1,
       )
     )
   })
-
+  
   parts <- parts[!vapply(parts, is.null, logical(1))]
   out <- do.call(rbind, lapply(parts, `[[`, "summary"))
   rownames(out) <- NULL
@@ -157,11 +170,23 @@ life_history_xmsy <- function(species, lc = NULL, h_mean = 0.75, h_sd = 0.1,
 #' the per-recruit analysis that sets x (Pella & Tomlinson 1969; Fletcher 1978).
 #' @param bmsy_k B_MSY as a fraction of K (0.2-0.6)
 #' @export
-pt_shape <- function(bmsy_k) {
+pt_shape <- function(bmsy_k, min_bmsy_k = 0.05, max_bmsy_k = 0.75, max_n = 10) {
   vapply(bmsy_k, function(b) {
-    if (!is.finite(b) || abs(b - 0.5) < 1e-9) return(2)
-    if (abs(b - exp(-1)) < 1e-4) return(1 + 1e-4)
+    if (is.null(b) || length(b) != 1L || !is.finite(b) || b < min_bmsy_k || b > max_bmsy_k) {
+      stop("Invalid 'bmsy_k' (", b, ") passed to pt_shape(); expected a value in [",
+           min_bmsy_k, ", ", max_bmsy_k, "].")
+    }
+    if (abs(b - 0.5) < 1e-9) return(2)
+    fox <- exp(-1)
+    if (abs(b - fox) < 1e-6) return(1 + 1e-5)
     f <- function(n) n^(1 / (1 - n)) - b
-    if (b < exp(-1)) stats::uniroot(f, c(0.02, 1 - 1e-6), tol = 1e-12)$root else stats::uniroot(f, c(1 + 1e-6, 50), tol = 1e-12)$root
+    if (b < fox) {
+      lo <- 0.02
+      hi <- 1 - 1e-6
+    } else {
+      lo <- 1 + 1e-6
+      hi <- max_n
+    }
+    stats::uniroot(f, c(lo, hi), tol = 1e-12)$root
   }, numeric(1))
 }

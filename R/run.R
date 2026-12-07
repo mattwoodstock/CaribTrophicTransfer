@@ -26,6 +26,12 @@
 run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_names(proj),
                     sir = NULL, verbose = TRUE) {
   st <- proj$settings
+  .require_setting(st, "seed")
+  .require_setting(st, "n_draws")
+  if (is.null(n_draws) || length(n_draws) != 1L || !is.finite(n_draws) || n_draws < 1L) {
+    stop("Missing or invalid 'n_draws' in run_ttm() and 'settings.csv'. Set a positive integer 'n_draws' in 'settings.csv' or pass 'n_draws' to run_ttm().")
+  }
+  n_draws <- as.integer(n_draws)
   set.seed(st$seed)
   years <- proj$years; g <- proj$groups
   drvs <- lapply(scenarios, function(s) build_drivers(proj, s)); names(drvs) <- scenarios
@@ -47,12 +53,24 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
     res
   }
   # ---- adaptive importance sampling set-up ------------------------------------
-  if (is.null(sir)) sir <- (!is.null(proj$indices) || !is.null(proj$benchmarks) ||
-                           isTRUE(st$sir_catch_feasibility)) && isTRUE(st$sir_resample > 0)
-  rounds <- if (sir && isTRUE(st$sir_adaptive_rounds > 0)) as.integer(st$sir_adaptive_rounds) else 0L
+  if (is.null(sir)) {
+    .require_setting(st, "sir_resample", "required when 'sir' argument is not explicitly passed to run_ttm()")
+    .require_setting(st, "sir_catch_feasibility", "required when 'sir' argument is not explicitly passed to run_ttm()")
+    sir <- (!is.null(proj$indices) || !is.null(proj$benchmarks) ||
+              isTRUE(st$sir_catch_feasibility)) && isTRUE(st$sir_resample > 0)
+  }
+  rounds <- if (sir) {
+    .require_setting(st, "sir_adaptive_rounds", "required when SIR calibration is enabled")
+    as.integer(st$sir_adaptive_rounds)
+  } else {
+    0L
+  }
+  if (!is.finite(rounds) || rounds < 0L) {
+    stop("Invalid 'sir_adaptive_rounds' in 'settings.csv'. Set 'sir_adaptive_rounds' to an integer >= 0 in 'settings.csv'.")
+  }
   aspec <- .anchor_spec(proj)
   pv_groups <- g$group[g$partition_cv > 0 & g$partition_method != "fixed_biomass" & g$group %in% focus_groups(proj) &
-                       !g$group %in% aspec$group]
+                         !g$group %in% aspec$group]
   if (verbose && !is.null(aspec)) message("Survey-anchored partitioning for: ", paste(aspec$group, collapse = ", "))
   s_pr <- sqrt(log(1 + g[pv_groups, "partition_cv"]^2))
   prior_mu <- log(g[pv_groups, "partition_value"]) - s_pr^2 / 2
@@ -64,6 +82,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
   part_vals <- matrix(NA_real_, N, length(pv_groups), dimnames = list(NULL, pv_groups))
   part_all <- matrix(NA_real_, N, ng, dimnames = list(NULL, g$group))   # partition used in each draw (incl. anchored)
   rec_all <- vector("list", N)   # recruitment deviations used in each draw (conditioned on survey trends)
+  .require_setting(st, "rec_condition")
   tspec <- if (isTRUE(st$rec_condition %in% c(TRUE, "TRUE", 1))) .trend_spec(proj) else NULL
   if (verbose && !is.null(tspec)) message("Recruitment deviations conditioned on survey trends for: ",
                                           paste(unique(vapply(tspec, function(z) z$group[1], "")), collapse = ", "))
@@ -76,20 +95,25 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
   qs <- vector("list", N)
   # Stage 1: Baseline for every draw (prior round + adaptive rounds). Only what
   # SIR and prior summaries need is kept for all draws (memory-light).
+  .require_setting(st, "hist_end")
+  .require_setting(st, "ref_years")
   ref_y <- as.character(seq(st$hist_end - st$ref_years + 1, st$hist_end))
   stage1 <- list(B = array(NA_real_, c(N, ny, ng), dimnames = list(NULL, years, g$group)))
   for (m in c("MMSY", "MMSY0", "K", "K0", "B", "C", "P")) stage1[[paste0(m, "_ref")]] <- TL
   log_mix <- function(x) {   # log density of the mixture of proposals used so far (log scale)
     lx <- log(x)
     comp <- vapply(proposals, function(pp) rowSums(stats::dnorm(lx, rep(pp$mu, each = nrow(lx)),
-                                                               rep(pp$sd, each = nrow(lx)), log = TRUE)), numeric(nrow(lx)))
+                                                                rep(pp$sd, each = nrow(lx)), log = TRUE)), numeric(nrow(lx)))
     comp <- matrix(comp, nrow = nrow(lx))
     nr <- vapply(proposals, function(pp) pp$n, numeric(1)); lw <- log(nr / sum(nr))
     apply(sweep(comp, 2, lw, "+"), 1, function(z) { mz <- max(z); mz + log(sum(exp(z - mz))) })
   }
   log_prior <- function(x) rowSums(stats::dnorm(log(x), rep(prior_mu, each = nrow(x)), rep(s_pr, each = nrow(x)), log = TRUE))
   d <- 0L
-  cores <- if (is.null(st$cores) || is.na(st$cores)) 1L else as.integer(st$cores)
+  cores <- as.integer(.require_setting(st, "cores"))
+  if (!is.finite(cores) || cores < 1L) {
+    stop("Invalid 'cores' in 'settings.csv'. Set 'cores' to an integer >= 1 in 'settings.csv'.")
+  }
   if (.Platform$OS.type == "windows") cores <- 1L
   old_kind <- RNGkind()[1]; RNGkind("L'Ecuyer-CMRG"); set.seed(st$seed)
   stream <- get(".Random.seed", envir = .GlobalEnv)
@@ -115,7 +139,7 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
            TL = base$TL, bfrac = base$bfrac, shortfall = base$catch_shortfall)
     }
     outs <- if (cores > 1) parallel::mclapply(idx_d, one_draw, mc.cores = cores, mc.preschedule = TRUE)
-            else lapply(idx_d, one_draw)
+    else lapply(idx_d, one_draw)
     for (k in seq_along(idx_d)) {
       dd <- idx_d[k]; o <- outs[[k]]
       if (inherits(o, "try-error")) stop("Draw ", dd, " failed: ", o)
@@ -151,11 +175,16 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
       bmj <- .sir_bm(proj)
       nb <- .bench_nll_rows(tmp$stage1$MMSY_ref, bmj)
       fi <- .fit_indices(proj)
-      ni <- .index_nll_rows(tmp$stage1$B, fi, st$index_min_cv)
+      min_cv <- if (!is.null(fi) && nrow(fi)) {
+        .require_setting(st, "index_min_cv", "required when fitting index observations are present")
+      } else {
+        NA_real_
+      }
+      ni <- .index_nll_rows(tmp$stage1$B, fi, min_cv)
       # indices of a single group inform only that group's proposal; multi-group indices are shared
       ig <- if (ncol(ni)) tapply(fi$group, fi$index, function(z) z[1])[colnames(ni)] else character(0)
       multi <- grepl(";", ig)
-      shared <- if (ncol(ni) && any(multi)) rowSums(ni[, multi, drop = FALSE]) else 0
+      shared <- if (ncol(ni) && any(multi)) rowSums(ni[, multi, drop = FALSE]) else rep(0, nrow(lx))
       mu <- sdv <- setNames(numeric(length(pv_groups)), pv_groups)
       nr <- vapply(proposals, function(pp) pp$n, numeric(1)); lwm <- log(nr / sum(nr))
       for (k in seq_along(pv_groups)) {
@@ -191,7 +220,12 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
               scenarios = scenarios, sir = NULL)
   class(out) <- "ttm_results"
   # Stage 2: SIR on the Baseline history
-  if (sir) out <- apply_sir(out, n_resample = st$sir_resample)
+  if (sir) {
+    .require_setting(st, "sir_resample", "required when SIR calibration is enabled")
+    out <- apply_sir(out, n_resample = st$sir_resample)
+  } else {
+    message("SIR calibration is disabled; skipping Stage-2 resampling and keeping prior draws.")
+  }
   # Stage 3: full results for all scenarios, only for the draws in use
   keep <- sort(unique(out$draws))
   out$rec_dev_keep <- setNames(rec_all[keep], keep)
@@ -249,14 +283,18 @@ run_ttm <- function(proj, n_draws = proj$settings$n_draws, scenarios = scenario_
 #' @export
 focus_groups <- function(proj) {
   g <- proj$groups; st <- proj$settings
-  sel <- if (is.null(st$sir_feasibility_groups) || is.na(st$sir_feasibility_groups)) "all" else st$sir_feasibility_groups
+  sel <- .require_setting(st, "sir_feasibility_groups", "specifies which groups constrain SIR calibration")
   harv <- g$group[g$harvest_allowed & g$group_type == "fmp"]
-  tok <- trimws(strsplit(sel, ";")[[1]])
+  tok <- trimws(strsplit(as.character(sel), ";")[[1]])
   out <- unique(c(if ("all" %in% tok) harv, if ("trap" %in% tok) g$group[g$trap_relevant & g$harvest_allowed],
                   intersect(tok, g$group)))
   bm <- proj$benchmarks
-  if (!is.null(bm) && "use_in_sir" %in% names(bm))
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping benchmark group union in focus_groups().")
+  } else {
+    .require_cols(bm, c("group", "use_in_sir"), "benchmarks.csv")
     out <- union(out, unlist(strsplit(bm$group[as.logical(bm$use_in_sir) %in% TRUE], ";")))
+  }
   out
 }
 
@@ -267,14 +305,15 @@ focus_groups <- function(proj) {
 #' @param proj a `ttm_project`
 #' @export
 has_driver_uncertainty <- function(proj) {
-  ec <- proj$env_covariates; dd <- proj$disturbances
-  isTRUE(proj$settings$disturbance_loss_cv > 0) ||
-  (!is.null(ec) && "sd" %in% names(ec) && any(ec$sd > 0, na.rm = TRUE)) ||
+  ec <- proj$env_covariates; dd <- proj$disturbances; st <- proj$settings
+  dl_cv <- if (!is.null(dd) && nrow(dd)) {
+    .require_setting(st, "disturbance_loss_cv", "required when disturbances.csv is present")
+  } else {
+    0
+  }
+  isTRUE(dl_cv > 0) ||
+    (!is.null(ec) && "sd" %in% names(ec) && any(ec$sd > 0, na.rm = TRUE)) ||
     (!is.null(dd) && "intensity_cv" %in% names(dd) && any(dd$intensity_cv > 0, na.rm = TRUE))
-}
-
-.drv_for <- function(proj, drvs, s, par, per_draw) {
-  if (per_draw) build_drivers(proj, s, par) else drvs[[s]]
 }
 
 #' Index log-likelihood for every draw
@@ -291,8 +330,9 @@ has_driver_uncertainty <- function(proj) {
 #' @export
 index_nll <- function(res) {
   idx <- .fit_indices(res$proj)
-  if (is.null(idx) || !nrow(idx)) stop("No fitting index observations")
-  .index_nll_rows(res$stage1$B, idx, res$proj$settings$index_min_cv)
+  if (is.null(idx) || !nrow(idx)) stop("No fitting index observations found in 'indices.csv'. Add rows with role='fit' to 'indices.csv'.")
+  min_cv <- .require_setting(res$proj$settings, "index_min_cv")
+  .index_nll_rows(res$stage1$B, idx, min_cv)
 }
 
 #' Benchmark (assessment reference point) log-likelihood for every draw
@@ -308,16 +348,26 @@ index_nll <- function(res) {
 #' @export
 benchmark_nll <- function(res) {
   bm <- res$proj$benchmarks
-  if (is.null(bm) || !"use_in_sir" %in% names(bm)) return(NULL)
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping benchmark log-likelihood.")
+    return(NULL)
+  }
+  .require_cols(bm, c("group", "metric", "value_lb", "use_in_sir", "sir_cv"), "benchmarks.csv")
   bm <- bm[as.logical(bm$use_in_sir) %in% TRUE, , drop = FALSE]
-  if (!nrow(bm)) return(NULL)
+  if (!nrow(bm)) {
+    message("No rows in 'benchmarks.csv' have use_in_sir=TRUE; skipping benchmark log-likelihood.")
+    return(NULL)
+  }
+  if (any(is.na(bm$sir_cv) | !is.finite(bm$sir_cv) | bm$sir_cv <= 0)) {
+    stop("Missing or non-positive 'sir_cv' in 'benchmarks.csv' for rows with use_in_sir=TRUE. Add positive 'sir_cv' values in 'benchmarks.csv'.")
+  }
   MM <- res$stage1$MMSY_ref
   bm_model_lb <- .benchmark_model_lb(bm, res$proj$groups)
   nll <- matrix(0, nrow(MM), nrow(bm), dimnames = list(NULL, paste(bm$group, bm$metric, sep = "_")))
   for (j in seq_len(nrow(bm))) {
     grp <- strsplit(bm$group[j], ";")[[1]]
     pred <- t_to_lb(rowSums(MM[, grp, drop = FALSE]))
-    sig <- sqrt(log(1 + ifelse(is.na(bm$sir_cv[j]), 0.5, bm$sir_cv[j])^2))
+    sig <- sqrt(log(1 + bm$sir_cv[j]^2))
     nll[, j] <- log(sig) + 0.5 * ((log(bm_model_lb[j]) - log(pred)) / sig)^2
   }
   nll
@@ -337,11 +387,22 @@ benchmark_nll <- function(res) {
 #' @export
 catch_feasibility_nll <- function(res) {
   st <- res$proj$settings
-  if (!isTRUE(st$sir_catch_feasibility) || is.null(res$catch_shortfall)) return(NULL)
+  .require_setting(st, "sir_catch_feasibility")
+  if (!isTRUE(st$sir_catch_feasibility)) {
+    message("'sir_catch_feasibility' is FALSE in 'settings.csv'; skipping catch-feasibility penalty.")
+    return(NULL)
+  }
+  if (is.null(res$catch_shortfall)) {
+    message("No catch shortfall data available; skipping catch-feasibility penalty.")
+    return(NULL)
+  }
   sf <- res$catch_shortfall
   sf <- sf[, colSums(!is.na(sf)) > 0 & colnames(sf) %in% focus_groups(res$proj), drop = FALSE]
   if (!ncol(sf)) return(NULL)
-  cv <- if (is.null(st$catch_feasibility_cv)) 0.1 else st$catch_feasibility_cv
+  cv <- .require_setting(st, "catch_feasibility_cv", "required when sir_catch_feasibility is TRUE")
+  if (!is.finite(cv) || cv <= 0) {
+    stop("Invalid 'catch_feasibility_cv' in 'settings.csv'. Set 'catch_feasibility_cv' > 0 in 'settings.csv'.")
+  }
   out <- 0.5 * (log(pmax(1 - sf, 1e-6)) / cv)^2
   out[is.na(out)] <- 0
   colnames(out) <- paste0("feasibility_", colnames(out))
@@ -359,13 +420,18 @@ catch_feasibility_nll <- function(res) {
 #' @param n_resample number of resampled draws (default = number of draws)
 #' @export
 apply_sir <- function(res, n_resample = length(res$draws)) {
-  if (is.null(n_resample) || n_resample <= 0) n_resample <- length(res$draws)
+  if (is.null(n_resample) || !is.finite(n_resample) || n_resample <= 0) {
+    stop("Invalid 'n_resample' passed to apply_sir() or 'sir_resample' in 'settings.csv'. Set a positive integer.")
+  }
   comps <- list()
   idx <- .fit_indices(res$proj)
   if (!is.null(idx) && nrow(idx)) {
     nll <- index_nll(res)
-    lam <- if ("lambda" %in% names(idx)) tapply(idx$lambda, idx$index, function(z) z[1])[colnames(nll)] else
-      rep(1, ncol(nll))
+    .require_cols(idx, "lambda", "indices.csv")
+    if (any(is.na(idx$lambda))) {
+      stop("Missing 'lambda' values in 'indices.csv'. Add explicit 'lambda' weights in 'indices.csv'.")
+    }
+    lam <- tapply(idx$lambda, idx$index, function(z) z[1])[colnames(nll)]
     comps$indices <- sweep(nll, 2, lam, "*")
   }
   bn <- benchmark_nll(res)
@@ -375,26 +441,28 @@ apply_sir <- function(res, n_resample = length(res$draws)) {
   if (!is.null(res$stage1$rec_nll)) { rn <- res$stage1$rec_nll; rn[!is.finite(rn)] <- 1e6; comps$trend <- rn }
   am <- res$stage1$anchor_misfit
   if (!is.null(am)) {
-    # survey anchoring solves for the partition in every draw; where the solver cannot reach the
-    # survey target (e.g., a stock already collapsed under the observed landings) the residual is
-    # penalized as survey misfit with sd = settings$anchor_misfit_sd (default 0.1 on log scale)
-    sa <- res$proj$settings$anchor_misfit_sd; if (is.null(sa) || is.na(sa)) sa <- 0.1
+    sa <- .require_setting(res$proj$settings, "anchor_misfit_sd", "required when survey anchor indices are present")
+    if (!is.finite(sa) || sa <= 0) {
+      stop("Invalid 'anchor_misfit_sd' in 'settings.csv'. Set 'anchor_misfit_sd' > 0 in 'settings.csv'.")
+    }
     an <- 0.5 * (pmin(abs(am), 20) / sa)^2; an[!is.finite(an)] <- 0.5 * (20 / sa)^2
     colnames(an) <- paste0("anchor_", colnames(am))
     comps$anchor <- an
   }
-  if (!length(comps)) stop("SIR requested but no indices or SIR benchmarks are available")
+  if (!length(comps)) stop("SIR requested but no indices, SIR benchmarks, or catch-feasibility constraints are available.")
   nll_all <- do.call(cbind, comps)
   tot <- rowSums(nll_all)
   if (!is.null(res$stage1$log_is_correction)) tot <- tot - res$stage1$log_is_correction
   lw <- -(tot - min(tot))
   k_hat <- NA_real_; is_method <- "raw"; ess_raw <- { w0 <- exp(lw); w0 <- w0 / sum(w0); 1 / sum(w0^2) }
-  if (!isFALSE(res$proj$settings$psis)) {
+  psis_flag <- .require_setting(res$proj$settings, "psis")
+  if (isTRUE(as.logical(psis_flag))) {
     ps <- psis_smooth(lw); lw <- ps$lw; k_hat <- ps$k
-    is_method <- if (is.null(ps$method)) "raw" else ps$method
+    is_method <- if (is.null(ps$method)) "psis" else ps$method
   }
   wts <- exp(lw - max(lw)); wts <- wts / sum(wts)
   ess <- 1 / sum(wts^2)
+  .require_setting(res$proj$settings, "seed")
   set.seed(res$proj$settings$seed + 1)
   pick <- sample(seq_along(wts), n_resample, replace = TRUE, prob = wts)
   res$sir <- list(nll = nll_all, weights = wts, ess = ess, ess_raw = ess_raw, resampled = pick,
@@ -458,8 +526,14 @@ print.ttm_results <- function(x, ...) {
 # which is infeasible when many groups are tightly constrained at once.
 .anchor_spec <- function(proj) {
   ix <- proj$indices
-  if (is.null(ix) || !"role" %in% names(ix)) return(NULL)
+  if (is.null(ix)) {
+    message("No 'indices.csv' data found; skipping survey-anchored partitioning.")
+    return(NULL)
+  }
+  .require_cols(ix, c("year", "group", "value", "cv", "role"), "indices.csv")
   a <- ix[ix$role %in% "anchor", , drop = FALSE]
+  if (!nrow(a)) return(NULL)
+  .require_cols(a, c("q_prior", "q_cv"), "indices.csv", "role='anchor' indices")
   pm <- proj$groups$partition_method[match(a$group, proj$groups$group)]
   bad <- unique(a$group[!pm %in% c("biomass", "catch_proportion", "landings_proportion", "weight")])
   if (length(bad)) {
@@ -467,11 +541,21 @@ print.ttm_results <- function(x, ...) {
     a <- a[!a$group %in% bad, , drop = FALSE]
   }
   if (!nrow(a)) return(NULL)
+  if (any(is.na(a$q_prior) | !is.finite(a$q_prior) | a$q_prior <= 0)) {
+    stop("Missing or non-positive 'q_prior' in 'indices.csv' for anchor group(s): ",
+         paste(unique(a$group[is.na(a$q_prior) | !is.finite(a$q_prior) | a$q_prior <= 0]), collapse = ", "),
+         ". Add positive 'q_prior' values in 'indices.csv'.")
+  }
+  if (any(is.na(a$q_cv) | !is.finite(a$q_cv) | a$q_cv < 0)) {
+    stop("Missing or negative 'q_cv' in 'indices.csv' for anchor group(s): ",
+         paste(unique(a$group[is.na(a$q_cv) | !is.finite(a$q_cv) | a$q_cv < 0]), collapse = ", "),
+         ". Add non-negative 'q_cv' values in 'indices.csv'.")
+  }
   do.call(rbind, lapply(split(a, a$group), function(z) {
     sl <- sqrt(log(1 + pmax(z$cv, 0.05)^2))
     data.frame(group = z$group[1], years = paste(z$year, collapse = ";"),
                log_target = mean(log(z$value)), sd_mean = sqrt(mean(sl^2) / nrow(z)),
-               q_prior = ifelse(is.na(z$q_prior[1]), 1, z$q_prior[1]), q_cv = ifelse(is.na(z$q_cv[1]), 0.5, z$q_cv[1]),
+               q_prior = z$q_prior[1], q_cv = z$q_cv[1],
                stringsAsFactors = FALSE)
   }))
 }
@@ -551,7 +635,12 @@ print.ttm_results <- function(x, ...) {
 #' @export
 regenerate_pars <- function(res, cores = 1) {
   proj <- res$proj; st <- proj$settings; g <- proj$groups
-  n_round <- st$n_draws; N <- res$n_prior
+  n_round <- .require_setting(st, "n_draws")
+  .require_setting(st, "seed")
+  .require_setting(st, "rec_condition")
+  if (is.null(cores) || !is.finite(cores) || cores < 1L) {
+    stop("Invalid 'cores' argument in regenerate_pars(). Supply a positive integer >= 1.")
+  }
   old_kind <- RNGkind()[1]; RNGkind("L'Ecuyer-CMRG"); on.exit(RNGkind(old_kind), add = TRUE)
   set.seed(st$seed); stream <- get(".Random.seed", envir = .GlobalEnv)
   seeds <- vector("list", max(res$keep))

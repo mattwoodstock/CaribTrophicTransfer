@@ -39,15 +39,29 @@
   g <- proj$groups
   w <- numeric(nrow(g))
   for (i in seq_len(nrow(g))) {
-    w[i] <- switch(g$partition_method[i],
-      uniform_pb = par$m_nat[i],
-      biomass = par$partition_value[i] * par$m_nat[i],
-      catch_proportion = par$partition_value[i] * par$m_nat[i],
-      landings_proportion = par$partition_value[i] * par$m_nat[i],
-      weight = par$partition_value[i],
-      fixed_biomass = par$m_nat[i])
+    pm <- g$partition_method[i]
+    pv <- par$partition_value[i]
+    mn <- par$m_nat[i]
+    if (pm %in% c("biomass", "catch_proportion", "landings_proportion", "weight") &&
+        (is.na(pv) || !is.finite(pv))) {
+      stop("Missing 'partition_value' in 'groups.csv' for group '", g$group[i],
+           "' with partition_method='", pm, "'. Add a numeric 'partition_value' in 'groups.csv'.")
+    }
+    w[i] <- switch(pm,
+                   uniform_pb = mn,
+                   biomass = pv * mn,
+                   catch_proportion = pv * mn,
+                   landings_proportion = pv * mn,
+                   weight = pv,
+                   fixed_biomass = mn,
+                   stop("Unknown 'partition_method' ('", pm, "') in 'groups.csv' for group '", g$group[i], "'."))
   }
-  setNames(pmax(w, 1e-12), g$group)
+  if (any(!is.finite(w) | w <= 0)) {
+    stop("Non-positive or non-finite base demand weights computed for group(s): ",
+         paste(g$group[!is.finite(w) | w <= 0], collapse = ", "),
+         ". Check 'm_nat' and 'partition_value' in 'groups.csv'.")
+  }
+  setNames(w, g$group)
 }
 
 # Group production (t WW/yr) given pools, weights, diet and preferences
@@ -106,7 +120,7 @@
 simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   st <- proj$settings; h <- proj$habitats; g <- proj$groups
   years <- proj$years; yc <- as.character(years); ny <- length(years)
-  hist_end <- st$hist_end
+  hist_end <- .require_setting(st, "hist_end")
   ng <- nrow(g); gn <- g$group
   bi <- which(h$type == "benthic"); pi_ <- which(h$type == "pelagic")
   bn <- h$habitat[bi]
@@ -117,16 +131,40 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   bfrac <- rowSums(D[, 1:4, drop = FALSE])
   x <- par$x_msy
   mnat <- par$m_nat
-  bmsy_k <- if (is.null(par$bmsy_k)) {
-    if (is.null(g$bmsy_k)) rep(0.5, ng) else g$bmsy_k
-  } else par$bmsy_k
+  bmsy_k <- if (!is.null(par$bmsy_k)) {
+    par$bmsy_k
+  } else {
+    .require_cols(g, "bmsy_k", "groups.csv", "required when par$bmsy_k is not supplied")
+    g$bmsy_k
+  }
+  if (any(is.na(bmsy_k) | !is.finite(bmsy_k))) {
+    stop("Missing 'bmsy_k' in 'groups.csv' for group(s): ",
+         paste(g$group[is.na(bmsy_k) | !is.finite(bmsy_k)], collapse = ", "),
+         ". Add 'bmsy_k' values in 'groups.csv'.")
+  }
   nshape <- pt_shape(bmsy_k)
   r <- nshape^(nshape / (nshape - 1)) * x * mnat     # = 4 x M for the Schaefer shape
-  phi <- if (is.null(par$open_rec)) rep(0, ng) else par$open_rec
+  phi <- if (!is.null(par$open_rec)) {
+    par$open_rec
+  } else if ("open_recruitment" %in% names(g)) {
+    ifelse(is.na(g$open_recruitment), 0, g$open_recruitment)
+  } else {
+    stop("Missing 'open_recruitment' in 'groups.csv' and 'open_rec' in parameter draw. Add 'open_recruitment' to 'groups.csv'.")
+  }
   mu_open <- 2 * x * mnat
-  allee <- if (is.null(par$allee)) rep(0, ng) else par$allee; any_allee <- any(allee > 0)
+  allee <- if (!is.null(par$allee)) {
+    par$allee
+  } else if ("allee_threshold" %in% names(g)) {
+    ifelse(is.na(g$allee_threshold), 0, g$allee_threshold)
+  } else {
+    stop("Missing 'allee_threshold' in 'groups.csv' and 'allee' in parameter draw. Add 'allee_threshold' to 'groups.csv'.")
+  }
+  any_allee <- any(allee > 0)
   gears <- proj$gear_names; nge <- length(gears)
-  S <- max(1, st$substeps)
+  S <- .require_setting(st, "substeps")
+  if (!is.finite(S) || S < 1) {
+    stop("Invalid 'substeps' in 'settings.csv'. Set 'substeps' to an integer >= 1 in 'settings.csv'.")
+  }
   env <- env_multipliers(proj, drv, par)
   if (isTRUE(par$stochastic) && !is.na(par$process_dev_seed)) {
     old <- if (exists(".Random.seed", envir = .GlobalEnv)) get(".Random.seed", envir = .GlobalEnv) else NULL
@@ -145,50 +183,125 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   Chist <- array(0, c(ny, max(1, nge), ng), dimnames = list(yc, if (nge) gears else "none", gn))
   L <- proj$landings
   if (!is.null(L) && nrow(L)) {
+    .require_setting(st, "catch_expansion")
     L <- L[L$year %in% years & L$year <= hist_end, , drop = FALSE]
-    for (j in seq_len(nrow(L)))
+    for (j in seq_len(nrow(L))) {
+      if (is.na(L$landings_lb[j]) || !is.finite(L$landings_lb[j])) {
+        stop("Missing 'landings_lb' in 'landings.csv' on row ", j,
+             " (year=", L$year[j], ", gear='", L$gear[j], "', group='", L$group[j],
+             "'). Add a numeric 'landings_lb' value in 'landings.csv'.")
+      }
       Chist[as.character(L$year[j]), L$gear[j], L$group[j]] <-
         Chist[as.character(L$year[j]), L$gear[j], L$group[j]] + lb_to_t(L$landings_lb[j]) * par$catch_expansion *
         (if (is.null(par$landings_mult)) 1 else par$landings_mult[j]) * conv_fac(L$group[j], L$year[j])
+    }
+  } else {
+    message("No 'landings.csv' data found; skipping historical landings for scenario '", drv$scenario, "'.")
   }
   # ---- effort (relative) ---------------------------------------------------
   Eff <- matrix(1, ny, max(1, nge), dimnames = list(yc, if (nge) gears else "none"))
   if (!is.null(proj$effort) && nge) {
+    .require_cols(proj$effort, c("year", "gear", "effort"), "effort.csv")
     ef <- proj$effort
     if (!is.null(par$effort_mult)) ef$effort <- ef$effort * par$effort_mult
     for (ge in gears) {
       e <- ef[ef$gear == ge, ]
-      if (nrow(e)) Eff[, ge] <- stats::approx(e$year, e$effort, xout = years, rule = 2)$y
+      if (nrow(e)) {
+        if (any(is.na(e$effort) | !is.finite(e$effort))) {
+          stop("Missing 'effort' value in 'effort.csv' for gear '", ge,
+               "'. Add numeric 'effort' values in 'effort.csv'.")
+        }
+        Eff[, ge] <- stats::approx(e$year, e$effort, xout = years, rule = 2)$y
+      }
     }
+  } else if (nge > 0) {
+    message("No 'effort.csv' data found; skipping historical effort interpolation for scenario '", drv$scenario, "'.")
   }
+  .require_setting(st, "q_years")
   hy <- years[years <= hist_end]
   qy <- utils::tail(hy, st$q_years)
   Eref <- colMeans(Eff[as.character(qy), , drop = FALSE])
   if (nge) for (t in which(years > hist_end)) Eff[t, ] <- Eref * drv$effort_mult[t, gears]
-  eff_resp <- if (!is.null(drv$effort_response)) drv$effort_response else
-    if (is.null(st$effort_response)) 0 else st$effort_response
+  eff_resp <- if (!is.null(drv$effort_response)) {
+    drv$effort_response
+  } else {
+    .require_setting(st, "effort_response")
+  }
   dyn <- setNames(rep(1, max(1, nge)), colnames(Eff))
   # no-take (MPA) fraction by habitat and the fishable fraction of each group
-  closed <- if (!is.null(drv$closed)) drv$closed else
+  closed <- if (!is.null(drv$closed)) {
+    drv$closed
+  } else {
+    .require_cols(h, "closed_fraction", "habitats.csv")
     matrix(rep(h$closed_fraction, each = ny), ny, nrow(h), dimnames = list(yc, h$habitat))
+  }
   # nursery habitats
+  .require_cols(g, c("nursery_habitat", "nursery_dependence"), "groups.csv")
   nurs <- lapply(seq_len(ng), function(i) {
     v <- g$nursery_habitat[i]
-    if (is.na(v) || v == "" || g$nursery_dependence[i] <= 0) integer(0) else match(intersect(strsplit(v, ";")[[1]], h$habitat), h$habitat)
+    nd <- g$nursery_dependence[i]
+    if (is.na(v) || trimws(v) == "") {
+      if (!is.na(nd) && nd != 0) {
+        stop("Group '", gn[i], "' in 'groups.csv' has 'nursery_dependence' = ", nd,
+             " but 'nursery_habitat' is missing. Add 'nursery_habitat' in 'groups.csv' or set 'nursery_dependence' to 0.")
+      }
+      return(integer(0))
+    }
+    if (is.na(nd) || !is.finite(nd)) {
+      stop("Missing 'nursery_dependence' in 'groups.csv' for group '", gn[i],
+           "' with 'nursery_habitat' = '", v, "'. Add 'nursery_dependence' in 'groups.csv'.")
+    }
+    if (nd == 0) return(integer(0))
+    hab_list <- strsplit(v, ";")[[1]]
+    bad_h <- setdiff(hab_list, h$habitat)
+    if (length(bad_h)) {
+      stop("Unknown 'nursery_habitat' ('", paste(bad_h, collapse = ", "), "') for group '", gn[i],
+           "' in 'groups.csv'. Match habitat names in 'habitats.csv'.")
+    }
+    match(hab_list, h$habitat)
   })
   nurs_ref <- rep(NA_real_, ng)
   # recruitment supply index for open populations
   supply <- matrix(1, ny, ng, dimnames = list(yc, gn))
-  for (i in which(phi > 0 & !is.na(g$recruit_covariate))) {
+  for (i in which(phi > 0)) {
+    if (!"recruit_covariate" %in% names(g) || is.na(g$recruit_covariate[i]) || trimws(g$recruit_covariate[i]) == "") {
+      stop("Group '", gn[i], "' has open recruitment > 0 in 'groups.csv' but 'recruit_covariate' is missing. Add 'recruit_covariate' in 'groups.csv'.")
+    }
     v <- g$recruit_covariate[i]
-    if (v %in% colnames(drv$cov)) { z <- drv$cov[, v]; supply[, i] <- pmax(0, z / mean(z[years <= hist_end])) }
+    if (!v %in% colnames(drv$cov)) {
+      stop("Recruitment covariate '", v, "' for group '", gn[i],
+           "' was not found in 'env_covariates.csv'. Add rows for variable='", v, "' in 'env_covariates.csv'.")
+    }
+    z <- drv$cov[, v]
+    supply[, i] <- pmax(0, z / mean(z[years <= hist_end]))
   }
   # herbivory - coral feedback
-  herb <- if (is.null(st$herbivore_groups) || is.na(st$herbivore_groups)) integer(0) else
-    match(intersect(strsplit(st$herbivore_groups, ";")[[1]], gn), gn)
-  gam_h <- if (is.null(par$herbivory_elasticity)) 0 else par$herbivory_elasticity
+  herb <- if (is.null(st$herbivore_groups) || is.na(st$herbivore_groups) || trimws(as.character(st$herbivore_groups)) == "") {
+    integer(0)
+  } else {
+    hg <- strsplit(as.character(st$herbivore_groups), ";")[[1]]
+    bad_hg <- setdiff(hg, gn)
+    if (length(bad_hg)) {
+      stop("Unknown 'herbivore_groups' ('", paste(bad_hg, collapse = ", "),
+           "') in 'settings.csv'. Use valid group names from 'groups.csv'.")
+    }
+    match(hg, gn)
+  }
+  gam_h <- if (!is.null(par$herbivory_elasticity)) {
+    par$herbivory_elasticity
+  } else if (!is.null(st$herbivory_elasticity) && !is.na(st$herbivory_elasticity)) {
+    st$herbivory_elasticity
+  } else {
+    0
+  }
   graze <- rep(NA_real_, ny); graze_ref <- NA_real_
-  ghost_eff <- if (is.null(par$ghost_eff)) 0 else par$ghost_eff
+  ghost_eff <- if (!is.null(par$ghost_eff)) {
+    par$ghost_eff
+  } else if (!is.null(st$ghost_efficiency) && !is.na(st$ghost_efficiency)) {
+    st$ghost_efficiency
+  } else {
+    0
+  }
   Fgear_prev <- NULL
   
   # ---- containers ----------------------------------------------------------
@@ -207,10 +320,18 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
   # ---- habitat quality state ----------------------------------------------
   Qstate <- h$init_quality
   cov <- drv$cov
-  dhw_var <- if (!is.null(st$dhw_variable)) st$dhw_variable else "dhw"
+  dhw_var <- if (any(h$quality_model == "coral")) {
+    .require_setting(st, "dhw_variable", "required when any habitat uses quality_model='coral'")
+  } else {
+    NA_character_
+  }
   obs_years <- function(v) {
     ec <- proj$env_covariates
-    if (is.null(ec) || is.na(v)) return(numeric(0))
+    if (is.null(ec)) {
+      message("No 'env_covariates.csv' data found; skipping observed covariate years for '", v, "'.")
+      return(numeric(0))
+    }
+    if (is.na(v)) return(numeric(0))
     ec$year[ec$variable == v]
   }
   
@@ -232,9 +353,13 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
           Qstate[j] <- cov[t, v]
         } else if (t > 1) {
           cc <- Qstate[j]
-          dhw <- if (dhw_var %in% colnames(cov)) cov[t, dhw_var] else 0
+          if (!dhw_var %in% colnames(cov)) {
+            stop("Missing DHW covariate '", dhw_var, "' in 'env_covariates.csv' for coral bleaching dynamics in year ", yr,
+                 ". Add rows for variable='", dhw_var, "' in 'env_covariates.csv'.")
+          }
+          dhw <- cov[t, dhw_var]
           bleach <- min(0.95, par$bleach_mort_per_dhw * max(0, dhw - st$bleach_dhw_threshold))
-          cg <- if (is.null(par$coral_growth)) st$coral_growth else par$coral_growth
+          cg <- if (!is.null(par$coral_growth)) par$coral_growth else .require_setting(st, "coral_growth")
           if (gam_h > 0 && yr > hist_end && is.finite(graze_ref) && t > 1 && is.finite(graze[t - 1]))
             cg <- cg * min(2, (graze[t - 1] / graze_ref)^gam_h)
           cc <- cc + cg * cc * (1 - cc / st$coral_max_cover)
@@ -243,7 +368,11 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
           Qstate[j] <- max(1e-4, cc)
         }
         out$Q[t, j] <- Qstate[j] / h$quality_ref[j] * drv$quality_mult[t, j]
-      } else if (qm == "covariate" && !is.na(v) && v %in% colnames(cov)) {
+      } else if (qm == "covariate") {
+        if (is.na(v) || !v %in% colnames(cov)) {
+          stop("Covariate '", v, "' for habitat '", h$habitat[j],
+               "' (quality_model='covariate') was not found in 'env_covariates.csv'. Add variable='", v, "' in 'env_covariates.csv'.")
+        }
         out$Q[t, j] <- cov[t, v] / h$quality_ref[j] * drv$quality_mult[t, j]
       } else out$Q[t, j] <- drv$quality_mult[t, j]
     }
@@ -297,7 +426,13 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
     out$MMSY[t, ] <- x * mnat * K; out$MMSY0[t, ] <- x * mnat * K0
     if (t == 1) B <- par$init_depletion * K0
     # 6. catch + biomass dynamics
-    imm <- (if (is.null(par$immigration)) g$immigration_t else par$immigration) * drv$imm_mult[t, ]
+    imm_base <- if (!is.null(par$immigration)) {
+      par$immigration
+    } else {
+      .require_cols(g, "immigration_t", "groups.csv", "required when par$immigration is not supplied")
+      g$immigration_t
+    }
+    imm <- imm_base * drv$imm_mult[t, ]
     Bstart <- B
     fopen <- 1 - ifelse(bfrac > 0, bfrac * as.vector(use %*% closed[t, bi]), 0)
     out$fopen[t, ] <- fopen

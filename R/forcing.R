@@ -7,10 +7,12 @@
 
 .recovery_curve <- function(years, t0, loss, half_life) {
   # multiplicative impact: 1 - loss at t0, recovering exponentially thereafter
+  if (any(is.na(half_life) | !is.finite(half_life) | half_life <= 0)) {
+    stop("Missing or non-positive 'half_life' in disturbance recovery curve. Add explicit positive 'half_life_yr' and 'effort_half_life_yr' values in 'disturbances.csv'.")
+  }
   m <- rep(1, length(years))
   hit <- years >= t0
-  hl <- ifelse(is.na(half_life) | half_life <= 0, 1e-6, half_life)
-  m[hit] <- 1 - pmin(1, loss) * 0.5^((years[hit] - t0) / hl)
+  m[hit] <- 1 - pmin(1, loss) * 0.5^((years[hit] - t0) / half_life)
   m
 }
 
@@ -18,18 +20,33 @@
 #' @param proj a `ttm_project`
 #' @export
 scenario_names <- function(proj) {
-  s <- if (is.null(proj$scenarios)) character(0) else unique(proj$scenarios$scenario)
-  unique(c("Baseline", s))
+  if (is.null(proj$scenarios)) {
+    message("No 'scenarios.csv' data found; skipping additional scenarios and using 'Baseline' only.")
+    return("Baseline")
+  }
+  .require_cols(proj$scenarios, "scenario", "scenarios.csv")
+  unique(c("Baseline", unique(proj$scenarios$scenario)))
 }
 
 .scenario_rows <- function(proj, scenario) {
+  if (scenario == "Baseline") return(NULL)
   sc <- proj$scenarios
-  if (is.null(sc) || scenario == "Baseline") return(NULL)
+  if (is.null(sc)) {
+    message("No 'scenarios.csv' data found; skipping scenario '", scenario, "'.")
+    return(NULL)
+  }
+  .require_cols(sc, c("scenario", "driver", "target", "start_year", "end_year", "value"),
+                "scenarios.csv")
   sc <- sc[sc$scenario == scenario, , drop = FALSE]
-  if (!nrow(sc)) stop("Scenario not found: ", scenario)
-  sc <- .fill_col(sc, "start_year", proj$settings$hist_end + 1)
-  sc <- .fill_col(sc, "end_year", proj$settings$proj_end)
-  sc <- .fill_col(sc, "target", "all")
+  if (!nrow(sc)) stop("Scenario '", scenario, "' not found in 'scenarios.csv'. Add rows with scenario='", scenario, "' to 'scenarios.csv'.")
+  if (any(is.na(sc$start_year) | is.na(sc$end_year))) {
+    stop("Missing 'start_year' or 'end_year' in 'scenarios.csv' for scenario '", scenario,
+         "'. Add 'start_year' and 'end_year' values in 'scenarios.csv'.")
+  }
+  if (any(is.na(sc$target) | trimws(sc$target) == "")) {
+    stop("Missing 'target' in 'scenarios.csv' for scenario '", scenario,
+         "'. Add 'target' values in 'scenarios.csv'.")
+  }
   sc
 }
 
@@ -49,15 +66,27 @@ scenario_names <- function(proj) {
 build_covariates <- function(proj, scenario = "Baseline", par = NULL) {
   years <- proj$years; hy <- proj$hist_years
   ec <- if (!is.null(par$env_covariates)) par$env_covariates else proj$env_covariates
+  if (is.null(ec)) {
+    message("No 'env_covariates.csv' data found; skipping covariate series for scenario '", scenario, "'.")
+  } else {
+    .require_cols(ec, c("year", "variable", "value"), "env_covariates.csv")
+  }
   vars <- if (is.null(ec)) character(0) else unique(ec$variable)
   sc <- .scenario_rows(proj, scenario)
-  if (!is.null(sc)) vars <- unique(c(vars, sc$target[sc$driver %in% c("cov_offset", "cov_trend", "cov_set")],
-                                     sub("=.*", "", sc$target[sc$driver == "cov_from"])))
+  if (!is.null(sc)) {
+    vars <- unique(c(vars, sc$target[sc$driver %in% c("cov_offset", "cov_trend", "cov_set")],
+                     sub("=.*", "", sc$target[sc$driver == "cov_from"])))
+  }
+  if (!length(vars)) return(matrix(numeric(0), length(years), 0, dimnames = list(years, character(0))))
   M <- matrix(NA_real_, length(years), length(vars), dimnames = list(years, vars))
   proj_years <- years[years > max(hy)]
   for (v in vars) {
     x <- if (is.null(ec)) NULL else ec[ec$variable == v, , drop = FALSE]
     if (!is.null(x) && nrow(x)) {
+      if (any(is.na(x$value))) {
+        stop("Missing 'value' in 'env_covariates.csv' for variable '", v,
+             "'. Add explicit covariate values in 'env_covariates.csv'.")
+      }
       x <- x[order(x$year), ]
       # explicit future values (e.g., MOM6 projection) are kept if supplied
       M[, v] <- if (nrow(x) == 1) x$value else
@@ -68,20 +97,36 @@ build_covariates <- function(proj, scenario = "Baseline", par = NULL) {
         base <- mean(utils::tail(last$value, 5))
         M[as.character(proj_years), v] <- base
       }
-    } else M[, v] <- 0
+    } else if (is.null(ec)) {
+      M[, v] <- NA_real_
+    } else {
+      stop("Covariate '", v, "' not found in 'env_covariates.csv' for scenario '", scenario,
+           "'. Add rows for variable='", v, "' in 'env_covariates.csv'.")
+    }
   }
   if (!is.null(sc)) for (i in seq_len(nrow(sc))) {
     r <- sc[i, ]
     if (r$driver == "cov_from") {
       # replace a covariate by another series (e.g., sst=sst_ssp585 from a CMIP6 projection)
       parts <- strsplit(r$target, "=")[[1]]
+      if (length(parts) != 2 || is.null(ec)) {
+        stop("Invalid 'cov_from' target ('", r$target, "') or missing 'env_covariates.csv' for scenario '", scenario,
+             "'. Use target='new_var=source_var' in 'scenarios.csv' and supply source_var in 'env_covariates.csv'.")
+      }
       src <- ec[ec$variable == parts[2], , drop = FALSE]
-      if (!nrow(src)) stop("cov_from source variable not found: ", parts[2])
+      if (!nrow(src)) {
+        stop("cov_from source variable '", parts[2], "' not found in 'env_covariates.csv' for scenario '", scenario,
+             "'. Add rows for variable='", parts[2], "' in 'env_covariates.csv'.")
+      }
       yy <- years[years >= r$start_year & years <= r$end_year]
       M[as.character(yy), parts[1]] <- stats::approx(src$year, src$value, xout = yy, rule = 2)$y
       next
     }
     if (!r$driver %in% c("cov_offset", "cov_trend", "cov_set")) next
+    if (is.na(r$value)) {
+      stop("Missing 'value' in 'scenarios.csv' for scenario '", scenario, "' and driver '", r$driver,
+           "'. Add a numeric 'value' in 'scenarios.csv'.")
+    }
     yy <- as.character(years[years >= r$start_year & years <= r$end_year])
     if (r$driver == "cov_offset") M[yy, r$target] <- M[yy, r$target] + r$value
     if (r$driver == "cov_set")    M[yy, r$target] <- r$value
@@ -104,6 +149,7 @@ build_covariates <- function(proj, scenario = "Baseline", par = NULL) {
 build_drivers <- function(proj, scenario = "Baseline", par = NULL) {
   years <- proj$years; yc <- as.character(years)
   h <- proj$habitats; g <- proj$groups; gears <- proj$gear_names
+  st <- proj$settings
   ny <- length(years)
   mk <- function(cols) matrix(1, ny, length(cols), dimnames = list(yc, cols))
   drv <- list(years = years, scenario = scenario)
@@ -116,36 +162,58 @@ build_drivers <- function(proj, scenario = "Baseline", par = NULL) {
   drv$prod_mult <- mk(g$group); drv$imm_mult <- mk(g$group)
   # traps lost in disturbances that keep fishing (ghost fishing), by gear
   drv$ghost <- mk(if (length(gears)) gears else "none") * 0
-  ghost_hl <- if (is.null(proj$settings$ghost_half_life)) 1.5 else proj$settings$ghost_half_life
-  ghost_gears <- if (is.null(proj$settings$ghost_gears) || is.na(proj$settings$ghost_gears)) character(0) else
-    strsplit(proj$settings$ghost_gears, ";")[[1]]
+  ghost_on <- !is.null(st$ghost_efficiency) && !is.na(st$ghost_efficiency) && st$ghost_efficiency > 0
+  ghost_hl <- if (ghost_on) .require_setting(st, "ghost_half_life", "required when ghost_efficiency > 0") else NA_real_
+  ghost_gears <- if (ghost_on) {
+    gg <- .require_setting(st, "ghost_gears", "required when ghost_efficiency > 0")
+    strsplit(as.character(gg), ";")[[1]]
+  } else character(0)
   # chronic (non-storm) trap loss: steady-state derelict share L = d / (d + 1) with
   # d = annual loss rate x mean derelict lifetime (half-life / ln 2)
-  bg <- if (is.null(proj$settings$ghost_background_loss)) 0 else proj$settings$ghost_background_loss
-  if (bg > 0) { d <- bg * ghost_hl / log(2); for (ge in intersect(ghost_gears, colnames(drv$ghost))) drv$ghost[, ge] <- d / (1 + d) }
+  if (!is.null(st$ghost_background_loss) && !is.na(st$ghost_background_loss) && st$ghost_background_loss > 0) {
+    if (!ghost_on) {
+      stop("Setting 'ghost_background_loss' > 0 in 'settings.csv' requires 'ghost_efficiency', 'ghost_half_life', and 'ghost_gears' in 'settings.csv'.")
+    }
+    d <- st$ghost_background_loss * ghost_hl / log(2)
+    for (ge in intersect(ghost_gears, colnames(drv$ghost))) drv$ghost[, ge] <- d / (1 + d)
+  }
   # no-take fraction of each habitat
-  cf <- if ("closed_fraction" %in% names(h)) h$closed_fraction else rep(0, nrow(h))
-  drv$closed <- matrix(rep(ifelse(is.na(cf), 0, cf), each = ny), ny, nrow(h), dimnames = list(yc, h$habitat))
-
+  .require_cols(h, "closed_fraction", "habitats.csv")
+  drv$closed <- matrix(rep(h$closed_fraction, each = ny), ny, nrow(h), dimnames = list(yc, h$habitat))
+  
   # NPP index from covariate (relative to historical mean)
-  for (i in seq_len(nrow(h))) {
-    v <- h$npp_covariate[i]
-    if (!is.na(v) && v %in% colnames(drv$cov)) {
-      x <- drv$cov[, v]; base <- mean(x[years %in% proj$hist_years], na.rm = TRUE)
-      drv$npp_index[, h$habitat[i]] <- x / base
+  if ("npp_covariate" %in% names(h)) {
+    for (i in seq_len(nrow(h))) {
+      v <- h$npp_covariate[i]
+      if (!is.na(v) && trimws(v) != "") {
+        if (!v %in% colnames(drv$cov)) {
+          stop("NPP covariate '", v, "' for habitat '", h$habitat[i],
+               "' in 'habitats.csv' was not found in 'env_covariates.csv'. Add variable='", v, "' to 'env_covariates.csv'.")
+        }
+        x <- drv$cov[, v]; base <- mean(x[years %in% proj$hist_years], na.rm = TRUE)
+        drv$npp_index[, h$habitat[i]] <- x / base
+      }
     }
   }
   # coral disease mortality covariate (optional, hist)
   if ("coral_disease_mortality" %in% colnames(drv$cov))
     for (hb in h$habitat[h$quality_model == "coral"])
       drv$coral_disease[, hb] <- drv$cov[, "coral_disease_mortality"]
-
+  
   apply_dist <- function(dd, t0_override = NULL, scale = 1) {
     for (j in seq_len(nrow(dd))) {
       r <- dd[j, ]; t0 <- if (is.null(t0_override)) r$year else t0_override
+      if (is.na(t0) || !is.finite(t0)) {
+        stop("Missing disturbance 'year' in 'disturbances.csv' for event '", r$event,
+             "'. Supply a numeric 'year' in 'disturbances.csv' or trigger the template via 'scenarios.csv'.")
+      }
+      if (is.na(r$intensity) || !is.finite(r$intensity)) {
+        stop("Missing 'intensity' in 'disturbances.csv' for event '", r$event,
+             "'. Add a numeric 'intensity' value in 'disturbances.csv'.")
+      }
       inten <- r$intensity * scale
       hab <- if (r$habitat %in% c("all_benthic", "all")) h$habitat[h$type == "benthic"]
-             else strsplit(r$habitat, ";")[[1]]
+      else strsplit(r$habitat, ";")[[1]]
       for (hb in intersect(hab, h$habitat)) {
         drv$p1_mult[, hb] <<- drv$p1_mult[, hb] *
           .recovery_curve(years, t0, r$p1_loss * inten, r$half_life_yr)
@@ -157,69 +225,86 @@ build_drivers <- function(proj, scenario = "Baseline", par = NULL) {
             .recovery_curve(years, t0, r$quality_loss * inten, r$half_life_yr)
         }
       }
-      if (!is.na(r$gear) && length(gears)) {
+      if (!is.na(r$gear) && trimws(r$gear) != "" && r$gear != "none" && length(gears)) {
         gg <- if (r$gear == "all") gears else intersect(strsplit(r$gear, ";")[[1]], gears)
         for (ge in gg) {
           drv$effort_mult[, ge] <<- drv$effort_mult[, ge] *
             .recovery_curve(years, t0, r$effort_loss * inten, r$effort_half_life_yr)
-          if (ge %in% ghost_gears)   # lost traps keep fishing, decaying with the ghost half-life
+          if (ge %in% ghost_gears) {
             drv$ghost[, ge] <<- 1 - (1 - drv$ghost[, ge]) * .recovery_curve(years, t0, r$effort_loss * inten, ghost_hl)
+          }
         }
       }
-      if (!is.na(r$group)) {
+      if (!is.na(r$group) && trimws(r$group) != "" && r$group != "none") {
         gr <- if (r$group == "all") g$group else intersect(strsplit(r$group, ";")[[1]], g$group)
         for (gi in gr) drv$prod_mult[, gi] <<- drv$prod_mult[, gi] *
-          .recovery_curve(years, t0, r$production_loss * inten, r$half_life_yr)
+            .recovery_curve(years, t0, r$production_loss * inten, r$half_life_yr)
       }
     }
   }
   dist <- proj$disturbances
-  if (!is.null(dist) && !is.null(par$dist_intensity_mult))
-    dist$intensity <- dist$intensity * par$dist_intensity_mult
-  if (!is.null(dist) && !is.null(par$dist_loss_mult) && par$dist_loss_mult != 1)
-    for (cc in c("p1_loss", "quality_loss", "effort_loss", "production_loss"))
-      dist[[cc]] <- pmin(0.95, dist[[cc]] * par$dist_loss_mult)
-  if (!is.null(dist)) {
+  if (is.null(dist)) {
+    message("No 'disturbances.csv' data found; skipping disturbance forcing for scenario '", scenario, "'.")
+  } else {
+    if (!is.null(par$dist_intensity_mult))
+      dist$intensity <- dist$intensity * par$dist_intensity_mult
+    if (!is.null(par$dist_loss_mult) && par$dist_loss_mult != 1)
+      for (cc in c("p1_loss", "quality_loss", "effort_loss", "production_loss"))
+        dist[[cc]] <- pmin(0.95, dist[[cc]] * par$dist_loss_mult)
     hist_dist <- dist[!is.na(dist$year), , drop = FALSE]
     if (nrow(hist_dist)) apply_dist(hist_dist)
   }
-
+  
   sc <- .scenario_rows(proj, scenario)
   if (!is.null(sc)) for (i in seq_len(nrow(sc))) {
     r <- sc[i, ]
     yy <- yc[years >= r$start_year & years <= r$end_year]
     tgt_h <- if (r$target == "all") h$habitat else strsplit(r$target, ";")[[1]]
+    if (!r$driver %in% c("cov_offset", "cov_trend", "cov_set", "cov_from", "disturbance") && is.na(r$value)) {
+      stop("Missing 'value' in 'scenarios.csv' for scenario '", scenario, "' and driver '", r$driver,
+           "'. Add a numeric 'value' in 'scenarios.csv'.")
+    }
     switch(r$driver,
-      effort_mult = {
-        ge <- if (r$target == "all") gears else strsplit(r$target, ";")[[1]]
-        drv$effort_mult[yy, ge] <- drv$effort_mult[yy, ge] * r$value
-      },
-      npp_mult = { drv$npp_index[yy, tgt_h] <- drv$npp_index[yy, tgt_h] * r$value },
-      npp_trend = {
-        k <- as.numeric(yy) - r$start_year + 1
-        drv$npp_index[yy, tgt_h] <- drv$npp_index[yy, tgt_h] * (1 + r$value)^k
-      },
-      area_trend = {
-        k <- as.numeric(yy) - r$start_year + 1
-        drv$area_mult[yy, tgt_h] <- drv$area_mult[yy, tgt_h] * pmax(0, (1 + r$value)^k)
-      },
-      area_mult = { drv$area_mult[yy, tgt_h] <- drv$area_mult[yy, tgt_h] * r$value },
-      closed_fraction = { drv$closed[yy, tgt_h] <- pmin(1, pmax(0, r$value)) },
-      effort_response = { drv$effort_response <- r$value },
-      tte_mult = { drv$tte_mult[yy, tgt_h] <- drv$tte_mult[yy, tgt_h] * r$value },
-      coral_disease = { drv$coral_disease[yy, tgt_h] <- drv$coral_disease[yy, tgt_h] + r$value },
-      immigration_mult = {
-        gr <- if (r$target == "all") g$group else strsplit(r$target, ";")[[1]]
-        drv$imm_mult[yy, gr] <- drv$imm_mult[yy, gr] * r$value
-      },
-      disturbance = {
-        if (is.null(dist)) stop("Scenario uses 'disturbance' but disturbances.csv is missing")
-        tmpl <- dist[dist$event == r$target, , drop = FALSE]
-        if (!nrow(tmpl)) stop("Disturbance template not found: ", r$target)
-        apply_dist(tmpl, t0_override = r$start_year, scale = ifelse(is.na(r$value), 1, r$value))
-      },
-      cov_offset = NULL, cov_trend = NULL, cov_set = NULL, cov_from = NULL,
-      stop("Unknown scenario driver: ", r$driver))
+           effort_mult = {
+             ge <- if (r$target == "all") gears else strsplit(r$target, ";")[[1]]
+             drv$effort_mult[yy, ge] <- drv$effort_mult[yy, ge] * r$value
+           },
+           npp_mult = { drv$npp_index[yy, tgt_h] <- drv$npp_index[yy, tgt_h] * r$value },
+           npp_trend = {
+             k <- as.numeric(yy) - r$start_year + 1
+             drv$npp_index[yy, tgt_h] <- drv$npp_index[yy, tgt_h] * (1 + r$value)^k
+           },
+           area_trend = {
+             k <- as.numeric(yy) - r$start_year + 1
+             drv$area_mult[yy, tgt_h] <- drv$area_mult[yy, tgt_h] * pmax(0, (1 + r$value)^k)
+           },
+           area_mult = { drv$area_mult[yy, tgt_h] <- drv$area_mult[yy, tgt_h] * r$value },
+           closed_fraction = { drv$closed[yy, tgt_h] <- pmin(1, pmax(0, r$value)) },
+           effort_response = { drv$effort_response <- r$value },
+           tte_mult = { drv$tte_mult[yy, tgt_h] <- drv$tte_mult[yy, tgt_h] * r$value },
+           coral_disease = { drv$coral_disease[yy, tgt_h] <- drv$coral_disease[yy, tgt_h] + r$value },
+           immigration_mult = {
+             gr <- if (r$target == "all") g$group else strsplit(r$target, ";")[[1]]
+             drv$imm_mult[yy, gr] <- drv$imm_mult[yy, gr] * r$value
+           },
+           disturbance = {
+             if (is.null(dist)) {
+               stop("Scenario '", scenario, "' uses driver='disturbance' (target='", r$target,
+                    "'), but 'disturbances.csv' is missing. Add 'disturbances.csv' with template event '", r$target, "'.")
+             }
+             tmpl <- dist[dist$event == r$target, , drop = FALSE]
+             if (!nrow(tmpl)) {
+               stop("Disturbance template '", r$target, "' not found in 'disturbances.csv' for scenario '", scenario,
+                    "'. Add a row with event='", r$target, "' to 'disturbances.csv'.")
+             }
+             if (is.na(r$value)) {
+               stop("Missing 'value' (intensity scale) in 'scenarios.csv' for scenario '", scenario,
+                    "' and disturbance '", r$target, "'. Add a numeric 'value' in 'scenarios.csv'.")
+             }
+             apply_dist(tmpl, t0_override = r$start_year, scale = r$value)
+           },
+           cov_offset = NULL, cov_trend = NULL, cov_set = NULL, cov_from = NULL,
+           stop("Unknown scenario driver '", r$driver, "' in 'scenarios.csv' for scenario '", scenario, "'."))
   }
   drv
 }
@@ -245,22 +330,32 @@ env_multipliers <- function(proj, drv, par) {
   out <- list(production = matrix(1, length(years), nrow(g), dimnames = list(years, g$group)))
   out$K <- out$production
   er <- proj$env_response
-  if (is.null(er) || !nrow(er)) return(out)
-  er <- .fill_col(er, "target", "production")
+  if (is.null(er) || !nrow(er)) {
+    message("No 'env_response.csv' data found; skipping environmental response multipliers.")
+    return(out)
+  }
+  .require_cols(er, c("group", "variable", "type", "target", "baseline"), "env_response.csv")
   sens <- if (!is.null(par$env_sens)) par$env_sens else er$sensitivity
   for (j in seq_len(nrow(er))) {
     v <- er$variable[j]
-    if (!v %in% colnames(drv$cov)) { warning("Covariate not found for env_response: ", v); next }
+    if (!v %in% colnames(drv$cov)) {
+      stop("Covariate '", v, "' required by 'env_response.csv' row ", j,
+           " was not found in 'env_covariates.csv'. Add rows for variable='", v, "' in 'env_covariates.csv'.")
+    }
+    if (is.na(er$baseline[j])) {
+      stop("Missing 'baseline' in 'env_response.csv' for row ", j,
+           " (group='", er$group[j], "', variable='", v, "'). Add an explicit 'baseline' value in 'env_response.csv'.")
+    }
     x <- drv$cov[, v]
-    base <- if (is.na(er$baseline[j])) mean(x[years %in% proj$hist_years]) else er$baseline[j]
+    base <- er$baseline[j]
     s <- sens[j]
     m <- switch(er$type[j],
-      linear = pmax(0, 1 + s * (x - base)),
-      loglinear = exp(s * (x - base)),
-      threshold = pmax(0, 1 - s * pmax(0, x - er$threshold[j])),
-      thermal_performance = exp(-0.5 * ((x - er$t_opt[j]) / er$t_width[j])^2) /
-                            exp(-0.5 * ((base - er$t_opt[j]) / er$t_width[j])^2),
-      stop("Unknown env_response type: ", er$type[j]))
+                linear = pmax(0, 1 + s * (x - base)),
+                loglinear = exp(s * (x - base)),
+                threshold = pmax(0, 1 - s * pmax(0, x - er$threshold[j])),
+                thermal_performance = exp(-0.5 * ((x - er$t_opt[j]) / er$t_width[j])^2) /
+                  exp(-0.5 * ((base - er$t_opt[j]) / er$t_width[j])^2),
+                stop("Unknown env_response type '", er$type[j], "' in 'env_response.csv' on row ", j, "."))
     gr <- if (er$group[j] == "all") g$group else er$group[j]
     tg <- if (er$target[j] %in% c("K", "k", "capacity")) "K" else "production"
     for (gi in gr) out[[tg]][, gi] <- out[[tg]][, gi] * m

@@ -1,2 +1,2 @@
 "n_prior","ESS","ESS_raw","unique_resampled","max_weight","top10_weight_share","pareto_k_hat","weight_method"
-18000,178.305074797292,98.4325784705039,416,0.00982626183082205,0.0982626183082205,0.938456512287112,"truncated"
+3,1,1,1,1,1,NA,"raw"

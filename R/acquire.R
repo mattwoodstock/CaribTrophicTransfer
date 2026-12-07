@@ -44,9 +44,10 @@
 #' @export
 domain_bbox <- function(proj) {
   st <- proj$settings
-  b <- c(st$domain_lon_min, st$domain_lat_min, st$domain_lon_max, st$domain_lat_max)
-  if (any(is.na(b))) stop("Set domain_lon_min/max and domain_lat_min/max in settings.csv")
-  .bbox(b)
+  for (k in c("domain_lon_min", "domain_lat_min", "domain_lon_max", "domain_lat_max")) {
+    .require_setting(st, k, "required to construct domain bounding box in domain_bbox()")
+  }
+  .bbox(c(st$domain_lon_min, st$domain_lat_min, st$domain_lon_max, st$domain_lat_max))
 }
 
 # ---- spatial-temporal aggregation ------------------------------------------------
@@ -501,216 +502,321 @@ hurricane_disturbances <- function(tracks, bbox, years, template, radius_km = 20
 acquire_project_data <- function(project_dir, only = NULL, verbose = TRUE) {
   ddir <- if (dir.exists(file.path(project_dir, "data"))) file.path(project_dir, "data") else project_dir
   proj <- read_ttm_project(project_dir, use_acquired = FALSE, validate = FALSE)
-  src <- .read_csv(file.path(ddir, "data_sources.csv"))
-  src <- .fill_col(src, "enabled", TRUE); src <- src[as.logical(src$enabled), , drop = FALSE]
+  src <- .read_csv(file.path(ddir, "data_sources.csv"), required = TRUE, label = "data_sources.csv")
+  .require_cols(src, c("target", "method", "enabled", "args"), "data_sources.csv")
+  if (any(is.na(src$enabled))) {
+    stop("Missing 'enabled' flag in 'data_sources.csv'. Set 'enabled' to TRUE or FALSE for every row in 'data_sources.csv'.")
+  }
+  src <- src[as.logical(src$enabled), , drop = FALSE]
   if (!is.null(only)) src <- src[src$target %in% only, , drop = FALSE]
   adir <- file.path(ddir, "acquired"); dir.create(adir, showWarnings = FALSE)
-  rd <- function(f) { p <- file.path(adir, f); if (file.exists(p)) utils::read.csv(p, stringsAsFactors = FALSE) else NULL }
+  rd <- function(f) {
+    p <- file.path(adir, f)
+    if (file.exists(p)) {
+      utils::read.csv(p, stringsAsFactors = FALSE)
+    } else {
+      message("No acquired file '", f, "' found in '", adir, "'; skipping prior acquired rows for '", f, "'.")
+      NULL
+    }
+  }
   cov <- rd("env_covariates.csv"); hab <- rd("habitats.csv"); dist <- rd("disturbances.csv"); idxa <- rd("indices.csv")
   logs <- rd("acquisition_log.csv")
-  years <- seq(proj$settings$hist_start, proj$settings$hist_end)
+  hist_start <- .require_setting(proj$settings, "hist_start")
+  hist_end <- .require_setting(proj$settings, "hist_end")
+  years <- seq(hist_start, hist_end)
   for (i in seq_len(nrow(src))) {
     r <- src[i, ]; a <- .parse_args(r$args)
-    bbox <- if (!is.null(a$bbox)) .bbox(a$bbox) else domain_bbox(proj)
-    yrs <- if (!is.null(a$years)) eval(parse(text = a$years)) else years
+    bbox <- if (!is.null(a$bbox) && nzchar(a$bbox)) .bbox(a$bbox) else domain_bbox(proj)
+    yrs <- if (!is.null(a$years) && nzchar(a$years)) eval(parse(text = a$years)) else years
     if (verbose) message("Acquiring ", r$target, " via ", r$method)
     res <- tryCatch(switch(r$method,
-      erddap = {
-        cat <- ocean_source_catalog()
-        cc <- if (!is.null(a$key)) cat[cat$key == a$key, ] else NULL
-        x <- fetch_erddap_series(
-          server = .pick(a$server, cc$server, "https://coastwatch.pfeg.noaa.gov/erddap"),
-          dataset_id = .pick(a$dataset_id, cc$dataset_id), variable = .pick(a$variable, cc$variable),
-          years = yrs, bbox = bbox, extra_dims = .parse_dims(.pick(a$extra_dims, cc$extra_dims, "")),
-          stride = c(time = as.integer(.pick(a$stride_time, 1)), lat = as.integer(.pick(a$stride_space, 1)),
-                     lon = as.integer(.pick(a$stride_space, 1))),
-          time_agg = .pick(a$time_agg, cc$time_agg, "mean"), scale = as.numeric(.pick(a$scale, 1)),
-          offset = as.numeric(.pick(a$offset, 0)), verbose = verbose,
-          chunk_years = as.integer(.pick(a$chunk_years, cc$chunk_years, 1)))
-        if (!is.null(a$fill_key)) {   # fill earlier/missing years from a second product (e.g., Pathfinder before CRW)
-          c2 <- cat[cat$key == a$fill_key, ]
-          x2 <- fetch_erddap_series(c2$server, c2$dataset_id, c2$variable, setdiff(yrs, x$year), bbox,
-                                    .parse_dims(c2$extra_dims), stride = c(time = 1, lat = 2, lon = 2),
-                                    time_agg = c2$time_agg, chunk_years = c2$chunk_years, verbose = verbose)
-          if (nrow(x2)) {
-            x2$sd <- pmax(x2$sd, stats::sd(x$value) * 0.25)
-            x <- rbind(x2, x); x <- x[order(x$year), ]
-          }
-        }
-        list(cov = data.frame(year = x$year, variable = r$target, value = x$value, sd = x$sd,
-                              units = .pick(a$units, cc$units_out, ""),
-                              source = paste("ERDDAP", .pick(a$dataset_id, cc$dataset_id)),
-                              data_status = "API"))
-      },
-      sargassum_afai = {
-        x <- fetch_afai_index(bbox, yrs, threshold = as.numeric(.pick(a$threshold, 5e-4)),
-                              stride = as.integer(.pick(a$stride_space, 3)), verbose = verbose)
-        if (!nrow(x)) stop("No AFAI composites retrieved")
-        mu <- mean(x$value)
-        cv <- data.frame(year = x$year, variable = r$target, value = x$value / mu, sd = pmax(x$sd / mu, 0.05),
-                         units = "relative (fraction of AFAI-positive pixels / product-period mean)",
-                         source = "ERDDAP noaa_aoml_atlantic_oceanwatch_AFAI_7D (USF AFAI)", data_status = "API")
-        # before the product: no basin-scale blooms before 2011 (Gower et al. 2013; Wang et al. 2019);
-        # 2011-2015 from the relative belt magnitudes of Wang et al. (2019), flagged as placeholders
-        rel <- c(`2011` = 0.6, `2012` = 0.3, `2013` = 0.1, `2014` = 0.6, `2015` = 0.9)
-        pre <- setdiff(yrs[yrs < min(x$year)], x$year)
-        if (length(pre)) {
-          v <- ifelse(pre < 2011, 0, rel[as.character(pre)]); v[is.na(v)] <- 0
-          cv <- rbind(data.frame(year = pre, variable = r$target, value = v, sd = ifelse(pre < 2011, 0.02, pmax(0.3, v)),
-                                 units = cv$units[1], source = "Wang et al. 2019 relative belt magnitude (pre-AFAI)",
-                                 data_status = ifelse(pre < 2011, "literature: no basin-scale blooms before 2011", "PLACEHOLDER")), cv)
-        }
-        list(cov = cv)
-      },
-      npp_ensemble = {
-        keys <- if (!is.null(a$keys)) strsplit(a$keys, "\\|")[[1]] else c("modis_vgpm_npp", "viirs_snpp_npp", "viirs_noaa20_npp")
-        e <- tryCatch(fetch_npp_ensemble(bbox, yrs, keys, stride = as.integer(.pick(a$stride_space, 1))),
-                      error = function(err) NULL)
-        if (is.null(e) && !is.null(a$fallback_key)) {
-          # Fallback: chlorophyll-based relative productivity proxy (sd doubled)
-          warning("NPP products unavailable; using ", a$fallback_key, " as a relative productivity proxy")
-          cc <- ocean_source_catalog(); cc <- cc[cc$key == a$fallback_key, ]
-          x <- fetch_erddap_series(cc$server, cc$dataset_id, cc$variable, yrs, bbox, .parse_dims(cc$extra_dims),
-                                   stride = c(time = 1, lat = as.integer(.pick(a$stride_space, 1)),
-                                              lon = as.integer(.pick(a$stride_space, 1))))
-          b0 <- mean(x$value)
-          return_list <- list(cov = data.frame(year = x$year, variable = r$target, value = x$value / b0,
-                                               sd = 2 * x$sd / b0, units = "relative",
-                                               source = paste("Chlorophyll proxy:", cc$dataset_id),
-                                               data_status = "API (proxy)"))
-          return_list
-        } else {
-        if (is.null(e)) stop("No NPP products could be retrieved")
-        base <- mean(e$value)
-        hb <- .pick(a$habitat, "pelagic")
-        list(cov = rbind(
-               data.frame(year = e$year, variable = paste0(r$target), value = e$value / base, sd = e$sd / base,
-                          units = "relative", source = paste("NPP ensemble:", e$products), data_status = "API"),
-               data.frame(year = e$year, variable = paste0(r$target, "_abs"), value = e$value, sd = e$sd,
-                          units = "g C m-2 yr-1", source = paste("NPP ensemble:", e$products), data_status = "API")),
-             hab = data.frame(habitat = hb, area_km2 = NA, area_cv = NA, npp_value = round(base, 2),
-                              npp_unit = "g_C_m2_yr", npp_cv = round(stats::sd(e$value) / base + 0.1, 3),
-                              classes = "", source = "API: satellite NPP ensemble (ERDDAP)"))
-        }
-      },
-      vgpm_ensemble = {
-        e <- fetch_vgpm_ensemble(bbox, yrs, verbose = verbose)
-        base <- mean(e$value)
-        # index uncertainty: spread of each algorithm's own anomaly + spatial chl component
-        iv <- e$vgpm / mean(e$vgpm); ie <- e$eppley / mean(e$eppley)
-        mon <- attr(e, "monthly")
-        sp <- tapply(mon$rel_sd_chl, mon$year, mean)[as.character(e$year)] / sqrt(e$n_months)
-        idx_sd <- sqrt(apply(cbind(iv, ie), 1, stats::sd)^2 + sp^2)
-        utils::write.csv(attr(e, "monthly"), file.path(adir, "vgpm_monthly_inputs.csv"), row.names = FALSE)
-        list(cov = rbind(
-               data.frame(year = e$year, variable = r$target, value = (iv + ie) / 2, sd = as.numeric(idx_sd),
-                          units = "relative", source = paste("Computed:", e$products), data_status = "API (computed)"),
-               data.frame(year = e$year, variable = paste0(r$target, "_abs"), value = e$value, sd = e$sd,
-                          units = "g C m-2 yr-1", source = paste("Computed:", e$products), data_status = "API (computed)")),
-             hab = data.frame(habitat = .pick(a$habitat, "pelagic"), area_km2 = NA, area_cv = NA,
-                              npp_value = round(base, 2), npp_unit = "g_C_m2_yr",
-                              npp_cv = round(sqrt(mean(e$sd^2)) / base + 0.1, 3), classes = "",
-                              source = "API: computed VGPM/Eppley-VGPM ensemble"))
-      },
-      cmip6_delta = {
-        if (is.null(cov) || !a$obs_variable %in% cov$variable)
-          stop("cmip6_delta needs the observed covariate '", a$obs_variable, "' acquired first (list it earlier in data_sources.csv)")
-        obs <- cov[cov$variable == a$obs_variable, c("year", "value")]
-        exps <- strsplit(.pick(a$experiments, "ssp245|ssp585"), "\\|")[[1]]
-        mods <- strsplit(.pick(a$models, "cesm2|access-esm1-5"), "\\|")[[1]]
-        py <- seq(max(obs$year) + 1, as.integer(.pick(a$proj_end, proj$settings$proj_end)))
-        bl <- eval(parse(text = .pick(a$baseline, "2005:2014")))
-        do.call(rbind, lapply(exps, function(ex) {
-          pr <- cmip6_delta_projection(obs, mods, ex, a$cmip_var, bbox, py, bl, .pick(a$type, "additive"),
-                                       as.numeric(.pick(a$scale, 1)))
-          rbind(data.frame(year = obs$year, variable = paste0(a$obs_variable, "_", ex), value = obs$value,
-                           sd = cov$sd[cov$variable == a$obs_variable], units = "", source = "observed",
-                           data_status = "API"),
-                data.frame(year = pr$year, variable = paste0(a$obs_variable, "_", ex), value = pr$value, sd = pr$sd,
-                           units = "", source = paste("CMIP6 delta:", pr$models, ex), data_status = "API (CMIP6)"))
-        })) -> cv
-        list(cov = cv)
-      },
-      deep_shelf_light = {
-        bt <- fetch_bathymetry(bbox, stride = as.integer(.pick(a$stride, 1)))
-        res_deg <- as.numeric(.pick(a$cell_arcsec, 15)) * as.integer(.pick(a$stride, 1)) / 3600
-        cell_km2 <- (res_deg * 111.32)^2 * cos(mean(bbox[c("lat_min", "lat_max")]) * pi / 180)
-        zr <- c(as.numeric(.pick(a$depth_min, 30)), as.numeric(.pick(a$depth_max, 100)))
-        dz <- bt$depth[bt$depth > zr[1] & bt$depth <= zr[2]]
-        if (is.null(cov) || !all(c("kd490") %in% cov$variable)) stop("deep_shelf_light needs kd490 acquired first")
-        kd <- mean(cov$value[cov$variable == "kd490"], na.rm = TRUE)
-        vmf <- file.path(adir, "vgpm_monthly_inputs.csv")
-        p0 <- if (file.exists(vmf)) mean(utils::read.csv(vmf)$par, na.rm = TRUE) else as.numeric(.pick(a$par0, 45))
-        ll <- light_limited_npp(dz, as.numeric(.pick(a$npp_ref, 793)), kd, p0, as.numeric(.pick(a$ik, 4)),
-                                as.numeric(.pick(a$z_ref, 10)))
-        utils::write.csv(data.frame(band = c("0-30", "30-100", "100-200"),
-                                    area_km2 = c(sum(bt$depth > 0 & bt$depth <= 30), sum(bt$depth > 30 & bt$depth <= 100),
-                                                 sum(bt$depth > 100 & bt$depth <= 200)) * cell_km2),
-                         file.path(adir, "shelf_depth_bands.csv"), row.names = FALSE)
-        list(hab = data.frame(habitat = .pick(a$habitat, "deep_hardbottom"), area_km2 = round(length(dz) * cell_km2, 2),
-                              area_cv = as.numeric(.pick(a$area_cv, 0.3)), npp_value = round(ll$mean, 1),
-                              npp_unit = "t_C_km2_yr", npp_cv = round(ll$cv, 3),
-                              classes = sprintf("ETOPO 2022 %g-%g m; median depth %.0f m; Kd490 %.3f; PAR0 %.1f", zr[1], zr[2],
-                                                stats::median(dz), kd, p0),
-                              source = "API: ETOPO 2022 bathymetry + OC-CCI Kd490 + PAR (light-limited P-I)"))
-      },
-      ncrmp_fish = {
-        src_f <- .pick(a$file, a$url)
-        if (is.null(src_f)) stop("ncrmp_fish needs file= or url=")
-        if (!is.null(a$file) && !grepl("^https?://", src_f)) src_f <- file.path(ddir, src_f)
-        if (grepl("^https?://", src_f)) src_f <- .http_get(src_f)
-        fish <- read_ncrmp_fish(src_f, area_m2 = as.numeric(.pick(a$area_m2, 177)))
-        smap <- utils::read.csv(file.path(ddir, .pick(a$species_map, "../data-raw/fishbase/ncrmp_species_map.csv")))
-        strata <- if (!is.null(a$strata)) utils::read.csv(file.path(ddir, a$strata)) else NULL
-        dens <- ncrmp_stratified_biomass(fish, smap, strata)
-        utils::write.csv(dens, file.path(adir, "ncrmp_biomass_density.csv"), row.names = FALSE)
-        io <- ncrmp_to_inputs(dens, role = .pick(a$role, "validate"))
-        list(idx = io$indices)
-      },
-      opendap = {
-        x <- fetch_opendap_series(a$url, a$variable, bbox, yrs, .pick(a$time_agg, "mean"),
-                                  .pick(a$lon_name, "lon"), .pick(a$lat_name, "lat"), .pick(a$time_name, "time"),
-                                  isTRUE(as.logical(.pick(a$lon_0360, FALSE))),
-                                  as.numeric(.pick(a$scale, 1)), as.numeric(.pick(a$offset, 0)))
-        list(cov = data.frame(year = x$year, variable = r$target, value = x$value, sd = x$sd,
-                              units = .pick(a$units, ""), source = paste("OPeNDAP", a$url), data_status = "API"))
-      },
-      copernicus = {
-        x <- fetch_copernicus_series(a$dataset_id, a$variable, bbox, yrs,
-                                     as.numeric(strsplit(.pick(a$depth_range, "0,1"), ",")[[1]]), .pick(a$time_agg, "mean"))
-        list(cov = data.frame(year = x$year, variable = r$target, value = x$value, sd = x$sd,
-                              units = .pick(a$units, ""), source = paste("Copernicus", a$dataset_id), data_status = "API"))
-      },
-      nccos_habitat = {
-        ar <- fetch_nccos_habitat_areas(bbox, layer = as.integer(.pick(a$layer, 6)), group_field = .pick(a$group_field, "DESCRIPTOR"))
-        cm <- if (!is.null(a$class_map)) utils::read.csv(file.path(ddir, a$class_map), stringsAsFactors = FALSE) else nccos_class_map()
-        mh <- map_habitat_classes(ar, cm)
-        utils::write.csv(ar, file.path(adir, "nccos_habitat_classes.csv"), row.names = FALSE)
-        list(hab = data.frame(habitat = mh$habitat, area_km2 = round(mh$area_km2, 3), area_cv = mh$area_cv,
-                              npp_value = NA, npp_unit = NA, npp_cv = NA, classes = mh$classes,
-                              source = "API: NOAA NCCOS benthic habitat map"))
-      },
-      hurdat2 = {
-        tr <- fetch_hurdat2(a$url)
-        tmpl <- proj$disturbances[proj$disturbances$event == .pick(a$template, "major_hurricane"), , drop = FALSE]
-        if (!nrow(tmpl)) stop("Template event not found in disturbances.csv: ", .pick(a$template, "major_hurricane"))
-        ev <- hurricane_disturbances(tr, bbox, yrs, tmpl, radius_km = as.numeric(.pick(a$radius_km, 200)),
-                                     core_km = as.numeric(.pick(a$core_km, 50)), decay_km = as.numeric(.pick(a$decay_km, 60)),
-                                     intensity_cv = as.numeric(.pick(a$intensity_cv, 0.3)))
-        extra <- NULL
-        if (!is.null(a$template_other)) {
-          t2 <- proj$disturbances[proj$disturbances$event == a$template_other, , drop = FALSE]
-          if (nrow(t2)) {
-            extra <- hurricane_disturbances(tr, bbox, yrs, t2, radius_km = as.numeric(.pick(a$radius_km, 200)),
-                                            core_km = as.numeric(.pick(a$core_km, 50)), decay_km = as.numeric(.pick(a$decay_km, 60)),
-                                            intensity_cv = as.numeric(.pick(a$intensity_cv, 0.3)))
-            if (!is.null(extra)) extra$event <- paste(extra$event, "(other gears)")
-          }
-        }
-        list(dist = rbind(ev, extra))
-      },
-      stop("Unknown acquisition method: ", r$method)),
-      error = function(e) { warning(sprintf("Acquisition of %s failed: %s", r$target, conditionMessage(e))); NULL })
+                           erddap = {
+                             cat <- ocean_source_catalog()
+                             cc <- if (!is.null(a$key) && nzchar(a$key)) {
+                               row_c <- cat[cat$key == a$key, , drop = FALSE]
+                               if (!nrow(row_c)) {
+                                 stop("Unknown ERDDAP catalog key '", a$key, "' in 'data_sources.csv' args for target '", r$target,
+                                      "'. Use a valid key from ocean_source_catalog() or specify server, dataset_id, and variable explicitly.")
+                               }
+                               row_c
+                             } else NULL
+                             srv <- .pick(a$server, cc$server)
+                             ds_id <- .pick(a$dataset_id, cc$dataset_id)
+                             vr <- .pick(a$variable, cc$variable)
+                             t_agg <- .pick(a$time_agg, cc$time_agg)
+                             c_yrs <- .pick(a$chunk_years, cc$chunk_years)
+                             if (is.null(srv) || is.null(ds_id) || is.null(vr) || is.null(t_agg) || is.null(c_yrs)) {
+                               stop("Missing ERDDAP parameters ('server', 'dataset_id', 'variable', 'time_agg', or 'chunk_years') for target '",
+                                    r$target, "'. Supply 'key=<catalog_key>' or explicit parameters in 'args' in 'data_sources.csv'.")
+                             }
+                             if (is.null(a$stride_time) || is.null(a$stride_space) || is.null(a$scale) || is.null(a$offset)) {
+                               stop("Missing 'stride_time', 'stride_space', 'scale', or 'offset' in 'data_sources.csv' args for target '",
+                                    r$target, "' (method='erddap'). Add these parameters to 'args' in 'data_sources.csv'.")
+                             }
+                             x <- fetch_erddap_series(
+                               server = srv, dataset_id = ds_id, variable = vr,
+                               years = yrs, bbox = bbox, extra_dims = .parse_dims(.pick(a$extra_dims, cc$extra_dims, "")),
+                               stride = c(time = as.integer(a$stride_time), lat = as.integer(a$stride_space),
+                                          lon = as.integer(a$stride_space)),
+                               time_agg = t_agg, scale = as.numeric(a$scale), offset = as.numeric(a$offset),
+                               verbose = verbose, chunk_years = as.integer(c_yrs))
+                             if (!is.null(a$fill_key) && nzchar(a$fill_key)) {   # fill earlier/missing years from a second product (e.g., Pathfinder before CRW)
+                               c2 <- cat[cat$key == a$fill_key, , drop = FALSE]
+                               if (!nrow(c2)) {
+                                 stop("Unknown 'fill_key' ('", a$fill_key, "') in 'data_sources.csv' args for target '", r$target, "'.")
+                               }
+                               x2 <- fetch_erddap_series(c2$server, c2$dataset_id, c2$variable, setdiff(yrs, x$year), bbox,
+                                                         .parse_dims(c2$extra_dims), stride = c(time = 1, lat = 2, lon = 2),
+                                                         time_agg = c2$time_agg, chunk_years = c2$chunk_years, verbose = verbose)
+                               if (nrow(x2)) {
+                                 x2$sd <- pmax(x2$sd, stats::sd(x$value) * 0.25)
+                                 x <- rbind(x2, x); x <- x[order(x$year), ]
+                               }
+                             }
+                             u_out <- .pick(a$units, cc$units_out)
+                             if (is.null(u_out)) {
+                               stop("Missing 'units' for target '", r$target, "' (method='erddap'). Add 'units=<unit_string>' to 'args' in 'data_sources.csv'.")
+                             }
+                             list(cov = data.frame(year = x$year, variable = r$target, value = x$value, sd = x$sd,
+                                                   units = u_out, source = paste("ERDDAP", ds_id), data_status = "API"))
+                           },
+                           sargassum_afai = {
+                             if (is.null(a$threshold) || !is.finite(as.numeric(a$threshold))) {
+                               stop("Missing 'threshold' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='sargassum_afai'). Add 'threshold=<value>' to 'args' in 'data_sources.csv'.")
+                             }
+                             if (is.null(a$stride_space) || !is.finite(as.integer(a$stride_space))) {
+                               stop("Missing 'stride_space' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='sargassum_afai'). Add 'stride_space=<int>' to 'args' in 'data_sources.csv'.")
+                             }
+                             x <- fetch_afai_index(bbox, yrs, threshold = as.numeric(a$threshold),
+                                                   stride = as.integer(a$stride_space), verbose = verbose)
+                             if (!nrow(x)) stop("No AFAI composites retrieved for target '", r$target, "'.")
+                             mu <- mean(x$value)
+                             cv <- data.frame(year = x$year, variable = r$target, value = x$value / mu, sd = pmax(x$sd / mu, 0.05),
+                                              units = "relative (fraction of AFAI-positive pixels / product-period mean)",
+                                              source = "ERDDAP noaa_aoml_atlantic_oceanwatch_AFAI_7D (USF AFAI)", data_status = "API")
+                             # before the product: no basin-scale blooms before 2011 (Gower et al. 2013; Wang et al. 2019);
+                             # 2011-2015 from the relative belt magnitudes of Wang et al. (2019), flagged as placeholders
+                             rel <- c(`2011` = 0.6, `2012` = 0.3, `2013` = 0.1, `2014` = 0.6, `2015` = 0.9)
+                             pre <- setdiff(yrs[yrs < min(x$year)], x$year)
+                             if (length(pre)) {
+                               v <- ifelse(pre < 2011, 0, rel[as.character(pre)]); v[is.na(v)] <- 0
+                               cv <- rbind(data.frame(year = pre, variable = r$target, value = v, sd = ifelse(pre < 2011, 0.02, pmax(0.3, v)),
+                                                      units = cv$units[1], source = "Wang et al. 2019 relative belt magnitude (pre-AFAI)",
+                                                      data_status = ifelse(pre < 2011, "literature: no basin-scale blooms before 2011", "PLACEHOLDER")), cv)
+                             }
+                             list(cov = cv)
+                           },
+                           npp_ensemble = {
+                             if (is.null(a$keys) || !nzchar(a$keys)) {
+                               stop("Missing 'keys' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='npp_ensemble'). Add 'keys=<pipe-separated catalog keys>' to 'args' in 'data_sources.csv'.")
+                             }
+                             if (is.null(a$stride_space) || !is.finite(as.integer(a$stride_space))) {
+                               stop("Missing 'stride_space' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='npp_ensemble'). Add 'stride_space=<int>' to 'args' in 'data_sources.csv'.")
+                             }
+                             if (is.null(a$habitat) || !nzchar(a$habitat)) {
+                               stop("Missing 'habitat' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='npp_ensemble'). Add 'habitat=<habitat_name>' to 'args' in 'data_sources.csv'.")
+                             }
+                             keys <- strsplit(a$keys, "\\|")[[1]]
+                             e <- fetch_npp_ensemble(bbox, yrs, keys, stride = as.integer(a$stride_space))
+                             base <- mean(e$value)
+                             hb <- a$habitat
+                             list(cov = rbind(
+                               data.frame(year = e$year, variable = paste0(r$target), value = e$value / base, sd = e$sd / base,
+                                          units = "relative", source = paste("NPP ensemble:", e$products), data_status = "API"),
+                               data.frame(year = e$year, variable = paste0(r$target, "_abs"), value = e$value, sd = e$sd,
+                                          units = "g C m-2 yr-1", source = paste("NPP ensemble:", e$products), data_status = "API")),
+                               hab = data.frame(habitat = hb, area_km2 = NA, area_cv = NA, npp_value = round(base, 2),
+                                                npp_unit = "g_C_m2_yr", npp_cv = round(stats::sd(e$value) / base + 0.1, 3),
+                                                classes = "", source = "API: satellite NPP ensemble (ERDDAP)"))
+                           },
+                           vgpm_ensemble = {
+                             if (is.null(a$habitat) || !nzchar(a$habitat)) {
+                               stop("Missing 'habitat' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='vgpm_ensemble'). Add 'habitat=<habitat_name>' to 'args' in 'data_sources.csv'.")
+                             }
+                             e <- fetch_vgpm_ensemble(bbox, yrs, verbose = verbose)
+                             base <- mean(e$value)
+                             # index uncertainty: spread of each algorithm's own anomaly + spatial chl component
+                             iv <- e$vgpm / mean(e$vgpm); ie <- e$eppley / mean(e$eppley)
+                             mon <- attr(e, "monthly")
+                             sp <- tapply(mon$rel_sd_chl, mon$year, mean)[as.character(e$year)] / sqrt(e$n_months)
+                             idx_sd <- sqrt(apply(cbind(iv, ie), 1, stats::sd)^2 + sp^2)
+                             utils::write.csv(attr(e, "monthly"), file.path(adir, "vgpm_monthly_inputs.csv"), row.names = FALSE)
+                             list(cov = rbind(
+                               data.frame(year = e$year, variable = r$target, value = (iv + ie) / 2, sd = as.numeric(idx_sd),
+                                          units = "relative", source = paste("Computed:", e$products), data_status = "API (computed)"),
+                               data.frame(year = e$year, variable = paste0(r$target, "_abs"), value = e$value, sd = e$sd,
+                                          units = "g C m-2 yr-1", source = paste("Computed:", e$products), data_status = "API (computed)")),
+                               hab = data.frame(habitat = a$habitat, area_km2 = NA, area_cv = NA,
+                                                npp_value = round(base, 2), npp_unit = "g_C_m2_yr",
+                                                npp_cv = round(sqrt(mean(e$sd^2)) / base + 0.1, 3), classes = "",
+                                                source = "API: computed VGPM/Eppley-VGPM ensemble"))
+                           },
+                           cmip6_delta = {
+                             for (req_a in c("obs_variable", "experiments", "models", "baseline", "type", "scale", "cmip_var")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='cmip6_delta'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             if (is.null(cov) || !a$obs_variable %in% cov$variable) {
+                               stop("cmip6_delta requires observed covariate '", a$obs_variable,
+                                    "' acquired first. List its acquisition task earlier in 'data_sources.csv'.")
+                             }
+                             p_end <- if (!is.null(a$proj_end) && nzchar(a$proj_end)) as.integer(a$proj_end) else as.integer(.require_setting(proj$settings, "proj_end"))
+                             obs <- cov[cov$variable == a$obs_variable, c("year", "value")]
+                             exps <- strsplit(a$experiments, "\\|")[[1]]
+                             mods <- strsplit(a$models, "\\|")[[1]]
+                             py <- seq(max(obs$year) + 1, p_end)
+                             bl <- eval(parse(text = a$baseline))
+                             do.call(rbind, lapply(exps, function(ex) {
+                               pr <- cmip6_delta_projection(obs, mods, ex, a$cmip_var, bbox, py, bl, a$type, as.numeric(a$scale))
+                               rbind(data.frame(year = obs$year, variable = paste0(a$obs_variable, "_", ex), value = obs$value,
+                                                sd = cov$sd[cov$variable == a$obs_variable], units = "", source = "observed",
+                                                data_status = "API"),
+                                     data.frame(year = pr$year, variable = paste0(a$obs_variable, "_", ex), value = pr$value, sd = pr$sd,
+                                                units = "", source = paste("CMIP6 delta:", pr$models, ex), data_status = "API (CMIP6)"))
+                             })) -> cv
+                             list(cov = cv)
+                           },
+                           deep_shelf_light = {
+                             for (req_a in c("stride", "cell_arcsec", "depth_min", "depth_max", "npp_ref", "ik", "z_ref", "area_cv", "habitat")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='deep_shelf_light'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             bt <- fetch_bathymetry(bbox, stride = as.integer(a$stride))
+                             res_deg <- as.numeric(a$cell_arcsec) * as.integer(a$stride) / 3600
+                             cell_km2 <- (res_deg * 111.32)^2 * cos(mean(bbox[c("lat_min", "lat_max")]) * pi / 180)
+                             zr <- c(as.numeric(a$depth_min), as.numeric(a$depth_max))
+                             dz <- bt$depth[bt$depth > zr[1] & bt$depth <= zr[2]]
+                             if (is.null(cov) || !all(c("kd490") %in% cov$variable)) {
+                               stop("deep_shelf_light requires 'kd490' acquired first. Add a 'kd490' acquisition row earlier in 'data_sources.csv'.")
+                             }
+                             kd <- mean(cov$value[cov$variable == "kd490"], na.rm = TRUE)
+                             vmf <- file.path(adir, "vgpm_monthly_inputs.csv")
+                             if (!file.exists(vmf)) {
+                               stop("Missing '", vmf, "' required for surface PAR in deep_shelf_light for target '", r$target,
+                                    "'. Run method='vgpm_ensemble' first or supply 'vgpm_monthly_inputs.csv'.")
+                             }
+                             p0 <- mean(utils::read.csv(vmf)$par, na.rm = TRUE)
+                             ll <- light_limited_npp(dz, as.numeric(a$npp_ref), kd, p0, as.numeric(a$ik), as.numeric(a$z_ref))
+                             utils::write.csv(data.frame(band = c("0-30", "30-100", "100-200"),
+                                                         area_km2 = c(sum(bt$depth > 0 & bt$depth <= 30), sum(bt$depth > 30 & bt$depth <= 100),
+                                                                      sum(bt$depth > 100 & bt$depth <= 200)) * cell_km2),
+                                              file.path(adir, "shelf_depth_bands.csv"), row.names = FALSE)
+                             list(hab = data.frame(habitat = a$habitat, area_km2 = round(length(dz) * cell_km2, 2),
+                                                   area_cv = as.numeric(a$area_cv), npp_value = round(ll$mean, 1),
+                                                   npp_unit = "t_C_km2_yr", npp_cv = round(ll$cv, 3),
+                                                   classes = sprintf("ETOPO 2022 %g-%g m; median depth %.0f m; Kd490 %.3f; PAR0 %.1f", zr[1], zr[2],
+                                                                     stats::median(dz), kd, p0),
+                                                   source = "API: ETOPO 2022 bathymetry + OC-CCI Kd490 + PAR (light-limited P-I)"))
+                           },
+                           ncrmp_fish = {
+                             src_f <- .pick(a$file, a$url)
+                             if (is.null(src_f)) {
+                               stop("Missing 'file' or 'url' in 'data_sources.csv' args for target '", r$target,
+                                    "' (method='ncrmp_fish'). Add 'file=<path>' or 'url=<url>' to 'args' in 'data_sources.csv'.")
+                             }
+                             for (req_a in c("area_m2", "species_map", "strata", "role")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='ncrmp_fish'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             if (!is.null(a$file) && !grepl("^https?://", src_f)) src_f <- file.path(ddir, src_f)
+                             if (grepl("^https?://", src_f)) src_f <- .http_get(src_f)
+                             fish <- read_ncrmp_fish(src_f, area_m2 = as.numeric(a$area_m2))
+                             smap <- utils::read.csv(file.path(ddir, a$species_map), stringsAsFactors = FALSE)
+                             strata <- utils::read.csv(file.path(ddir, a$strata), stringsAsFactors = FALSE)
+                             dens <- ncrmp_stratified_biomass(fish, smap, strata)
+                             utils::write.csv(dens, file.path(adir, "ncrmp_biomass_density.csv"), row.names = FALSE)
+                             io <- ncrmp_to_inputs(dens, role = a$role)
+                             list(idx = io$indices)
+                           },
+                           opendap = {
+                             for (req_a in c("url", "variable", "time_agg", "lon_name", "lat_name", "time_name", "lon_0360", "scale", "offset", "units")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='opendap'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             x <- fetch_opendap_series(a$url, a$variable, bbox, yrs, a$time_agg,
+                                                       a$lon_name, a$lat_name, a$time_name,
+                                                       isTRUE(as.logical(a$lon_0360)),
+                                                       as.numeric(a$scale), as.numeric(a$offset))
+                             list(cov = data.frame(year = x$year, variable = r$target, value = x$value, sd = x$sd,
+                                                   units = a$units, source = paste("OPeNDAP", a$url), data_status = "API"))
+                           },
+                           copernicus = {
+                             for (req_a in c("dataset_id", "variable", "depth_range", "time_agg", "units")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='copernicus'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             x <- fetch_copernicus_series(a$dataset_id, a$variable, bbox, yrs,
+                                                          as.numeric(strsplit(a$depth_range, ",")[[1]]), a$time_agg)
+                             list(cov = data.frame(year = x$year, variable = r$target, value = x$value, sd = x$sd,
+                                                   units = a$units, source = paste("Copernicus", a$dataset_id), data_status = "API"))
+                           },
+                           nccos_habitat = {
+                             for (req_a in c("layer", "group_field", "class_map")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='nccos_habitat'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             ar <- fetch_nccos_habitat_areas(bbox, layer = as.integer(a$layer), group_field = a$group_field)
+                             cm <- utils::read.csv(file.path(ddir, a$class_map), stringsAsFactors = FALSE)
+                             mh <- map_habitat_classes(ar, cm)
+                             utils::write.csv(ar, file.path(adir, "nccos_habitat_classes.csv"), row.names = FALSE)
+                             list(hab = data.frame(habitat = mh$habitat, area_km2 = round(mh$area_km2, 3), area_cv = mh$area_cv,
+                                                   npp_value = NA_real_, npp_unit = NA_character_, npp_cv = NA_real_, classes = mh$classes,
+                                                   source = "API: NOAA NCCOS benthic habitat map"))
+                           },
+                           hurdat2 = {
+                             for (req_a in c("template", "radius_km", "core_km", "decay_km", "intensity_cv")) {
+                               if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
+                                 stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
+                                      "' (method='hurdat2'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
+                               }
+                             }
+                             if (is.null(proj$disturbances)) {
+                               stop("Method 'hurdat2' for target '", r$target, "' requires 'disturbances.csv' with template event '", a$template,
+                                    "'. Add 'disturbances.csv' to your project.")
+                             }
+                             tr <- fetch_hurdat2(a$url)
+                             tmpl <- proj$disturbances[proj$disturbances$event == a$template, , drop = FALSE]
+                             if (!nrow(tmpl)) {
+                               stop("Template event '", a$template, "' not found in 'disturbances.csv' for target '", r$target,
+                                    "'. Add a row with event='", a$template, "' in 'disturbances.csv'.")
+                             }
+                             ev <- hurricane_disturbances(tr, bbox, yrs, tmpl, radius_km = as.numeric(a$radius_km),
+                                                          core_km = as.numeric(a$core_km), decay_km = as.numeric(a$decay_km),
+                                                          intensity_cv = as.numeric(a$intensity_cv))
+                             extra <- NULL
+                             if (!is.null(a$template_other) && nzchar(a$template_other)) {
+                               t2 <- proj$disturbances[proj$disturbances$event == a$template_other, , drop = FALSE]
+                               if (!nrow(t2)) {
+                                 stop("Secondary template event '", a$template_other, "' not found in 'disturbances.csv' for target '", r$target,
+                                      "'. Add a row with event='", a$template_other, "' in 'disturbances.csv'.")
+                               }
+                               extra <- hurricane_disturbances(tr, bbox, yrs, t2, radius_km = as.numeric(a$radius_km),
+                                                               core_km = as.numeric(a$core_km), decay_km = as.numeric(a$decay_km),
+                                                               intensity_cv = as.numeric(a$intensity_cv))
+                               if (!is.null(extra)) extra$event <- paste(extra$event, "(other gears)")
+                             }
+                             list(dist = rbind(ev, extra))
+                           },
+                           stop("Unknown acquisition method '", r$method, "' in 'data_sources.csv' for target '", r$target, "'.")),
+                    error = function(e) { warning(sprintf("Acquisition of %s failed: %s", r$target, conditionMessage(e))); NULL })
     status <- if (is.null(res)) "FAILED" else "ok"
     if (!is.null(res$cov)) {
       if (!is.null(cov)) cov <- cov[!cov$variable %in% unique(res$cov$variable), , drop = FALSE]
@@ -756,13 +862,24 @@ acquire_project_data <- function(project_dir, only = NULL, verbose = TRUE) {
 # ---- Merge acquired data with user inputs (user overrides) -----------------------
 
 .merge_acquired <- function(proj, adir) {
-  rd <- function(f) { p <- file.path(adir, f); if (file.exists(p)) .read_csv(p, FALSE) else NULL }
+  rd <- function(f) {
+    p <- file.path(adir, f)
+    if (file.exists(p)) {
+      .read_csv(p, required = FALSE, label = f)
+    } else {
+      message("No acquired '", f, "' found in '", adir, "'; skipping merge for '", f, "'.")
+      NULL
+    }
+  }
   prov <- list()
   # covariates: user rows win for any (variable, year) they supply
   ac <- rd("env_covariates.csv")
   if (!is.null(ac)) {
     uc <- proj$env_covariates
-    if (is.null(uc)) uc <- ac[0, ]
+    if (is.null(uc)) {
+      message("No user 'env_covariates.csv' data found; using acquired covariates directly.")
+      uc <- ac[0, ]
+    }
     # user rows flagged PLACEHOLDER are replaced by acquired data for the same variable
     if ("data_status" %in% names(uc)) {
       ph <- grepl("PLACEHOLDER", uc$data_status, ignore.case = TRUE) & uc$variable %in% ac$variable
@@ -800,22 +917,33 @@ acquire_project_data <- function(project_dir, only = NULL, verbose = TRUE) {
   }
   # disturbances: acquired events used only for years the user did not specify
   ad <- rd("disturbances.csv")
-  if (!is.null(ad) && isTRUE(proj$settings$use_acquired_disturbances %in% c(TRUE, NA) || is.null(proj$settings$use_acquired_disturbances))) {
-    ud <- proj$disturbances
-    if (is.null(ud)) ud <- ad[0, ]
-    user_years <- unique(ud$year[!is.na(ud$year)])
-    add <- ad[!ad$year %in% user_years, , drop = FALSE]
-    for (nm in setdiff(names(add), names(ud))) ud[[nm]] <- if (nrow(ud)) NA else logical(0)
-    for (nm in setdiff(names(ud), names(add))) add[[nm]] <- if (nrow(add)) NA else logical(0)
-    proj$disturbances <- rbind(ud, add[, names(ud), drop = FALSE])
-    prov$disturbances <- sprintf("%d acquired events added (user-specified years kept: %s)", nrow(add),
-                                 paste(user_years, collapse = ", "))
+  if (!is.null(ad)) {
+    u_ad <- .require_setting(proj$settings, "use_acquired_disturbances", "controls merging acquired disturbances")
+    if (isTRUE(as.logical(u_ad))) {
+      ud <- proj$disturbances
+      if (is.null(ud)) {
+        message("No user 'disturbances.csv' data found; using acquired disturbance events.")
+        ud <- ad[0, ]
+      }
+      user_years <- unique(ud$year[!is.na(ud$year)])
+      add <- ad[!ad$year %in% user_years, , drop = FALSE]
+      for (nm in setdiff(names(add), names(ud))) ud[[nm]] <- if (nrow(ud)) NA else logical(0)
+      for (nm in setdiff(names(ud), names(add))) add[[nm]] <- if (nrow(add)) NA else logical(0)
+      proj$disturbances <- rbind(ud, add[, names(ud), drop = FALSE])
+      prov$disturbances <- sprintf("%d acquired events added (user-specified years kept: %s)", nrow(add),
+                                   paste(user_years, collapse = ", "))
+    } else {
+      message("'use_acquired_disturbances' is FALSE in 'settings.csv'; skipping acquired disturbances.")
+    }
   }
   # indices: acquired series added unless the user supplies an index of the same name
   ai <- rd("indices.csv")
   if (!is.null(ai)) {
     ui <- proj$indices
-    if (is.null(ui)) ui <- ai[0, ]
+    if (is.null(ui)) {
+      message("No user 'indices.csv' data found; using acquired indices directly.")
+      ui <- ai[0, ]
+    }
     add <- ai[!ai$index %in% unique(ui$index), , drop = FALSE]
     for (nm in setdiff(names(add), names(ui))) ui[[nm]] <- if (nrow(ui)) NA else logical(0)
     for (nm in setdiff(names(ui), names(add))) add[[nm]] <- if (nrow(add)) NA else logical(0)

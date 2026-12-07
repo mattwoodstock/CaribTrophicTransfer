@@ -24,18 +24,27 @@
 #' @param area_m2 sampled area per station (default 177 m2, 7.5 m radius)
 #' @return data frame year, psu, station, strat, species_cd, num, len, area_m2
 #' @export
-read_ncrmp_fish <- function(file, area_m2 = 177) {
+read_ncrmp_fish <- function(file, area_m2) {
+  if (missing(area_m2) || is.null(area_m2) || length(area_m2) != 1L || !is.finite(area_m2) || area_m2 <= 0) {
+    stop("Missing or invalid 'area_m2' in read_ncrmp_fish(). Supply the positive sampled area (m^2) per station in 'area_m2'.")
+  }
   x <- utils::read.csv(file, stringsAsFactors = FALSE, check.names = FALSE)
   nm <- toupper(names(x))
   pick <- function(opts, required = TRUE) {
     i <- match(opts, nm); i <- i[!is.na(i)]
-    if (!length(i)) { if (required) stop("NCRMP file lacks column: ", paste(opts, collapse = "/")); return(NULL) }
+    if (!length(i)) {
+      if (required) {
+        stop("NCRMP file '", file, "' lacks required column: ", paste(opts, collapse = "/"),
+             ". Add one of these columns to '", file, "'.")
+      }
+      return(NULL)
+    }
     x[[i[1]]]
   }
   out <- data.frame(
     year = as.integer(pick(c("YEAR", "SURVEY_YEAR"))),
     psu = as.character(pick(c("PRIMARY_SAMPLE_UNIT", "PSU", "PSU_ID"))),
-    station = as.character(if (is.null(s <- pick(c("STATION_NR", "STATION", "STATION_NUMBER"), FALSE))) 1 else s),
+    station = as.character(pick(c("STATION_NR", "STATION", "STATION_NUMBER"))),
     strat = as.character(pick(c("STRAT", "STRATUM", "STRATA"))),
     species_cd = toupper(trimws(gsub("_", " ", pick(c("SPECIES_CD", "SPECIES_CODE", "SPECIES"))))),
     num = as.numeric(pick(c("NUM", "NUMBER", "COUNT", "ABUNDANCE"))),
@@ -57,7 +66,12 @@ read_ncrmp_fish <- function(file, area_m2 = 177) {
 #'   if NULL, strata are weighted equally
 #' @return data frame year, group, density_g_m2, se, cv, n_psu
 #' @export
-ncrmp_stratified_biomass <- function(fish, species_map, strata = NULL) {
+ncrmp_stratified_biomass <- function(fish, species_map, strata) {
+  if (is.null(strata) || !nrow(strata)) {
+    stop("Missing 'strata' table in ncrmp_stratified_biomass(). Supply a data frame with columns 'strat' and 'ntot'.")
+  }
+  .require_cols(strata, c("strat", "ntot"), "strata table")
+  .require_cols(species_map, c("species_cd", "group", "a", "b"), "species_map table")
   sm <- species_map[!duplicated(species_map$species_cd), c("species_cd", "group", "a", "b")]
   f <- merge(fish, sm, by = "species_cd")
   f$w_g <- f$num * f$a * f$len^f$b
@@ -77,11 +91,19 @@ ncrmp_stratified_biomass <- function(fish, species_map, strata = NULL) {
       psu <- stats::aggregate(dens ~ psu + strat, data = sy2, FUN = mean)
       hs <- do.call(rbind, lapply(split(psu, psu$strat), function(z)
         data.frame(strat = z$strat[1], mean = mean(z$dens), var = if (nrow(z) > 1) stats::var(z$dens) else 0, n = nrow(z))))
-      W <- if (is.null(strata)) rep(1, nrow(hs)) else strata$ntot[match(hs$strat, strata$strat)]
-      W[is.na(W)] <- 0; W <- W / sum(W)
+      W <- strata$ntot[match(hs$strat, strata$strat)]
+      if (any(is.na(W) | !is.finite(W))) {
+        stop("Missing or non-finite stratum size ('ntot') in 'strata' table for stratum/strata: ",
+             paste(hs$strat[is.na(W) | !is.finite(W)], collapse = ", "),
+             ". Add 'ntot' values for all strata in your strata table.")
+      }
+      if (sum(W) <= 0) {
+        stop("Stratum weights ('ntot') in 'strata' table sum to <= 0. Provide positive 'ntot' values.")
+      }
+      W <- W / sum(W)
       m <- sum(W * hs$mean); v <- sum(W^2 * hs$var / pmax(hs$n, 1))
       out[[length(out) + 1]] <- data.frame(year = yr, group = gr, density_g_m2 = m, se = sqrt(v),
-                                           cv = ifelse(m > 0, sqrt(v) / m, NA), n_psu = sum(hs$n))
+                                           cv = ifelse(m > 0, sqrt(v) / m, NA_real_), n_psu = sum(hs$n))
     }
   }
   do.call(rbind, out)
@@ -95,7 +117,13 @@ ncrmp_stratified_biomass <- function(fish, species_map, strata = NULL) {
 #' @param min_cv floor applied to survey CVs
 #' @return list(indices = rows for indices.csv, priors = group mean density)
 #' @export
-ncrmp_to_inputs <- function(dens, role = "validate", min_cv = 0.2) {
+ncrmp_to_inputs <- function(dens, role, min_cv) {
+  if (missing(role) || is.null(role) || !nzchar(as.character(role)) || is.na(role)) {
+    stop("Missing 'role' in ncrmp_to_inputs(). Supply an explicit index role (e.g., 'fit', 'validate', or 'anchor') in 'role'.")
+  }
+  if (missing(min_cv) || is.null(min_cv) || length(min_cv) != 1L || !is.finite(min_cv) || min_cv < 0) {
+    stop("Missing or invalid 'min_cv' in ncrmp_to_inputs(). Supply a non-negative CV floor in 'min_cv'.")
+  }
   d <- dens[is.finite(dens$density_g_m2) & dens$density_g_m2 > 0, ]
   idx <- data.frame(year = d$year, index = paste0("NCRMP_", d$group), group = d$group,
                     value = round(d$density_g_m2, 4), cv = round(pmax(min_cv, d$cv), 3), lambda = 1,

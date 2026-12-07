@@ -22,17 +22,53 @@
 #' @export
 catch_msy <- function(proj, groups = focus_groups(proj), n = 20000,
                       start_depletion = c(0.5, 0.9), end_depletion = c(0.2, 0.8)) {
-  L <- proj$landings; st <- proj$settings; g <- proj$groups
+  if (is.null(n) || length(n) != 1L || !is.finite(n) || n < 10) {
+    stop("Invalid 'n' in catch_msy(). Supply a positive integer >= 10 for 'n'.")
+  }
+  n <- as.integer(n)
+  if (length(start_depletion) != 2L || any(!is.finite(start_depletion)) || start_depletion[1] > start_depletion[2]) {
+    stop("Invalid 'start_depletion' in catch_msy(). Supply a length-2 numeric interval c(min, max) with min <= max.")
+  }
+  if (length(end_depletion) != 2L || any(!is.finite(end_depletion)) || end_depletion[1] > end_depletion[2]) {
+    stop("Invalid 'end_depletion' in catch_msy(). Supply a length-2 numeric interval c(min, max) with min <= max.")
+  }
+  L <- proj$landings
+  if (is.null(L) || !nrow(L)) {
+    message("No 'landings.csv' data found; skipping catch_msy() calculation.")
+    return(NULL)
+  }
+  .require_cols(L, c("year", "group", "landings_lb"), "landings.csv")
+  st <- proj$settings; g <- proj$groups
+  .require_cols(g, c("group", "m_nat"), "groups.csv")
+  ce <- .require_setting(st, "catch_expansion", "required for catch_msy() landings expansion")
+  if (!is.finite(ce) || ce <= 0) {
+    stop("Invalid 'catch_expansion' in 'settings.csv'. Set 'catch_expansion' > 0 in 'settings.csv'.")
+  }
   yrs <- proj$hist_years
   do.call(rbind, lapply(groups, function(gi) {
-    x <- L[L$group == gi & L$year %in% yrs, ]
-    if (!nrow(x)) return(NULL)
-    cf <- if ("landings_conversion" %in% names(g) && !is.na(g$landings_conversion[g$group == gi])) g$landings_conversion[g$group == gi] else 1
+    x <- L[L$group == gi & L$year %in% yrs, , drop = FALSE]
+    if (!nrow(x)) {
+      message("No historical landings rows for group '", gi, "' in 'landings.csv'; skipping in catch_msy().")
+      return(NULL)
+    }
+    if (any(is.na(x$landings_lb) | !is.finite(x$landings_lb))) {
+      stop("Missing or non-finite 'landings_lb' in 'landings.csv' for group '", gi,
+           "'. Add numeric 'landings_lb' values in 'landings.csv'.")
+    }
+    cf <- if ("landings_conversion" %in% names(g) && !is.na(g$landings_conversion[g$group == gi])) {
+      g$landings_conversion[g$group == gi]
+    } else {
+      1
+    }
     y0 <- if ("landings_conversion_from" %in% names(g)) g$landings_conversion_from[g$group == gi] else NA
     x$landings_lb <- x$landings_lb * ifelse(is.na(y0) | x$year >= y0, cf, 1)
     C <- tapply(lb_to_t(x$landings_lb), factor(x$year, levels = yrs), sum)
-    C[is.na(C)] <- 0; C <- as.numeric(C) * st$catch_expansion
-    M <- g$m_nat[g$group == gi]; if (is.na(M)) M <- g$pb[g$group == gi]
+    C[is.na(C)] <- 0; C <- as.numeric(C) * ce
+    M <- g$m_nat[g$group == gi]
+    if (is.na(M) || !is.finite(M) || M <= 0) {
+      stop("Missing or non-positive 'm_nat' in 'groups.csv' for group '", gi,
+           "'. Add a positive 'm_nat' value in 'groups.csv'.")
+    }
     rr <- if (M > 0.6) c(0.6, 1.5) else if (M >= 0.3) c(0.2, 0.8) else c(0.05, 0.5)
     res <- if (M > 0.6) "high" else if (M >= 0.3) "medium" else "low"
     kr <- c(max(C) / rr[2], 25 * max(C) / rr[1])
@@ -45,8 +81,8 @@ catch_msy <- function(proj, groups = focus_groups(proj), n = 20000,
       B <- pmax(B, 1e-6)
     }
     ok <- ok & B / K >= end_depletion[1] & B / K <= end_depletion[2]
-    if (sum(ok) < 10) return(data.frame(group = gi, MSY_p05_lb = NA, MSY_p50_lb = NA, MSY_p95_lb = NA,
-                                       r_p50 = NA, n_viable = sum(ok), resilience = res))
+    if (sum(ok) < 10) return(data.frame(group = gi, MSY_p05_lb = NA_real_, MSY_p50_lb = NA_real_, MSY_p95_lb = NA_real_,
+                                        r_p50 = NA_real_, n_viable = sum(ok), resilience = res))
     msy <- r[ok] * K[ok] / 4
     q <- stats::quantile(msy, c(0.05, 0.5, 0.95), names = FALSE)
     data.frame(group = gi, MSY_p05_lb = t_to_lb(q[1]), MSY_p50_lb = t_to_lb(q[2]), MSY_p95_lb = t_to_lb(q[3]),
@@ -58,15 +94,20 @@ catch_msy <- function(proj, groups = focus_groups(proj), n = 20000,
 #' @param res `ttm_results`
 #' @param cm output of [catch_msy()] (computed if NULL)
 #' @export
-method_comparison <- function(res, cm = NULL) {
-  if (is.null(cm)) cm <- catch_msy(res$proj)
+method_comparison <- function(res, cm = catch_msy(res$proj)) {
+  if (is.null(cm) || !nrow(cm)) {
+    stop("Missing catch-only MSY table 'cm' in method_comparison(). Supply 'cm' or provide 'landings.csv' so catch_msy() can run.")
+  }
   rp <- reference_points(res)
   out <- merge(cm, rp[, c("group", "MMSY_p05_lb", "MMSY_p50_lb", "MMSY_p95_lb")], by = "group",
                suffixes = c("_catch_only", "_TTM"))
   names(out) <- sub("^MSY_", "CMSY_", names(out))
   bm <- res$proj$benchmarks
-  if (!is.null(bm)) {
-    ofl <- bm[bm$metric == "OFL", c("group", "value_lb")]; names(ofl)[2] <- "OFL_lb"
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping OFL benchmark merge in method_comparison().")
+  } else {
+    .require_cols(bm, c("group", "metric", "value_lb"), "benchmarks.csv")
+    ofl <- bm[bm$metric == "OFL", c("group", "value_lb"), drop = FALSE]; names(ofl)[2] <- "OFL_lb"
     out <- merge(out, ofl, by = "group", all.x = TRUE)
   }
   out$ratio_TTM_to_catch_only <- out$MMSY_p50_lb / out$CMSY_p50_lb
@@ -111,11 +152,24 @@ method_comparison <- function(res, cm = NULL) {
 #' @export
 value_of_information <- function(res, groups = intersect(focus_groups(res$proj), colnames(res$stage1$MMSY_ref)),
                                  bins = 20, posterior = FALSE) {
+  if (is.null(bins) || length(bins) != 1L || !is.finite(bins) || bins < 2) {
+    stop("Invalid 'bins' argument in value_of_information(). Supply an integer >= 2 for 'bins'.")
+  }
+  bins <- as.integer(bins)
+  if (!length(groups)) {
+    stop("No output groups available for value_of_information(). Check focus_groups(res$proj) and 'res$stage1$MMSY_ref'.")
+  }
   X <- res$stage1$params
-  if (is.null(X)) stop("No stored parameters (res$stage1$params)")
+  if (is.null(X)) stop("No stored parameters ('res$stage1$params') found. Re-run run_ttm() with parameter storage enabled.")
   # prior weights undo the adaptive proposal (prior / proposal); posterior uses the SIR weights
   lc <- res$stage1$log_is_correction
-  w <- if (posterior && !is.null(res$sir)) res$sir$weights else
+  if (isTRUE(posterior) && is.null(res$sir)) {
+    stop("posterior = TRUE requested in value_of_information(), but 'res$sir' is NULL. Run apply_sir() or set posterior = FALSE.")
+  }
+  if (!isTRUE(posterior) && is.null(lc)) {
+    message("No 'log_is_correction' found in Stage-1 results; using uniform prior weights in value_of_information().")
+  }
+  w <- if (isTRUE(posterior)) res$sir$weights else
     if (is.null(lc)) rep(1 / nrow(X), nrow(X)) else { z <- exp(lc - max(lc)); z / sum(z) }
   keep <- apply(X, 2, function(z) all(is.finite(z)) && stats::sd(z) > 0)
   X <- X[, keep, drop = FALSE]
@@ -181,17 +235,37 @@ mp_status_quo <- function() function(seed) function(year, state) NULL
 
 #' @rdname management_procedures
 #' @export
-mp_fixed <- function(mult, gears = NULL) function(seed) function(year, state) {
-  m <- setNames(rep(1, length(state$gears)), state$gears)
-  sel <- if (is.null(gears)) state$gears else state$gears[state$gears %in% gears | grepl(paste0("^(", paste(gears, collapse = "|"), ")"), state$gears)]
-  m[sel] <- mult
-  m
+mp_fixed <- function(mult, gears = NULL) {
+  if (is.null(mult) || length(mult) != 1L || !is.finite(mult) || mult < 0) {
+    stop("Invalid 'mult' in mp_fixed(). Supply a non-negative numeric effort multiplier.")
+  }
+  function(seed) function(year, state) {
+    m <- setNames(rep(1, length(state$gears)), state$gears)
+    sel <- if (is.null(gears)) state$gears else state$gears[state$gears %in% gears | grepl(paste0("^(", paste(gears, collapse = "|"), ")"), state$gears)]
+    m[sel] <- mult
+    m
+  }
 }
 
 #' @rdname management_procedures
 #' @export
 mp_spf_ceiling <- function(interval = 3, obs_cv = 0.3, bias = 1, pstar = 0.4, max_change = 0.25,
                            gears = NULL) {
+  if (is.null(interval) || !is.finite(interval) || interval < 1) {
+    stop("Invalid 'interval' in mp_spf_ceiling(). Supply a positive integer number of years.")
+  }
+  if (is.null(obs_cv) || !is.finite(obs_cv) || obs_cv < 0) {
+    stop("Invalid 'obs_cv' in mp_spf_ceiling(). Supply a non-negative CV (>= 0).")
+  }
+  if (is.null(bias) || !is.finite(bias) || bias <= 0) {
+    stop("Invalid 'bias' in mp_spf_ceiling(). Supply a positive multiplicative bias (> 0).")
+  }
+  if (is.null(pstar) || !is.finite(pstar) || pstar <= 0 || pstar >= 1) {
+    stop("Invalid 'pstar' in mp_spf_ceiling(). Supply a probability in (0, 1).")
+  }
+  if (is.null(max_change) || !is.finite(max_change) || max_change < 0) {
+    stop("Invalid 'max_change' in mp_spf_ceiling(). Supply a non-negative proportional cap (>= 0).")
+  }
   function(seed) {
     env <- new.env(); env$mult <- NULL; env$last <- -Inf; env$seed <- seed
     function(year, state) {
@@ -223,6 +297,12 @@ mp_spf_ceiling <- function(interval = 3, obs_cv = 0.3, bias = 1, pstar = 0.4, ma
 #' @rdname management_procedures
 #' @export
 mp_cpue_hcr <- function(lambda = 0.5, obs_cv = 0.2, gears = NULL) {
+  if (is.null(lambda) || !is.finite(lambda)) {
+    stop("Invalid 'lambda' in mp_cpue_hcr(). Supply a finite numeric harvest-control response parameter.")
+  }
+  if (is.null(obs_cv) || !is.finite(obs_cv) || obs_cv < 0) {
+    stop("Invalid 'obs_cv' in mp_cpue_hcr(). Supply a non-negative CV (>= 0).")
+  }
   function(seed) {
     env <- new.env(); env$mult <- NULL; env$ref <- NULL; env$seed <- seed
     function(year, state) {
@@ -271,14 +351,31 @@ default_mps <- function() list(
 #'   that happens; `by_group$P_overfished`: probability for each group.
 #' @export
 run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", eval_years = NULL) {
-  if (is.null(res$pars)) stop("run_mse needs res$pars (call before they are dropped)")
+  if (is.null(res$pars)) stop("run_mse() requires 'res$pars'. Call run_mse() before dropping 'res$pars' or call regenerate_pars(res) first.")
+  if (is.null(n) || length(n) != 1L || !is.finite(n) || n < 1) {
+    stop("Invalid 'n' in run_mse(). Supply a positive integer for 'n'.")
+  }
+  n <- as.integer(n)
   proj <- res$proj; st <- proj$settings; g <- proj$groups
-  if (is.null(eval_years)) eval_years <- seq(st$proj_end - 9, st$proj_end)
+  proj_end <- .require_setting(st, "proj_end")
+  hist_end <- .require_setting(st, "hist_end")
+  bbmsy_thr <- .require_setting(st, "bbmsy_overfished")
+  seed_val <- .require_setting(st, "seed")
+  .require_cols(g, c("group", "harvest_allowed", "bmsy_k"), "groups.csv")
+  if (is.null(eval_years)) eval_years <- seq(proj_end - 9, proj_end)
   ey <- as.character(eval_years)
-  foc <- intersect(focus_groups(proj), g$group[g$harvest_allowed])
-  set.seed(st$seed + 7)
+  foc <- intersect(focus_groups(proj), g$group[as.logical(g$harvest_allowed)])
+  if (!length(foc)) {
+    stop("No harvested focus groups available for run_mse(). Check 'sir_feasibility_groups' in 'settings.csv' and 'harvest_allowed' in 'groups.csv'.")
+  }
+  set.seed(seed_val + 7)
   rows <- sample(res$row_of_draw[res$draws], n, replace = TRUE)
-  proj0 <- proj; if (!is.null(proj0$landings)) proj0$landings$landings_lb <- 0
+  proj0 <- proj
+  if (!is.null(proj0$landings)) {
+    proj0$landings$landings_lb <- 0
+  } else {
+    message("No 'landings.csv' data found; skipping historical landings zeroing in dynamic B0 MSE run.")
+  }
   bk <- g$bmsy_k[match(foc, g$group)]
   B0dyn <- lapply(seq_len(n), function(i) {
     par <- res$pars[[rows[i]]]
@@ -294,18 +391,21 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
     for (i in seq_len(n)) {
       par <- res$pars[[rows[i]]]
       drv <- build_drivers(proj, scenario, par)
-      mp_i <- mps[[mn]](seed = st$seed * 1000 + i)
+      mp_i <- mps[[mn]](seed = seed_val * 1000 + i)
       mpw <- function(year, state) { state$focus <- foc; mp_i(year, state) }
       o <- simulate_ttm(proj, par, drv, mp = mpw)
       bb <- o$B[ey, foc, drop = FALSE] / o$BMSY[ey, foc, drop = FALSE]
       ct <- rowSums(o$C[ey, foc, drop = FALSE])
-      anyy <- apply(bb < st$bbmsy_overfished, 1, any)
-      bk_i <- if (is.null(par$bmsy_k)) bk else par$bmsy_k[foc]
+      anyy <- apply(bb < bbmsy_thr, 1, any)
+      if (is.null(par$bmsy_k)) {
+        stop("Missing 'bmsy_k' in parameter draw ", rows[i], " during run_mse(). Ensure 'bmsy_k' is supplied in 'groups.csv'.")
+      }
+      bk_i <- par$bmsy_k[foc]
       bbd <- sweep(o$B[ey, foc, drop = FALSE] / pmax(B0dyn[[i]], 1e-12), 2, bk_i, "/")
       perf[i, ] <- c(min(bb), as.numeric(any(anyy)), mean(anyy), mean(ct),
                      mean(abs(diff(ct))) / max(mean(ct), 1e-9),
-                     mean(o$Eff[ey, ] / matrix(o$Eff[as.character(st$hist_end), ], length(ey), ncol(o$Eff), byrow = TRUE)),
-                     as.numeric(any(bbd < st$bbmsy_overfished)), min(bbd))
+                     mean(o$Eff[ey, ] / matrix(o$Eff[as.character(hist_end), ], length(ey), ncol(o$Eff), byrow = TRUE)),
+                     as.numeric(any(bbd < bbmsy_thr)), min(bbd))
       gb[i, ] <- apply(bb, 2, min); gbd[i, ] <- apply(bbd, 2, min)
     }
     out[[mn]] <- data.frame(procedure = mn,
@@ -319,9 +419,9 @@ run_mse <- function(res, mps = default_mps(), n = 100, scenario = "Baseline", ev
                             P_any_focus_overfished_dynB0 = mean(perf[, "ever_overfished_dyn"]),
                             min_BBmsy_dynB0_p50 = stats::median(perf[, "min_BBmsy_dyn"]))
     grp[[mn]] <- data.frame(procedure = mn, group = foc,
-                            P_overfished = colMeans(gb < st$bbmsy_overfished),
+                            P_overfished = colMeans(gb < bbmsy_thr),
                             min_BBmsy_p50 = apply(gb, 2, stats::median),
-                            P_overfished_dynB0 = colMeans(gbd < st$bbmsy_overfished),
+                            P_overfished_dynB0 = colMeans(gbd < bbmsy_thr),
                             min_BBmsy_dynB0_p50 = apply(gbd, 2, stats::median))
   }
   list(summary = do.call(rbind, out), by_group = do.call(rbind, grp))

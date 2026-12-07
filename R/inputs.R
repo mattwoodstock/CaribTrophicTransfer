@@ -100,9 +100,13 @@ ttm_default_settings <- function() {
   x
 }
 
-.read_csv <- function(path, required = TRUE) {
+.read_csv <- function(path, required = TRUE, label = basename(path)) {
   if (!file.exists(path)) {
-    if (required) stop("Required input file not found: ", path)
+    if (required) {
+      stop("Required input file not found: '", path,
+           "'. Add '", label, "' to your project data directory.")
+    }
+    message("No '", label, "' file found at '", path, "'; skipping optional data.")
     return(NULL)
   }
   df <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE,
@@ -111,10 +115,24 @@ ttm_default_settings <- function() {
   df
 }
 
-.fill_col <- function(df, col, default) {
-  if (!col %in% names(df)) df[[col]] <- default
-  df[[col]][is.na(df[[col]])] <- default
-  df
+#' @export
+.require_cols <- function(df, cols, file_name, context = NULL) {
+  miss <- setdiff(cols, names(df))
+  if (length(miss)) {
+    ctx <- if (is.null(context)) "" else paste0(" (", context, ")")
+    stop("Missing required column(s) in '", file_name, "'", ctx, ": ",
+         paste(miss, collapse = ", "),
+         ". Add these columns to '", file_name, "'.")
+  }
+}
+
+.require_setting <- function(st, key, reason = NULL) {
+  if (is.null(st[[key]]) || (length(st[[key]]) == 1 && is.na(st[[key]]))) {
+    why <- if (is.null(reason)) "" else paste0(" (", reason, ")")
+    stop("Missing required setting '", key, "' in 'settings.csv'", why,
+         ". Add a row with key='", key, "' and an explicit value to 'settings.csv'.")
+  }
+  st[[key]]
 }
 
 #' Read a TTM project directory
@@ -130,14 +148,22 @@ ttm_default_settings <- function() {
 read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
   if (dir.exists(file.path(dir, "data")) && !file.exists(file.path(dir, "settings.csv")))
     dir <- file.path(dir, "data")
-  f <- function(x, req = FALSE) .read_csv(file.path(dir, x), required = req)
-
-  st <- ttm_default_settings()
+  f <- function(x, req = FALSE) .read_csv(file.path(dir, x), required = req, label = x)
+  
   s_df <- f("settings.csv", TRUE)
-  for (i in seq_len(nrow(s_df))) st[[s_df$key[i]]] <- .as_setting(as.character(s_df$value[i]))
-
+  .require_cols(s_df, c("key", "value"), "settings.csv")
+  st <- list()
+  for (i in seq_len(nrow(s_df))) {
+    k <- trimws(as.character(s_df$key[i]))
+    if (is.na(k) || k == "") {
+      stop("Blank setting 'key' in 'settings.csv' on row ", i,
+           ". Provide a valid setting name in the 'key' column of 'settings.csv'.")
+    }
+    st[[k]] <- .as_setting(as.character(s_df$value[i]))
+  }
+  
   proj <- list(
-    dir = normalizePath(dir),
+    dir = normalizePath(dir, mustWork = FALSE),
     settings = st,
     habitats = f("habitats.csv", TRUE),
     groups = f("groups.csv", TRUE),
@@ -155,9 +181,18 @@ read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
     life_history_draws = f("life_history_draws.csv")
   )
   class(proj) <- "ttm_project"
-  if (is.null(use_acquired)) use_acquired <- !isFALSE(st$use_acquired)
+  if (is.null(use_acquired)) {
+    .require_setting(st, "use_acquired", "controls whether data/acquired/ is merged")
+    use_acquired <- isTRUE(as.logical(st$use_acquired))
+  }
   adir <- file.path(dir, "acquired")
-  if (use_acquired && dir.exists(adir)) proj <- .merge_acquired(proj, adir)
+  if (use_acquired) {
+    if (dir.exists(adir)) {
+      proj <- .merge_acquired(proj, adir)
+    } else {
+      message("No 'acquired' directory found at '", adir, "'; skipping acquired data merge.")
+    }
+  }
   if (validate) validate_ttm_project(proj) else proj
 }
 
@@ -170,150 +205,220 @@ read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
 #' @export
 validate_ttm_project <- function(proj) {
   st <- proj$settings
+  for (req_k in c("hist_start", "hist_end", "proj_end", "ref_years", "substeps",
+                  "c_to_ww", "c_to_ww_cv", "n_draws", "seed", "pstar", "q_years",
+                  "bbmsy_overfished")) {
+    .require_setting(st, req_k)
+  }
+  
   # ---- habitats -------------------------------------------------------------
   h <- proj$habitats
-  need <- c("habitat", "type", "area_km2", "npp_value", "npp_unit")
-  miss <- setdiff(need, names(h))
-  if (length(miss)) stop("habitats.csv missing columns: ", paste(miss, collapse = ", "))
-  if (!all(h$type %in% c("benthic", "pelagic"))) stop("habitats$type must be 'benthic' or 'pelagic'")
-  if (sum(h$type == "pelagic") > 1) stop("Only one pelagic habitat row is supported")
-  for (cc in c("area_km2", "npp_value"))
-    if (any(is.na(h[[cc]]))) stop("habitats.csv: ", cc, " is blank for ", paste(h$habitat[is.na(h[[cc]])], collapse = ", "),
-                                  ". Enter a value or run acquire_project_data() to fill it from an API.")
-  for (cc in list(c("area_cv", 0), c("npp_cv", 0.3), c("food_web_fraction", 1),
-                  c("food_web_fraction_cv", 0), c("tte", 0.10), c("tte_cv", 0.25),
-                  c("quality_covariate", NA), c("quality_ref", 1),
-                  c("quality_model", "none"), c("p1_quality_elasticity", 0),
-                  c("npp_covariate", NA), c("init_quality", 1), c("closed_fraction", 0)))
-    h <- .fill_col(h, cc[1], if (is.na(cc[2])) NA else
-      if (!is.na(suppressWarnings(as.numeric(cc[2])))) as.numeric(cc[2]) else cc[2])
+  .require_cols(h, c("habitat", "type", "area_km2", "area_cv", "npp_value", "npp_unit",
+                     "npp_cv", "food_web_fraction", "food_web_fraction_cv",
+                     "tte", "tte_cv", "quality_model", "quality_ref",
+                     "init_quality", "p1_quality_elasticity", "closed_fraction"),
+                "habitats.csv")
+  if (!nrow(h)) {
+    stop("'habitats.csv' has no rows. Add at least one habitat row to 'habitats.csv'.")
+  }
+  if (!all(h$type %in% c("benthic", "pelagic"))) {
+    stop("habitats$type must be 'benthic' or 'pelagic' in 'habitats.csv'. Update invalid 'type' values in 'habitats.csv'.")
+  }
+  if (sum(h$type == "pelagic") > 1) {
+    stop("Only one pelagic habitat row is supported in 'habitats.csv'. Remove extra 'pelagic' rows from 'habitats.csv'.")
+  }
+  for (cc in c("area_km2", "area_cv", "npp_value", "npp_unit", "npp_cv",
+               "food_web_fraction", "food_web_fraction_cv", "tte", "tte_cv",
+               "quality_ref", "init_quality", "p1_quality_elasticity", "closed_fraction")) {
+    bad <- is.na(h[[cc]]) | (if (is.character(h[[cc]])) trimws(h[[cc]]) == "" else FALSE)
+    if (any(bad)) {
+      stop("Missing '", cc, "' in 'habitats.csv' for habitat(s): ",
+           paste(h$habitat[bad], collapse = ", "),
+           ". Add '", cc, "' values in 'habitats.csv' or run acquire_project_data().")
+    }
+  }
+  for (j in seq_len(nrow(h))) {
+    qm <- h$quality_model[j]
+    if (qm %in% c("coral", "covariate")) {
+      if (!"quality_covariate" %in% names(h) || is.na(h$quality_covariate[j]) || trimws(h$quality_covariate[j]) == "") {
+        stop("Missing 'quality_covariate' in 'habitats.csv' for habitat '", h$habitat[j],
+             "' with quality_model='", qm, "'. Add 'quality_covariate' in 'habitats.csv'.")
+      }
+    } else if (qm != "none") {
+      stop("Unknown 'quality_model' ('", qm, "') for habitat '", h$habitat[j],
+           "' in 'habitats.csv'. Use 'none', 'coral', or 'covariate'.")
+    }
+    if (qm == "coral") {
+      for (rk in c("coral_growth", "coral_growth_cv", "coral_max_cover",
+                   "bleach_dhw_threshold", "bleach_mort_per_dhw", "bleach_mort_cv",
+                   "dhw_variable")) {
+        .require_setting(st, rk, paste0("required because habitat '", h$habitat[j], "' has quality_model='coral'"))
+      }
+    }
+  }
   h$npp_t_C_km2_yr <- convert_productivity(h$npp_value, h$npp_unit)
   proj$habitats <- h
   benthic <- h$habitat[h$type == "benthic"]
-
+  
   # ---- groups ---------------------------------------------------------------
-# ---- groups ---------------------------------------------------------------
   g <- proj$groups
-  if (!"m_nat" %in% names(g) && "pb" %in% names(g)) {
-    warning("groups.csv uses deprecated 'pb' column; copying to 'm_nat'")
-    g$m_nat <- g$pb
-    if ("pb_cv" %in% names(g) && !"m_nat_cv" %in% names(g)) g$m_nat_cv <- g$pb_cv
-  } else if ("pb" %in% names(g) && any(is.na(g$m_nat))) {
-    g$m_nat[is.na(g$m_nat)] <- g$pb[is.na(g$m_nat)]
+  .require_cols(g, c("group", "include", "group_type", "harvest_allowed", "trap_relevant",
+                     "m_nat", "m_nat_cv", "x_msy", "x_msy_cv", "bmsy_k",
+                     "partition_method", "partition_value", "partition_cv",
+                     "init_depletion", "init_depletion_cv", "refuge_dependence",
+                     "immigration_t", "process_sd"),
+                "groups.csv")
+  if (!nrow(g)) {
+    stop("'groups.csv' has no rows. Add at least one group row to 'groups.csv'.")
   }
-  need <- c("group", "m_nat")
-  miss <- setdiff(need, names(g))
-  if (length(miss)) stop("groups.csv missing columns: ", paste(miss, collapse = ", "))
-  g <- .fill_col(g, "include", TRUE)
-  g$include <- as.logical(g$include)
-  g <- g[g$include, , drop = FALSE]
-  defaults <- list(group_type = "fmp", fmp_complex = NA, x_msy = 0.5,
-                   x_msy_cv = 0.2, partition_method = "uniform_pb", partition_value = 1,
-                   partition_cv = 0.3, B0_fixed_t = NA, B0_fixed_cv = 0.3,
-                   init_depletion = 0.6, init_depletion_cv = 0.2, refuge_dependence = 0,
-                   immigration_t = 0, immigration_cv = 0, process_sd = 0.1, energy_density_kJ_g = 5,
-                   harvest_allowed = TRUE, trap_relevant = FALSE, data_tier = 3,
-                   m_nat_cv = 0.25, bmsy_k = 0.5, open_recruitment = 0, open_recruitment_cv = 0.25,
-                   recruit_covariate = NA, nursery_habitat = NA, nursery_dependence = 0)
-  for (nm in names(defaults)) g <- .fill_col(g, nm, defaults[[nm]])
-  g$harvest_allowed <- as.logical(g$harvest_allowed)
-  g$trap_relevant <- as.logical(g$trap_relevant)
+  if (any(is.na(g$include))) {
+    stop("Missing 'include' flag in 'groups.csv' for group(s): ",
+         paste(g$group[is.na(g$include)], collapse = ", "),
+         ". Set 'include' to TRUE or FALSE in 'groups.csv'.")
+  }
+  g <- g[as.logical(g$include) %in% TRUE, , drop = FALSE]
+  if (!nrow(g)) {
+    stop("No rows in 'groups.csv' have include=TRUE. Set include=TRUE for active groups in 'groups.csv'.")
+  }
+  for (cc in c("group_type", "harvest_allowed", "trap_relevant", "m_nat", "m_nat_cv",
+               "x_msy", "x_msy_cv", "bmsy_k", "partition_method", "partition_value",
+               "partition_cv", "init_depletion", "init_depletion_cv",
+               "refuge_dependence", "immigration_t", "process_sd")) {
+    bad <- is.na(g[[cc]]) | (if (is.character(g[[cc]])) trimws(g[[cc]]) == "" else FALSE)
+    if (any(bad)) {
+      stop("Missing '", cc, "' in 'groups.csv' for group(s): ",
+           paste(g$group[bad], collapse = ", "),
+           ". Add '", cc, "' values in 'groups.csv'.")
+    }
+  }
+  if (any(!is.finite(g$m_nat) | g$m_nat <= 0)) {
+    stop("All included groups must have positive finite 'm_nat' in 'groups.csv'. Fix non-positive/missing values for: ",
+         paste(g$group[!is.finite(g$m_nat) | g$m_nat <= 0], collapse = ", "), ".")
+  }
+  if (any(!is.finite(g$x_msy) | g$x_msy <= 0)) {
+    stop("All included groups must have positive finite 'x_msy' in 'groups.csv'. Fix non-positive/missing values for: ",
+         paste(g$group[!is.finite(g$x_msy) | g$x_msy <= 0], collapse = ", "), ".")
+  }
   ok_methods <- c("uniform_pb", "biomass", "catch_proportion", "landings_proportion",
                   "weight", "fixed_biomass")
   bad <- setdiff(unique(g$partition_method), ok_methods)
-  if (length(bad)) stop("Unknown partition_method: ", paste(bad, collapse = ", "))
-  if (any(g$partition_method == "fixed_biomass" & is.na(g$B0_fixed_t)))
-    stop("partition_method 'fixed_biomass' requires B0_fixed_t")
+  if (length(bad)) {
+    stop("Unknown 'partition_method' in 'groups.csv': ", paste(bad, collapse = ", "),
+         ". Use one of: ", paste(ok_methods, collapse = ", "), ".")
+  }
+  fb <- g$partition_method == "fixed_biomass"
+  if (any(fb)) {
+    .require_cols(g, c("B0_fixed_t", "B0_fixed_cv"), "groups.csv", "partition_method='fixed_biomass'")
+    if (any(is.na(g$B0_fixed_t[fb]) | is.na(g$B0_fixed_cv[fb]))) {
+      stop("Groups with partition_method='fixed_biomass' in 'groups.csv' require 'B0_fixed_t' and 'B0_fixed_cv': ",
+           paste(g$group[fb & (is.na(g$B0_fixed_t) | is.na(g$B0_fixed_cv))], collapse = ", "), ".")
+    }
+  }
+  g$harvest_allowed <- as.logical(g$harvest_allowed)
+  g$trap_relevant <- as.logical(g$trap_relevant)
   rownames(g) <- g$group
   proj$groups <- g
-
+  
   # ---- diet -----------------------------------------------------------------
   d <- proj$diet
   pools <- ttm_pools()
-  for (p in pools) if (!p %in% names(d)) d[[p]] <- 0
-  d[is.na(d)] <- 0
+  .require_cols(d, c("group", pools), "diet.csv")
+  if (any(is.na(d[, pools, drop = FALSE]))) {
+    stop("Missing diet pool value(s) in 'diet.csv'. Provide explicit proportions (0 if none) for all pools in 'diet.csv'.")
+  }
   missing_g <- setdiff(g$group, d$group)
-  if (length(missing_g)) stop("diet.csv missing groups: ", paste(missing_g, collapse = ", "))
+  if (length(missing_g)) {
+    stop("'diet.csv' is missing active group(s): ", paste(missing_g, collapse = ", "),
+         ". Add rows for these groups to 'diet.csv'.")
+  }
   d <- d[match(g$group, d$group), , drop = FALSE]
-  D <- as.matrix(d[, pools]); rownames(D) <- g$group
+  D <- as.matrix(d[, pools]); storage.mode(D) <- "double"; rownames(D) <- g$group
   rs <- rowSums(D)
-  if (any(rs <= 0)) stop("Diet rows must have positive sums: ", paste(names(rs)[rs <= 0], collapse = ", "))
-  if (any(abs(rs - 1) > 0.02))
-    warning("Diet rows not summing to 1 were normalized: ",
-            paste(names(rs)[abs(rs - 1) > 0.02], collapse = ", "))
+  if (any(!is.finite(rs) | rs <= 0)) {
+    stop("Diet rows must have positive sums in 'diet.csv' for group(s): ",
+         paste(g$group[!is.finite(rs) | rs <= 0], collapse = ", "), ".")
+  }
+  if (any(abs(rs - 1) > 0.02)) {
+    warning("Diet rows not summing to 1 in 'diet.csv' were normalized for: ",
+            paste(g$group[abs(rs - 1) > 0.02], collapse = ", "))
+  }
   proj$diet_matrix <- D / rs
-
+  
   # ---- habitat preference ---------------------------------------------------
   hp <- proj$habitat_preference
-  for (hb in benthic) if (!hb %in% names(hp)) hp[[hb]] <- 0
-  hp[is.na(hp)] <- 0
-  missing_g <- setdiff(g$group, hp$group)
-  if (length(missing_g)) {
-    # groups without benthic diet do not need preferences
-    need_pref <- missing_g[rowSums(proj$diet_matrix[missing_g, grep("^B_", pools), drop = FALSE]) > 0]
-    if (length(need_pref)) stop("habitat_preference.csv missing groups with benthic diet: ",
-                                paste(need_pref, collapse = ", "))
-    add <- as.data.frame(matrix(0, length(missing_g), length(benthic),
-                                dimnames = list(NULL, benthic)))
-    hp <- rbind(hp[, c("group", benthic)], cbind(group = missing_g, add))
+  .require_cols(hp, c("group", benthic), "habitat_preference.csv")
+  if (any(is.na(hp[, benthic, drop = FALSE]))) {
+    stop("Missing habitat preference value(s) in 'habitat_preference.csv'. Provide explicit values (0 if none) for all benthic habitats in 'habitat_preference.csv'.")
+  }
+  missing_hp <- setdiff(g$group, hp$group)
+  if (length(missing_hp)) {
+    stop("'habitat_preference.csv' is missing active group(s): ", paste(missing_hp, collapse = ", "),
+         ". Add rows for these groups to 'habitat_preference.csv'.")
   }
   hp <- hp[match(g$group, hp$group), , drop = FALSE]
-  HP <- as.matrix(hp[, benthic, drop = FALSE]); storage.mode(HP) <- "double"
-  rownames(HP) <- g$group
+  HP <- as.matrix(hp[, benthic, drop = FALSE]); storage.mode(HP) <- "double"; rownames(HP) <- g$group
   bdiet <- rowSums(proj$diet_matrix[, grep("^B_", pools), drop = FALSE])
-  if (any(bdiet > 0 & rowSums(HP) <= 0))
-    stop("Groups with benthic diet need at least one positive habitat preference: ",
-         paste(g$group[bdiet > 0 & rowSums(HP) <= 0], collapse = ", "))
+  if (any(bdiet > 0 & rowSums(HP) <= 0)) {
+    stop("Groups with benthic diet require positive preference on at least one benthic habitat in 'habitat_preference.csv': ",
+         paste(g$group[bdiet > 0 & rowSums(HP) <= 0], collapse = ", "), ".")
+  }
   proj$pref_matrix <- HP
-
+  
   # ---- optional tables ------------------------------------------------------
   if (!is.null(proj$landings)) {
+    .require_cols(proj$landings, c("year", "gear", "group", "landings_lb"), "landings.csv")
+    if (any(is.na(proj$landings$landings_lb))) {
+      stop("Missing 'landings_lb' values in 'landings.csv'. Supply explicit landings values (0 if none) in 'landings.csv'.")
+    }
     proj$landings <- proj$landings[proj$landings$group %in% g$group, , drop = FALSE]
-    proj$landings <- .fill_col(proj$landings, "landings_lb", 0)
   }
-  if (!is.null(proj$gears)) proj$gear_names <- proj$gears$gear
-  else if (!is.null(proj$landings)) proj$gear_names <- sort(unique(proj$landings$gear))
-  else proj$gear_names <- character(0)
+  if (!is.null(proj$gears)) {
+    .require_cols(proj$gears, "gear", "gears.csv")
+    proj$gear_names <- proj$gears$gear
+  } else if (!is.null(proj$landings)) {
+    proj$gear_names <- sort(unique(proj$landings$gear))
+  } else {
+    proj$gear_names <- character(0)
+  }
+  
   if (!is.null(proj$env_response)) {
     er <- proj$env_response
+    .require_cols(er, c("group", "variable", "type", "target", "sensitivity_cv"), "env_response.csv")
     er <- er[er$group %in% g$group | er$group == "all", , drop = FALSE]
-    for (cc in c("baseline", "sensitivity", "t_opt", "t_width", "threshold"))
-      er <- .fill_col(er, cc, NA_real_)
-    er <- .fill_col(er, "sensitivity_cv", 0)
+    for (j in seq_len(nrow(er))) {
+      tp <- er$type[j]
+      if (tp %in% c("linear", "loglinear", "threshold") && is.na(er$sensitivity[j])) {
+        stop("Missing 'sensitivity' in 'env_response.csv' for row ", j,
+             " (group='", er$group[j], "', variable='", er$variable[j], "', type='", tp,
+             "'). Add 'sensitivity' in 'env_response.csv'.")
+      }
+      if (tp == "threshold" && is.na(er$threshold[j])) {
+        stop("Missing 'threshold' in 'env_response.csv' for row ", j,
+             " (type='threshold'). Add 'threshold' in 'env_response.csv'.")
+      }
+      if (tp == "thermal_performance" && (is.na(er$t_opt[j]) || is.na(er$t_width[j]))) {
+        stop("Missing 't_opt' or 't_width' in 'env_response.csv' for row ", j,
+             " (type='thermal_performance'). Add both 't_opt' and 't_width' in 'env_response.csv'.")
+      }
+    }
     proj$env_response <- er
   }
+  
   if (!is.null(proj$disturbances)) {
-    dd <- proj$disturbances
-    defs <- list(habitat = "all_benthic", intensity = 1, p1_loss = 0, quality_loss = 0,
-                 half_life_yr = 1, gear = NA, effort_loss = 0, effort_half_life_yr = 1,
-                 group = NA, production_loss = 0)
-    for (nm in names(defs)) dd <- .fill_col(dd, nm, defs[[nm]])
-    proj$disturbances <- dd
+    .require_cols(proj$disturbances, c("event", "intensity", "habitat", "p1_loss",
+                                       "quality_loss", "half_life_yr", "gear",
+                                       "effort_loss", "effort_half_life_yr",
+                                       "group", "production_loss"), "disturbances.csv")
   }
+  
   if (!is.null(proj$indices)) {
-    ix <- .fill_col(proj$indices, "cv", st$index_min_cv)
-    ix <- .fill_col(ix, "type", "relative")
-    ix <- .fill_col(ix, "hyperstability", 1)
-    ix <- .fill_col(ix, "creep", if (is.null(st$effort_creep)) 0 else st$effort_creep)
-    if (!"fishery_dependent" %in% names(ix)) ix$fishery_dependent <- grepl("CPUE", ix$index, ignore.case = TRUE)
-    ix$creep[!as.logical(ix$fishery_dependent)] <- 0
-    ix <- .fill_col(ix, "q_prior", 1); ix <- .fill_col(ix, "q_cv", 0.5)
-    proj$indices <- ix
+    .require_cols(proj$indices, c("year", "index", "group", "value", "cv"), "indices.csv")
+    if (any(is.na(proj$indices$cv))) {
+      stop("Missing 'cv' values in 'indices.csv'. Add explicit observation 'cv' values in 'indices.csv'.")
+    }
   }
-
-  years <- seq(st$hist_start, st$proj_end)
-  proj$years <- years
+  
+  proj$years <- seq(st$hist_start, st$proj_end)
   proj$hist_years <- seq(st$hist_start, st$hist_end)
   proj
-}
-
-#' @export
-print.ttm_project <- function(x, ...) {
-  cat("<ttm_project>", x$settings$project_name, "\n")
-  cat("  habitats:", nrow(x$habitats), "(", paste(x$habitats$habitat, collapse = ", "), ")\n")
-  cat("  groups:  ", nrow(x$groups), " (FMP:", sum(x$groups$group_type == "fmp"), ")\n")
-  cat("  gears:   ", paste(x$gear_names, collapse = ", "), "\n")
-  cat("  years:   ", x$settings$hist_start, "-", x$settings$hist_end, "(history),",
-      x$settings$hist_end + 1, "-", x$settings$proj_end, "(projection)\n")
-  invisible(x)
 }

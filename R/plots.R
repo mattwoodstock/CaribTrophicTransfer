@@ -80,10 +80,13 @@ plot_reference_points <- function(res, scenario = "Baseline", fmp_only = TRUE, u
                         ggplot2::aes(x = catch, shape = "Current catch (expanded)"),
                         colour = ttm_palette()[2], size = 2.6)
   bm <- res$proj$benchmarks
-  if (!is.null(bm) && units == "lb") {
+  if (is.null(bm)) {
+    message("No 'benchmarks.csv' data found; skipping benchmark overlay in plot_reference_points().")
+  } else if (units == "lb") {
+    .require_cols(bm, c("group", "metric", "value_lb"), "benchmarks.csv")
     bm <- bm[bm$group %in% df$group, ]
     if (nrow(bm)) p <- p + ggplot2::geom_point(data = bm, ggplot2::aes(x = value_lb, y = group, shape = paste("Benchmark", metric)),
-                                              colour = "#52514e", size = 2.4)
+                                               colour = "#52514e", size = 2.4)
   }
   p + ggplot2::scale_x_log10(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
     ggplot2::scale_shape_manual(values = c("MMSY median" = 16, "Current catch (expanded)" = 17,
@@ -100,7 +103,10 @@ plot_reference_points <- function(res, scenario = "Baseline", fmp_only = TRUE, u
 plot_scenario_status <- function(res, years = NULL) {
   .need_gg()
   st <- res$proj$settings
-  if (is.null(years)) years <- seq(st$proj_end - 2, st$proj_end)
+  if (is.null(years)) {
+    proj_end <- .require_setting(st, "proj_end")
+    years <- seq(proj_end - 2, proj_end)
+  }
   rp <- do.call(rbind, lapply(res$scenarios, function(s) reference_points(res, s, years)))
   rp <- rp[rp$group_type == "fmp", ]
   rp$scenario <- factor(rp$scenario, levels = res$scenarios)
@@ -128,8 +134,15 @@ plot_scenario_status <- function(res, years = NULL) {
 #' @export
 plot_trajectories <- function(res, metric = "BBmsy", groups = NULL, scenarios = res$scenarios) {
   .need_gg()
+  hist_end <- .require_setting(res$proj$settings, "hist_end")
   g <- res$proj$groups
-  if (is.null(groups)) groups <- g$group[g$trap_relevant & g$harvest_allowed][1:6]
+  .require_cols(g, c("group", "trap_relevant", "harvest_allowed"), "groups.csv")
+  if (is.null(groups)) {
+    groups <- g$group[as.logical(g$trap_relevant) & as.logical(g$harvest_allowed)]
+    if (!length(groups)) {
+      stop("No trap-relevant harvested groups found in 'groups.csv' for plot_trajectories(). Pass 'groups' explicitly or set trap_relevant=TRUE and harvest_allowed=TRUE in 'groups.csv'.")
+    }
+  }
   df <- summarize_timeseries(res, metric, scenarios, groups)
   df$scenario <- factor(df$scenario, levels = scenarios)
   ylab <- switch(metric, BBmsy = "B / BMSY", U = "Catch / MMSY", EU = "Energy utilization (catch / production)",
@@ -140,7 +153,7 @@ plot_trajectories <- function(res, metric = "BBmsy", groups = NULL, scenarios = 
                          alpha = 0.15, colour = NA) +
     ggplot2::geom_line(linewidth = 0.6) +
     ggplot2::geom_line(data = base, linewidth = 1.0) +
-    ggplot2::geom_vline(xintercept = res$proj$settings$hist_end + 0.5, linetype = "dashed", colour = "#8a8984") +
+    ggplot2::geom_vline(xintercept = hist_end + 0.5, linetype = "dashed", colour = "#8a8984") +
     ggplot2::facet_wrap(~group, scales = "free_y") +
     ggplot2::scale_colour_manual(values = .scen_cols(scenarios), name = NULL) +
     ggplot2::labs(title = paste("Trajectories:", ylab),
@@ -177,6 +190,11 @@ plot_effort_ceilings <- function(ga) {
 #' @export
 plot_habitat_drivers <- function(res, habitat = "coral_reef", scenarios = res$scenarios) {
   .need_gg()
+  hist_end <- .require_setting(res$proj$settings, "hist_end")
+  .require_cols(res$proj$habitats, "habitat", "habitats.csv")
+  if (!habitat %in% res$proj$habitats$habitat) {
+    stop("Habitat '", habitat, "' not found in 'habitats.csv' for plot_habitat_drivers(). Add habitat '", habitat, "' to 'habitats.csv' or pass a valid 'habitat' name.")
+  }
   out <- do.call(rbind, lapply(scenarios, function(s) {
     Q <- get_metric(res, "Q", s)[, , habitat]
     data.frame(scenario = s, year = as.integer(colnames(Q)),
@@ -187,7 +205,7 @@ plot_habitat_drivers <- function(res, habitat = "coral_reef", scenarios = res$sc
   ggplot2::ggplot(out, ggplot2::aes(year, p50, colour = scenario, fill = scenario)) +
     ggplot2::geom_ribbon(ggplot2::aes(ymin = p25, ymax = p75), alpha = 0.12, colour = NA) +
     ggplot2::geom_line(linewidth = 0.7) +
-    ggplot2::geom_vline(xintercept = res$proj$settings$hist_end + 0.5, linetype = "dashed", colour = "#8a8984") +
+    ggplot2::geom_vline(xintercept = hist_end + 0.5, linetype = "dashed", colour = "#8a8984") +
     ggplot2::scale_colour_manual(values = .scen_cols(scenarios), name = NULL) +
     ggplot2::scale_fill_manual(values = .scen_cols(scenarios), name = NULL) +
     ggplot2::labs(title = paste("Habitat quality index:", habitat),
@@ -201,10 +219,27 @@ plot_habitat_drivers <- function(res, habitat = "coral_reef", scenarios = res$sc
 #' @export
 plot_sir <- function(res, groups = NULL) {
   .need_gg()
-  if (is.null(res$sir)) stop("No SIR in results")
+  if (is.null(res$sir)) stop("No SIR calibration results ('res$sir') found for plot_sir(). Run apply_sir() or enable SIR in run_ttm().")
   if (is.null(groups)) {
-    groups <- unique(c(unlist(strsplit(res$proj$indices$group, ";")),
-                       res$proj$benchmarks$group[as.logical(res$proj$benchmarks$use_in_sir) %in% TRUE]))
+    idx_g <- if (is.null(res$proj$indices)) {
+      message("No 'indices.csv' data found; skipping index groups in plot_sir().")
+      character(0)
+    } else {
+      .require_cols(res$proj$indices, "group", "indices.csv")
+      unlist(strsplit(res$proj$indices$group, ";"))
+    }
+    bm <- res$proj$benchmarks
+    bm_g <- if (is.null(bm)) {
+      message("No 'benchmarks.csv' data found; skipping benchmark groups in plot_sir().")
+      character(0)
+    } else {
+      .require_cols(bm, c("group", "use_in_sir"), "benchmarks.csv")
+      bm$group[as.logical(bm$use_in_sir) %in% TRUE]
+    }
+    groups <- unique(c(idx_g, bm_g))
+    if (!length(groups)) {
+      stop("No groups available for plot_sir(). Pass 'groups' explicitly or supply 'indices.csv' / SIR 'benchmarks.csv'.")
+    }
   }
   MM <- res$stage1$MMSY_ref[, groups, drop = FALSE]
   pr <- .prior_rows(res)   # undo the adaptive proposal so the "prior" curve is the prior
@@ -223,8 +258,8 @@ plot_sir <- function(res, groups = NULL) {
                   x = "MMSY (lb / yr, log scale)", y = "Density") + .theme_ttm()
   bm <- res$proj$benchmarks
   if (!is.null(bm)) {
-    # dashed: the benchmarks the calibration uses (use_in_sir), else OFLs
-    us <- if ("use_in_sir" %in% names(bm)) as.logical(bm$use_in_sir) else rep(FALSE, nrow(bm))
+    .require_cols(bm, c("group", "metric", "value_lb", "use_in_sir"), "benchmarks.csv")
+    us <- as.logical(bm$use_in_sir)
     bm <- bm[bm$group %in% groups & (us %in% TRUE | (!any(us %in% TRUE) & bm$metric == "OFL")), ]
     if (nrow(bm)) p <- p + ggplot2::geom_vline(data = bm, ggplot2::aes(xintercept = value_lb), linetype = "dashed", colour = "#52514e")
   }
@@ -244,11 +279,31 @@ save_standard_plots <- function(res, dir) {
   sv(plot_scenario_status(res), "fig03_scenario_status.png", 11, 7)
   sv(plot_trajectories(res, "BBmsy"), "fig04_bbmsy_trajectories.png", 12, 7)
   sv(plot_trajectories(res, "MMSY"), "fig05_mmsy_trajectories.png", 12, 7)
-  if ("coral_reef" %in% res$proj$habitats$habitat) sv(plot_habitat_drivers(res), "fig06_coral_quality.png", 9, 5)
-  if (length(res$proj$gear_names)) sv(plot_effort_ceilings(gear_allocation(res)), "fig07_effort_ceilings.png", 10, 4.5)
-  if (!is.null(res$sir)) sv(plot_sir(res), "fig08_sir.png", 10, 5)
-  if (!is.null(res$proj$env_covariates)) sv(plot_environment(res$proj), "fig09_environment.png", 10, 6)
-  if (!is.null(res$proj$disturbances)) sv(plot_disturbances(res$proj), "fig10_hurricanes.png", 10, 4)
+  if ("coral_reef" %in% res$proj$habitats$habitat) {
+    sv(plot_habitat_drivers(res), "fig06_coral_quality.png", 9, 5)
+  } else {
+    message("Habitat 'coral_reef' not in 'habitats.csv'; skipping 'fig06_coral_quality.png'.")
+  }
+  if (length(res$proj$gear_names)) {
+    sv(plot_effort_ceilings(gear_allocation(res)), "fig07_effort_ceilings.png", 10, 4.5)
+  } else {
+    message("No gears defined; skipping 'fig07_effort_ceilings.png'.")
+  }
+  if (!is.null(res$sir)) {
+    sv(plot_sir(res), "fig08_sir.png", 10, 5)
+  } else {
+    message("No SIR results found; skipping 'fig08_sir.png'.")
+  }
+  if (!is.null(res$proj$env_covariates)) {
+    sv(plot_environment(res$proj), "fig09_environment.png", 10, 6)
+  } else {
+    message("No 'env_covariates.csv' data found; skipping 'fig09_environment.png'.")
+  }
+  if (!is.null(res$proj$disturbances)) {
+    sv(plot_disturbances(res$proj), "fig10_hurricanes.png", 10, 4)
+  } else {
+    message("No 'disturbances.csv' data found; skipping 'fig10_hurricanes.png'.")
+  }
   invisible(list.files(dir, pattern = "png$", full.names = TRUE))
 }
 
@@ -264,10 +319,17 @@ plot_environment <- function(proj, variables = c("sst", "dhw", "npp_pelagic_inde
                              labels = c("SST (degC, annual mean)", "Degree heating weeks (annual max)",
                                         "Pelagic NPP index (VGPM ensemble)", "Coral cover (proportion)")) {
   .need_gg()
+  if (is.null(proj$env_covariates)) {
+    stop("No 'env_covariates.csv' data found in project for plot_environment(). Add 'env_covariates.csv' to your project.")
+  }
+  .require_cols(proj$env_covariates, c("year", "variable", "value", "sd"), "env_covariates.csv")
+  hist_start <- .require_setting(proj$settings, "hist_start")
+  hist_end <- .require_setting(proj$settings, "hist_end")
   ec <- proj$env_covariates
-  ec <- ec[ec$variable %in% variables & ec$year <= proj$settings$hist_end & ec$year >= proj$settings$hist_start, ]
-  if (!"sd" %in% names(ec)) ec$sd <- 0
-  ec$sd[is.na(ec$sd)] <- 0
+  ec <- ec[ec$variable %in% variables & ec$year <= hist_end & ec$year >= hist_start, ]
+  if (any(is.na(ec$sd))) {
+    stop("Missing 'sd' values in 'env_covariates.csv' for plot_environment(). Supply explicit 'sd' values in 'env_covariates.csv'.")
+  }
   ec$panel <- factor(labels[match(ec$variable, variables)], levels = labels)
   p1 <- ggplot2::ggplot(ec, ggplot2::aes(year, value)) +
     ggplot2::geom_ribbon(ggplot2::aes(ymin = value - sd, ymax = value + sd), fill = "#86b6ef", alpha = 0.5) +
@@ -285,6 +347,10 @@ plot_environment <- function(proj, variables = c("sst", "dhw", "npp_pelagic_inde
 #' @export
 plot_disturbances <- function(proj) {
   .need_gg()
+  if (is.null(proj$disturbances)) {
+    stop("No 'disturbances.csv' data found in project for plot_disturbances(). Add 'disturbances.csv' to your project.")
+  }
+  .require_cols(proj$disturbances, c("year", "event", "intensity"), "disturbances.csv")
   d <- proj$disturbances
   d <- d[!is.na(d$year) & !grepl("other gears", d$event), ]
   d$label <- sub("^Hurricane ", "", sub(" \\(AL[0-9]+\\)", "", d$event))
@@ -463,7 +529,10 @@ plot_mse <- function(mse) {
 #' @export
 plot_sobol <- function(s, outputs = NULL) {
   .need_gg()
-  if (is.null(outputs)) outputs <- utils::head(unique(s$output), 6)
+  if (is.null(outputs)) {
+    outputs <- unique(s$output)
+    if (!length(outputs)) stop("No outputs found in Sobol results 's' for plot_sobol().")
+  }
   d <- s[s$output %in% outputs, ]
   ord <- stats::aggregate(ST ~ factor, data = d[d$output == outputs[1], ], FUN = mean)
   d$factor <- factor(d$factor, levels = ord$factor[order(ord$ST)])

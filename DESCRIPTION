@@ -3,7 +3,7 @@ Type: Package
 Title: Island-Based Trophic Transfer Model for Data-Limited U.S. Caribbean Fisheries
 Version: 0.2.0
 Authors@R: c(
-    person("Matt", "Woodstock", role = c("aut", "cre")),
+    person("Matt", "Woodstock", email = "fishesofthedeep@gmail.com", role = c("aut", "cre")),
     person("Mandy", "Karnauskas", role = "aut"),
     person("Juan", "Agar", role = "ctb"),
     person("Daniel", "Solis", role = "ctb"),
