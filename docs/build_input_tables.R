@@ -32,7 +32,7 @@ message("Wrote docs/stcroix_input_values.md")
 
 # ---- inject value tables into docs/input_dictionary.md (single source of truth) ----
 if (requireNamespace("CaribTTM", quietly = TRUE)) library(CaribTTM) else devtools::load_all(".", quiet = TRUE)
-pr <- read_ttm_project("Projects/StCroix_Trap")          # merged: user values + API data
+pr <- read_ttm_project("Projects/StCroix_Trap", data_dir = Sys.getenv("TTM_DATA_DIR", "data_assumed"))          # merged: user values + API data
 h <- pr$habitats
 ht <- data.frame(habitat = h$habitat, `area km²` = round(h$area_km2, 1), `NPP (as entered)` = paste(h$npp_value, h$npp_unit),
                  `NPP t C km⁻² yr⁻¹` = signif(h$npp_t_C_km2_yr, 3), f = h$food_web_fraction, TTE = h$tte,

@@ -168,9 +168,12 @@ life_history_xmsy <- function(species, lc, h_mean = 0.75, h_sd = 0.1,
 #' Solves n^(1/(1-n)) = bmsy_k (n = 2: Schaefer, B_MSY = K/2; n -> 1: Fox,
 #' B_MSY = K/e). Used so that the biomass dynamics share the B_MSY/B0 implied by
 #' the per-recruit analysis that sets x (Pella & Tomlinson 1969; Fletcher 1978).
-#' @param bmsy_k B_MSY as a fraction of K (0.2-0.6)
+#' @param bmsy_k B_MSY as a fraction of K
+#' @param min_bmsy_k,max_bmsy_k admissible range (0.01-0.99 covers n = 0.001-2000, which
+#'   includes the per-recruit values for high-M groups and the open-recruitment draws)
+#' @param max_n upper bracket for the root search
 #' @export
-pt_shape <- function(bmsy_k, min_bmsy_k = 0.05, max_bmsy_k = 0.75, max_n = 10) {
+pt_shape <- function(bmsy_k, min_bmsy_k = 0.01, max_bmsy_k = 0.99, max_n = 2000) {
   vapply(bmsy_k, function(b) {
     if (is.null(b) || length(b) != 1L || !is.finite(b) || b < min_bmsy_k || b > max_bmsy_k) {
       stop("Invalid 'bmsy_k' (", b, ") passed to pt_shape(); expected a value in [",
@@ -181,7 +184,7 @@ pt_shape <- function(bmsy_k, min_bmsy_k = 0.05, max_bmsy_k = 0.75, max_n = 10) {
     if (abs(b - fox) < 1e-6) return(1 + 1e-5)
     f <- function(n) n^(1 / (1 - n)) - b
     if (b < fox) {
-      lo <- 0.02
+      lo <- 0.001
       hi <- 1 - 1e-6
     } else {
       lo <- 1 + 1e-6

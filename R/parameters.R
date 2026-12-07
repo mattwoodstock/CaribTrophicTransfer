@@ -135,7 +135,12 @@ draw_parameters <- function(proj, stochastic = TRUE) {
   }
   er <- proj$env_response
   if (!is.null(er) && nrow(er)) {
-    par$env_sens <- rlnorm_cv(nrow(er), abs(er$sensitivity), cv0(er$sensitivity_cv)) * sign(er$sensitivity)
+    # thermal_performance rows have no sensitivity (the curve is set by t_opt and t_width)
+    par$env_sens <- rep(NA_real_, nrow(er))
+    use <- er$type != "thermal_performance"
+    if (any(use))
+      par$env_sens[use] <- rlnorm_cv(sum(use), abs(er$sensitivity[use]), cv0(er$sensitivity_cv[use])) *
+        sign(er$sensitivity[use])
   } else {
     message("No 'env_response.csv' data available; skipping environmental sensitivity draws.")
   }
