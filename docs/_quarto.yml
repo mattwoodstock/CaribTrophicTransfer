@@ -12,6 +12,7 @@ book:
     - input_dictionary.md
     - data_acquisition.md
     - model_description.md
+    - model_theory.md
     - case_study_stcroix.md
     - review_readiness.md
     - ecological_review.md
