@@ -209,6 +209,7 @@ read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE,
 #'   assembled manually.
 #' @export
 validate_ttm_project <- function(proj) {
+  proj <- .apply_process_switches(proj)   # optional processes (R/processes.R)
   st <- proj$settings
   for (req_k in c("hist_start", "hist_end", "proj_end", "ref_years", "substeps",
                   "c_to_ww", "c_to_ww_cv", "n_draws", "seed", "pstar", "q_years",
@@ -446,5 +447,6 @@ validate_ttm_project <- function(proj) {
 
   proj$years <- seq(st$hist_start, st$proj_end)
   proj$hist_years <- seq(st$hist_start, st$hist_end)
+  proj$optional_inputs$env_shown <- proj$env_response   # detects later user edits
   proj
 }

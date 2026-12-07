@@ -2,9 +2,12 @@
 # St. Croix structural-uncertainty ensemble
 # ==============================================================================
 # Runs the Baseline under alternative structural assumptions (MMSY fraction,
-# transfer efficiency, fishing feedback, thermal effects, food-web fraction,
-# pelagic NPP source) and pools the SIR-conditioned MMSY with equal weight per
-# variant. Variants run in parallel on Unix (parallel::mclapply).
+# production shape, transfer efficiency, thermal effects, food-web fraction)
+# and pools the SIR-conditioned MMSY with equal weight per variant. Optional
+# processes that are off in the baseline (Allee effect, open recruitment,
+# nursery and refuge links, ghost fishing, disturbances, immigration,
+# placeholder environmental effects) run as separate sensitivity variants and
+# are NOT pooled. Variants run in parallel on Unix (parallel::mclapply).
 #
 #   Rscript Projects/StCroix_Trap/run_structural_ensemble.R [draws_per_round] [cores]
 # ==============================================================================
@@ -17,7 +20,8 @@ proj <- read_ttm_project("Projects/StCroix_Trap", data_dir = Sys.getenv("TTM_DAT
 proj$settings$sir_adaptive_rounds <- 2   # survey anchoring makes draws ~5x costlier; 3 x 500 draws per variant
 proj$settings$cores <- 1   # parallelism is across variants
 proj$settings$sir_resample <- 1000
-variants <- default_structural_variants()
+core <- default_structural_variants()
+variants <- c(core, optional_process_variants())
 out_dir <- "Projects/StCroix_Trap/output"
 dir.create(file.path(out_dir, "tables"), showWarnings = FALSE, recursive = TRUE)
 
@@ -34,10 +38,11 @@ ok <- !vapply(parts, inherits, logical(1), "try-error")
 by_var <- do.call(rbind, lapply(parts[ok], `[[`, "by_variant"))
 message(sprintf("Ensemble run time: %.1f min", as.numeric(difftime(Sys.time(), t0, units = "mins"))))
 
-# pooled ensemble: equal weight per variant, using each variant's quantiles via log-normal approximation
+# pooled ensemble: equal weight per CORE variant, using each variant's quantiles via log-normal approximation
+by_var$pooled <- by_var$variant %in% names(core)
 g <- unique(by_var$group)
 pooled <- do.call(rbind, lapply(g, function(gi) {
-  d <- by_var[by_var$group == gi & is.finite(by_var$MMSY_p50_t) & by_var$MMSY_p50_t > 0, ]
+  d <- by_var[by_var$pooled & by_var$group == gi & is.finite(by_var$MMSY_p50_t) & by_var$MMSY_p50_t > 0, ]
   sims <- unlist(lapply(seq_len(nrow(d)), function(i) {
     mu <- log(d$MMSY_p50_t[i]); sg <- (log(d$MMSY_p95_t[i]) - log(pmax(d$MMSY_p05_t[i], 1e-9))) / (2 * 1.645)
     exp(stats::rnorm(2000, mu, max(sg, 1e-3)))

@@ -76,13 +76,13 @@ test_that("acquired data merge respects user overrides and placeholders", {
   expect_equal(p$habitats$area_km2[p$habitats$habitat == "seagrass"], 42)   # blank filled
   expect_true(all(p$env_covariates$value[p$env_covariates$variable == "sst"] == 29))  # placeholder replaced
   expect_true(all(p$env_covariates$value[p$env_covariates$variable == "dhw"] == cv$value[cv$variable == "dhw"]))
-  expect_false("API storm" %in% p$disturbances$event)                       # user year 2017 kept
-  expect_true("API storm 2" %in% p$disturbances$event)
+  expect_false("API storm" %in% p$optional_inputs$disturbances$event)                       # user year 2017 kept
+  expect_true("API storm 2" %in% p$optional_inputs$disturbances$event)   # kept for process_disturbances
   expect_error(read_ttm_project(td, use_acquired = FALSE), "area_km2")
 })
 
 test_that("observation error in data inputs propagates to simulations", {
-  p <- ttm_example_project()
+  p <- set_processes(ttm_example_project(), disturbances = TRUE)
   p$landings$cv <- 0.3; p$effort$cv <- 0.2
   p$env_covariates$sd <- ifelse(p$env_covariates$variable == "sst", 0.3, 0)
   p$disturbances$intensity_cv <- 0.4

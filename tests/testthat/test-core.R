@@ -54,7 +54,7 @@ test_that("fixed-biomass partitioning calibrates B0", {
 })
 
 test_that("habitat loss and hurricanes reduce production; scenarios differ", {
-  p <- ttm_example_project()
+  p <- set_processes(ttm_example_project(), disturbances = TRUE)
   d0 <- build_drivers(p, "Baseline"); d1 <- build_drivers(p, "Hurricane_2025")
   expect_lt(d1$p1_mult["2025", "reef"], 1)
   expect_lt(d1$p1_mult["2025", "reef"], d0$p1_mult["2025", "reef"])

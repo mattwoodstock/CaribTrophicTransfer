@@ -4,21 +4,24 @@
 
 ## Highlights
 
-* **Habitat-resolved energy.** Each mapped habitat (km² × net primary production, with unit conversion from g C, g DW, mmol O₂, …) feeds its own trophic-level pools. Species reach those pools through habitat preferences, and habitat quality (e.g., coral cover) affects their refuge-dependent carrying capacity.
+* **Habitat-resolved energy.** Each mapped habitat (km² × net primary production, with unit conversion from g C, g DW, mmol O₂, …) feeds its own trophic-level pools. Species reach those pools through habitat preferences. Optionally, habitat quality (e.g., coral cover) can scale refuge-dependent carrying capacity.
 * **Time-dynamic.** The model runs in annual steps:
   * SST/DHW, NPP index and other covariates act through response functions.
-  * Hurricanes, bleaching and coral disease are applied with recovery curves.
+  * Hurricanes, bleaching and coral disease can be applied with recovery curves (optional processes).
   * Fishing feedback cascades through the trophic pools.
   * Biomass follows logistic dynamics, driven by landings in the historical period and by effort in projections.
 * **Defensible MMSY.** MMSY = x · M · K, the Gulland/Schaefer form on natural mortality, with K = P/M. Group-specific x priors come from per-recruit life-history theory (growth, maturity, trap selectivity, steepness). The model reports quantiles, an OFL proxy (median), a P* target, P(overfishing), B/BMSY and energy utilization.
-* **Ecological realism.** These processes can each be switched on or off and are tested in the structural ensemble:
-  * open recruitment (larval import, e.g., spiny lobster);
-  * nursery-habitat dependence;
+* **Simple baseline, optional processes.** The baseline keeps only processes with strong theory and documentable inputs. Processes whose strength cannot be measured from available data are optional and **off by default** (`process_*` settings; `process_status()`, `set_processes()`):
+  * depensation (Allee effect, e.g. queen conch);
+  * open recruitment (larval import, e.g., spiny lobster) and fixed immigration;
+  * nursery-habitat dependence, habitat refuge and coral-cover dynamics;
   * herbivory–coral feedback;
-  * no-take areas;
-  * ghost fishing by traps lost in storms;
-  * lionfish and *Sargassum* drivers;
-  * effort dynamics.
+  * ghost fishing by lost traps;
+  * hurricane disturbance losses;
+  * lionfish, *Sargassum* and other placeholder environmental responses;
+  * white-noise process error.
+
+  Each is run as a separate sensitivity variant (`optional_process_variants()`). No-take areas, thermal responses and effort dynamics (scenario-driven) are part of the baseline.
 * **Full uncertainty.** Every parameter CV is sampled, along with observation error in covariates, landings, effort and disturbance intensities.
   * SIR uses abundance indices (with hyperstability, catchability creep or absolute-survey observation models), assessment MSY proxies and a stock-reduction catch-feasibility constraint. Absolute surveys can instead anchor each group's energy partition in every draw (survey-anchored partitioning). A formal Sobol' analysis (`sobol_analysis()`) ranks data sources by their effect on MMSY.
   * Sampling uses adaptive importance sampling with Pareto smoothing.
