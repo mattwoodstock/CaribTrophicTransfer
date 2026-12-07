@@ -1,0 +1,46 @@
+species,parameter,value,units,length_type,sex,region,source,link,reliability,notes
+Balistes vetula,Linf,427,mm,FL,combined,U.S. Caribbean (PR + USVI incl. St. Croix),Rivera Hernandez & Shervette 2024 Fishes 9:7 Table 6,https://www.mdpi.com/2410-3888/9/1/7,validated,Otolith ages validated by bomb radiocarbon (Shervette & Rivera Hernandez 2022); n = 2068
+Balistes vetula,K,0.15,yr-1,,combined,U.S. Caribbean (PR + USVI incl. St. Croix),Rivera Hernandez & Shervette 2024 Fishes 9:7 Table 6,https://www.mdpi.com/2410-3888/9/1/7,validated,
+Balistes vetula,t0,-0.585,yr,,combined,U.S. Caribbean (PR + USVI incl. St. Croix),Rivera Hernandez & Shervette 2024 Fishes 9:7 Table 6,https://www.mdpi.com/2410-3888/9/1/7,validated,
+Balistes vetula,tmax,23,yr,,combined,U.S. Caribbean (PR + USVI incl. St. Croix),Rivera Hernandez & Shervette 2024 Fishes 9:7,https://www.mdpi.com/2410-3888/9/1/7,validated,Otolith increment counts; oldest single otolith directly validated with D14C = 21 y (Shervette & Rivera Hernandez 2022 PLOS ONE 17:e0262281)
+Balistes vetula,Lm50,211,mm,FL,combined,U.S. Caribbean (PR + USVI incl. St. Croix),Rivera Hernandez & Shervette 2024 Fishes 9:7 Table 8,https://www.mdpi.com/2410-3888/9/1/7,histology,Females 225 mm FL; males 193 mm FL
+Balistes vetula,Am50,3.3,yr,,combined,U.S. Caribbean (PR + USVI incl. St. Croix),Rivera Hernandez & Shervette 2024 Fishes 9:7 Table 8,https://www.mdpi.com/2410-3888/9/1/7,histology,Females 4.1 y; males 2.7 y
+Ocyurus chrysurus,Linf,508,mm,FL,combined,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024) Table 6,https://sedarweb.org/documents/sedar-84-dw-08/,validated-method,t0 freely estimated; with t0 fixed at -0.96: Linf 424 mm FL and K 0.23
+Ocyurus chrysurus,K,0.12,yr-1,,combined,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024) Table 6,https://sedarweb.org/documents/sedar-84-dw-08/,validated-method,
+Ocyurus chrysurus,t0,-2.73,yr,,combined,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024) Table 6,https://sedarweb.org/documents/sedar-84-dw-08/,validated-method,
+Ocyurus chrysurus,tmax,26,yr,,combined,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024) Table 11,https://sedarweb.org/documents/sedar-84-dw-08/,validated-method,
+Ocyurus chrysurus,Lm50,194,mm,FL,female,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024) Table 11,https://sedarweb.org/documents/sedar-84-dw-08/,histology,
+Ocyurus chrysurus,Am50,1.5,yr,,female,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024) Table 11,https://sedarweb.org/documents/sedar-84-dw-08/,histology,
+Ocyurus chrysurus,Lmax,572,mm,FL,combined,U.S. Caribbean 2010-2023,SEDAR84-DW-08 (Shervette et al. 2024),https://sedarweb.org/documents/sedar-84-dw-08/,observed,
+Sparisoma viride,Linf,338,mm,FL,combined,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,validated,t0 -0.52; with t0 fixed at -0.06: Linf 332 mm FL and K 0.39
+Sparisoma viride,K,0.33,yr-1,,combined,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,validated,
+Sparisoma viride,t0,-0.52,yr,,combined,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,validated,
+Sparisoma viride,tmax,20,yr,,combined,U.S. Caribbean incl. St. Croix,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854,https://doi.org/10.1371/journal.pone.0302854,validated,D14C-validated method; oldest in validation series 14 y
+Sparisoma viride,Lm50,153,mm,FL,female,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,histology,Protogynous hermaphrodite
+Sparisoma viride,Am50,1.6,yr,,female,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,histology,
+Sparisoma viride,Lt50,279,mm,FL,,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,histology,Length at 50% sex transition (female to male)
+Sparisoma viride,At50,4.5,yr,,,U.S. Caribbean 2015-2023,Rivera Hernandez & Shervette 2024 (summarised in SEDAR84-DW-08 Table 11),https://sedarweb.org/documents/sedar-84-dw-08/,histology,Age at 50% sex transition
+Scarus vetula,tmax,21,yr,,combined,U.S. Caribbean incl. St. Croix,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854,https://doi.org/10.1371/journal.pone.0302854,validated,
+Sparisoma chrysopterum,tmax,13,yr,,combined,U.S. Caribbean,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854 Table 3,https://doi.org/10.1371/journal.pone.0302854,validated-method,
+Sparisoma rubripinne,tmax,14,yr,,combined,U.S. Caribbean,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854 Table 3,https://doi.org/10.1371/journal.pone.0302854,validated-method,
+Sparisoma aurofrenatum,tmax,11,yr,,combined,U.S. Caribbean,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854 Table 3,https://doi.org/10.1371/journal.pone.0302854,validated-method,
+Scarus iseri,tmax,10,yr,,combined,U.S. Caribbean,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854 Table 3,https://doi.org/10.1371/journal.pone.0302854,validated-method,
+Scarus taeniopterus,tmax,11,yr,,combined,U.S. Caribbean,Rivera Hernandez & Shervette 2024 PLOS ONE 19:e0302854 Table 3 (citing Jones et al.),https://doi.org/10.1371/journal.pone.0302854,secondary,
+Scarus coelestinus,tmax,31,yr,,combined,Bermuda/western Atlantic,Jones et al. 2021 (as cited in Rivera Hernandez & Shervette 2024 Table 3),https://doi.org/10.1371/journal.pone.0302854,secondary,Not from the U.S. Caribbean
+Scarus coeruleus,tmax,16,yr,,combined,western Atlantic,Comeros-Raynal et al. 2012 (as cited in Rivera Hernandez & Shervette 2024 Table 3),https://doi.org/10.1371/journal.pone.0302854,low,IUCN compilation value; not validated
+Scarus guacamaia,tmax,16,yr,,combined,western Atlantic,Comeros-Raynal et al. 2012 (as cited in Rivera Hernandez & Shervette 2024 Table 3),https://doi.org/10.1371/journal.pone.0302854,low,IUCN compilation value; not validated
+Epinephelus guttatus,Linf,514.5,mm,FL,combined,Puerto Rico,Sadovy et al. 1992 Fish. Bull. 90:516-528,https://spo.nmfs.noaa.gov/content/age-and-growth-red-hind-epinephelus-guttatus-puerto-rico-and-st-thomas,otolith (not validated),Back-calculated lengths; tmax 17 y
+Epinephelus guttatus,K,0.1013,yr-1,,combined,Puerto Rico,Sadovy et al. 1992 Fish. Bull. 90:516-528,https://spo.nmfs.noaa.gov/content/age-and-growth-red-hind-epinephelus-guttatus-puerto-rico-and-st-thomas,otolith (not validated),t0 -2.944
+Epinephelus guttatus,t0,-2.944,yr,,combined,Puerto Rico,Sadovy et al. 1992 Fish. Bull. 90:516-528,https://spo.nmfs.noaa.gov/content/age-and-growth-red-hind-epinephelus-guttatus-puerto-rico-and-st-thomas,otolith (not validated),
+Epinephelus guttatus,tmax,18,yr,,combined,St. Thomas USVI,Sadovy et al. 1992 Fish. Bull. 90:516-528,https://spo.nmfs.noaa.gov/content/age-and-growth-red-hind-epinephelus-guttatus-puerto-rico-and-st-thomas,otolith (not validated),St. Thomas VBGF: Linf 601.0 mm FL; K 0.0705; t0 -4.69
+Epinephelus guttatus,M,0.16,yr-1,,combined,Puerto Rico,Sadovy de Mitcheson & Figuerola 1992 (as used by Rosemond et al. 2022 Front. Mar. Sci. Table 1),https://doi.org/10.3389/fmars.2021.784805,secondary,Used in USVI length-based SPR analysis
+Epinephelus guttatus,Lm50,215,mm,TL,female,Puerto Rico,Sadovy et al. 1994 (as used by Rosemond et al. 2022 Front. Mar. Sci. Table 1),https://doi.org/10.3389/fmars.2021.784805,secondary,
+Etelis oculatus,Linf,906,mm,unspecified,combined,French West Indies,Gobert et al. 2005 Proc. GCFI 56,https://proceedings.gcfi.org/,length-based,Length-converted catch curve (Z/K 3.73); low reliability
+Panulirus argus,Lm50,91.5,mm,CL,female,St. Croix,SEDAR 91 data workshop (St. Croix),https://sedarweb.org/assessments/sedar-91/,assessment,As applied in data-raw/build_life_history_priors.R
+Panulirus argus,Lm50,77.9,mm,CL,female,St. Kitts and Nevis,Atherley et al. 2021 MEPS (Table 1),https://www.int-res.com/,histology,Physiological maturity; morphological (ovigerous setae) 72.5 mm CL; functional (eggs + spermatophore) 87.8 mm CL
+Panulirus argus,M,0.34,yr-1,,combined,U.S. Caribbean,SEDAR 57 / SEDAR 91,https://sedarweb.org/assessments/sedar-91/,assessment,
+Panulirus argus,K,0.24,yr-1,CL,combined,U.S. Caribbean,SEDAR 91 data workshop,https://sedarweb.org/assessments/sedar-91/,assessment,Linf 184 mm CL as applied in data-raw/build_life_history_priors.R
+Panulirus argus,Linf,184,mm,CL,combined,U.S. Caribbean,SEDAR 91 data workshop,https://sedarweb.org/assessments/sedar-91/,assessment,
+Aliger gigas,Linf,241.7,mm,SL,combined,St. Croix,Berg 1976 (as summarised in SEDAR 14),https://sedarweb.org/assessments/sedar-14/,secondary,Shell length; conch growth in length stops at lip flaring
+Aliger gigas,K,0.42,yr-1,SL,combined,St. Croix,Berg 1976 (as summarised in SEDAR 14),https://sedarweb.org/assessments/sedar-14/,secondary,
+Aliger gigas,M,0.52,yr-1,,adult,Caribbean,Appeldoorn 1988b (as summarised in SEDAR 14),https://sedarweb.org/assessments/sedar-14/,secondary,Adult M at 4.25 y; lower for older conch
