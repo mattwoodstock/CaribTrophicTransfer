@@ -22,7 +22,7 @@ if (requireNamespace("CaribTTM", quietly = TRUE)) {
   devtools::load_all(".", quiet = TRUE)   # from a source checkout
 }
 
-proj_dir <- "Projects/StCroix_Trap"
+proj_dir <- Sys.getenv("TTM_PROJ_DIR", "Projects/StCroix_Trap")
 out_dir  <- file.path(proj_dir, "output")
 proj <- read_ttm_project(proj_dir, data_dir = Sys.getenv("TTM_DATA_DIR", "data_assumed"))
 if (length(args)) proj$settings$n_draws <- proj$settings$sir_resample <- as.integer(args[1])
