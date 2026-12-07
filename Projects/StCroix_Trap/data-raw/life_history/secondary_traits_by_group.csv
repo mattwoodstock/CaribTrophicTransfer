@@ -1,0 +1,125 @@
+model_group,parameter,median,min,max,n_species,species
+boxfishes,Lm50,222.0,222.0,222.0,1,Acanthostracion quadricornis
+goatfishes,tmax,5.0,5.0,5.0,1,Pseudupeneus maculatus
+goatfishes,Linf,316.15,300.0,332.3,2,Pseudupeneus maculatus; Mulloidichthys martinicus
+goatfishes,K,0.335,0.27,0.4,2,Pseudupeneus maculatus; Mulloidichthys martinicus
+goatfishes,Lm50,167.5,160.0,175.0,2,Pseudupeneus maculatus; Mulloidichthys martinicus
+goatfishes,Am50,2.41,1.91,2.91,2,Pseudupeneus maculatus; Mulloidichthys martinicus
+goatfishes,Lm_Linf,0.5299,0.5266,0.5333,2,Mulloidichthys martinicus; Pseudupeneus maculatus
+goatfishes,M_tmax,1.1216,1.1216,1.1216,1,Pseudupeneus maculatus
+goatfishes,M_growth,0.5925,0.4983,0.6867,2,Mulloidichthys martinicus; Pseudupeneus maculatus
+groupers_shallow,tmax,22.0,13.0,33.0,9,Epinephelus guttatus; Mycteroperca bonaci; Cephalopholis fulva; Cephalopholis cruentata; Epinephelus striatus; Epinephelus adscensionis; Mycteroperca tigris; Mycteroperca venenosa; Mycteroperca interstitialis
+groupers_shallow,Linf,755.0,377.0,1334.0,9,Epinephelus guttatus; Mycteroperca bonaci; Cephalopholis fulva; Cephalopholis cruentata; Epinephelus striatus; Epinephelus adscensionis; Mycteroperca tigris; Mycteroperca venenosa; Mycteroperca interstitialis
+groupers_shallow,K,0.13,0.1,0.2,9,Epinephelus guttatus; Mycteroperca bonaci; Cephalopholis fulva; Cephalopholis cruentata; Epinephelus striatus; Epinephelus adscensionis; Mycteroperca tigris; Mycteroperca venenosa; Mycteroperca interstitialis
+groupers_shallow,Lm50,381.0,165.0,834.4,8,Epinephelus guttatus; Mycteroperca bonaci; Cephalopholis fulva; Cephalopholis cruentata; Epinephelus striatus; Mycteroperca tigris; Mycteroperca venenosa; Mycteroperca interstitialis
+groupers_shallow,Am50,3.86,0.85,6.48,8,Mycteroperca bonaci; Cephalopholis fulva; Cephalopholis cruentata; Epinephelus striatus; Epinephelus guttatus; Mycteroperca tigris; Mycteroperca venenosa; Mycteroperca interstitialis
+groupers_shallow,Lm_Linf,0.5563,0.37,0.5836,5,Cephalopholis cruentata; Cephalopholis fulva; Epinephelus striatus; Mycteroperca interstitialis; Mycteroperca venenosa
+groupers_shallow,M,0.16,0.16,0.16,1,Epinephelus guttatus
+groupers_shallow,M_tmax,0.2887,0.1991,0.4675,9,Cephalopholis cruentata; Cephalopholis fulva; Epinephelus adscensionis; Epinephelus guttatus; Epinephelus striatus; Mycteroperca bonaci; Mycteroperca interstitialis; Mycteroperca tigris; Mycteroperca venenosa
+groupers_shallow,M_growth,0.2109,0.1717,0.3839,9,Cephalopholis cruentata; Cephalopholis fulva; Epinephelus adscensionis; Epinephelus guttatus; Epinephelus striatus; Mycteroperca bonaci; Mycteroperca interstitialis; Mycteroperca tigris; Mycteroperca venenosa
+grunts,tmax,18.0,9.0,23.0,3,Haemulon sciurus; Haemulon aurolineatum; Haemulon plumierii
+grunts,Linf,350.0,310.0,730.0,7,Haemulon sciurus; Haemulon melanurum; Haemulon flavolineatum; Haemulon album; Haemulon parra; Haemulon aurolineatum; Haemulon plumierii
+grunts,K,0.24,0.19,0.52,7,Haemulon sciurus; Haemulon melanurum; Haemulon flavolineatum; Haemulon album; Haemulon parra; Haemulon aurolineatum; Haemulon plumierii
+grunts,Lm50,178.5,131.6,310.0,6,Haemulon sciurus; Haemulon melanurum; Haemulon flavolineatum; Haemulon album; Haemulon aurolineatum; Haemulon plumierii
+grunts,Am50,2.05,1.16,2.61,6,Haemulon sciurus; Haemulon melanurum; Haemulon flavolineatum; Haemulon album; Haemulon aurolineatum; Haemulon plumierii
+grunts,Lm_Linf,0.5,0.4247,0.6522,4,Haemulon album; Haemulon flavolineatum; Haemulon melanurum; Haemulon sciurus
+grunts,M_tmax,0.347,0.2772,0.6547,3,Haemulon aurolineatum; Haemulon plumierii; Haemulon sciurus
+grunts,M_growth,0.4495,0.2974,0.8115,7,Haemulon album; Haemulon aurolineatum; Haemulon flavolineatum; Haemulon melanurum; Haemulon parra; Haemulon plumierii; Haemulon sciurus
+other_invertivore_fishes,tmax,18.0,18.0,18.0,1,Priacanthus arenatus
+other_invertivore_fishes,Linf,665.0,665.0,665.0,1,Priacanthus arenatus
+other_invertivore_fishes,K,0.17,0.17,0.17,1,Priacanthus arenatus
+other_invertivore_fishes,Lm50,138.0,138.0,138.0,1,Priacanthus arenatus
+other_invertivore_fishes,Am50,-1.52,-1.52,-1.52,1,Priacanthus arenatus
+other_invertivore_fishes,Lm_Linf,0.2075,0.2075,0.2075,1,Priacanthus arenatus
+other_invertivore_fishes,M_tmax,0.347,0.347,0.347,1,Priacanthus arenatus
+other_invertivore_fishes,M_growth,0.2827,0.2827,0.2827,1,Priacanthus arenatus
+other_reef_predators,tmax,19.0,19.0,19.0,1,Sphyraena barracuda
+other_reef_predators,Linf,1236.4,1236.4,1236.4,1,Sphyraena barracuda
+other_reef_predators,K,0.26,0.26,0.26,1,Sphyraena barracuda
+other_reef_predators,Lm50,800.0,800.0,800.0,1,Sphyraena barracuda
+other_reef_predators,Am50,3.3,3.3,3.3,1,Sphyraena barracuda
+other_reef_predators,Lm_Linf,0.647,0.647,0.647,1,Sphyraena barracuda
+other_reef_predators,M_tmax,0.3302,0.3302,0.3302,1,Sphyraena barracuda
+other_reef_predators,M_growth,0.3142,0.3142,0.3142,1,Sphyraena barracuda
+parrotfish_1,tmax,16.0,16.0,31.0,3,Scarus coelestinus; Scarus coeruleus; Scarus guacamaia
+parrotfish_1,M_tmax,0.3865,0.2109,0.3865,3,Scarus coelestinus; Scarus coeruleus; Scarus guacamaia
+parrotfish_2,tmax,13.0,10.0,21.0,7,Sparisoma viride; Scarus vetula; Sparisoma chrysopterum; Sparisoma rubripinne; Sparisoma aurofrenatum; Scarus iseri; Scarus taeniopterus
+parrotfish_2,Linf,248.0,178.0,338.0,4,Sparisoma viride; Sparisoma aurofrenatum; Sparisoma chrysopterum; Sparisoma rubripinne
+parrotfish_2,K,0.65,0.33,0.81,4,Sparisoma viride; Sparisoma aurofrenatum; Sparisoma chrysopterum; Sparisoma rubripinne
+parrotfish_2,Lm50,170.0,140.0,235.0,5,Sparisoma viride; Scarus taeniopterus; Sparisoma aurofrenatum; Sparisoma chrysopterum; Sparisoma rubripinne
+parrotfish_2,Am50,1.545,1.49,1.6,2,Sparisoma viride; Sparisoma rubripinne
+parrotfish_2,Lm_Linf,0.5835,0.4527,0.7143,2,Sparisoma rubripinne; Sparisoma viride
+parrotfish_2,M_tmax,0.4675,0.3013,0.5944,7,Scarus iseri; Scarus taeniopterus; Scarus vetula; Sparisoma aurofrenatum; Sparisoma chrysopterum; Sparisoma rubripinne; Sparisoma viride
+parrotfish_2,M_growth,1.0971,0.5737,1.2405,4,Sparisoma aurofrenatum; Sparisoma chrysopterum; Sparisoma rubripinne; Sparisoma viride
+porgies,tmax,13.0,13.0,13.0,1,Calamus bajonado
+porgies,Linf,737.0,737.0,737.0,1,Calamus bajonado
+porgies,K,0.14,0.14,0.14,1,Calamus bajonado
+porgies,Lm50,300.0,300.0,300.0,1,Calamus bajonado
+porgies,Am50,1.71,1.71,1.71,1,Calamus bajonado
+porgies,M_tmax,0.4675,0.4675,0.4675,1,Calamus bajonado
+porgies,M_growth,0.2372,0.2372,0.2372,1,Calamus bajonado
+queen_conch,Linf,241.7,241.7,241.7,1,Aliger gigas
+queen_conch,K,0.42,0.42,0.42,1,Aliger gigas
+queen_conch,M,0.52,0.52,0.52,1,Aliger gigas
+queen_triggerfish,tmax,23.0,23.0,23.0,1,Balistes vetula
+queen_triggerfish,Linf,427.0,427.0,427.0,1,Balistes vetula
+queen_triggerfish,K,0.15,0.15,0.15,1,Balistes vetula
+queen_triggerfish,Lm50,211.0,211.0,211.0,1,Balistes vetula
+queen_triggerfish,Am50,3.3,3.3,3.3,1,Balistes vetula
+queen_triggerfish,Lm_Linf,0.4941,0.4941,0.4941,1,Balistes vetula
+queen_triggerfish,M_tmax,0.2772,0.2772,0.2772,1,Balistes vetula
+queen_triggerfish,M_growth,0.2987,0.2987,0.2987,1,Balistes vetula
+small_reef_fish,Linf,314.0,314.0,314.0,1,Paranthias furcifer
+small_reef_fish,K,0.28,0.28,0.28,1,Paranthias furcifer
+small_reef_fish,M_growth,0.5213,0.5213,0.5213,1,Paranthias furcifer
+snappers_deep,tmax,26.0,14.0,27.0,3,Lutjanus buccanella; Rhomboplites aurorubens; Pristipomoides aquilonaris
+snappers_deep,Linf,569.5,240.0,906.0,6,Etelis oculatus; Apsilus dentatus; Lutjanus buccanella; Lutjanus vivanus; Rhomboplites aurorubens; Pristipomoides aquilonaris
+snappers_deep,K,0.24,0.1,0.4,6,Apsilus dentatus; Lutjanus buccanella; Etelis oculatus; Lutjanus vivanus; Rhomboplites aurorubens; Pristipomoides aquilonaris
+snappers_deep,Lm50,240.0,140.9,500.0,5,Apsilus dentatus; Lutjanus buccanella; Pristipomoides macrophthalmus; Lutjanus vivanus; Rhomboplites aurorubens
+snappers_deep,Am50,3.395,0.82,8.73,4,Apsilus dentatus; Lutjanus buccanella; Lutjanus vivanus; Rhomboplites aurorubens
+snappers_deep,Lm_Linf,0.6608,0.4096,0.75,3,Apsilus dentatus; Lutjanus vivanus; Rhomboplites aurorubens
+snappers_deep,M_tmax,0.2477,0.2393,0.4368,3,Lutjanus buccanella; Pristipomoides aquilonaris; Rhomboplites aurorubens
+snappers_deep,M_growth,0.4328,0.1839,0.5703,6,Apsilus dentatus; Etelis oculatus; Lutjanus buccanella; Lutjanus vivanus; Pristipomoides aquilonaris; Rhomboplites aurorubens
+snappers_shallow,tmax,33.0,17.0,55.0,7,Lutjanus cyanopterus; Lutjanus jocu; Lutjanus griseus; Lutjanus synagris; Lutjanus mahogoni; Lutjanus analis; Lutjanus apodus
+snappers_shallow,Linf,546.9,334.0,1495.0,7,Lutjanus cyanopterus; Lutjanus jocu; Lutjanus griseus; Lutjanus synagris; Lutjanus mahogoni; Lutjanus analis; Lutjanus apodus
+snappers_shallow,K,0.15,0.05,0.31,7,Lutjanus cyanopterus; Lutjanus jocu; Lutjanus griseus; Lutjanus synagris; Lutjanus mahogoni; Lutjanus analis; Lutjanus apodus
+snappers_shallow,Lm50,288.0,240.0,536.0,6,Lutjanus cyanopterus; Lutjanus jocu; Lutjanus griseus; Lutjanus synagris; Lutjanus analis; Lutjanus apodus
+snappers_shallow,Am50,2.93,1.91,5.98,6,Lutjanus cyanopterus; Lutjanus jocu; Lutjanus griseus; Lutjanus synagris; Lutjanus analis; Lutjanus apodus
+snappers_shallow,Lm_Linf,0.5266,0.4626,0.5421,4,Lutjanus apodus; Lutjanus griseus; Lutjanus jocu; Lutjanus synagris
+snappers_shallow,M_tmax,0.1991,0.1247,0.3656,7,Lutjanus analis; Lutjanus apodus; Lutjanus cyanopterus; Lutjanus griseus; Lutjanus jocu; Lutjanus mahogoni; Lutjanus synagris
+snappers_shallow,M_growth,0.2596,0.0886,0.5502,7,Lutjanus analis; Lutjanus apodus; Lutjanus cyanopterus; Lutjanus griseus; Lutjanus jocu; Lutjanus mahogoni; Lutjanus synagris
+spiny_lobster,Linf,184.0,184.0,184.0,1,Panulirus argus
+spiny_lobster,K,0.24,0.24,0.24,1,Panulirus argus
+spiny_lobster,Lm50,91.5,91.5,91.5,1,Panulirus argus
+spiny_lobster,Lm_Linf,0.4973,0.4973,0.4973,1,Panulirus argus
+spiny_lobster,M,0.34,0.34,0.34,1,Panulirus argus
+squirrelfishes,Linf,224.5,188.0,261.0,2,Holocentrus rufus; Holocentrus adscensionis
+squirrelfishes,K,0.355,0.23,0.48,2,Holocentrus rufus; Holocentrus adscensionis
+squirrelfishes,Lm50,140.4,135.0,145.8,2,Holocentrus rufus; Holocentrus adscensionis
+squirrelfishes,Am50,3.1,2.64,3.56,2,Holocentrus rufus; Holocentrus adscensionis
+squirrelfishes,Lm_Linf,0.6383,0.5586,0.7181,2,Holocentrus adscensionis; Holocentrus rufus
+squirrelfishes,M_growth,0.6976,0.48,0.9152,2,Holocentrus adscensionis; Holocentrus rufus
+surgeonfishes,tmax,13.0,12.0,27.0,3,Acanthurus coeruleus; Acanthurus chirurgus; Acanthurus tractus
+surgeonfishes,Linf,210.0,183.0,219.0,3,Acanthurus coeruleus; Acanthurus chirurgus; Acanthurus tractus
+surgeonfishes,K,1.06,0.88,1.1,3,Acanthurus coeruleus; Acanthurus chirurgus; Acanthurus tractus
+surgeonfishes,Lm50,130.0,110.0,170.0,3,Acanthurus coeruleus; Acanthurus chirurgus; Acanthurus tractus
+surgeonfishes,Am50,0.87,0.72,1.38,3,Acanthurus coeruleus; Acanthurus chirurgus; Acanthurus tractus
+surgeonfishes,Lm_Linf,0.6011,0.5936,0.8095,3,Acanthurus chirurgus; Acanthurus coeruleus; Acanthurus tractus
+surgeonfishes,M_tmax,0.4675,0.2393,0.503,3,Acanthurus chirurgus; Acanthurus coeruleus; Acanthurus tractus
+surgeonfishes,M_growth,1.6165,1.3546,1.6465,3,Acanthurus chirurgus; Acanthurus coeruleus; Acanthurus tractus
+wrasses_hogfish,tmax,23.0,23.0,23.0,1,Lachnolaimus maximus
+wrasses_hogfish,Linf,849.0,849.0,849.0,1,Lachnolaimus maximus
+wrasses_hogfish,K,0.11,0.11,0.11,1,Lachnolaimus maximus
+wrasses_hogfish,Lm50,138.4,100.0,176.8,2,Lachnolaimus maximus; Bodianus rufus
+wrasses_hogfish,Am50,0.88,0.88,0.88,1,Lachnolaimus maximus
+wrasses_hogfish,Lm_Linf,0.2082,0.2082,0.2082,1,Lachnolaimus maximus
+wrasses_hogfish,M_tmax,0.2772,0.2772,0.2772,1,Lachnolaimus maximus
+wrasses_hogfish,M_growth,0.1898,0.1898,0.1898,1,Lachnolaimus maximus
+yellowtail_snapper,tmax,26.0,26.0,26.0,1,Ocyurus chrysurus
+yellowtail_snapper,Linf,508.0,508.0,508.0,1,Ocyurus chrysurus
+yellowtail_snapper,K,0.12,0.12,0.12,1,Ocyurus chrysurus
+yellowtail_snapper,Lm50,194.0,194.0,194.0,1,Ocyurus chrysurus
+yellowtail_snapper,Am50,1.5,1.5,1.5,1,Ocyurus chrysurus
+yellowtail_snapper,Lm_Linf,0.3819,0.3819,0.3819,1,Ocyurus chrysurus
+yellowtail_snapper,M_tmax,0.2477,0.2477,0.2477,1,Ocyurus chrysurus
+yellowtail_snapper,M_growth,0.2396,0.2396,0.2396,1,Ocyurus chrysurus
