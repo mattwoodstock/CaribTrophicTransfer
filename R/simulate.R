@@ -268,6 +268,7 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
       stop("Group '", gn[i], "' has open recruitment > 0 in 'groups.csv' but 'recruit_covariate' is missing. Add 'recruit_covariate' in 'groups.csv'.")
     }
     v <- g$recruit_covariate[i]
+    if (tolower(trimws(v)) == "none") next              # constant external supply (index 1)
     if (!v %in% colnames(drv$cov)) {
       stop("Recruitment covariate '", v, "' for group '", gn[i],
            "' was not found in 'env_covariates.csv'. Add rows for variable='", v, "' in 'env_covariates.csv'.")

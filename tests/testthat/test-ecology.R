@@ -4,12 +4,12 @@ det_run <- function(p, scenario = "Baseline", mp = NULL) {
 }
 
 test_that("per-recruit x_msy follows theory", {
-  a <- per_recruit_xmsy(M = 0.3, K = 0.25, linf = 40, lc = 20, h = 0.75)
-  b <- per_recruit_xmsy(M = 0.3, K = 0.25, linf = 40, lc = 20, h = 0.5)
+  a <- per_recruit_xmsy(M = 0.3, K = 0.25, linf = 40, lc = 20, lm = 22, h = 0.75, a = 0.01, b = 3)
+  b <- per_recruit_xmsy(M = 0.3, K = 0.25, linf = 40, lc = 20, lm = 22, h = 0.5, a = 0.01, b = 3)
   expect_true(a$x > 0.1 && a$x < 0.5)
   expect_true(b$x < a$x)                      # lower steepness -> lower MSY
   expect_true(a$Bmsy_over_B0 > 0.2 && a$Bmsy_over_B0 < 0.5)
-  sp <- data.frame(group = "g", M = 0.3, K = 0.25, linf = 40, weight = 1)
+  sp <- data.frame(group = "g", M = 0.3, K = 0.25, linf = 40, lm = 22, a = 0.01, b = 3, weight = 1)
   lh <- life_history_xmsy(sp, data.frame(group = "g", lc = 20, lc_cv = 0.1), n = 30)
   expect_equal(nrow(lh), 1); expect_true(lh$x_msy_cv > 0)
 })
@@ -25,7 +25,7 @@ test_that("open recruitment prevents collapse under heavy catch", {
   p <- validate_ttm_project(ttm_example_project())
   p$landings$landings_lb[p$landings$group == "lobster"] <- p$landings$landings_lb[p$landings$group == "lobster"] * 6
   closed <- det_run(p)
-  p$groups$open_recruitment[p$groups$group == "lobster"] <- 0.9
+  p$groups$open_recruitment[p$groups$group == "lobster"] <- 0.9; p$groups$open_recruitment_cv <- 0; p$groups$recruit_covariate <- "none"
   open <- det_run(p)
   expect_true(open$catch_shortfall[["lobster"]] <= closed$catch_shortfall[["lobster"]])
   expect_true(min(open$B[, "lobster"]) >= min(closed$B[, "lobster"]))
@@ -55,7 +55,7 @@ test_that("no-take areas cap historical catch and scale projected F", {
 
 test_that("ghost fishing adds unaccounted mortality after trap losses", {
   p <- validate_ttm_project(ttm_example_project())
-  p$settings$ghost_efficiency <- 0.3; p$settings$ghost_efficiency_cv <- 0; p$settings$ghost_gears <- "trap"
+  p$settings$ghost_efficiency <- 0.3; p$settings$ghost_efficiency_cv <- 0; p$settings$ghost_gears <- "trap"; p$settings$ghost_half_life <- 1.5
   o <- det_run(p, "Hurricane_2025")
   expect_true(any(o$ghost[, "lobster"] > 0))
   p$settings$ghost_efficiency <- 0
@@ -73,7 +73,8 @@ test_that("herbivory feedback links grazer biomass to coral recovery", {
 
 test_that("observation model: hyperstability, creep and absolute indices", {
   B <- array(rep(seq(100, 50, length.out = 5), each = 3), c(3, 5, 1), dimnames = list(NULL, 2001:2005, "g"))
-  idx <- data.frame(year = 2001:2005, index = "i", group = "g", value = seq(100, 50, length.out = 5), cv = 0.2)
+  idx <- data.frame(year = 2001:2005, index = "i", group = "g", value = seq(100, 50, length.out = 5), cv = 0.2,
+                    hyperstability = 1, creep = 0, type = "relative")
   n1 <- .index_nll_rows(B, idx, 0.2)
   idx$hyperstability <- 0.5
   n2 <- .index_nll_rows(B, idx, 0.2)

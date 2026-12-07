@@ -8,8 +8,8 @@
 #' two gears. Useful for tests, the quick start and as a template.
 #' @param n_draws Monte Carlo draws
 #' @export
-ttm_example_project <- function(n_draws) {
-  if (missing(n_draws) || is.null(n_draws) || length(n_draws) != 1L || !is.finite(n_draws) || n_draws < 1) {
+ttm_example_project <- function(n_draws = 50) {
+  if (is.null(n_draws) || length(n_draws) != 1L || !is.finite(n_draws) || n_draws < 1) {
     stop("Missing or invalid 'n_draws' in ttm_example_project(). Supply a positive integer for 'n_draws'.")
   }
   n_draws <- as.integer(n_draws)
@@ -25,7 +25,9 @@ ttm_example_project <- function(n_draws) {
     cores = 1, sir_catch_feasibility = FALSE, catch_feasibility_cv = 0.1,
     bbmsy_overfished = 0.5, index_min_cv = 0.2, landings_cv = 0, effort_cv = 0,
     pref_cv = 0, disturbance_loss_cv = 0, effort_response = 0, rec_condition = FALSE,
-    use_acquired = FALSE
+    use_acquired = FALSE, use_acquired_disturbances = TRUE, rec_sd = 0, rec_ar1 = 0, index_avail_sd = 0.2, anchor_misfit_sd = 0.1,
+    effort_creep = 0, ghost_efficiency = 0, ghost_efficiency_cv = 0, herbivory_elasticity = 0, herbivory_elasticity_cv = 0, psis = TRUE,
+    ryther_low = 1, ryther_high = 3, fogarty_low = 0.22, fogarty_high = 0.92, eu_safe = 0.6, eu_caution = 0.9
   )
   habitats <- data.frame(
     habitat = c("reef", "seagrass", "pelagic"), type = c("benthic", "benthic", "pelagic"),
@@ -40,7 +42,7 @@ ttm_example_project <- function(n_draws) {
     group = c("lobster", "parrotfish", "snapper", "grazers", "zooplankton"),
     fmp_complex = c("Spiny lobster", "Parrotfish", "Snapper", NA_character_, NA_character_),
     guild = c("Invertivores", "Herbivores", "Piscivores", "Non-fishery", "Non-fishery"),
-    group_type = c("fmp", "fmp", "fmp", "nonfishery", "nonfishery"),
+    group_type = c("fmp", "fmp", "fmp", "nonfishery", "nonfishery"), include = TRUE, data_tier = c(1, 2, 2, 3, 3),
     harvest_allowed = c(TRUE, TRUE, TRUE, FALSE, FALSE),
     trap_relevant = c(TRUE, TRUE, TRUE, FALSE, FALSE),
     m_nat = c(0.8, 1.0, 0.6, 3, 30), m_nat_cv = 0.2,
@@ -73,7 +75,8 @@ ttm_example_project <- function(n_draws) {
                              target = "production", baseline = 27.6, sensitivity = -0.2, sensitivity_cv = 0)
   dist <- data.frame(year = c(2017, NA), event = c("Hurricane", "hurricane_template"), intensity = 1,
                      habitat = "all_benthic", p1_loss = 0.25, quality_loss = 0.15, half_life_yr = 2,
-                     gear = "trap", effort_loss = 0.5, effort_half_life_yr = 1, group = NA_character_, production_loss = 0)
+                     gear = "trap", effort_loss = 0.5, effort_half_life_yr = 1, group = NA_character_, production_loss = 0,
+                     intensity_cv = 0)
   scen <- data.frame(scenario = c("Effort_up", "Warming", "Hurricane_2025"),
                      driver = c("effort_mult", "cov_trend", "disturbance"),
                      target = c("trap", "sst", "hurricane_template"),
@@ -98,11 +101,11 @@ ttm_example_project <- function(n_draws) {
 #' @param dir output directory
 #' @param proj a `ttm_project`
 #' @export
-write_ttm_templates <- function(dir, proj) {
+write_ttm_templates <- function(dir, proj = ttm_example_project(n_draws = 50)) {
   if (missing(dir) || is.null(dir) || !nzchar(as.character(dir))) {
     stop("Missing 'dir' in write_ttm_templates(). Supply the output directory path for template CSVs.")
   }
-  if (missing(proj) || is.null(proj) || !inherits(proj, "ttm_project")) {
+  if (is.null(proj) || !inherits(proj, "ttm_project")) {
     stop("Missing or invalid 'proj' in write_ttm_templates(). Supply a 'ttm_project' object (e.g., from ttm_example_project(n_draws = ...)).")
   }
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
