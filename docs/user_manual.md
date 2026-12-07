@@ -83,7 +83,8 @@ Recommended steps for a new island or region:
 7. **Environment and disturbances.** Add covariates (API or Section 5) and response functions. Hurricanes are generated from HURDAT2; add rows for other events or to override a year, and define templates for scenarios.
 8. **Conditioning data.** Add relative indices (CPUE, survey densities) and assessment OFL/MSY benchmarks.
 9. **Scenarios.** Define the management and environmental scenarios to project.
-10. **Run, check, iterate.** Check the SIR effective sample size, catch-feasibility shortfalls (`landings_shortfall`), benchmark ratios, and the prior vs. posterior figure. Revise priors that the data reject.
+10. **Optional processes.** Leave the `process_*` switches in `settings.csv` at FALSE unless you have data for a process (Model Description, Section 2). Inputs of a switched-off process may stay blank. Use `optional_process_variants()` in the structural ensemble to show what each process would change.
+11. **Run, check, iterate.** Check the SIR effective sample size, catch-feasibility shortfalls (`landings_shortfall`), benchmark ratios, and the prior vs. posterior figure. Revise priors that the data reject.
 
 ## 4. Running the model
 

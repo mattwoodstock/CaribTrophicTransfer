@@ -24,8 +24,18 @@ scenario_names <- function(proj) {
     message("No 'scenarios.csv' data found; skipping additional scenarios and using 'Baseline' only.")
     return("Baseline")
   }
-  .require_cols(proj$scenarios, "scenario", "scenarios.csv")
-  unique(c("Baseline", unique(proj$scenarios$scenario)))
+  .require_cols(proj$scenarios, c("scenario", "driver"), "scenarios.csv")
+  sc <- proj$scenarios; st <- proj$settings
+  # drivers that act only through an optional process
+  needs <- c(disturbance = "disturbances", coral_disease = "coral_dynamics",
+             immigration_mult = "immigration")
+  off <- vapply(sc$driver, function(d) !is.na(needs[d]) && !.proc_on(st, needs[[d]]), logical(1))
+  keep <- vapply(split(off, sc$scenario), function(z) !all(z), logical(1))
+  drop <- names(keep)[!keep]
+  if (length(drop))
+    message("Scenario(s) skipped because they act only through switched-off processes: ",
+            paste(drop, collapse = ", "))
+  unique(c("Baseline", setdiff(unique(sc$scenario), drop)))
 }
 
 .scenario_rows <- function(proj, scenario) {
@@ -288,6 +298,11 @@ build_drivers <- function(proj, scenario = "Baseline", par = NULL) {
              drv$imm_mult[yy, gr] <- drv$imm_mult[yy, gr] * r$value
            },
            disturbance = {
+             if (is.null(dist) && !.proc_on(st, "disturbances")) {
+               message("Scenario '", scenario, "': disturbance '", r$target,
+                       "' skipped (process_disturbances is off in 'settings.csv').")
+               next
+             }
              if (is.null(dist)) {
                stop("Scenario '", scenario, "' uses driver='disturbance' (target='", r$target,
                     "'), but 'disturbances.csv' is missing. Add 'disturbances.csv' with template event '", r$target, "'.")

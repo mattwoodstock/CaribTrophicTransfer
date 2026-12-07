@@ -6,7 +6,7 @@ This page reviews CaribTTM as an ecologist or stock-assessment scientist would. 
 * what is **partly** handled;
 * what remains **recommended**, and the data or process it needs.
 
-Every added process can be switched off, and the switch-off is a variant in the structural ensemble ([Review Readiness](review_readiness.md)). Reviewers can therefore see each one's effect on MMSY directly.
+**Revision (simpler baseline).** Processes whose strength cannot be measured from data that exist for the U.S. Caribbean, or whose form lacks strong theoretical support, are now **optional and off by default** (`process_*` settings; Model Description, Section 2). This covers depensation (queen conch Allee effect), open recruitment, nursery dependence, habitat refuge and coral-cover dynamics, the herbivory–coral feedback, ghost fishing, hurricane disturbances, fixed immigration, white-noise process error, and the lionfish, Sargassum and pelagic-NPP responses. Rows below marked "Added" for these processes now mean "available as an option". Each one is run as a separate sensitivity variant (`optional_process_variants()`), not pooled into the ensemble.
 
 ## 1. Population-dynamics theory
 

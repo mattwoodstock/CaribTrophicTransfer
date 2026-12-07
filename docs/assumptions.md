@@ -22,6 +22,8 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 * **VOI**: value of information.
 * **CV**: sampled with the stated CV.
 
+**Optional processes.** Assumptions marked *Optional* belong to processes that are off in the baseline because their strength cannot be measured from available data or their form lacks strong theoretical support (Model Description, Section 2). They do not affect baseline results; each is tested as a separate optional-process variant. White-noise process error (`process_sd`, part of A24) and fixed immigration (`immigration_t`, pelagics) are also off (`process_error`, `process_immigration`).
+
 ## A. Model structure
 
 | ID | Assumption | Value / form | Basis | Type | Tested / replaced by |
@@ -36,16 +38,16 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 | A8 | Stock–recruitment steepness for the x prior | h ~ N(0.75, 0.1) | Below the meta-analytic centre for demersal fishes (≈ 0.8; Shertzer & Conn 2012). Chosen as a precaution. | E/L | Carried into x_msy CV |
 | A9 | Trap retention length (knife-edge-like logistic) | L50 = 15 cm TL (≤ 0.6 L∞), CV 0.3; lobster 8.9 cm CL (legal minimum) | Expert judgement for 1.5–2 in. mesh; USVI lobster size limit | E/P | Data need G8 |
 | A10 | Maturity length from L∞ | Lm = 10^(0.8979 log L∞ − 0.0782) | Froese & Binohlan (2000) | L | — |
-| A11 | Spiny lobster recruitment is mostly imported | φ = 0.8 ± 25% | Kough, Paris & Butler (2013) | L/P | ens: closed_population; data need G1 |
-| A12 | The open-recruitment component relaxes to K at rate 2xM, so its yield at F = 2xM equals x·M·K | — | Model construction: keeps one reference-point definition. It understates an open population's MSY, which is conservative. | E | ens: closed_population |
-| A13 | Capacity scales with nursery-habitat area × quality | elasticity ν = 0.2–0.5 | Nagelkerken et al. (2002); Mumby et al. (2004); Adams et al. (2006). Magnitudes are expert judgement. | E/P | ens: no_nursery; data need G3 |
-| A14 | Capacity scales with structural refuge (coral cover) | ρ = 0–0.7 | Expert judgement | E | GSA; data need C8 |
+| A11 | Spiny lobster recruitment is mostly imported **[Optional; off in the baseline: `process_open_recruitment`]** | φ = 0.8 ± 25% | Kough, Paris & Butler (2013) | L/P | ens: closed_population; data need G1 |
+| A12 | The open-recruitment component relaxes to K at rate 2xM, so its yield at F = 2xM equals x·M·K **[Optional; off in the baseline: `process_open_recruitment`]** | — | Model construction: keeps one reference-point definition. It understates an open population's MSY, which is conservative. | E | ens: closed_population |
+| A13 | Capacity scales with nursery-habitat area × quality **[Optional; off in the baseline: `process_nursery`]** | elasticity ν = 0.2–0.5 | Nagelkerken et al. (2002); Mumby et al. (2004); Adams et al. (2006). Magnitudes are expert judgement. | E/P | ens: no_nursery; data need G3 |
+| A14 | Capacity scales with structural refuge (coral cover) **[Optional; off in the baseline: `process_habitat_refuge`]** | ρ = 0–0.7 | Expert judgement | E | GSA; data need C8 |
 | A15 | Relative habitat preferences | 0–1 matrix, CV 0.2 | Expert judgement from habitat descriptions (Randall 1967; FishBase/SeaLifeBase) | E | `pref_cv`; data need C7 |
-| A16 | Coral recovery scales with herbivore grazing (projections only, capped at 2×) | γ = 1 ± 50% | Mumby et al. (2006, 2007). Magnitude is expert judgement. | E/P | ens: no_herbivory_feedback; data need G4 |
-| A17 | Coral cover dynamics | growth 0.10 ± 30% yr⁻¹, cap 0.30, bleaching 3% per DHW above 4 °C-weeks | Literature-typical Caribbean values. Coral cover is observed in all historical years, so this matters only in projections. | L/E | CV; scenarios |
+| A16 | Coral recovery scales with herbivore grazing (projections only, capped at 2×) **[Optional; off in the baseline: `process_herbivory_feedback`]** | γ = 1 ± 50% | Mumby et al. (2006, 2007). Magnitude is expert judgement. | E/P | ens: no_herbivory_feedback; data need G4 |
+| A17 | Coral cover dynamics **[Optional; off in the baseline: `process_coral_dynamics`]** | growth 0.10 ± 30% yr⁻¹, cap 0.30, bleaching 3% per DHW above 4 °C-weeks | Literature-typical Caribbean values. Coral cover is observed in all historical years, so this matters only in projections. | L/E | CV; scenarios |
 | A18 | Thermal responses follow AquaMaps temperature-preference curves (realized niche, not physiology) | Gaussian; σ = (max − min)/2 | FishBase / SeaLifeBase AquaMaps fields | D/E | ens: no_thermal |
-| A19 | Lionfish reduce K of small-prey groups (−10%) and mesopredators (−5%) at full invasion | timeline 2009–2012 | Albins & Hixon (2008); Green et al. (2012); Albins (2013); Schofield (2010). Magnitudes are expert judgement. | E/P | ens: no_lionfish_sargassum; data need G6 |
-| A20 | Sargassum degrades nursery groups (−3% K per index unit) and benefits pelagics (+3%) | AFAI index 2016–2024; 2011–2015 relative magnitudes | Index: data (Hu et al. 2015; AOML ERDDAP). Effects: van Tussenbroek et al. (2017); Casazza & Ross (2008). Magnitudes and pre-2016 values are placeholders. | D/E/P | ens: no_lionfish_sargassum; data need G7 |
+| A19 | Lionfish reduce K of small-prey groups (−10%) and mesopredators (−5%) at full invasion **[Optional; off in the baseline: `process_placeholder_env`]** | timeline 2009–2012 | Albins & Hixon (2008); Green et al. (2012); Albins (2013); Schofield (2010). Magnitudes are expert judgement. | E/P | ens: no_lionfish_sargassum; data need G6 |
+| A20 | Sargassum degrades nursery groups (−3% K per index unit) and benefits pelagics (+3%) **[Optional; off in the baseline: `process_placeholder_env`]** | AFAI index 2016–2024; 2011–2015 relative magnitudes | Index: data (Hu et al. 2015; AOML ERDDAP). Effects: van Tussenbroek et al. (2017); Casazza & Ross (2008). Magnitudes and pre-2016 values are placeholders. | D/E/P | ens: no_lionfish_sargassum; data need G7 |
 | A21 | Seagrass and macroalgae production scale with bottom light from Kd490 | depths 4 m / 8 m; elasticity 1; held at 1 before 1998 | Kd(PAR) from Morel et al. (2007); light limitation (Duarte 1991). Depths and elasticity are assumptions. | D/E | Effect ±2%; not varied |
 | A22 | Stressor effects combine multiplicatively | — | Multiplicative null model | E | Recommended interaction variant |
 | A23 | Last year's catch is removed from the trophic-level pool it fed on (bottom-up fishing feedback only) | — | SEDAR103-DW-20 | T/E | Earlier ensemble: < 0.1% effect on trap groups |
@@ -63,10 +65,10 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 | B2 | Landings and effort records have lognormal observation error | CV 0.2 / 0.1 | Expert judgement for self-reported trip tickets | E | CV |
 | B3 | Catchability is constant and estimated from the last 3 historical years; projected F = qE | — | Standard effort-driven projection | S/E | MSE robustness |
 | B4 | No-take areas remove a fixed share of each habitat from fishing. Historical catch is capped at 90% of fishable biomass per month, implicitly allowing spillover. | from the NCRMP sample frame | Buck Island Reef NM is all no-take (data). The no-take share of the East End Marine Park is assumed to be 0.3. | D/E | Scenario MPA_expansion; data need G2 |
-| B5 | Derelict traps keep fishing | efficiency 0.2 ± 50%; half-life 1.5 yr; chronic loss 10% yr⁻¹; storm losses from disturbance templates | Chronic loss: Clark et al. (2012) data. Ghost fishing observed: Renchen et al. (2010); Arthur et al. (2014). Efficiency and half-life are placeholders. | D/P | ens: no_ghost_fishing; data need G5 |
+| B5 | Derelict traps keep fishing **[Optional; off in the baseline: `process_ghost_fishing`]** | efficiency 0.2 ± 50%; half-life 1.5 yr; chronic loss 10% yr⁻¹; storm losses from disturbance templates | Chronic loss: Clark et al. (2012) data. Ghost fishing observed: Renchen et al. (2010); Arthur et al. (2014). Efficiency and half-life are placeholders. | D/P | ens: no_ghost_fishing; data need G5 |
 | B6 | Fishery-dependent CPUE has catchability creep, and CPUE may be hyperstable | creep 2% yr⁻¹; β = 1 | Palomares & Pauly (2019); Harley et al. (2001) | L/E | Data need G9 |
 | B7 | Initial (1983) depletion | B/K = 0.4–0.8 by group, CV 0.2–0.3 | Expert judgement | E | GSA; data need C10 |
-| B8 | Hurricane losses (NPP, coral, traps, lobster production) and recovery half-lives | 25% / 15% / 60% / …, half-lives 1.5–2 yr; intensity CV 0.3; common loss multiplier CV 0.5 | Placeholders; intensity from HURDAT2 data | P/D | CV; data need E2 |
+| B8 | Hurricane losses (NPP, coral, traps, lobster production) and recovery half-lives **[Optional; off in the baseline: `process_disturbances`]** | 25% / 15% / 60% / …, half-lives 1.5–2 yr; intensity CV 0.3; common loss multiplier CV 0.5 | Placeholders; intensity from HURDAT2 data | P/D | CV; data need E2 |
 | B9 | Effort responds to catch rate only in the Open_access_effort scenario | elasticity 0.5 | Smith (1969) | T/E | Scenario |
 
 ## C. Calibration and statistics
@@ -88,7 +90,7 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 | C13 | Gear split of reef-fish landings (other than QT and lobster) | expert shares by group | No public gear split by species group | E | Data need A1 |
 | C14 | Queen conch landings are cleaned meat from 2004 and are converted to soft-tissue (uncleaned meat) weight by ×1.5 | CV 0.15 | SEDAR 14 (cleaned → uncleaned 1.5); DPNR 3 cleaned or 2 uncleaned meats per lb. Some landings are still reported uncleaned (Regulatory Amendment 2, 2013). | D/E | Sobol' factor `landings` |
 | C15 | The 2010–2011 NE St. Croix conch survey represents island-wide conch habitat | soft bottom 2.53, hard bottom 0.22 t km⁻² (soft tissue); 266 t; q prior 1, CV 0.7 | Doerr & Hill (2018). The study area includes Buck Island Reef NM, where densities are higher, so island-wide biomass may be lower. Expanding to the island is an assumption. | D/E | Survey anchor; data need: island-wide conch survey |
-| C16 | Queen conch reproduction is depensatory: surplus production is scaled by (B/K)²/((B/K)² + θ²) | θ = 0.2 K, CV 0.5 | Mating ceases below ~50 adults ha⁻¹ (Stoner & Ray-Culp 2000). θ as a fraction of K is an assumption. | L/E | Allee option; data need |
+| C16 | Queen conch reproduction is depensatory: surplus production is scaled by min(1, (B/K)/θ) (linear decline below the critical biomass; the earlier sigmoid form cut production at B_MSY) **[Optional; off in the baseline: `process_allee`]** | θ = 0.2 K, CV 0.5 | Mating ceases below ~50 adults ha⁻¹ (Stoner & Ray-Culp 2000). θ as a fraction of K is an assumption. | L/E | Allee option; data need |
 | C17 | Spiny lobster absolute scale is calibrated to the SEDAR 91 St. Croix MSY proxy | 165,852 lb whole weight, CV 0.25 | SEDAR 91 (2025), Framework Action 4. No fishery-independent lobster index was accepted. | S/E | Leave-one-benchmark-out |
 
 ## D. Decision tools

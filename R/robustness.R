@@ -339,17 +339,20 @@ run_structural_ensemble <- function(proj, variants = default_structural_variants
   list(by_variant = by_var, pooled = pq, results = res_l)
 }
 
+
 #' Default structural variants for the ensemble
 #'
-#' base (life-history x on natural mortality, Pella-Tomlinson shape from the
-#' per-recruit B_MSY/B0); `gulland_PB` (the original SEDAR103-DW-20 form,
-#' x = 0.5 on P/B with Schaefer dynamics); `schaefer_shape` (B_MSY = K/2);
-#' x reduced by 25%; closed population
-#' (no external recruitment); no nursery dependence; no herbivory-coral
-#' feedback; no ghost fishing; no lionfish / Sargassum effects; transfer
-#' efficiency 10% and 20%; no direct thermal effects; food-web fraction x0.67
-#' and x1.5. (Earlier runs showed that fishing feedback on the food web and the
-#' pelagic NPP source change trap-group MMSY by < 0.1%.)
+#' Alternatives to the baseline that have theoretical support and are pooled
+#' with equal weight: `base` (life-history x on natural mortality,
+#' Pella-Tomlinson shape from the per-recruit B_MSY/B0); `gulland_PB` (the
+#' original SEDAR103-DW-20 form, x = 0.5 on P/B with Schaefer dynamics);
+#' `schaefer_shape` (B_MSY = K/2); x reduced by 25%; transfer efficiency 10% and
+#' 20%; no direct thermal effects; food-web fraction x0.67 and x1.5. (Earlier
+#' runs showed that fishing feedback on the food web and the pelagic NPP source
+#' change trap-group MMSY by < 0.1%.)
+#'
+#' Optional processes that are off in the baseline are tested separately with
+#' [optional_process_variants()]; they are not pooled.
 #' @export
 default_structural_variants <- function() {
   id <- function(p) p
@@ -369,15 +372,37 @@ default_structural_variants <- function() {
       p$groups$x_msy[f] <- 0.75 * p$groups$x_msy[f]
       if (!is.null(p$life_history_draws)) p$life_history_draws$x_msy <- 0.75 * p$life_history_draws$x_msy
       validate_ttm_project(p) },
-    closed_population = function(p) { p$groups$open_recruitment <- 0; validate_ttm_project(p) },
-    no_nursery = function(p) { p$groups$nursery_dependence <- 0; validate_ttm_project(p) },
-    no_herbivory_feedback = function(p) { p$settings$herbivory_elasticity <- 0; p },
-    no_ghost_fishing = function(p) { p$settings$ghost_efficiency <- 0; p },
-    no_lionfish_sargassum = function(p) {
-      if (!is.null(p$env_response)) p$env_response <- p$env_response[!p$env_response$variable %in% c("lionfish", "sargassum"), ]; p },
     tte_0.10 = function(p) { p$habitats$tte <- 0.10; validate_ttm_project(p) },
     tte_0.20 = function(p) { p$habitats$tte <- 0.20; validate_ttm_project(p) },
-    no_thermal = function(p) { if (!is.null(p$env_response)) p$env_response <- p$env_response[p$env_response$variable != "sst", ]; p },
+    no_thermal = function(p) {
+      if (!is.null(p$env_response)) p$env_response <- p$env_response[p$env_response$variable != "sst", , drop = FALSE]
+      if (!is.null(p$optional_inputs$env_response))
+        p$optional_inputs$env_response <- p$optional_inputs$env_response[p$optional_inputs$env_response$variable != "sst", , drop = FALSE]
+      p },
     fwf_low = function(p) { p$habitats$food_web_fraction <- p$habitats$food_web_fraction * 0.67; validate_ttm_project(p) },
     fwf_high = function(p) { p$habitats$food_web_fraction <- pmin(0.9, p$habitats$food_web_fraction * 1.5); validate_ttm_project(p) })
+}
+
+#' Optional-process variants (sensitivity, not pooled)
+#'
+#' One variant per optional process, each switching that process on (its inputs
+#' must be present in the project), plus `all_optional` with every process on.
+#' Use with [run_structural_ensemble()] to show how much each process would
+#' change the results. Report them separately from the pooled ensemble: these
+#' processes lack local data or strong theoretical support.
+#' @param processes names from [optional_processes()]
+#' @export
+optional_process_variants <- function(processes = c("allee", "open_recruitment", "nursery",
+                                                    "habitat_refuge", "ghost_fishing", "disturbances",
+                                                    "immigration", "placeholder_env")) {
+  v <- lapply(processes, function(pr) {
+    force(pr)
+    function(p) do.call(set_processes, c(list(proj = p), stats::setNames(list(TRUE), pr)))
+  })
+  names(v) <- paste0("with_", processes)
+  v$all_optional <- function(p) {
+    a <- stats::setNames(as.list(rep(TRUE, length(optional_processes()))), names(optional_processes()))
+    do.call(set_processes, c(list(proj = p), a))
+  }
+  v
 }

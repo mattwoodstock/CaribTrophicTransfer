@@ -40,6 +40,35 @@ The model domain is one island platform (an FMP management unit), represented by
 
 Time runs in annual steps. Biomass dynamics are integrated within each year using `substeps` sub-steps (default 12, i.e. monthly).
 
+### Baseline model and optional processes
+
+The baseline model contains only processes with strong theoretical support whose inputs can come from documented data:
+
+* habitat primary production, trophic-level energy pools and diet-based partitioning;
+* capacity $K = P/M$ and $MMSY = x\,M\,K$, with x and $B_{MSY}/K$ from per-recruit theory;
+* Pella–Tomlinson surplus production;
+* catch, fishing feedback on the energy pools and no-take areas;
+* AR(1) recruitment deviations (σR and ρ from Thorson et al. 2014), conditioned on survey trends;
+* thermal performance (temperature preferences from FishBase/AquaMaps) for climate scenarios.
+
+Other processes are **optional and off** unless switched on in `settings.csv`. Each has some ecological basis, but its strength cannot be measured from data that exist for the U.S. Caribbean, or its functional form is not well supported, so including it would add assumed structure without adding information. A simpler model is preferred. When a process is off, its inputs are not required (blank cells in `data/` do not stop a run) and the inputs are kept so the process can be switched on again.
+
+| Setting (`TRUE` to switch on) | Process | Why it is off |
+|---|---|---|
+| `process_allee` | Depensation below a critical biomass (queen conch; Section 24) | No local estimate of the critical density; it does not enter MMSY |
+| `process_open_recruitment` | Recruitment imported from outside the platform (lobster, queen triggerfish; Section 8) | The imported share cannot be measured locally |
+| `process_nursery` | Capacity tied to nursery-habitat area × quality (Section 6) | Dependence strengths are expert values |
+| `process_habitat_refuge` | Capacity tied to coral cover (Section 6) | Exponents are expert values; reference cover has no source; refuge depends more on structure than on live cover |
+| `process_coral_dynamics` | Coral-cover growth, bleaching and disease (Section 6) | Growth and bleaching mortality are expert values; only matters through the refuge and herbivory links |
+| `process_herbivory_feedback` | Coral growth scaled by herbivore grazing (needs coral dynamics) | Placeholder elasticity |
+| `process_ghost_fishing` | Mortality from lost traps (Section 8) | Lost-trap catch rate and decay are placeholders |
+| `process_disturbances` | Hurricane losses to production, habitat quality, effort and lobster production (historical HURDAT2 events and scenario templates) | Event timing is documented, loss magnitudes are placeholders |
+| `process_immigration` | Fixed biomass immigration (pelagics) | No source |
+| `process_error` | White-noise process error (`process_sd`) | Recruitment deviations already carry inter-annual variability |
+| `process_placeholder_env` | Environmental responses with placeholder magnitudes (lionfish, Sargassum, pelagic NPP index) | Magnitudes are placeholders |
+
+`process_status(proj)` lists the switches; `set_processes(proj, allee = TRUE, ...)` switches processes on in R. Scenarios that act only through switched-off processes (for example a hurricane or coral-disease scenario) are skipped. `optional_process_variants()` runs each process as a sensitivity variant of the structural ensemble (Section 16); these variants are reported separately and are not pooled.
+
 ## 3. Primary production (energy input)
 
 Annual primary production entering the food web of habitat *h* in year *t*, in t wet weight (WW) per year:
@@ -135,7 +164,7 @@ Each weight carries a CV (`partition_cv`). Groups with weaker partitioning infor
 
 ## 6. Carrying capacity, habitat refuge and environment
 
-Energetically supported biomass (carrying capacity) in year *t*:
+Energetically supported biomass (carrying capacity) in year *t*. The nursery term $N^{\nu}$ and the refuge term $\bar Q^{\rho}$ are optional processes and equal 1 in the baseline (Section 2):
 
 $$
 K_i(t) = \frac{P_i(t)\,\phi_i^{P}(t)\,m_i(t)}{M_i}\;\bar Q_i(t)^{\rho_i}\;\phi_i^{K}(t)\;N_i(t)^{\nu_i}
@@ -157,6 +186,8 @@ Habitat availability (km²) reaches the species through three routes:
 3. **Survival/refuge.** Habitat *quality* (coral cover or any covariate) scales carrying capacity through the refuge exponent.
 
 ### Habitat-quality dynamics
+
+Coral-cover dynamics and the herbivory feedback are optional processes (`process_coral_dynamics`, `process_herbivory_feedback`), off in the baseline. With them off, a `coral` habitat is treated as `quality_model = "none"`.
 
 * `quality_model = "coral"`: coral cover $c(t)$ is a state variable. Where observations exist (`quality_covariate`, e.g., NCRMP coral cover) it is set to them during the historical period. Otherwise it follows:
 
@@ -225,7 +256,7 @@ $$
 \frac{dB_i}{dt} = (1-\phi_i)\,g_i(B_i) + \phi_i\,2x_iM_i\big(K_i(t)\,s_i(t) - B_i\big) - C_i(t) - G_i(t) + I_i(t)
 $$
 
-where $g_i$ is the Pella–Tomlinson production function above (logistic when `bmsy_k` = 0.5).
+where $g_i$ is the Pella–Tomlinson production function above (logistic when `bmsy_k` = 0.5). In the baseline $\phi_i = 0$, $G_i = 0$ and $I_i = 0$: open recruitment, ghost fishing, immigration and process error are optional processes (Section 2).
 
 * **Open recruitment.** $\phi_i$ (`open_recruitment`) is the fraction of production that comes from externally supplied recruits, for example *Panulirus argus* larvae from upstream sources (Kough, Paris & Butler 2013). That part does not depend on local spawning biomass. It relaxes toward $K\,s(t)$ at rate $2xM$, so its yield at $F = 2xM$ equals the same $xMK$ cap and the reference point is unchanged. Local depletion cannot collapse it. $s_i(t)$ is a supply index (`recruit_covariate`, relative to its historical mean) multiplied by the nursery index.
 * **Ghost fishing.** $G_i(t)$ is unaccounted mortality from derelict traps (`ghost_gears`). Lost traps keep fishing at `ghost_efficiency` of an active trap and decay with `ghost_half_life` (Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014). Two sources of lost traps are included:
@@ -386,7 +417,7 @@ Because the Stage-1 draws are retained, every design re-weights the same simulat
 |---|---|
 | `sensitivity_analysis()` | Which inputs drive MMSY? Standardized rank regression coefficients (SRRC) with the rank-model R², plus partial rank correlation coefficients (PRCC), on all prior draws |
 | `self_test()` | Does the estimator recover the truth? Pseudo-data are simulated from a known draw and re-estimated, giving bias (median relative error), MARE and 50/90% interval coverage |
-| `run_structural_ensemble()` | How much do structural choices matter? Variants: the original Gulland-on-P/B form; x −25%; closed population (no external recruitment); no nursery dependence; no herbivory feedback; no ghost fishing; no lionfish / Sargassum effects; TTE 10/20%; no thermal effects; food-web fraction ×0.67/×1.5. Reported per variant and pooled with equal weight |
+| `run_structural_ensemble()` | How much do structural choices matter? Core variants (`default_structural_variants()`): the original Gulland-on-P/B form; Schaefer shape; x −25%; TTE 10/20%; no thermal effects; food-web fraction ×0.67/×1.5. These are reported per variant and pooled with equal weight. Optional-process variants (`optional_process_variants()`: each optional process switched on, and all of them together) are reported separately as sensitivities and are not pooled |
 | `ecosystem_overfishing_indices()` | Whole-system fishing intensity independent of species partitioning: Ryther index (catch / km²) and Fogarty ratio (catch / primary production), with Link & Watson (2019) thresholds |
 
 ## 17. Observation models for indices
@@ -472,4 +503,7 @@ The biomass-dynamic core is a low-pass filter: environmental change acts on carr
 ## 24. Landings conversion and depensation
 
 * **Landings conversion.** Reported landings can be in a different weight basis from model biomass. For example, queen conch is reported as cleaned meat, while the model holds soft-tissue weight. The group columns `landings_conversion`, `landings_conversion_cv` and `landings_conversion_from` give a multiplier, its uncertainty and the first year it applies. The multiplier is drawn once per draw and applied to historical catch and the catch-only comparator. `benchmark_comparison()` converts benchmarks such as ACLs to the same basis (`value_model_lb`).
-* **Depensation (Allee effect).** For groups with `allee_threshold` θ > 0 (fraction of K; CV `allee_threshold_cv`), surplus production in each sub-step is scaled by $(B/K)^2/((B/K)^2 + θ^2)$. This sigmoid form lets production collapse at low density, as for queen conch, where mating ceases below a critical adult density (Stoner & Ray-Culp 2000).
+* **Depensation (Allee effect; optional, off by default: `process_allee`).** For groups with `allee_threshold` θ > 0 (critical biomass as a fraction of K; CV `allee_threshold_cv`), surplus production in each sub-step is multiplied by $\min(1, (B/K)/θ)$: no effect at or above θ, and a linear decline to zero below it. Queen conch mating ceases below a critical adult density (about 50 adults ha⁻¹; Stoner & Ray-Culp 2000). The effect is off in the baseline because:
+  * it changes only the simulated biomass path, status and projections, not MMSY;
+  * there is no St. Croix estimate of θ (it can be set from the critical density divided by the unfished adult density from a survey);
+  * the earlier sigmoid form, $(B/K)^2/((B/K)^2+θ^2)$, cut production by about 25% at $B_{MSY}$, well above the threshold, so the simulated stock could not produce the MMSY the model reported.

@@ -1,5 +1,5 @@
 mk_res <- function(n = 60, holdout = NA) {
-  p <- ttm_example_project(n_draws = n)
+  p <- set_processes(ttm_example_project(n_draws = n), disturbances = TRUE)
   p$settings$sir_resample <- n; p$settings$holdout_from_year <- holdout
   p$settings$disturbance_loss_cv <- 0.3
   suppressWarnings(run_ttm(p, verbose = FALSE))

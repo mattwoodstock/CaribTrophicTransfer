@@ -109,6 +109,7 @@ write_ttm_templates <- function(dir, proj = ttm_example_project(n_draws = 50)) {
     stop("Missing or invalid 'proj' in write_ttm_templates(). Supply a 'ttm_project' object (e.g., from ttm_example_project(n_draws = ...)).")
   }
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  proj <- .with_entered_inputs(proj)   # write optional-process inputs even when switched off
   st <- proj$settings
   utils::write.csv(data.frame(key = names(st), value = vapply(st, as.character, ""), notes = ""),
                    file.path(dir, "settings.csv"), row.names = FALSE)

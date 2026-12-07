@@ -40,6 +40,7 @@ Two columns, `key` and `value` (plus optional `notes`).
 | key | Units | Default | St. Croix | Meaning |
 |---|---|---|---|---|
 | `project_name` | text | "TTM project" | St. Croix trap fishery case study | label |
+| `process_allee`, `process_open_recruitment`, `process_nursery`, `process_habitat_refuge`, `process_coral_dynamics`, `process_herbivory_feedback`, `process_ghost_fishing`, `process_disturbances`, `process_immigration`, `process_error`, `process_placeholder_env` | TRUE/FALSE | FALSE | FALSE (all) | Optional processes (Model Description, Section 2). Each is off unless set to TRUE. When a process is off, its inputs (marked "optional process" below) are not required and have no effect |
 | `hist_start` | year | 2000 | 1983 | first year (landings-driven): start of the commercial landings series used in SEDAR 80; satellite SST from 1981/1985 |
 | `hist_end` | year | 2024 | 2024 | last historical year |
 | `proj_end` | year | 2045 | 2045 | last projection year (effort-driven) |
@@ -82,12 +83,12 @@ Two columns, `key` and `value` (plus optional `notes`).
 | `domain_lon_min`, `domain_lon_max`, `domain_lat_min`, `domain_lat_max` | decimal degrees | – | −65.0, −64.4, 17.6, 17.95 | domain bounding box for data acquisition |
 | `effort_creep` | yr⁻¹ | 0 | 0.02 | catchability creep for fishery-dependent CPUE indices (Palomares & Pauly 2019) |
 | `effort_response` | elasticity | 0 | 0 | projected effort follows catch rate (open access); the `Open_access_effort` scenario uses 0.5 |
-| `ghost_efficiency`, `ghost_efficiency_cv` | ratio, CV | 0, 0.5 | 0.2, 0.5 (placeholder) | catch rate of a lost trap relative to an active one (Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014) |
+| `ghost_efficiency`, `ghost_efficiency_cv` | ratio, CV | 0, 0.5 | 0.2, 0.5 (placeholder) | Optional process (`process_ghost_fishing`). Catch rate of a lost trap relative to an active one (Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014) |
 | `ghost_half_life` | yr | 1.5 | 1.5 (placeholder) | years for half of lost traps to stop fishing |
 | `ghost_background_loss` | yr⁻¹ | 0 | 0.10 | annual trap loss outside storms (≈650 of 6,500 traps per year in St. Thomas/St. John; Clark et al. 2012) |
 | `ghost_gears` | gear list | – | `trap;dive` | gears whose lost traps ghost-fish |
 | `herbivore_groups` | group list | – | `parrotfish_1;parrotfish_2;surgeonfishes` | grazers that control coral recovery |
-| `herbivory_elasticity`, `herbivory_elasticity_cv` | exponent, CV | 0, 0.5 | 1, 0.5 (placeholder) | coral growth × (grazing / reference)^γ in projections (Mumby et al. 2006) |
+| `herbivory_elasticity`, `herbivory_elasticity_cv` | exponent, CV | 0, 0.5 | 1, 0.5 (placeholder) | Optional process (`process_herbivory_feedback`). Coral growth × (grazing / reference)^γ in projections (Mumby et al. 2006) |
 | `psis` | TRUE/FALSE | TRUE | TRUE | Pareto-smoothed importance weights |
 
 ---
@@ -163,18 +164,18 @@ One row per functional group.
 | `B0_fixed_cv` | CV | | 0.3 | |
 | `init_depletion` | B/K₀ | | 0.6 | biomass in first year relative to unfished |
 | `init_depletion_cv` | CV | | 0.2 | |
-| `refuge_dependence` | exponent | | 0 | capacity ∝ habitat quality^ρ |
-| `immigration_t` | t yr⁻¹ | | 0 | external supply (connectivity model) |
+| `refuge_dependence` | exponent | | 0 | Optional process (`process_habitat_refuge`). Capacity ∝ habitat quality^ρ |
+| `immigration_t` | t yr⁻¹ | | 0 | Optional process (`process_immigration`). External supply (connectivity model) |
 | `m_nat`, `m_nat_cv` | yr⁻¹, CV | | blank (= P/B), 0.25 | natural mortality: basis of K = P/M and MMSY = x·M·K. St. Croix: geometric mean of FishBase Then et al. M over each group's species; lobster 0.34 (SEDAR 57) |
 | `bmsy_k` | 0.2–0.6 | | 0.5 | B_MSY / K, which sets the Pella–Tomlinson production shape (0.5 = Schaefer). St. Croix: per-recruit B_MSY/B₀ for each group (0.29–0.38). Boxfishes use the median (assumption). Conch uses 0.5. |
 | `x_msy`, `x_msy_cv` | 0–1, CV | | 0.5, 0.2 | MSY/(M·B₀). St. Croix: per-recruit life-history prior (`data-raw/build_life_history_priors.R`), 0.17–0.31; lobster 0.32 (open population); conch 0.4 |
-| `open_recruitment`, `open_recruitment_cv` | 0–1, CV | | 0, 0.25 | fraction of production from externally supplied recruits. St. Croix: spiny lobster 0.8 (Kough, Paris & Butler 2013) |
+| `open_recruitment`, `open_recruitment_cv` | 0–1, CV | | 0, 0.25 | Optional process (`process_open_recruitment`). Fraction of production from externally supplied recruits. St. Croix: spiny lobster 0.8 (Kough, Paris & Butler 2013) |
 | `recruit_covariate` | covariate name | | – | optional larval-supply index for open recruitment |
-| `nursery_habitat`, `nursery_dependence` | habitat list, exponent | | –, 0 | nursery habitats and elasticity of K to their area × quality. St. Croix (placeholder magnitudes): grunts and conch 0.5 (seagrass, mangrove); shallow snappers and Parrotfish 1 0.4; yellowtail and lobster 0.3; Parrotfish 2 and hogfish 0.2 |
+| `nursery_habitat`, `nursery_dependence` | habitat list, exponent | | –, 0 | Optional process (`process_nursery`). Nursery habitats and elasticity of K to their area × quality. St. Croix (placeholder magnitudes): grunts and conch 0.5 (seagrass, mangrove); shallow snappers and Parrotfish 1 0.4; yellowtail and lobster 0.3; Parrotfish 2 and hogfish 0.2 |
 | `landings_conversion`, `landings_conversion_cv`, `landings_conversion_from` | multiplier, CV, year | | –, 0, – | converts reported landings to the model weight basis from the given year (e.g. queen conch cleaned meat → soft tissue ×1.5 from 2004, SEDAR 14) |
-| `allee_threshold`, `allee_threshold_cv` | fraction of K, CV | | 0, 0 | depensation: surplus production × (B/K)²/((B/K)² + θ²). St. Croix: queen conch θ = 0.2 (CV 0.5; Stoner & Ray-Culp 2000) |
+| `allee_threshold`, `allee_threshold_cv` | fraction of K, CV | | 0, 0 | Optional process (`process_allee`). Critical biomass θ: surplus production × min(1, (B/K)/θ). Set θ = critical adult density / unfished adult density. St. Croix (not used in the baseline): queen conch θ = 0.2 (CV 0.5), an assumed value informed by Stoner & Ray-Culp (2000) |
 | `immigration_cv` | CV | | 0 | uncertainty on immigration |
-| `process_sd` | log-sd | | 0.1 | annual process error |
+| `process_sd` | log-sd | | 0.1 | Optional process (`process_error`). Annual white-noise process error |
 | `energy_density_kJ_g` | kJ g⁻¹ WW | | 5 | for energy-based reporting |
 
 **St. Croix values** (FMP groups; generated from `groups.csv`; the full table with sources is in `stcroix_input_values.md`):
@@ -269,6 +270,8 @@ Placeholder SST, DHW and NPP rows generated by `data-raw/` remain in `env_covari
 
 ## env_response.csv
 
+Rows whose `data_status` starts with `PLACEHOLDER` are used only when `process_placeholder_env` = TRUE.
+
 | Column | Units | Meaning |
 |---|---|---|
 | `group` | id or `all` | |
@@ -284,6 +287,8 @@ Placeholder SST, DHW and NPP rows generated by `data-raw/` remain in `env_covari
 St. Croix: linear SST sensitivities carried over from the legacy model, e.g. lobster −0.20 °C⁻¹, parrotfishes −0.15, groupers modeled with a thermal performance curve (T_opt 27.5 °C, width 2 °C). Pelagic capacity responds log-linearly to the NPP index (s = 0.5). All are **placeholders**.
 
 ## disturbances.csv
+
+Optional process (`process_disturbances`): the file is read but not used unless the switch is on; scenarios using `driver = disturbance` then have no effect.
 
 | Column | Units | Meaning |
 |---|---|---|

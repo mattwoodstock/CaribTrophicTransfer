@@ -54,7 +54,7 @@ test_that("no-take areas cap historical catch and scale projected F", {
 })
 
 test_that("ghost fishing adds unaccounted mortality after trap losses", {
-  p <- validate_ttm_project(ttm_example_project())
+  p <- set_processes(ttm_example_project(), disturbances = TRUE, ghost_fishing = TRUE)
   p$settings$ghost_efficiency <- 0.3; p$settings$ghost_efficiency_cv <- 0; p$settings$ghost_gears <- "trap"; p$settings$ghost_half_life <- 1.5
   o <- det_run(p, "Hurricane_2025")
   expect_true(any(o$ghost[, "lobster"] > 0))

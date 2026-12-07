@@ -250,11 +250,11 @@ draw_parameters <- function(proj, stochastic = TRUE) {
       }
     }
   }
-  if (!is.null(st$ghost_efficiency) && !is.na(st$ghost_efficiency)) {
+  if (!is.null(st$ghost_efficiency) && !is.na(st$ghost_efficiency) && st$ghost_efficiency > 0) {
     .require_setting(st, "ghost_efficiency_cv", "required when ghost_efficiency is set")
     par$ghost_eff <- rlnorm_cv(1, st$ghost_efficiency, cv0(st$ghost_efficiency_cv))
   }
-  if (!is.null(st$herbivory_elasticity) && !is.na(st$herbivory_elasticity)) {
+  if (!is.null(st$herbivory_elasticity) && !is.na(st$herbivory_elasticity) && st$herbivory_elasticity > 0) {
     .require_setting(st, "herbivory_elasticity_cv", "required when herbivory_elasticity is set")
     par$herbivory_elasticity <- rlnorm_cv(1, st$herbivory_elasticity, cv0(st$herbivory_elasticity_cv))
   }

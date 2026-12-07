@@ -16,6 +16,8 @@ lang: en-US
 
 The remaining assumptions are flagged in the input files and listed in Section 13 and Appendix B: pre-2012 landings composition, reef-fish gear splits, survey detectability and several ecological process magnitudes. A formal sensitivity analysis ranks the data sources (Section 10; Appendix F). **The results are not management advice.**
 
+**Revision: simpler baseline (December 2026).** Processes whose strength cannot be measured from data available for the U.S. Caribbean, or whose form lacks strong theoretical support, are now optional and off by default (`process_*` settings): depensation (queen conch Allee effect), open recruitment, nursery dependence, habitat refuge and coral-cover dynamics, the herbivory–coral feedback, ghost fishing, hurricane disturbance losses, fixed immigration, white-noise process error, and the lionfish, *Sargassum* and pelagic-NPP responses. The depensation form was also corrected: production is now multiplied by min(1, (B/K)/θ), which acts only below the critical biomass; the earlier sigmoid form cut production by about 25% at B_MSY. Where this memorandum describes these processes or reports results that include them, the descriptions apply when the process is switched on; results will be regenerated with the simpler baseline (see Model Description, Section 2).
+
 **Reproducibility.** The tables in this memorandum are generated from the project input files and the model outputs by `docs/technical_memo/build_memo.R`. Text and numbers therefore come from the same model run. The run reported here took 193.7 min.
 
 # Abstract {-}

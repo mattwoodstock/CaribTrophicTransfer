@@ -50,6 +50,10 @@ Run-control settings (draw counts, seeds, cores, SIR rounds) are not data and st
 
 To move an assumed value into `data/`, find a source, record it in `data_assumed/` (reference or notes column) and remove the rule from `build_data_split.R`. Length compositions from the TIP port sampling would give documented selectivity and let the per-recruit x_msy and B_MSY/K return to `data/`.
 
+## Optional processes
+
+Inputs of optional processes (Allee threshold, open recruitment, nursery and refuge dependence, coral-cover dynamics, herbivory, ghost fishing, hurricane losses, immigration, process error, placeholder environmental responses) are used only when the matching `process_*` key in `settings.csv` is TRUE. All are FALSE, so their blank cells in `data/` do not stop a run. They stay in the register because they would be assumed values if a process were switched on.
+
 ## Working with the two directories
 
 ```bash

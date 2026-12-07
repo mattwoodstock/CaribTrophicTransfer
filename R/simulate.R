@@ -17,7 +17,11 @@
 #                         g = Pella-Tomlinson production with MSY = x M K and B_MSY/K = bmsy_k
 #                         (Schaefer when bmsy_k = 0.5); phi = open-recruitment fraction, s_t supply index;
 #                         G = unaccounted ghost-trap mortality after trap losses. Optional depensation:
-#                         g scaled by (B/K)^2 / ((B/K)^2 + theta^2) (Allee threshold theta, fraction of K).
+#                         g scaled by min(1, (B/K) / theta) (critical biomass theta, fraction of K).
+#                         Optional processes (open recruitment, nursery, refuge, coral dynamics,
+#                         herbivory, ghost fishing, disturbances, immigration, process error,
+#                         placeholder environmental effects) are OFF unless switched on
+#                         (settings process_*; see R/processes.R).
 #                         Exact logistic + exact linear sub-steps (`substeps`), catch removed
 #                         after each sub-step, from the fishable (non-MPA) fraction only.
 #      Recruitment: B is multiplied each year by 1 + min(1, M) (exp(d_t - sd^2/2) - 1),
@@ -447,8 +451,8 @@ simulate_ttm <- function(proj, par, drv, q = NULL, mp = NULL) {
       }
     }
     step_bio <- function(B, dt) {
-      # depensation: production scaled by (B/K)^2 / ((B/K)^2 + theta^2) (sigmoid, Allee effect)
-      dep <- if (any_allee) { z <- pmax(B, 0) / K; ifelse(allee > 0, z^2 / (z^2 + allee^2), 1) } else 1
+      # optional depensation (process_allee): production x min(1, (B/K) / theta)
+      dep <- if (any_allee) .depensation(B / K, allee) else 1
       B <- .pt_step(B, K, (1 - phi) * r * dep, nshape, dt)
       op <- phi > 0
       if (op_any) B[op] <- K[op] * sup[op] + (B[op] - K[op] * sup[op]) * exp(-phi[op] * mu_open[op] * dt)
