@@ -16,3 +16,4 @@ Projects/StCroix_Trap/data-raw/sedar/pdf/*.html
 .httr-oauth
 .DS_Store
 .quarto
+docs/data_requirements/Species_wish_list_and_data_needs*.xlsx
