@@ -167,3 +167,14 @@
 * Fletcher, R. I. (1978). On the restructuring of the Pella-Tomlinson system. Fish. Bull. 76: 515–521.
 * Pella, J. J., Tomlinson, P. K. (1969). A generalized stock production model. Inter-Am. Trop. Tuna Comm. Bull. 13: 419–496.
 * Thorson, J. T., Cope, J. M., Branch, T. A., Jensen, O. P. (2012). Spawning biomass reference points for exploited marine fishes, incorporating taxonomic and body size information. Can. J. Fish. Aquat. Sci. 69: 1556–1568.
+* Collie, J. S., Botsford, L. W., Hastings, A., et al. (2016). Ecosystem models for fisheries management: finding the sweet spot. Fish Fish. 17: 101–125.
+* Courchamp, F., Berec, L., Gascoigne, J. (2008). Allee Effects in Ecology and Conservation. Oxford University Press.
+* Fox, W. W. (1970). An exponential surplus-yield model for optimizing exploited fish populations. Trans. Am. Fish. Soc. 99: 80–88.
+* Iverson, R. L. (1990). Control of marine fish production. Limnol. Oceanogr. 35: 1593–1604.
+* Maunder, M. N. (2003). Is it time to discard the Schaefer model from the stock assessment scientist's toolbox? Fish. Res. 61: 145–149.
+* Plagányi, É. E., Punt, A. E., Hillary, R., et al. (2014). Multispecies fisheries management and conservation: tactical applications using models of intermediate complexity. Fish Fish. 15: 1–22.
+* Ryther, J. H. (1969). Photosynthesis and fish production in the sea. Science 166: 72–76.
+* Stevens, M. H., Smith, S. G., Ault, J. S. (2019). Life history demographic parameter synthesis for exploited Florida and Caribbean coral reef fishes. Fish Fish. 20: 1196–1217.
+* SEDAR stock assessment reports used for published reference points (South Atlantic): SEDAR 10 update (2014, gag), SEDAR 19 (2010, red grouper), SEDAR 32 (2013, blueline tilefish), SEDAR 36 (2013, snowy grouper), SEDAR 55 (2018, vermilion snapper), SEDAR 60 (2020, red porgy), SEDAR 66 (2021, tilefish), SEDAR 68 OA (2022, scamp), SEDAR 73 (2021, red snapper), SEDAR 76 (2023, black sea bass), SEDAR 78 (2022, Spanish mackerel). SEDAR, North Charleston, SC (sedarweb.org); tables listed in docs/figures/theory/published_reference_points.csv.
+* Ricard, D., Minto, C., Jensen, O.P., Baum, J.K. (2012). Examining the knowledge base and status of commercially exploited marine species with the RAM Legacy Stock Assessment Database. Fish and Fisheries 13: 380–398. *(RAM Legacy v4.61, Zenodo 7814638: U.S. reference points in Model Theory Figure T6)*
+* SEDAR U.S. Gulf of America and U.S. Caribbean stock assessment reports used for Model Theory Figure T5 (report titles use "Gulf of Mexico", the name at publication): SEDAR 57 (2019), 67 (2020), 70 (2020), 72 (2021), 68 OA Gulf (2022), 75 (2022), 80 (2022), 85 (2023), 88 (2025). Table numbers and links: `docs/figures/theory/published_reference_points_gulf_caribbean.csv`.

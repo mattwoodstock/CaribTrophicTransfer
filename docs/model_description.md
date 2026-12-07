@@ -1,5 +1,7 @@
 # Model Description and Capabilities
 
+*The theory behind each process, with figures and the alternatives considered, is in [Model Theory](model_theory.md).*
+
 This chapter describes the algorithm in `CaribTTM`. CaribTTM is the trophic transfer model (TTM) component of the integrated trophic frontier framework proposed in SEDAR103-DW-20 (Karnauskas et al. 2026). It covers the equations, the reasoning behind each design choice, and what the model can and cannot do.
 
 ## 1. Purpose and position in the management framework

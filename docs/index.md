@@ -8,6 +8,7 @@
 | [Input Data Dictionary](input_dictionary.md) | every input file and column, units, defaults, and St. Croix values |
 | [Data Acquisition & Uncertainty](data_acquisition.md) | automated API downloads (ERDDAP, OPeNDAP/MOM6, Copernicus/GLORYS, NCCOS habitat maps, HURDAT2), user-override rules, full list of propagated uncertainties |
 | [Model Description](model_description.md) | equations, capabilities, MMSY rationale, uncertainty, assumptions |
+| [Model Theory](model_theory.md) | theory figures for every process, justification against alternatives, published B_MSY/B₀ and F_MSY/M from southeast U.S. SEDAR assessments mapped to the Pella–Tomlinson shape, why optional processes are off |
 | [St. Croix Case Study](case_study_stcroix.md) | application to the St. Croix trap fishery: data, results, caveats, data-replacement checklist |
 | [Review Readiness](review_readiness.md) | anticipated CIE critiques mapped to responses, evidence files and open items |
 | [Ecological Review](ecological_review.md) | theory, expert and stakeholder gaps; processes added; what remains |
