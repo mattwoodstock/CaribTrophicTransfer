@@ -14,6 +14,9 @@
 #               all-species totals x a later composition), filled confidential cells,
 #               carried-forward years
 #   placeholder_cv  uncertainty (CV/SD) set by convention rather than estimated
+#   statistical_tuning  likelihood/penalty tuning or thresholds chosen without a source
+# Rule: a value stays in data/ only if it has a documented source or a documented
+# derivation from documented inputs; anything chosen without a source is assumed.
 # Values from meta-analyses (e.g. Thorson et al. 2014 sigma_R and rho), from published
 # assessments, surveys and data products, and values derived from them by a documented
 # method stay in data/.
@@ -46,7 +49,7 @@ has <- function(x, pat) grepl(pat, x, ignore.case = TRUE)
 
 unlink(dst, recursive = TRUE); dir.create(dst)
 file.copy(file.path(src, "acquired"), dst, recursive = TRUE)
-for (f in c("gears.csv", "diet.csv", "life_history_draws.csv", "scenarios.csv", "data_sources.csv", "disturbances.csv"))
+for (f in c("gears.csv", "diet.csv", "scenarios.csv", "data_sources.csv", "disturbances.csv"))
   file.copy(file.path(src, f), file.path(dst, f))
 
 # ---- groups.csv ----------------------------------------------------------------
@@ -66,6 +69,14 @@ g <- blank(g, "groups.csv", all, c("partition_cv", "landings_conversion_cv"), "p
            "Uncertainty set by convention, not estimated", k)
 g <- blank(g, "groups.csv", !fmp, c("x_msy", "x_msy_cv", "bmsy_k"), "expert",
            "Non-FMP groups: Schaefer default x = 0.5, B_MSY/K = 0.5 (no life-history analysis)", k)
+lc_basis <- paste("Per-recruit value (build_life_history_priors.R) that rests on assumed length at first capture",
+  "(traps min(15 cm, 0.6 Linf); hook-and-line = Lm; CV 0.2-0.3), trait CV 0.2, steepness SD 0.1 and, for lobster and",
+  "queen triggerfish, an assumed open-recruitment share; documented inputs: M, growth, maturity, L-W, steepness 0.75",
+  "(Myers et al. 1999), lobster legal size 8.9 cm CL. Fill from catch length compositions (TIP) for selectivity.")
+g <- blank(g, "groups.csv", fmp, c("x_msy", "x_msy_cv", "bmsy_k"), "expert", lc_basis, k)
+reg[[length(reg) + 1]] <- data.frame(file = "life_history_draws.csv", row = "all", column = "all",
+  assumed_value = "6800 per-recruit draws (group, M, x_msy, Fmsy_over_M, bmsy_k)", category = "expert",
+  basis = paste("File omitted from data/.", lc_basis), stringsAsFactors = FALSE)
 g <- blank(g, "groups.csv", has(g$data_status, "^(ASSUMPTION|PLACEHOLDER)"), "partition_value", "expert",
            "No matched Opitz (1996) group: wide-prior placeholder biomass", k)
 wr(g, "groups.csv")
@@ -81,6 +92,12 @@ h <- rd("habitats.csv"); allh <- rep(TRUE, nrow(h))
 h <- blank(h, "habitats.csv", allh, c("food_web_fraction", "food_web_fraction_cv"), "expert",
            "Fraction of NPP entering the metazoan food web: expert judgement (0.2-0.5)", "habitat")
 h <- blank(h, "habitats.csv", allh, c("tte_cv", "area_cv"), "placeholder_cv", "Uncertainty set by convention", "habitat")
+h <- blank(h, "habitats.csv", allh, "tte", "expert",
+           "Trophic transfer efficiency 0.15: no source recorded (literature mean ~0.10; Pauly & Christensen 1995)", "habitat")
+h <- blank(h, "habitats.csv", h$habitat %in% c("seagrass", "macroalgae"), "npp_cv", "placeholder_cv",
+           "NPP CV not taken from the cited study (seagrass CV 0.5 stated as an assumption; macroalgae has no SD)", "habitat")
+h <- blank(h, "habitats.csv", h$quality_model == "coral", c("quality_ref", "init_quality"), "expert",
+           "Reference and initial coral cover: no source recorded", "habitat")
 h <- blank(h, "habitats.csv", has(h$data_status, "closed_fraction PLACEHOLDER"), "closed_fraction", "expert",
            "No-take share approximated (replace with a GIS overlay of BIRNM / EEMP no-take zones)", "habitat")
 h <- blank(h, "habitats.csv", has(h$data_status, "area PLACEHOLDER"), "area_km2", "expert",
@@ -136,6 +153,9 @@ cv_keys <- c("c_to_ww_cv", "bleach_mort_cv", "coral_growth_cv", "disturbance_los
              "herbivory_elasticity_cv", "landings_cv", "effort_cv", "pref_cv", "index_avail_sd")
 s <- blank(s, "settings.csv", s$key %in% exp_keys, "value", "expert", "Unsourced or placeholder magnitude (see notes)", "key")
 s <- blank(s, "settings.csv", s$key %in% cv_keys, "value", "placeholder_cv", "Uncertainty set by convention", "key")
+tune_keys <- c("diet_concentration", "index_min_cv", "catch_feasibility_cv", "anchor_misfit_sd", "eu_safe", "eu_caution")
+s <- blank(s, "settings.csv", s$key %in% tune_keys, "value", "statistical_tuning",
+           "Likelihood or penalty tuning, or a threshold, chosen without a source", "key")
 wr(s, "settings.csv")
 
 rg <- do.call(rbind, reg)

@@ -11,36 +11,44 @@
 - the category;
 - the basis for the value.
 
-The three categories are:
+**Rule:** a value stays in `data/` only if it comes from a documented source (publication, survey, assessment, data product) or from a documented derivation that uses only documented inputs. Anything chosen without a source is assumed, blanked in `data/` and listed in the register.
+
+The four categories are:
 
 * **expert**: expert judgement, or a magnitude with no recorded source. Examples:
   - habitat preferences;
   - initial depletion and refuge dependence;
   - open-recruitment and nursery-dependence strengths;
   - the conch Allee threshold;
-  - the fraction of NPP entering the food web;
+  - the fraction of NPP entering the food web and trophic transfer efficiency (0.15);
+  - reference and initial coral cover;
   - placeholder environmental-response magnitudes;
   - expert gear splits of published landings;
-  - survey detectability priors.
+  - survey detectability priors;
+  - per-recruit x_msy, x_msy_cv and B_MSY/K, and `life_history_draws.csv`, because they rest on assumed selectivity (length at first capture), trait CVs and steepness SD.
 * **reconstructed**: series built from another series. Examples:
   - pre-2012 landings (all-species totals × later composition);
   - filled confidential cells;
   - carried-forward years;
   - effort reconstructed from landings per trip;
   - placeholder or extrapolated covariates.
-* **placeholder_cv**: an uncertainty set by convention rather than estimated (process SD, partition CV, benchmark calibration CV, nominal-CPUE CV and the CV settings).
+* **placeholder_cv**: an uncertainty set by convention rather than estimated (process SD, partition CV, benchmark calibration CV, nominal-CPUE CV, seagrass and macroalgae NPP CVs, the CV settings, and m_nat_cv where the secondary trait database has fewer than three species).
+* **statistical_tuning**: likelihood or penalty weights and decision thresholds chosen without a source (diet_concentration, index_min_cv, catch_feasibility_cv, anchor_misfit_sd, eu_safe, eu_caution).
 
-Meta-analytic values stay in `data/`, with their source in the notes. These include:
+Values that stay in `data/` because they have a documented source:
 - recruitment variability, σR 0.6 and ρ 0.4 (Thorson et al. 2014);
-- steepness inside the per-recruit priors;
 - carbon:wet-weight conversion (Pauly & Christensen 1995);
-- transfer efficiency.
+- catch expansion (SEDAR RD17), P* (SEDAR103-DW-20), Ryther/Fogarty bounds (Link & Watson), effort creep (Palomares & Pauly), ghost background loss (Clark 2012), bleaching DHW threshold 4 (NOAA Coral Reef Watch);
+- habitat NPP and its CV where the cited study gives a range or SD.
 
-Values derived from data also stay. Examples:
-- per-recruit x_msy and B_MSY/K;
-- M = P/B for unfished groups;
-- m_nat_cv from the secondary trait database;
+Values that stay because they are derived from documented inputs by a documented method:
+- M = P/B for unfished groups (Allen 1971);
+- m_nat_cv from the secondary trait database (at least three species);
 - response baselines set to the 1983–2024 covariate mean.
+
+Run-control settings (draw counts, seeds, cores, SIR rounds) are not data and stay.
+
+To move an assumed value into `data/`, find a source, record it in `data_assumed/` (reference or notes column) and remove the rule from `build_data_split.R`. Length compositions from the TIP port sampling would give documented selectivity and let the per-recruit x_msy and B_MSY/K return to `data/`.
 
 ## Working with the two directories
 
