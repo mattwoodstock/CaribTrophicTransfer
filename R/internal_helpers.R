@@ -1,4 +1,4 @@
-# Internal helpers used across modules (restored: they were dropped in the
+# Internal helpers and print method used across modules (restored: they were dropped in the
 # code revision while still being called by run_ttm(), condition_rec_devs(),
 # validation and robustness functions).
 
@@ -34,3 +34,14 @@
   tot
 }
 
+
+#' @export
+print.ttm_project <- function(x, ...) {
+  cat("<ttm_project>", x$settings$project_name, "\n")
+  cat("  habitats:", nrow(x$habitats), "(", paste(x$habitats$habitat, collapse = ", "), ")\n")
+  cat("  groups:  ", nrow(x$groups), " (FMP:", sum(x$groups$group_type == "fmp"), ")\n")
+  cat("  gears:   ", paste(x$gear_names, collapse = ", "), "\n")
+  cat("  years:   ", x$settings$hist_start, "-", x$settings$hist_end, "(history),",
+      x$settings$hist_end + 1, "-", x$settings$proj_end, "(projection)\n")
+  invisible(x)
+}
