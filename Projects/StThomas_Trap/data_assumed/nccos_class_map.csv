@@ -1,0 +1,8 @@
+"pattern","habitat","area_cv"
+"^Reef/Colonized Pavement","colonized_pavement",0.15
+"^Reef/","coral_reef",0.15
+"^Hardbottom/Uncolonized|^Hardbottom/Reef Rubble","sand",0.3
+"^Seagrass","seagrass",0.15
+"^Macroalgae","macroalgae",0.25
+"^Sand|^Mud","sand",0.25
+"^Mangrove","mangrove",0.2

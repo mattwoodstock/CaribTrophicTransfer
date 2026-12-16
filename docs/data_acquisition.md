@@ -61,8 +61,8 @@ Set the project domain in `settings.csv` (`domain_lon_min`, `domain_lon_max`, `d
 Run:
 
 ```r
-acquire_project_data("Projects/StCroix_Trap")                 # all enabled sources
-acquire_project_data("Projects/StCroix_Trap", only = "dhw")   # refresh one source
+acquire_project_data("Projects/StThomas_Trap")                 # all enabled sources
+acquire_project_data("Projects/StThomas_Trap", only = "dhw")   # refresh one source
 ```
 
 Results are written to `data/acquired/`:

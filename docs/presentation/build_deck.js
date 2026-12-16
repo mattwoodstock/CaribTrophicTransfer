@@ -1,7 +1,7 @@
 // =============================================================================
 // CaribTTM presentation builder (pptxgenjs)
 // Part 1: model processes and data needs; Part 2: St. Croix trap case study.
-// Case-study numbers and charts are read from Projects/StCroix_Trap/output.
+// Case-study numbers and charts are read from Projects/StThomas_Trap/output.
 // Run from the repository root:  node docs/presentation/build_deck.js
 // =============================================================================
 const fs = require("fs");
@@ -15,11 +15,11 @@ const gi = require("react-icons/gi");
 const wi = require("react-icons/wi");
 
 const ROOT = process.cwd();
-const PROJ = path.join(ROOT, "Projects/StCroix_Trap");
+const PROJ = path.join(ROOT, "Projects/StThomas_Trap");
 const OUT = path.join(PROJ, "output");
 const FIG = path.join(OUT, "figures");
 const TAB = path.join(OUT, "tables");
-const DECK = path.join(ROOT, "docs/presentation/CaribTTM_StCroix_Trap.pptx");
+const DECK = path.join(ROOT, "docs/presentation/CaribTTM_StThomas_Trap.pptx");
 const SKILL = process.env.PPTX_SKILL_DIR;
 
 // ---------------------------------------------------------------- data helpers

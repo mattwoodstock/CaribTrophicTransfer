@@ -9,7 +9,7 @@ This document lists every data requirement of CaribTTM for the St. Croix trap fi
 
 The two measures can disagree, and that is informative. A data source can matter a great deal in the prior (large ST) yet already be well constrained in the posterior by another source, or the reverse.
 
-Sobol' runs and settings: `Projects/StCroix_Trap/run_sobol.R`; methods: Technical Memorandum, chapter "Uncertainty, calibration, validation and robustness", and Model Description §21–22.
+Sobol' runs and settings: `Projects/StThomas_Trap/run_sobol.R`; methods: Technical Memorandum, chapter "Uncertainty, calibration, validation and robustness", and Model Description §21–22.
 
 ## Complete list of data requirements
 

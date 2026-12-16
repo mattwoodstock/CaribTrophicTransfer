@@ -6,7 +6,7 @@ This register lists every assumption in CaribTTM and the St. Croix case study. E
 * its **type**;
 * how its influence is **tested** and what would **replace** it.
 
-Each input row also carries its own `data_status` and `reference` columns in `Projects/StCroix_Trap/data/` (see [St. Croix Input Values](stcroix_input_values.md)).
+Each input row also carries its own `data_status` and `reference` columns in `Projects/StThomas_Trap/data/` (see [St. Croix Input Values](stthomas_input_values.md)).
 
 **Type legend:**
 * **T**: standard theory or a model form from the literature.

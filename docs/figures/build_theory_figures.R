@@ -261,7 +261,7 @@ save(p, "th07_recruitment.png", 9, 5.6)
 # ==============================================================================
 # th08: thermal performance
 # ==============================================================================
-er <- read.csv("Projects/StCroix_Trap/data_assumed/env_response.csv")
+er <- read.csv("Projects/StThomas_Trap/data_assumed/env_response.csv")
 er <- er[er$type == "thermal_performance" & is.finite(er$t_opt), ]
 tg <- seq(24, 33, by = 0.05)
 d8 <- do.call(rbind, lapply(seq_len(nrow(er)), function(j) data.frame(group = er$group[j], sst = tg,

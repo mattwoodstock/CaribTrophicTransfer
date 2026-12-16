@@ -40,16 +40,16 @@ proj <- read_ttm_project("Projects/MyIsland")
 Download API-available inputs (SST, DHW, satellite NPP, habitat areas, hurricanes), then run:
 
 ```r
-acquire_project_data("Projects/StCroix_Trap")   # writes Projects/StCroix_Trap/data/acquired/
+acquire_project_data("Projects/StThomas_Trap")   # writes Projects/StThomas_Trap/data/acquired/
 ```
 
 St. Croix case study (from the repository root):
 
 ```bash
-Rscript Projects/StCroix_Trap/run_stcroix.R
+Rscript Projects/StThomas_Trap/run_stthomas.R
 ```
 
-Add a number of draws for a quick test run, e.g. `Rscript Projects/StCroix_Trap/run_stcroix.R 100`.
+Add a number of draws for a quick test run, e.g. `Rscript Projects/StThomas_Trap/run_stthomas.R 100`.
 
 ## 3. Workflow
 
@@ -105,7 +105,7 @@ Recommended steps for a new island or region:
 **Changing settings in R:**
 
 ```r
-proj <- read_ttm_project("Projects/StCroix_Trap")
+proj <- read_ttm_project("Projects/StThomas_Trap")
 proj$settings$n_draws <- 5000
 proj$habitats$tte <- 0.10                 # sensitivity run
 proj <- validate_ttm_project(proj)        # re-validate after edits to tables

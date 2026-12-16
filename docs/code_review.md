@@ -2,7 +2,7 @@
 
 **Scope.** This review covered:
 * the CaribTTM R package (`R/`, 16 files);
-* the St. Croix project inputs (`Projects/StCroix_Trap/data`, `data-raw`);
+* the St. Croix project inputs (`Projects/StThomas_Trap/data`, `data-raw`);
 * the documentation (`docs/`).
 
 **Methods:**
@@ -60,7 +60,7 @@ Severity: **High** = could change a management-relevant number or mislead a revi
 
 | Criterion | Assessment after review |
 |---|---|
-| Every parameter has a value, unit and source | Yes. The input dictionary has the units and definitions. `stcroix_input_values.md` and the generated dictionary tables carry `data_status` and `reference` for every row. |
+| Every parameter has a value, unit and source | Yes. The input dictionary has the units and definitions. `stthomas_input_values.md` and the generated dictionary tables carry `data_status` and `reference` for every row. |
 | Every process has an equation and citation | Yes. Model description §§3–20, with citations for each process, plus the ecological review for the rationale. |
 | Assumptions are labelled as such | Yes. `ASSUMPTION` and `PLACEHOLDER` appear in input rows and settings notes, and the assumptions register lists all of them with their type. |
 | Citations resolve to the reference list | Yes, by automated audit (`scratchpad` script; re-run before release). |

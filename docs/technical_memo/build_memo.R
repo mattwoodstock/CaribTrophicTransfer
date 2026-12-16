@@ -8,7 +8,7 @@
 #   Rscript docs/technical_memo/build_memo.R      (from the repository root)
 # ==============================================================================
 if (requireNamespace("CaribTTM", quietly = TRUE)) library(CaribTTM) else devtools::load_all(".", quiet = TRUE)
-md <- "docs/technical_memo"; pd <- "Projects/StCroix_Trap"; td <- file.path(pd, "output/tables")
+md <- "docs/technical_memo"; pd <- "Projects/StThomas_Trap"; td <- file.path(pd, "output/tables")
 out_md <- file.path(md, "CaribTTM_Technical_Memorandum.md")
 
 fmt_num <- function(x, d = NULL) {
@@ -32,7 +32,7 @@ tab <- function(df, digits = NULL, caption = NULL) {
 }
 rd <- function(f, dir = td) { p <- file.path(dir, f); if (file.exists(p)) utils::read.csv(p, stringsAsFactors = FALSE, check.names = FALSE) else NULL }
 fig <- function(f, cap) {
-  p <- file.path("../../Projects/StCroix_Trap/output/figures", f)
+  p <- file.path("../../Projects/StThomas_Trap/output/figures", f)
   if (!file.exists(file.path(pd, "output/figures", f))) return(paste0("*(figure ", f, " not available)*"))
   c(paste0("![", cap, "](", p, "){width=100%}"), "")
 }

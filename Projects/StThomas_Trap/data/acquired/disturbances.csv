@@ -1,0 +1,41 @@
+"year","event","intensity","habitat","p1_loss","quality_loss","half_life_yr","gear","effort_loss","effort_half_life_yr","group","production_loss","data_status","notes","intensity_cv"
+1996,"Hurricane Bertha (AL021996)",0.398,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 34 km; max wind 75 kt",0.3
+2001,"Hurricane Dean (AL052001)",0.072,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 74 km; max wind 45 kt",0.3
+2019,"Hurricane Dorian (AL052019)",0.35,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 28 km; max wind 70 kt",0.3
+2024,"Hurricane Ernesto (AL052024)",0.204,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 12 km; max wind 55 kt",0.3
+1998,"Hurricane Georges (AL071998)",0.48,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 58 km; max wind 90 kt",0.3
+2000,"Hurricane Debby (AL072000)",0.284,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 53 km; max wind 65 kt",0.3
+2010,"Hurricane Earl (AL072010)",0.318,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 104 km; max wind 115 kt",0.3
+2014,"Hurricane Gonzalo (AL082014)",0.151,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 127 km; max wind 90 kt",0.3
+2011,"Hurricane Irene (AL092011)",0.252,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 47 km; max wind 60 kt",0.3
+1989,"Hurricane Hugo (AL111989)",0.629,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 67 km; max wind 120 kt",0.3
+2004,"Hurricane Jeanne (AL112004)",0.116,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 97 km; max wind 60 kt",0.3
+2017,"Hurricane Irma (AL112017)",1,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 37 km; max wind 155 kt",0.3
+2019,"Hurricane Karen (AL122019)",0.058,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 42 km; max wind 40 kt",0.3
+1995,"Hurricane Luis (AL131995)",0.184,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 141 km; max wind 120 kt",0.3
+1999,"Hurricane Jose (AL141999)",0.252,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 23 km; max wind 60 kt",0.3
+1995,"Hurricane Marilyn (AL151995)",0.592,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 42 km; max wind 95 kt",0.3
+2008,"Hurricane Omar (AL152008)",0.331,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 102 km; max wind 115 kt",0.3
+2017,"Hurricane Maria (AL152017)",0.588,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 82 km; max wind 140 kt",0.3
+1999,"Hurricane Lenny (AL161999)",0.424,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 100 km; max wind 135 kt",0.3
+1984,"Hurricane Klaus (AL181984)",0.155,"coral_reef;colonized_pavement;seagrass;macroalgae;mangrove",0.25,0.15,2,"trap",0.6,1.5,"spiny_lobster",0.2,"API: NHC HURDAT2","closest approach 42 km; max wind 50 kt",0.3
+1996,"Hurricane Bertha (AL021996) (other gears)",0.398,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 34 km; max wind 75 kt",0.3
+2001,"Hurricane Dean (AL052001) (other gears)",0.072,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 74 km; max wind 45 kt",0.3
+2019,"Hurricane Dorian (AL052019) (other gears)",0.35,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 28 km; max wind 70 kt",0.3
+2024,"Hurricane Ernesto (AL052024) (other gears)",0.204,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 12 km; max wind 55 kt",0.3
+1998,"Hurricane Georges (AL071998) (other gears)",0.48,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 58 km; max wind 90 kt",0.3
+2000,"Hurricane Debby (AL072000) (other gears)",0.284,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 53 km; max wind 65 kt",0.3
+2010,"Hurricane Earl (AL072010) (other gears)",0.318,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 104 km; max wind 115 kt",0.3
+2014,"Hurricane Gonzalo (AL082014) (other gears)",0.151,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 127 km; max wind 90 kt",0.3
+2011,"Hurricane Irene (AL092011) (other gears)",0.252,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 47 km; max wind 60 kt",0.3
+1989,"Hurricane Hugo (AL111989) (other gears)",0.629,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 67 km; max wind 120 kt",0.3
+2004,"Hurricane Jeanne (AL112004) (other gears)",0.116,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 97 km; max wind 60 kt",0.3
+2017,"Hurricane Irma (AL112017) (other gears)",1,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 37 km; max wind 155 kt",0.3
+2019,"Hurricane Karen (AL122019) (other gears)",0.058,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 42 km; max wind 40 kt",0.3
+1995,"Hurricane Luis (AL131995) (other gears)",0.184,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 141 km; max wind 120 kt",0.3
+1999,"Hurricane Jose (AL141999) (other gears)",0.252,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 23 km; max wind 60 kt",0.3
+1995,"Hurricane Marilyn (AL151995) (other gears)",0.592,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 42 km; max wind 95 kt",0.3
+2008,"Hurricane Omar (AL152008) (other gears)",0.331,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 102 km; max wind 115 kt",0.3
+2017,"Hurricane Maria (AL152017) (other gears)",0.588,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 82 km; max wind 140 kt",0.3
+1999,"Hurricane Lenny (AL161999) (other gears)",0.424,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 100 km; max wind 135 kt",0.3
+1984,"Hurricane Klaus (AL181984) (other gears)",0.155,"none",0,0,1,"dive;hook_line;other",0.3,1,"",0,"API: NHC HURDAT2","closest approach 42 km; max wind 50 kt",0.3

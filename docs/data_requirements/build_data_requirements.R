@@ -3,12 +3,12 @@
 # private sources organized by St. Croix FMP unit, the current status of each in
 # the model, and the model's formal sensitivity (Sobol') to each data source.
 #   Rscript docs/data_requirements/build_data_requirements.R     (repository root)
-# Inputs: Projects/StCroix_Trap/output/tables/sobol_indices.csv (run_sobol.R),
-#         data_influence.csv (run_stcroix.R), value_of_information_streams.csv.
+# Inputs: Projects/StThomas_Trap/output/tables/sobol_indices.csv (run_sobol.R),
+#         data_influence.csv (run_stthomas.R), value_of_information_streams.csv.
 # ==============================================================================
-td <- "Projects/StCroix_Trap/output/tables"
+td <- "Projects/StThomas_Trap/output/tables"
 rd <- function(f) { p <- file.path(td, f); if (file.exists(p)) read.csv(p, stringsAsFactors = FALSE) else NULL }
-rawp <- "Projects/StCroix_Trap/output/sobol_raw.rds"; nb <- if (file.exists(rawp)) nrow(readRDS(rawp)$FA) else NA
+rawp <- "Projects/StThomas_Trap/output/sobol_raw.rds"; nb <- if (file.exists(rawp)) nrow(readRDS(rawp)$FA) else NA
 sob <- rd("sobol_indices.csv"); infl <- rd("data_influence.csv"); sdo <- rd("sobol_output_sd.csv")
 fmt_si <- function(o, f) {
   if (is.null(sob)) return("n/a")
@@ -102,7 +102,7 @@ out <- c("# Data Requirements, Sources and Model Sensitivity",
   "",
   "The two measures can disagree, and that is informative. A data source can matter a great deal in the prior (large ST) yet already be well constrained in the posterior by another source, or the reverse.",
   "",
-  "Sobol' runs and settings: `Projects/StCroix_Trap/run_sobol.R`; methods: Technical Memorandum, chapter \"Uncertainty, calibration, validation and robustness\", and Model Description §21–22.",
+  "Sobol' runs and settings: `Projects/StThomas_Trap/run_sobol.R`; methods: Technical Memorandum, chapter \"Uncertainty, calibration, validation and robustness\", and Model Description §21–22.",
   "")
 
 checklist <- data.frame(

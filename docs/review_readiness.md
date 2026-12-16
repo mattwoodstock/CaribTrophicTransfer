@@ -1,6 +1,6 @@
 # Review Readiness: Anticipated CIE Critiques and Responses
 
-This page anticipates the questions a Center for Independent Experts (CIE) panel is likely to ask of CaribTTM and the St. Croix trap case study. For each, it gives the response, the evidence (file or figure in `Projects/StCroix_Trap/output/`), and what remains open. Numbers come from the main run with public St. Croix data (18,000 prior draws, ESS 178), the formal Sobol' analysis (6,600 evaluations) and the 14-variant structural ensemble.
+This page anticipates the questions a Center for Independent Experts (CIE) panel is likely to ask of CaribTTM and the St. Croix trap case study. For each, it gives the response, the evidence (file or figure in `Projects/StThomas_Trap/output/`), and what remains open. Numbers come from the main run with public St. Croix data (18,000 prior draws, ESS 178), the formal Sobol' analysis (6,600 evaluations) and the 14-variant structural ensemble.
 
 **Status legend:** ✅ addressed with evidence · ◐ addressed, but depends on a flagged assumption · ⬜ open (needs data)
 
@@ -70,7 +70,7 @@ This page anticipates the questions a Center for Independent Experts (CIE) panel
 | # | Likely critique | Response | Evidence | Status |
 |---|---|---|---|---|
 | 8.1 | "Can results be reproduced?" | It is an R package with unit tests (0 failures). Per-draw RNG streams make parallel runs reproducible. Report tables, including the technical memorandum, are generated from outputs. | `tests/`, `docs/technical_memo/build_memo.R` | ✅ |
-| 8.2 | "Data provenance?" | Every input row carries `data_status` and `reference`. API pulls are committed in `acquired/`, with source metadata. | `stcroix_input_values.md` | ✅ |
+| 8.2 | "Data provenance?" | Every input row carries `data_status` and `reference`. API pulls are committed in `acquired/`, with source metadata. | `stthomas_input_values.md` | ✅ |
 
 ## Open items before review
 

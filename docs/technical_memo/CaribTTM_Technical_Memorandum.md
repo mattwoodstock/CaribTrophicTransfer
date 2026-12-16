@@ -845,10 +845,10 @@ Species traits were acquired with a separate data-raw script. It uses the FishBa
 |  NOAA AOML ERDDAP) 2016-; 2011-2015 relative magnitudes from Wang et al. 2019 (placeholder); 0 before 2011 |  |  |  |  |
 
 
-![Figure (fig09). Environmental drivers acquired from public APIs, 1983–2024.](../../Projects/StCroix_Trap/output/figures/fig09_environment.png){width=100%}
+![Figure (fig09). Environmental drivers acquired from public APIs, 1983–2024.](../../Projects/StThomas_Trap/output/figures/fig09_environment.png){width=100%}
 
 
-![Figure (fig10). Hurricane intensity at St. Croix (HURDAT2).](../../Projects/StCroix_Trap/output/figures/fig10_hurricanes.png){width=100%}
+![Figure (fig10). Hurricane intensity at St. Croix (HURDAT2).](../../Projects/StThomas_Trap/output/figures/fig10_hurricanes.png){width=100%}
 
 
 ## Habitats
@@ -1718,12 +1718,12 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | 18,000 | 178.3 | 98.4 | 416.0 | 9.83e-03 | 0.098 | 0.938 | truncated |
 
 
-![Figure (fig08). MMSY prior and SIR-conditioned posterior for calibrated stocks.](../../Projects/StCroix_Trap/output/figures/fig08_sir.png){width=100%}
+![Figure (fig08). MMSY prior and SIR-conditioned posterior for calibrated stocks.](../../Projects/StThomas_Trap/output/figures/fig08_sir.png){width=100%}
 
 
 ## Energy budget
 
-![Figure (fig01). Primary production entering the food web by habitat (median and 90% interval).](../../Projects/StCroix_Trap/output/figures/fig01_energy_budget.png){width=100%}
+![Figure (fig01). Primary production entering the food web by habitat (median and 90% interval).](../../Projects/StThomas_Trap/output/figures/fig01_energy_budget.png){width=100%}
 
 
 ## Group reference points
@@ -1753,7 +1753,7 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | pelagics | Outside focus (uncalibrated) | 2,735 | 31,101 | 272,143 | 19,138 | 42,364 | 4.02 | 0.618 | 0.018 |
 
 
-![Figure (fig02). Group MMSY intervals with current catch and management benchmarks.](../../Projects/StCroix_Trap/output/figures/fig02_group_mmsy.png){width=100%}
+![Figure (fig02). Group MMSY intervals with current catch and management benchmarks.](../../Projects/StThomas_Trap/output/figures/fig02_group_mmsy.png){width=100%}
 
 
 **Table. Comparison with management benchmarks.**
@@ -1800,7 +1800,7 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | other | 216.6 | 2.80 | 4.63 | 8.66 | 4.27 | queen_triggerfish | 1.00 | queen_triggerfish (100%) |
 
 
-![Figure (fig07). Gear effort ceilings and choke groups.](../../Projects/StCroix_Trap/output/figures/fig07_effort_ceilings.png){width=100%}
+![Figure (fig07). Gear effort ceilings and choke groups.](../../Projects/StThomas_Trap/output/figures/fig07_effort_ceilings.png){width=100%}
 
 
 ## Ecological process diagnostics
@@ -1824,7 +1824,7 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | porgies | 0.843 | 1.000 | 1.000 | 858.3 | 10,786 | 0.080 |
 
 
-![Figure (fig06). Coral habitat quality.](../../Projects/StCroix_Trap/output/figures/fig06_coral_quality.png){width=100%}
+![Figure (fig06). Coral habitat quality.](../../Projects/StThomas_Trap/output/figures/fig06_coral_quality.png){width=100%}
 
 
 ## Scenarios
@@ -1991,13 +1991,13 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | Seagrass_loss_Halophila | porgies | 630.7 | 243.1 | 1.97 | 0.104 | Below target |
 
 
-![Figure (fig03). Scenario status matrix, 2043–2045.](../../Projects/StCroix_Trap/output/figures/fig03_scenario_status.png){width=100%}
+![Figure (fig03). Scenario status matrix, 2043–2045.](../../Projects/StThomas_Trap/output/figures/fig03_scenario_status.png){width=100%}
 
 
-![Figure (fig04). B/B_MSY trajectories by scenario.](../../Projects/StCroix_Trap/output/figures/fig04_bbmsy_trajectories.png){width=100%}
+![Figure (fig04). B/B_MSY trajectories by scenario.](../../Projects/StThomas_Trap/output/figures/fig04_bbmsy_trajectories.png){width=100%}
 
 
-![Figure (fig05). MMSY trajectories by scenario.](../../Projects/StCroix_Trap/output/figures/fig05_mmsy_trajectories.png){width=100%}
+![Figure (fig05). MMSY trajectories by scenario.](../../Projects/StThomas_Trap/output/figures/fig05_mmsy_trajectories.png){width=100%}
 
 
 ## Validation
@@ -2010,7 +2010,7 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | queen_triggerfish MSY_proxy | 22,025 | 28,199 | 68,688 | 166,221 | 0.010 | FALSE | 3.119 | 745.8 |
 
 
-![Figure (fig13). Leave-one-benchmark-out predictions.](../../Projects/StCroix_Trap/output/figures/fig13_loo_benchmarks.png){width=100%}
+![Figure (fig13). Leave-one-benchmark-out predictions.](../../Projects/StThomas_Trap/output/figures/fig13_loo_benchmarks.png){width=100%}
 
 
 **Table. Held-out index validation.**
@@ -2033,7 +2033,7 @@ It also agrees for angelfishes, grunts, porgies, groupers and shallow snappers (
 | NCRMP_abs_porgies | porgies | absolute survey biomass (held-out year) | 1.000 | 0.000 | 1.000 | 1.460 |  |  |
 
 
-![Figure (fig12). Held-out index validation.](../../Projects/StCroix_Trap/output/figures/fig12_validation.png){width=100%}
+![Figure (fig12). Held-out index validation.](../../Projects/StThomas_Trap/output/figures/fig12_validation.png){width=100%}
 
 
 **Table. Simulation self-test (100 replicates).**
@@ -2086,7 +2086,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | 21 | coral herbivory | 0.000 | 0.00–0.00 | 0.000 | 0.00–0.00 |
 
 
-![Figure (fig19). Sobol' first-order (S1) and total-order (ST) sensitivity indices by data source, with 90% bootstrap intervals.](../../Projects/StCroix_Trap/output/figures/fig19_sobol.png){width=100%}
+![Figure (fig19). Sobol' first-order (S1) and total-order (ST) sensitivity indices by data source, with 90% bootstrap intervals.](../../Projects/StThomas_Trap/output/figures/fig19_sobol.png){width=100%}
 
 
 **Table. The three most influential data sources for each harvested FMP group (Sobol' ST of log group MMSY).**
@@ -2184,7 +2184,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | total_focus_MMSY | x_msy:parrotfish_2 | 0.191 | 0.284 | 0.610 |
 
 
-![Figure (fig11). Global sensitivity of total focus-group MMSY.](../../Projects/StCroix_Trap/output/figures/fig11_sensitivity_total_focus_MMSY.png){width=100%}
+![Figure (fig11). Global sensitivity of total focus-group MMSY.](../../Projects/StThomas_Trap/output/figures/fig11_sensitivity_total_focus_MMSY.png){width=100%}
 
 
 **Table. Structural ensemble, pooled.**
@@ -2298,7 +2298,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | fwf_high | porgies | 515.7 | 27.7 |
 
 
-![Figure (fig15). Structural ensemble.](../../Projects/StCroix_Trap/output/figures/fig15_structural_ensemble.png){width=100%}
+![Figure (fig15). Structural ensemble.](../../Projects/StThomas_Trap/output/figures/fig15_structural_ensemble.png){width=100%}
 
 
 ## Independent comparator
@@ -2322,7 +2322,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | wrasses_hogfish | 86.2 | 139.1 | 191.6 | 0.11 | 5,735 | low | 1,178 | 3,675 | 10,780 |  | 26.42 |
 
 
-![Figure (fig16). TTM MMSY vs catch-only MSY and OFLs.](../../Projects/StCroix_Trap/output/figures/fig16_method_comparison.png){width=100%}
+![Figure (fig16). TTM MMSY vs catch-only MSY and OFLs.](../../Projects/StThomas_Trap/output/figures/fig16_method_comparison.png){width=100%}
 
 
 ## Value of information
@@ -2348,7 +2348,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | total_focus_MMSY | Coral and herbivory dynamics | 0.000 | 0.000 | bleach_mort |
 
 
-![Figure (fig17). Value of information by data stream.](../../Projects/StCroix_Trap/output/figures/fig17_value_of_information.png){width=100%}
+![Figure (fig17). Value of information by data stream.](../../Projects/StThomas_Trap/output/figures/fig17_value_of_information.png){width=100%}
 
 
 ## Management strategy evaluation
@@ -2435,7 +2435,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | CPUE_HCR | porgies | 0.033 | 1.20 | 0.027 | 2.133 |
 
 
-![Figure (fig18). Closed-loop management strategy evaluation.](../../Projects/StCroix_Trap/output/figures/fig18_mse.png){width=100%}
+![Figure (fig18). Closed-loop management strategy evaluation.](../../Projects/StThomas_Trap/output/figures/fig18_mse.png){width=100%}
 
 
 ## Ecosystem-level indicators
@@ -2454,7 +2454,7 @@ Sobol' first-order (S1) and total-order (ST) indices of log reference-year MMSY,
 | 2,045 | 0.238 | 0.122 | 0.521 | 0.218 | 0.108 | 0.446 | below | below |
 
 
-![Figure (fig14). Ecosystem-overfishing indices.](../../Projects/StCroix_Trap/output/figures/fig14_eco_indices.png){width=100%}
+![Figure (fig14). Ecosystem-overfishing indices.](../../Projects/StThomas_Trap/output/figures/fig14_eco_indices.png){width=100%}
 
 
 
@@ -2837,7 +2837,7 @@ This register lists every assumption in CaribTTM and the St. Croix case study. E
 * its **type**;
 * how its influence is **tested** and what would **replace** it.
 
-Each input row also carries its own `data_status` and `reference` columns in `Projects/StCroix_Trap/data/` (see St. Croix Input Values).
+Each input row also carries its own `data_status` and `reference` columns in `Projects/StThomas_Trap/data/` (see St. Croix Input Values).
 
 **Type legend:**
 
@@ -2940,11 +2940,11 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 
 # Appendix C. Complete St. Croix input tables {-}
 
-The tables below are generated from `Projects/StCroix_Trap/data/` and are the inputs used for the results in Section 10.
+The tables below are generated from `Projects/StThomas_Trap/data/` and are the inputs used for the results in Section 10.
 
 
 
-Generated by `docs/build_input_tables.R` from `Projects/StCroix_Trap/data/`. Do not edit by hand.
+Generated by `docs/build_input_tables.R` from `Projects/StThomas_Trap/data/`. Do not edit by hand.
 Values flagged `PLACEHOLDER` must be replaced with real data before management use.
 
 ### settings.csv
@@ -3686,7 +3686,7 @@ Values flagged `PLACEHOLDER` must be replaced with real data before management u
 **Scope.** This review covered:
 
 * the CaribTTM R package (`R/`, 16 files);
-* the St. Croix project inputs (`Projects/StCroix_Trap/data`, `data-raw`);
+* the St. Croix project inputs (`Projects/StThomas_Trap/data`, `data-raw`);
 * the documentation (`docs/`).
 
 **Methods:**
@@ -3746,7 +3746,7 @@ Severity: **High** = could change a management-relevant number or mislead a revi
 
 | Criterion | Assessment after review |
 |---|---|
-| Every parameter has a value, unit and source | Yes. The input dictionary has the units and definitions. `stcroix_input_values.md` and the generated dictionary tables carry `data_status` and `reference` for every row. |
+| Every parameter has a value, unit and source | Yes. The input dictionary has the units and definitions. `stthomas_input_values.md` and the generated dictionary tables carry `data_status` and `reference` for every row. |
 | Every process has an equation and citation | Yes. Model description §§3–20, with citations for each process, plus the ecological review for the rationale. |
 | Assumptions are labelled as such | Yes. `ASSUMPTION` and `PLACEHOLDER` appear in input rows and settings notes, and the assumptions register lists all of them with their type. |
 | Citations resolve to the reference list | Yes, by automated audit (`scratchpad` script; re-run before release). |
@@ -3796,7 +3796,7 @@ This document lists every data requirement of CaribTTM for the St. Croix trap fi
 
 The two measures can disagree, and that is informative. A data source can matter a great deal in the prior (large ST) yet already be well constrained in the posterior by another source, or the reverse.
 
-Sobol' runs and settings: `Projects/StCroix_Trap/run_sobol.R`; methods: Technical Memorandum, chapter "Uncertainty, calibration, validation and robustness", and Model Description §21–22.
+Sobol' runs and settings: `Projects/StThomas_Trap/run_sobol.R`; methods: Technical Memorandum, chapter "Uncertainty, calibration, validation and robustness", and Model Description §21–22.
 
 ### Complete list of data requirements
 
@@ -4229,14 +4229,14 @@ CaribTTM is an R package. Its source files and exported functions are listed bel
 To reproduce the St. Croix results, run from the repository root:
 
 ```
-Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StCroix_Trap")'   # optional: refresh API data
-Rscript Projects/StCroix_Trap/run_stcroix.R            # main run, robustness, validation, MSE
-Rscript Projects/StCroix_Trap/run_structural_ensemble.R 1500 4
+Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StThomas_Trap")'   # optional: refresh API data
+Rscript Projects/StThomas_Trap/run_stthomas.R            # main run, robustness, validation, MSE
+Rscript Projects/StThomas_Trap/run_structural_ensemble.R 1500 4
 Rscript docs/build_input_tables.R
 Rscript docs/technical_memo/build_memo.R
 ```
 
-Unit tests: `devtools::test()`. Acquired data are stored in `Projects/StCroix_Trap/data/acquired/` with an acquisition log. Data-raw scripts (`Projects/StCroix_Trap/data-raw/`) regenerate:
+Unit tests: `devtools::test()`. Acquired data are stored in `Projects/StThomas_Trap/data/acquired/` with an acquisition log. Data-raw scripts (`Projects/StThomas_Trap/data-raw/`) regenerate:
 
 * the Opitz and FishBase priors;
 * the life-history x and B_MSY/K priors;

@@ -72,7 +72,7 @@ Calibration cannot fix these items. They need structured engagement:
 
 ## 6. How the additions change the St. Croix results
 
-See [Case Study §4](case_study_stcroix.md) for the numbers. In brief:
+See [Case Study §4](case_study_stthomas.md) for the numbers. In brief:
 - Theory-based x and M lower the energy-implied MMSY of unassessed groups, and SIR raises their energy shares only as far as landings and benchmarks require.
 - Open recruitment makes lobster dynamics robust to local depletion.
 - The structural ensemble reports how far each added process moves MMSY.

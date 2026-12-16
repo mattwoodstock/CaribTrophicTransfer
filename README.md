@@ -43,7 +43,8 @@
 ```
 R/                      package source (inputs, forcing, simulate, run/SIR, summaries, plots, acquire)
 tests/testthat/         unit tests (devtools::test())
-Projects/StCroix_Trap/  St. Croix trap fishery case study (data/, data-raw/, run_stcroix.R, output/)
+Projects/StThomas_Trap/ St. Thomas trap fishery case study, St. Thomas/St. John district
+                        (data/ = public data only, data_assumed/ = complete runnable set, data-raw/, run_stthomas.R, output/)
 docs/                   user manual, input dictionary, data acquisition, model description,
                         case study, references (Markdown + Quarto book)
 inst/legacy/            original proof-of-concept scripts and example figures
@@ -61,11 +62,12 @@ aggregate_mmsy(res, "guild")       # guild MMSY
 gear_allocation(res)$effort_ceilings
 ```
 
-St. Croix case study:
+St. Thomas case study (runs on `data_assumed/`; `data/` holds only publicly available values and
+`data/input_inventory.xlsx` lists which inputs exist and which must still be gathered):
 
 ```bash
-Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StCroix_Trap")'   # refresh API data
-Rscript Projects/StCroix_Trap/run_stcroix.R
+Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StThomas_Trap/data_assumed")'   # refresh API data
+TTM_DATA_DIR=data_assumed Rscript Projects/StThomas_Trap/run_stthomas.R
 ```
 
 ## Documentation
@@ -73,18 +75,18 @@ Rscript Projects/StCroix_Trap/run_stcroix.R
 | | |
 |---|---|
 | [User Manual](docs/user_manual.md) | installation, workflow, running, outputs, SPF hand-off |
-| [Input Data Dictionary](docs/input_dictionary.md) | every input, units, defaults, St. Croix values |
+| [Input Data Dictionary](docs/input_dictionary.md) | every input, units, defaults, St. Thomas values |
 | [Ecological Review](docs/ecological_review.md) | theory, expert and stakeholder gaps, and the processes added |
 | [Assumptions Register](docs/assumptions.md) | every assumption with its basis, type and test |
 | [Data Acquisition & Uncertainty](docs/data_acquisition.md) | APIs, override rules, propagated uncertainties |
 | [Model Description](docs/model_description.md) | equations, capabilities, assumptions |
-| [St. Croix Case Study](docs/case_study_stcroix.md) | application, results and data-replacement checklist |
+| [St. Thomas Case Study](docs/case_study_stthomas.md) | application, results and data-replacement checklist |
 | [Review Readiness](docs/review_readiness.md) | anticipated CIE critiques, evidence and open items |
 | [References](docs/references.md) | literature |
 
 Build the documentation as a book with `cd docs && quarto render`.
 
-> **Status.** The St. Croix case study uses public data throughout, with the remaining assumptions flagged.
+> **Status.** The St. Thomas case study covers the St. Thomas/St. John (STT/STJ) district, the unit in which logbook landings, SEDAR assessments, NCRMP surveys and the island-based FMP report the St. Thomas fishery. It uses public data throughout, with the remaining assumptions flagged.
 >
 > * **Public data:** published landings, effort and expansion factors (SEDAR documents; NOAA ACL monitoring); NCRMP reef-fish and benthic surveys; assessment MSY proxies; NCCOS habitat areas; Coral Reef Watch SST/DHW; satellite NPP; HURDAT2 hurricanes.
 > * **Still assumed:** pre-2012 landings composition, reef-fish gear splits, survey detectability and several ecological process magnitudes. Every input row carries a `data_status` flag.
