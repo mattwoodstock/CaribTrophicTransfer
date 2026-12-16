@@ -1,5 +1,5 @@
 # ==============================================================================
-# St. Croix formal global sensitivity analysis (Sobol' indices by data source)
+# St. Thomas formal global sensitivity analysis (Sobol' indices by data source)
 #   Rscript Projects/StThomas_Trap/run_sobol.R [N] [cores]
 # ==============================================================================
 args <- commandArgs(trailingOnly = TRUE)

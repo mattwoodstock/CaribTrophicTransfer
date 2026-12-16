@@ -1,5 +1,5 @@
 # ==============================================================================
-# St. Croix structural-uncertainty ensemble
+# St. Thomas structural-uncertainty ensemble
 # ==============================================================================
 # Runs the Baseline under alternative structural assumptions (MMSY fraction,
 # production shape, transfer efficiency, thermal effects, food-web fraction)

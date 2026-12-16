@@ -1,6 +1,6 @@
-# Data Needs: Status and Remaining Gaps (St. Croix Case Study)
+# Data Needs: Status and Remaining Gaps (St. Thomas Case Study)
 
-The St. Croix project now uses **public data** in place of almost all earlier placeholders: published landings, effort, expansion factors, survey biomass, assessment benchmarks and life history. This page records what was replaced, what remains assumed, and what is still needed.
+The St. Thomas project (St. Thomas/St. John district) uses **public data** in place of almost all earlier placeholders: published landings, effort, expansion factors, survey biomass, assessment benchmarks and life history. This page records what was replaced, what remains assumed, and what is still needed. The spreadsheet `Projects/StThomas_Trap/data/input_inventory.xlsx` lists every input cell as available, partly available or still to gather.
 
 The full list of requirements, with likely public and private sources for every FMP unit and the model's formal (Sobol') sensitivity to each source, is in **[Data Requirements, Sources and Model Sensitivity](data_requirements.md)**. Priorities below follow that analysis.
 
@@ -8,18 +8,20 @@ The full list of requirements, with likely public and private sources for every 
 
 | Input | Now from | Years |
 |---|---|---|
-| Lobster landings by gear | SEDAR91-DW-09 | 1975–2023 |
-| Queen triggerfish landings and trips by gear | SEDAR80-WP-10 (Martinez-Rivera et al. 2022) | 1998–2019 |
-| All-species landings and trips by gear | SEDAR80-WP-10 Tables 7–8 | 1998–2019 |
-| Landings by FMP unit | NOAA ACL monitoring (historical Reef Fish and Queen Conch FMPs; St. Croix FMP) | 2012–2024 |
-| Reporting expansion factor | SEDAR80-RD17 (Valle-Esquivel & Díaz 2004): 1.41 ± 32% | 1974–2002 |
-| Fishery-independent biomass, 12 reef-fish units | NCRMP St. Croix fish surveys, stratified estimator (NCEI 0224406, 0176080, 0216069, 0270582) | 2015–2021 |
-| Coral cover | NCRMP St. Croix benthic surveys (NCEI 0176081, 0215460, 0270849) | 2017–2021 |
-| Lionfish density | NCRMP St. Croix fish surveys | 2015–2021 |
-| No-take share of reef and pavement | NCRMP sample frame (Buck Island Reef NM; East End MP) | static |
-| Assessment benchmarks | Equilibrium MSY proxies: lobster 165,852 lb (SEDAR 91, 2025), QT 22,025 lb (QT SAR 2024) | — |
-| Validation indices | QT standardized visual survey (SEDAR80-WP-08), QT and lobster nominal CPUE | QT 1998–2019 (survey 2001–2019); lobster 1990–2023 |
-| QT life history | St. Croix QT SAR 2024 (M 0.18, K 0.15, L∞ 43 cm, L50 21.4 cm) | — |
+| Lobster landings by gear | SEDAR91-DW-08 | 1975–2023 |
+| Queen triggerfish landings and trips by gear | SEDAR80-WP-10 (Martinez-Rivera et al. 2022) Tables 3–5 | 2000–2019 |
+| All-species landings and trips by gear | SEDAR80-WP-10 Tables 3–5 | 2000–2019 |
+| Landings by FMP unit | NOAA ACL monitoring (historical Reef Fish FMP; St. Thomas and St. John FMP) | 2012–2024 |
+| Reporting expansion factor | SEDAR80-RD17 (Valle-Esquivel & Díaz 2004), STT/STJ: 1.49 ± 32% | 1983–2002 |
+| Fishery-independent biomass, 12 reef-fish units | NCRMP STT/STJ fish surveys, stratified estimator (NCEI archive) | 2013–2021 |
+| Coral cover | NCRMP STT/STJ benthic surveys | 2017–2021 |
+| Lionfish density | NCRMP STT/STJ fish surveys | 2013–2021 |
+| No-take share of reef and pavement | NCRMP sample frame (VI Coral Reef NM; St. Thomas East End Reserves) | static |
+| No-take share of deep hard bottom | Hind Bank Marine Conservation District, 41 km² (Nemeth 2005) | static |
+| Assessment benchmark | Equilibrium MSY proxy: lobster 129,918 lb (SEDAR 91 STT/STJ, 2025). The QT OFLs are not at equilibrium and are used for comparison only | — |
+| Trend and validation indices | QT standardized NCRMP index 2002–2019 (STT/STJ QT SAR Table 4); QT nominal CPUE 2000–2019; lobster nominal CPUE 1990–2023 | as listed |
+| QT life history | STT/STJ QT SAR 2024 (M 0.18, K 0.15, L∞ 43 cm, L50 21.4 cm) | — |
+| Lobster length–weight | SEDAR 91 STT/STJ SAR (female TIP fit, b = 2.138) | — |
 | Pelagic NPP | PFEG MODIS/VIIRS NPP ensemble (API); checks the computed index | satellite era |
 
 ## B. Still assumed (flagged in `data_status`)
@@ -28,14 +30,14 @@ The full list of requirements, with likely public and private sources for every 
 |---|---|---|---|---|
 | B1 | Survey detectability / availability | share of habitat use on the hard-bottom frame, CV 0.5 | paired visual–trap or video calibration; deep-shelf (30–100 m) surveys | **H** (survey factor ST 0.54 on total MMSY) |
 | B2 | Biomass of lobster, conch, deepwater snappers, yellowtail, pelagics | Opitz (1996) priors | DPNR/UVI lobster and conch surveys; SEAMAP-C; deepwater snapper index | **H** for those units |
-| B3 | Natural mortality and growth of unassessed units | FishBase (Then et al. 2015) | St. Croix otolith ages (SEFSC); TIP lengths | **H** (M ST 0.18; x ST 0.16) |
-| B4 | Landings by unit before 2012 (except lobster and QT) | all-species totals × 2012–2016 composition; 1983–1997 from expansion-report totals | SEFSC Caribbean Commercial Landings by species (confidential) | **H** for shallow snappers and angelfish (ST 0.3) |
-| B5 | Gear split of reef-fish landings (except lobster, QT) | expert shares | SEFSC CCL gear codes | M (choke-group allocation) |
-| B6 | Non-monitored groups after 2019 (boxfish, goatfish, wrasses, jacks, porgies) | 2016–2019 mean | SEFSC CCL | L |
-| B7 | Effort outside 1998–2019 | derived from landings per trip | DPNR/SEFSC trip reports | L |
+| B3 | Natural mortality and growth of unassessed units | FishBase (Then et al. 2015) | STT/STJ otolith ages (SEFSC); TIP lengths | **H** (M ST 0.18; x ST 0.16) |
+| B4 | Landings by unit before 2012 (except lobster and QT) | all-species totals × 2012–2016 composition; 1983–1999 scaled from expansion-report totals | SEFSC Caribbean Commercial Landings by species (confidential) | **H** for shallow snappers and angelfish (ST 0.3) |
+| B5 | Gear split of reef-fish landings (except lobster, QT) | expert shares carried over from the St. Croix case study | SEFSC CCL gear codes | M (choke-group allocation) |
+| B6 | Groups outside the STT/STJ FMP after 2019 (boxfishes, goatfishes, squirrelfishes) | 2016–2019 mean | SEFSC CCL | L |
+| B7 | Effort outside 2000–2019 | derived from landings per trip | DPNR/SEFSC trip reports | L |
 | B8 | Trap selectivity | L50 15 cm TL | TIP length compositions; mesh studies | M |
-| B9 | Benthic NPP, food-web fraction, transfer efficiency | literature values | St. Croix metabolism and food-web studies | M (lobster, deepwater units) |
-| B10 | East End Marine Park no-take share | 0.3 | GIS overlay of no-take zones | L |
+| B9 | Benthic NPP, food-web fraction, transfer efficiency | literature values | St. Thomas/St. John metabolism and food-web studies | M (lobster, deepwater units) |
+| B10 | St. Thomas East End Reserves no-take share; VI National Park treated as open | 0.3; 0 | GIS overlay of no-take zones | L |
 | B11 | Ecological-process magnitudes (nursery, herbivory, lionfish and Sargassum effects, ghost fishing, hurricane losses) | expert-informed | see [Ecological Review](ecological_review.md) | L for MMSY; M for projections |
 | B12 | Recreational and subsistence removals | none | household or recreational surveys | M |
 

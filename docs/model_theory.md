@@ -52,11 +52,11 @@ The other figures illustrate an equation using cited parameter values.
 | Thermal performance | Baseline | Supported | AquaMaps/FishBase temperature preferences; SST | No temperature effect (kept as a sensitivity variant) |
 | Fishing feedback on pools | Baseline | Supported | Landings | No multispecies interaction |
 | No-take areas | Baseline | Supported | MPA maps | — |
-| Depensation (Allee effect) | Optional, off | Established for conch | No St. Croix threshold | — |
+| Depensation (Allee effect) | Optional, off | Established for conch | No U.S. Caribbean threshold | — |
 | Open recruitment | Optional, off | Established | Imported share cannot be measured locally | — |
 | Nursery dependence | Optional, off | Supported | No elasticity estimates | — |
 | Habitat refuge, coral dynamics, herbivory feedback | Optional, off | Supported | Elasticities unknown | — |
-| Ghost fishing | Optional, off | Supported | St. Croix loss rates and efficiency unknown | — |
+| Ghost fishing | Optional, off | Supported | STT/STJ loss rates and efficiency unknown | — |
 | Hurricane losses | Optional, off | Supported | Event-specific losses largely unknown | — |
 | Fixed immigration | Optional, off | Weak | None | — |
 | Extra process error | Optional, off | Redundant with recruitment deviations | — | — |
@@ -85,7 +85,7 @@ The other figures illustrate an equation using cited parameter values.
 **Why this design and not the alternatives.**
 
 * **Catch-only methods** (Martell & Froese 2013; Froese et al. 2017) estimate MSY from catch history and a resilience prior. In the U.S. Caribbean, catch histories are short and heavily affected by reporting changes, and these methods do not respond to habitat or ocean change. CaribTTM keeps a catch-only comparator (Section 19 of the Model Description) as an independent check.
-* **Ecopath with Ecosim** (Christensen & Walters 2004) needs biomass, P/B, Q/B and a full diet matrix for every group, and a mass-balanced base year. The only Caribbean reef Ecopath model (Opitz 1996) dates from the 1980s and is not specific to St. Croix. CaribTTM uses it as a source of priors (P/B, diets), not as a structure.
+* **Ecopath with Ecosim** (Christensen & Walters 2004) needs biomass, P/B, Q/B and a full diet matrix for every group, and a mass-balanced base year. The only Caribbean reef Ecopath model (Opitz 1996) dates from the 1980s and is not specific to St. Thomas. CaribTTM uses it as a source of priors (P/B, diets), not as a structure.
 * **Single-species assessments** exist for only a few U.S. Caribbean stocks: spiny lobster (SEDAR 57/91), queen triggerfish (SEDAR 80), and yellowtail snapper and stoplight parrotfish (SEDAR 84). The TTM supplies ecosystem-based limits for the many unassessed groups, as set out in SEDAR103-DW-20.
 
 ---
@@ -229,7 +229,7 @@ For most stocks, 0.5 is an upper bound.
 * **F_MSY/M** ranges from 0.82 (red porgy) to 3.0 (blueline tilefish), with a median of 1.7. That is above the meta-analytic teleost mean of 0.87 (Zhou et al. 2012). Assessed F is the apical F on fully selected ages, while M applies to all ages.
 * **x** ranges from 0.14 (red porgy) to 0.30 (red grouper) for five of the six stocks where it can be calculated, with a median of 0.25. The exception is blueline tilefish, at 0.54. The mean-recruitment black sea bass assessment gives 0.08.
 
-All but one stock is well below Gulland's 0.5. These values confirm the range of the per-recruit priors the model uses for St. Croix groups (x = 0.17–0.31; Model Description, Section 8).
+All but one stock is well below Gulland's 0.5. These values confirm the range of the per-recruit priors the model uses for St. Thomas groups (x = 0.17–0.31 for fishes; Model Description, Section 8).
 
 **How the model sets x.** Published MSY exists for only a few southeast species. No U.S. Caribbean assessment estimates MSY directly, and Gulf and Caribbean SEDAR benchmark tables report F as a harvest rate rather than instantaneous F, so they are not plotted in Figure T4 (see Section 7), and none of the model groups is a single assessed stock. So the model derives x for each group with `life_history_xmsy()`, a Beverton–Holt per-recruit calculation from documented growth, maturity and M and a steepness prior h ~ N(0.75, 0.1) (Myers et al. 1999; Shertzer & Conn 2012). The published assessments above are the empirical check on that calculation.
 
@@ -331,7 +331,7 @@ What the published values show:
 * **SPR proxies are not MSY.** Southeast SPR-proxy ratios cover 0.20–0.48 (median 0.28). For Gulf red grouper, the two benchmark tables in the same report differ by a factor of two: 0.20 at F30% SPR and 0.39 at MSY. MSY is equivalent to 47% SPR in that assessment.
 * **The U.S. Caribbean has no MSY-based value.** All Caribbean assessments use SPR proxies, and many fix steepness at 0.95–0.99. Their ratios (0.22–0.29) therefore restate the proxy and the assumed steepness, as the B–H check shows. They cannot be used to estimate n for Caribbean stocks.
 
-These ratios match the values the per-recruit calculation gives St. Croix groups (B_MSY/B₀ ≈ 0.32–0.38; Model Description, Section 8). That agreement is the check on using per-recruit theory for unassessed groups.
+These ratios match the values the per-recruit calculation gives St. Thomas groups (B_MSY/B₀ ≈ 0.29–0.38; Model Description, Section 8). That agreement is the check on using per-recruit theory for unassessed groups.
 
 ![Published reference points across U.S. stocks](figures/theory/th06_us_reference_points.png)
 
@@ -416,7 +416,7 @@ $$
 \phi(T) = \frac{\exp[-\tfrac12((T - T_{opt})/\sigma_T)^2]}{\exp[-\tfrac12((\bar T - T_{opt})/\sigma_T)^2]}
 $$
 
-**Theory.** Ectotherm performance rises to a thermal optimum and then falls. Species occupy thermal niches that can be described by their realized temperature range (AquaMaps/FishBase preferences). St. Croix sits near or above the optimum for many reef groups, so warming lowers their production.
+**Theory.** Ectotherm performance rises to a thermal optimum and then falls. Species occupy thermal niches that can be described by their realized temperature range (AquaMaps/FishBase preferences). The U.S. Virgin Islands sit near or above the optimum for many reef groups, so warming lowers their production.
 
 **Why baseline, despite only "supported" theory.**
 
@@ -461,7 +461,7 @@ Each optional process is switched on with its `process_*` key in `settings.csv`,
 
   The earlier sigmoid form cut production by about 25% at B_MSY (panel a). The simulated stock could then never produce the MMSY the model reported, so the form was replaced.
 * **Why off.**
-  * There is no St. Croix estimate of θ.
+  * There is no U.S. Caribbean estimate of θ.
   * Depensation does not change MMSY, only simulated status and projections at low biomass.
 * **Data to switch it on.** A critical adult density divided by the unfished adult density from a survey.
 
@@ -474,7 +474,7 @@ Each optional process is switched on with its `process_*` key in `settings.csv`,
 ### 12.3 Nursery dependence — `process_nursery`
 
 * **Theory.** Juveniles of several reef species depend on seagrass and mangrove nurseries (Nagelkerken et al. 2002; Mumby et al. 2004).
-* **Why off.** The elasticity of adult capacity to nursery area has not been estimated for any St. Croix group.
+* **Why off.** The elasticity of adult capacity to nursery area has not been estimated for any U.S. Virgin Islands group.
 * **Data to switch it on.** Juvenile density by nursery habitat, linked to adult density, or a time series of nursery area against recruitment.
 
 ### 12.4 Habitat refuge, coral dynamics and herbivory feedback — `process_habitat_refuge`, `process_coral_dynamics`, `process_herbivory_feedback`
@@ -489,7 +489,7 @@ Each optional process is switched on with its `process_*` key in `settings.csv`,
 ### 12.5 Ghost fishing — `process_ghost_fishing`
 
 * **Theory.** Lost traps continue to catch fish (Renchen et al. 2010; Clark et al. 2012; Arthur et al. 2014).
-* **Why off.** St. Croix trap-loss rates, ghost-fishing efficiency and decay have not been measured. Values transferred from St. Thomas and St. John are uncertain.
+* **Why off.** Trap-loss rates, ghost-fishing efficiency and decay have not been measured for the current St. Thomas/St. John fishery; published USVI values are dated and uncertain.
 * **Data to switch it on.** Trap-loss rates from logbooks or surveys, and ghost-catch rates from field studies.
 
 ### 12.6 Hurricane losses — `process_disturbances`

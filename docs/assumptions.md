@@ -1,12 +1,12 @@
 # Assumptions Register
 
-This register lists every assumption in CaribTTM and the St. Croix case study. Each row gives:
+This register lists every assumption in CaribTTM and the St. Thomas case study (St. Thomas/St. John district). Each row gives:
 * the value or form used;
 * its **basis** (a citation where one exists, or "expert judgement");
 * its **type**;
 * how its influence is **tested** and what would **replace** it.
 
-Each input row also carries its own `data_status` and `reference` columns in `Projects/StThomas_Trap/data/` (see [St. Croix Input Values](stthomas_input_values.md)).
+Each input row also carries its own `data_status` and `reference` columns in `Projects/StThomas_Trap/data/` (see [St. Thomas Input Values](stthomas_input_values.md)).
 
 **Type legend:**
 * **T**: standard theory or a model form from the literature.
@@ -61,7 +61,7 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 
 | ID | Assumption | Value / form | Basis | Type | Tested / replaced by |
 |---|---|---|---|---|---|
-| B1 | Reported landings understate removals by a constant factor | 1.41 ± 32% | St. Croix expansion factors 1974–2002 (SEDAR80-RD17, Valle-Esquivel & Díaz 2004); assumed constant after 2002 | D/E | CV; Sobol' factor `landings`; data need A3 |
+| B1 | Reported landings understate removals by a constant factor | 1.49 ± 32% | STT/STJ expansion factors 1983–2002 (SEDAR80-RD17, Valle-Esquivel & Díaz 2004); assumed constant after 2002 | D/E | CV; Sobol' factor `landings`; data need A3 |
 | B2 | Landings and effort records have lognormal observation error | CV 0.2 / 0.1 | Expert judgement for self-reported trip tickets | E | CV |
 | B3 | Catchability is constant and estimated from the last 3 historical years; projected F = qE | — | Standard effort-driven projection | S/E | MSE robustness |
 | B4 | No-take areas remove a fixed share of each habitat from fishing. Historical catch is capped at 90% of fishable biomass per month, implicitly allowing spillover. | from the NCRMP sample frame | Buck Island Reef NM is all no-take (data). The no-take share of the East End Marine Park is assumed to be 0.3. | D/E | Scenario MPA_expansion; data need G2 |
@@ -87,11 +87,11 @@ Each input row also carries its own `data_status` and `reference` columns in `Pr
 | C10 | **NCRMP absolute biomass anchors the energy partition of surveyed groups** (2015–2019; 2021 held out) | detectability q ~ lognormal(habitat-use share on the survey frame, CV 0.5) | Stratified estimator (Cochran 1977). The detectability prior (share of habitat use on reef and pavement, full detectability within the frame) is an assumption. | D/E | Sobol' factor `biomass_surveys`; 2021 validation; residual misfit penalized (SD 0.1) |
 | C11 | The 2017 NCRMP survey uses the 2019 sample frame (NTOT) | — | The 2017 data package has no NTOT table | E | Small effect: frames differ by < 2% (2015 231.5 km², 2019 and 2021 235.3 km²) |
 | C12 | Landings composition before 2012 equals the 2012–2016 species-group shares. Totals for 1983–1997 come from expansion-report totals; non-monitored groups after 2019 equal their 2016–2019 mean. | — | No species-level public landings before 2012 (except QT and lobster) | E | Sobol' factor `landings`; data need A1 |
-| C13 | Gear split of reef-fish landings (other than QT and lobster) | expert shares by group | No public gear split by species group | E | Data need A1 |
+| C13 | Gear split of reef-fish landings (other than QT and lobster) | expert shares by group, carried over from the St. Croix case study | No public gear split by species group for STT/STJ | E | Data need A1 |
 | C14 | Queen conch landings are cleaned meat from 2004 and are converted to soft-tissue (uncleaned meat) weight by ×1.5 | CV 0.15 | SEDAR 14 (cleaned → uncleaned 1.5); DPNR 3 cleaned or 2 uncleaned meats per lb. Some landings are still reported uncleaned (Regulatory Amendment 2, 2013). | D/E | Sobol' factor `landings` |
-| C15 | The 2010–2011 NE St. Croix conch survey represents island-wide conch habitat | soft bottom 2.53, hard bottom 0.22 t km⁻² (soft tissue); 266 t; q prior 1, CV 0.7 | Doerr & Hill (2018). The study area includes Buck Island Reef NM, where densities are higher, so island-wide biomass may be lower. Expanding to the island is an assumption. | D/E | Survey anchor; data need: island-wide conch survey |
+| C15 | Queen conch is an unharvested, uncalibrated group in St. Thomas/St. John | harvest_allowed = FALSE; no survey anchor | Harvest is prohibited in STT/STJ federal waters (NOAA ACL monitoring, STT/STJ FMP). The only USVI conch density survey (Doerr & Hill 2018) covered northeastern St. Croix, so it is not used. | D | Data need: STT/STJ conch survey |
 | C16 | Queen conch reproduction is depensatory: surplus production is scaled by min(1, (B/K)/θ) (linear decline below the critical biomass; the earlier sigmoid form cut production at B_MSY) **[Optional; off in the baseline: `process_allee`]** | θ = 0.2 K, CV 0.5 | Mating ceases below ~50 adults ha⁻¹ (Stoner & Ray-Culp 2000). θ as a fraction of K is an assumption. | L/E | Allee option; data need |
-| C17 | Spiny lobster absolute scale is calibrated to the SEDAR 91 St. Croix MSY proxy | 165,852 lb whole weight, CV 0.25 | SEDAR 91 (2025), Framework Action 4. No fishery-independent lobster index was accepted. | S/E | Leave-one-benchmark-out |
+| C17 | Spiny lobster absolute scale is calibrated to the SEDAR 91 St. Thomas/St. John MSY proxy | 129,918 lb whole weight (58.93 t), CV 0.25 | SEDAR 91 STT/STJ SAR (2025) Table 8.4. No fishery-independent lobster index was accepted. | S/E | Leave-one-benchmark-out |
 
 ## D. Decision tools
 

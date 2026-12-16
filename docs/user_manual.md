@@ -40,10 +40,10 @@ proj <- read_ttm_project("Projects/MyIsland")
 Download API-available inputs (SST, DHW, satellite NPP, habitat areas, hurricanes), then run:
 
 ```r
-acquire_project_data("Projects/StThomas_Trap")   # writes Projects/StThomas_Trap/data/acquired/
+acquire_project_data("Projects/StThomas_Trap/data_assumed")   # writes Projects/StThomas_Trap/data_assumed/acquired/
 ```
 
-St. Croix case study (from the repository root):
+St. Thomas case study (from the repository root):
 
 ```bash
 Rscript Projects/StThomas_Trap/run_stthomas.R
@@ -100,7 +100,7 @@ Recommended steps for a new island or region:
 | `acquire_project_data(dir)` | download API inputs to `data/acquired/` |
 | `fetch_erddap_series()`, `fetch_npp_ensemble()`, `fetch_opendap_series()`, `fetch_copernicus_series()`, `fetch_nccos_habitat_areas()`, `fetch_hurdat2()` | individual API helpers |
 
-**Run time.** One simulation of the 29-group, 8-habitat St. Croix model over 46 years takes about 0.07 s. `run_ttm` simulates the Baseline for every prior draw, applies SIR, and then runs the other scenarios only for the retained draws. A 1,000-draw, 7-scenario run takes a few minutes. Use ≥ 5,000 draws for final analyses with SIR.
+**Run time.** One simulation of the 29-group, 8-habitat St. Thomas model over 46 years takes about 0.07 s. `run_ttm` simulates the Baseline for every prior draw, applies SIR, and then runs the other scenarios only for the retained draws. A 1,000-draw, 7-scenario run takes a few minutes. Use ≥ 5,000 draws for final analyses with SIR.
 
 **Changing settings in R:**
 
@@ -119,8 +119,8 @@ Any annual covariate can enter through `env_covariates.csv`. To derive one from 
 ```r
 # GLORYS12 monthly bottom temperature (or MOM6-NWA12 'tob'/'tos', OISST 'sst', CRW 'degree_heating_week')
 g <- read_gridded_netcdf("glorys_monthly.nc", var = "bottomT",
-                         lon_range = c(-65.1, -64.4), lat_range = c(17.6, 17.9))
-sst <- aggregate_gridded_covariate(g, polygon = stx_shelf_polygon, fun = "mean",
+                         lon_range = c(-65.1, -64.6), lat_range = c(18.15, 18.45))
+sst <- aggregate_gridded_covariate(g, polygon = stt_shelf_polygon, fun = "mean",
                                    variable = "bottom_temp")
 # satellite NPP ensemble (mg C m-2 d-1 per cell): integrate cell production first, then sum
 ```

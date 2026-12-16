@@ -33,7 +33,7 @@
 
 {{INCLUDE:assumptions.md,1}}
 
-# Appendix C. Complete St. Croix input tables {-}
+# Appendix C. Complete St. Thomas input tables {-}
 
 The tables below are generated from `Projects/StThomas_Trap/data/` and are the inputs used for the results in Section 10.
 
@@ -53,7 +53,7 @@ CaribTTM is an R package. Its source files and exported functions are listed bel
 
 {{AUTO:code_inventory}}
 
-To reproduce the St. Croix results, run from the repository root:
+To reproduce the St. Thomas results, run from the repository root:
 
 ```
 Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StThomas_Trap")'   # optional: refresh API data

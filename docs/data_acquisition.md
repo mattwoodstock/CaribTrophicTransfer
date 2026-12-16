@@ -16,7 +16,7 @@
 | Benthic habitat area | NOAA NCCOS benthic habitat maps (ArcGIS REST; USVI 2002 = layer 6, Puerto Rico 2002 = layer 11) | `fetch_nccos_habitat_areas()`, `map_habitat_classes()` | per-class mapping CV |
 | Hurricane disturbances | NOAA NHC HURDAT2 Atlantic best tracks | `fetch_hurdat2()`, `hurricane_disturbances()` | intensity CV |
 
-**Server availability during development (Nov 2026).** PFEG CoastWatch reset connections and PSL THREDDS returned HTTP 429 from the cloud container. The defaults were therefore switched to equivalent, commonly used products on NOAA PIFSC OceanWatch and NESDIS CoastWatch, all of which were tested live. The PFEG, MOM6 and GLORYS fetchers remain available. In the St. Croix `data_sources.csv` they are disabled.
+**Server availability during development (Nov 2026).** PFEG CoastWatch reset connections and PSL THREDDS returned HTTP 429 from the cloud container. The defaults were therefore switched to equivalent, commonly used products on NOAA PIFSC OceanWatch and NESDIS CoastWatch, all of which were tested live. The PFEG, MOM6 and GLORYS fetchers remain available. In the St. Thomas `data_sources.csv` they are disabled.
 
 **Not automated (no public API):**
 
@@ -84,20 +84,20 @@ I = \underbrace{\min\!\Big(1, \max\!\big(0, \tfrac{V_{max}-34}{137-34}\big)\Big)
 \underbrace{\begin{cases}1 & d \le d_{core} \\ e^{-(d-d_{core})/d_{decay}} & d > d_{core}\end{cases}}_{\text{distance at closest approach}}
 $$
 
-$V_{max}$ is the maximum sustained wind (kt) near closest approach, and $d$ is the distance (km). The NPP, habitat-quality, effort and production losses are copied from the template event and scaled by $I$. For St. Croix (1983–2024) this gives the following intensities:
+$V_{max}$ is the maximum sustained wind (kt) near closest approach, and $d$ is the distance (km). The NPP, habitat-quality, effort and production losses are copied from the template event and scaled by $I$. For St. Thomas/St. John (1983–2024) this gives the following intensities:
 
 | Storm | Intensity |
 |---|---|
-| Maria 2017 (47 km, 150 kt) | 1.00 |
-| Lenny 1999 | 0.98 |
-| Hugo 1989 | 0.84 |
-| Georges 1998 | 0.54 |
-| Marilyn 1995 | 0.54 |
-| Irma 2017 | 0.54 |
-| Omar 2008 | 0.36 |
-| Dorian 2019 | 0.30 |
-| Irene 2011 | 0.25 |
-| Jeanne 2004 | 0.20 |
+| Irma 2017 | 1.00 |
+| Hugo 1989 | 0.63 |
+| Marilyn 1995 | 0.59 |
+| Maria 2017 | 0.59 |
+| Georges 1998 | 0.48 |
+| Lenny 1999 | 0.42 |
+| Bertha 1996 | 0.40 |
+| Dorian 2019 | 0.35 |
+| Omar 2008 | 0.33 |
+| Earl 2010 | 0.32 |
 
 Weaker events are also included.
 
@@ -163,4 +163,4 @@ $$
 * $Z_{eu}$ is the euphotic depth from total chlorophyll (Morel & Berthon 1989).
 * $D_{irr}$ is the day length.
 
-PAR gaps (before SeaWiFS, after the MODIS record) are filled with the monthly climatology. The pelagic **index** is the mean of each algorithm's own anomaly (value / its long-term mean), so differences in absolute level between algorithms do not inflate index uncertainty. The absolute level is also reported (`npp_pelagic_index_abs`, about 130–240 g C m⁻² yr⁻¹ for the St. Croix shelf + buffer). It is higher than the regional open-ocean value of about 85 used in SEDAR103-DW-20, partly because bottom reflectance in optically shallow water biases satellite chlorophyll upward. The case study therefore keeps 85 as the user-specified absolute level.
+PAR gaps (before SeaWiFS, after the MODIS record) are filled with the monthly climatology. The pelagic **index** is the mean of each algorithm's own anomaly (value / its long-term mean), so differences in absolute level between algorithms do not inflate index uncertainty. The absolute level is also reported (`npp_pelagic_index_abs`, about 210–320 g C m⁻² yr⁻¹ for the St. Thomas/St. John shelf + buffer). It is higher than the regional open-ocean value of about 85 used in SEDAR103-DW-20, partly because bottom reflectance in optically shallow water biases satellite chlorophyll upward. The case study therefore keeps 85 as the user-specified absolute level.

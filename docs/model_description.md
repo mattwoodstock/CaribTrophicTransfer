@@ -236,14 +236,14 @@ $$
 $$
 
 * With $x = 0.5$ this is **Gulland's (1971) estimator**, MSY = 0.5 · M · B₀. Because $K = P/M$, MMSY = $x \cdot P$: a fixed fraction of the production the energy budget supplies to the group.
-* **Production shape.** The dynamics use **Pella–Tomlinson** surplus production (Pella & Tomlinson 1969; Fletcher 1978) with MSY = $x\,M\,K$ at $B_{MSY} = \beta K$. The shape $n$ solves $n^{1/(1-n)} = \beta$ (`bmsy_k`). St. Croix uses each group's per-recruit $B_{MSY}/B_0$ ≈ 0.32–0.38, so the dynamics and the reference point share one theory. With $\beta = 0.5$ ($n = 2$) this is exactly Schaefer, $r = 4xM$, MSY = $rK/4$. The equation is integrated exactly: $y = (B/K)^{1-n}$ obeys $dy/dt = -\rho\,(y-1)$ with $\rho = n^{n/(n-1)}\,x\,M$. Status is reported as $B/(\beta K)$.
+* **Production shape.** The dynamics use **Pella–Tomlinson** surplus production (Pella & Tomlinson 1969; Fletcher 1978) with MSY = $x\,M\,K$ at $B_{MSY} = \beta K$. The shape $n$ solves $n^{1/(1-n)} = \beta$ (`bmsy_k`). St. Thomas uses each group's per-recruit $B_{MSY}/B_0$ ≈ 0.32–0.38, so the dynamics and the reference point share one theory. With $\beta = 0.5$ ($n = 2$) this is exactly Schaefer, $r = 4xM$, MSY = $rK/4$. The equation is integrated exactly: $y = (B/K)^{1-n}$ obeys $dy/dt = -\rho\,(y-1)$ with $\rho = n^{n/(n-1)}\,x\,M$. Status is reported as $B/(\beta K)$.
 * **Life-history priors for x.** Age-structured theory shows MSY/(M·B₀) depends on growth, maturity, gear selectivity and stock–recruit steepness. Gulland's 0.5 is an upper bound (Beddington & Cooke 1983; Clark 1991; Zhou et al. 2012). `life_history_xmsy()` derives a prior for each group with a Beverton–Holt per-recruit model:
   - von Bertalanffy growth and length–weight from FishBase;
   - maturity at $L_m$ (Froese & Binohlan 2000);
   - trap retention $L_c$;
   - steepness $h \sim N(0.75, 0.1)$ (Myers et al. 1999; Shertzer & Conn 2012).
 
-  It returns x, F_MSY/M and B_MSY/B₀ (`data-raw/build_life_history_priors.R` for St. Croix: x = 0.17–0.31, B_MSY/B₀ ≈ 0.33–0.36). Queen conch keeps 0.4 to reflect depensation.
+  It returns x, F_MSY/M and B_MSY/B₀ (`data-raw/build_life_history_priors.R` for St. Thomas: x = 0.17–0.31 for fishes and 0.36 for lobster, B_MSY/B₀ ≈ 0.29–0.38).
 * The original SEDAR103-DW-20 form (x = 0.5 on P/B) is kept as the structural-ensemble variant `gulland_PB`.
 * `production_p50_t` in the outputs reports total production (the slide formula, x = 1) for comparison.
 
@@ -275,7 +275,7 @@ where $g_i$ is the Pella–Tomlinson production function above (logistic when `b
 ### Catch
 
 * **Historical period:** catch = reported landings (lb → t) × `catch_expansion`. Catch is capped at 90% of the **fishable** biomass within any sub-step. The fishable fraction is $f_i = 1 - \sum_h u_{ih}\,\text{closed}_h$, where `closed_fraction` is the no-take (MPA) share of habitat h. The expansion factor addresses under-reporting (≈2.0 in Puerto Rico; unquantified in the USVI) and carries a CV.
-* **Projection period:** effort-driven. $F_{gi}(t) = q_{gi}E_g(t)$, where catchability $q_{gi}$ is estimated draw by draw from the last `q_years` of history. Each sub-step catch is $B(1-e^{-F/S})$. Groups with `harvest_allowed = FALSE` (e.g., Parrotfish 1 in St. Croix) have $F = 0$.
+* **Projection period:** effort-driven. $F_{gi}(t) = q_{gi}E_g(t)$, where catchability $q_{gi}$ is estimated draw by draw from the last `q_years` of history. Each sub-step catch is $B(1-e^{-F/S})$. Groups with `harvest_allowed = FALSE` (e.g., Parrotfish 1 and queen conch in St. Thomas/St. John) have $F = 0$.
 * Effort $E_g(t)$ is the reference effort (mean of the last `q_years`) times scenario and disturbance multipliers. For example, trap losses after a major hurricane recover with a half-life.
 * **No-take areas.** Projected F is scaled by $f_i(t)/f_i^{ref}$, so expanding a no-take area (`closed_fraction` scenario driver) reduces exploitation of the groups that use it.
 * **Effort dynamics.** With `effort_response` = ε > 0 (setting or scenario driver), effort follows profitability. Each year it is multiplied by $(\text{CPUE}_{t-1}/\text{CPUE}_{ref})^{ε}$, bounded at 0.2–3× (open-access dynamics; Smith 1969).
@@ -363,7 +363,7 @@ The full list, with values, sources, assumption type and how each is tested, is 
 
 | Input | Source | How it is derived |
 |---|---|---|
-| FMP fish partition priors (biomass density) | Opitz (1996) Table 3.6: species biomass in Virgin Islands reef environments | Summed to St. Croix FMP complexes, then multiplied by Opitz's own mass-balance adjustment for reef fish (balanced / raw biomass of fish groups 1–27 = 123.9 / 519.3 = 0.239). Large Scaridae as a check: 18.0 g m⁻² derived vs 18.98 balanced |
+| FMP fish partition priors (biomass density) | Opitz (1996) Table 3.6: species biomass in Virgin Islands reef environments | Summed to FMP complexes, then multiplied by Opitz's own mass-balance adjustment for reef fish (balanced / raw biomass of fish groups 1–27 = 123.9 / 519.3 = 0.239). Large Scaridae as a check: 18.0 g m⁻² derived vs 18.98 balanced |
 | Lobster and non-fishery biomass, P/B | Opitz (1996) Table 3.22 (balanced 50-box Caribbean reef model) | Matched groups; biomass-weighted P/B |
 | P/B of FMP fish | Opitz (1996) balanced P/B and FishBase empirical M (Then et al. 2015 growth estimator; L∞ from Lmax via Froese & Binohlan 2000) | Geometric mean; CV = max(0.25, \|log ratio\| / 2), so disagreement between sources widens the prior |
 | Diet / trophic level | FishBase trophic levels | Diet vectors shifted up the trophic-level pools until the implied TL equals the FishBase TL |
@@ -385,7 +385,7 @@ With many harvested groups, each draw must support every group's landings simult
 
 Only groups whose prior conflicts with their own data are adapted: a group keeps its prior when its own-likelihood weights already have an effective sample size above half the draws. This avoids needless importance-correction variance.
 
-**Fishery focus.** `sir_feasibility_groups` limits which groups constrain the calibration. In the St. Croix case it is `trap`: the 13 trap-relevant FMP groups (at least 25% of landings from fish or lobster traps) plus the assessed stocks. Queen conch, deepwater snappers, pelagics, yellowtail snapper and jacks remain in the food web, consuming energy, and their landings are still removed. They do not constrain the posterior, so sampling effort concentrates on the trap fishery. Dive and hook-and-line removals of trap species (e.g., about 55% of lobster) are retained, because they determine total mortality.
+**Fishery focus.** `sir_feasibility_groups` limits which groups constrain the calibration. In the St. Thomas case it is `trap`: the trap-relevant FMP groups (at least 25% of landings from fish or lobster traps) plus the assessed stocks. Queen conch (unharvested in STT/STJ), deepwater snappers, pelagics, yellowtail snapper and jacks remain in the food web, consuming energy, and their landings are still removed. They do not constrain the posterior, so sampling effort concentrates on the trap fishery. Dive and hook-and-line removals of trap species (e.g., about 55% of lobster) are retained, because they determine total mortality.
 
 **Parallel sampling.** Stage-1 draws run in parallel (`cores`) using independent L'Ecuyer-CMRG random-number streams per draw. Results are identical for any number of cores (unit-tested).
 
@@ -433,7 +433,7 @@ $$
 | Column | Meaning | Default |
 |---|---|---|
 | `hyperstability` | β < 1: CPUE declines more slowly than abundance (aggregation, trap saturation; Harley et al. 2001) | 1 |
-| `creep` | annual catchability increase c for fishery-dependent CPUE (technology, skill; Palomares & Pauly 2019) | `settings$effort_creep` (St. Croix 0.02) for indices with `fishery_dependent = TRUE` (default: names containing "CPUE"), else 0 |
+| `creep` | annual catchability increase c for fishery-dependent CPUE (technology, skill; Palomares & Pauly 2019) | `settings$effort_creep` (St. Thomas 0.02) for indices with `fishery_dependent = TRUE` (default: names containing "CPUE"), else 0 |
 | `type` | `relative` (q profiled out analytically) or `absolute` (index in tonnes, e.g., NCRMP density × habitat area) | relative |
 | `q_prior`, `q_cv` | for absolute indices: lognormal prior on detectability or availability; the conditional MAP of log q is used together with its prior penalty | 1, 0.5 |
 
@@ -484,7 +484,7 @@ Anchored groups are excluded from the adaptive proposal. Survey uncertainty (sam
 * **`sobol_analysis()`** computes grouped Sobol' first-order (Saltelli et al. 2010) and total-order (Jansen 1999) indices of log reference-year MMSY. There are 21 factors, each the set of inputs informed by one data source (`sobol_factors()`; Jacques et al. 2006). The design is N(k + 2) runs, with bootstrap 90% intervals. Survey anchoring is applied inside each evaluation.
 * **`data_influence()`** removes each likelihood component of the calibrated posterior in turn (each benchmark, each index, the catch-feasibility constraint), re-weights, and reports the shift in median MMSY and the change in interval width.
 
-Together they answer two different questions: which data would most reduce *prior* uncertainty, and which data currently drive the *calibrated* answer. Results for St. Croix are in `docs/data_requirements.md`.
+Together they answer two different questions: which data would most reduce *prior* uncertainty, and which data currently drive the *calibrated* answer. Results for St. Thomas are in `docs/data_requirements.md`.
 
 ## 23. Recruitment variability conditioned on survey trends
 
@@ -507,5 +507,5 @@ The biomass-dynamic core is a low-pass filter: environmental change acts on carr
 * **Landings conversion.** Reported landings can be in a different weight basis from model biomass. For example, queen conch is reported as cleaned meat, while the model holds soft-tissue weight. The group columns `landings_conversion`, `landings_conversion_cv` and `landings_conversion_from` give a multiplier, its uncertainty and the first year it applies. The multiplier is drawn once per draw and applied to historical catch and the catch-only comparator. `benchmark_comparison()` converts benchmarks such as ACLs to the same basis (`value_model_lb`).
 * **Depensation (Allee effect; optional, off by default: `process_allee`).** For groups with `allee_threshold` θ > 0 (critical biomass as a fraction of K; CV `allee_threshold_cv`), surplus production in each sub-step is multiplied by $\min(1, (B/K)/θ)$: no effect at or above θ, and a linear decline to zero below it. Queen conch mating ceases below a critical adult density (about 50 adults ha⁻¹; Stoner & Ray-Culp 2000). The effect is off in the baseline because:
   * it changes only the simulated biomass path, status and projections, not MMSY;
-  * there is no St. Croix estimate of θ (it can be set from the critical density divided by the unfished adult density from a survey);
+  * there is no U.S. Caribbean estimate of θ (it can be set from the critical density divided by the unfished adult density from a survey);
   * the earlier sigmoid form, $(B/K)^2/((B/K)^2+θ^2)$, cut production by about 25% at $B_{MSY}$, well above the threshold, so the simulated stock could not produce the MMSY the model reported.

@@ -1,6 +1,6 @@
 # Review Readiness: Anticipated CIE Critiques and Responses
 
-This page anticipates the questions a Center for Independent Experts (CIE) panel is likely to ask of CaribTTM and the St. Croix trap case study. For each, it gives the response, the evidence (file or figure in `Projects/StThomas_Trap/output/`), and what remains open. Numbers come from the main run with public St. Croix data (18,000 prior draws, ESS 178), the formal Sobol' analysis (6,600 evaluations) and the 14-variant structural ensemble.
+This page anticipates the questions a Center for Independent Experts (CIE) panel is likely to ask of CaribTTM and the St. Thomas trap case study. For each, it gives the response, the evidence (file or figure in `Projects/StThomas_Trap/output/`), and what remains open. Numbers come from the main run with public St. Croix data (18,000 prior draws, ESS 178), the formal Sobol' analysis (6,600 evaluations) and the 14-variant structural ensemble.
 
 **Status legend:** ✅ addressed with evidence · ◐ addressed, but depends on a flagged assumption · ⬜ open (needs data)
 
@@ -77,7 +77,7 @@ This page anticipates the questions a Center for Independent Experts (CIE) panel
 1. Calibrate NCRMP detectability (diver–trap or video comparison) and survey the 30–100 m shelf. This is the largest source of MMSY variance and the likely cause of the queen triggerfish scale mismatch.
 2. Obtain lobster, conch and deepwater-snapper biomass surveys.
 3. Enter confidential species-level landings by gear (SEFSC CCL) to replace the pre-2012 composition reconstruction.
-4. Add St. Croix otolith ages and TIP lengths for natural mortality, growth and selectivity.
+4. Add St. Thomas/St. John otolith ages and TIP lengths for natural mortality, growth and selectivity.
 5. Adopt a status criterion for management advice that separates fishing from natural variability (dynamic B₀ or smoothed status), and investigate the operating models in which shallow snappers, angelfishes and porgies are depleted by the reconstructed historical landings.
 7. Rerun the structural ensemble with the recruitment component (it predates it).
 6. Replace the process-magnitude placeholders (nursery, herbivory, lionfish, *Sargassum*, ghost fishing, hurricane losses) through structured expert elicitation and fishers' knowledge.

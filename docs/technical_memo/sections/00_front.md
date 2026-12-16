@@ -1,17 +1,19 @@
 ---
 title: "CaribTTM: A Habitat-Resolved Trophic Transfer Model for Multispecies Sustainable Yield in U.S. Caribbean Fisheries"
-subtitle: "Model description, data, uncertainty and validation, with application to the St. Croix trap fishery"
+subtitle: "Model description, data, uncertainty and validation, with application to the St. Thomas trap fishery (St. Thomas/St. John district)"
 author: "Technical Memorandum: draft for internal and Center for Independent Experts review"
 date: "Draft of November 2026"
 lang: en-US
 ---
 
-**Suggested citation.** [Authors]. 2026. CaribTTM: a habitat-resolved trophic transfer model for multispecies sustainable yield in U.S. Caribbean fisheries. Model description, data, uncertainty and validation, with application to the St. Croix trap fishery. Draft technical memorandum, SEDAR 103 supporting document.
+**Suggested citation.** [Authors]. 2026. CaribTTM: a habitat-resolved trophic transfer model for multispecies sustainable yield in U.S. Caribbean fisheries. Model description, data, uncertainty and validation, with application to the St. Thomas trap fishery (St. Thomas/St. John district). Draft technical memorandum, SEDAR 103 supporting document.
 
-**Status of this document.** This is a working draft. The model structure, data pipeline, uncertainty framework and diagnostics are complete and tested. The St. Croix application now uses public fishery and survey data:
+**Status of this document.** This is a working draft. The model structure, data pipeline, uncertainty framework and diagnostics are complete and tested. The application is to the St. Thomas trap fishery, modelled as the St. Thomas/St. John (STT/STJ) management district because landings, assessments, surveys and the FMP report the two islands together. It uses public fishery and survey data:
 * landings, effort and the expansion factor from SEDAR documents and NOAA ACL monitoring;
-* NCRMP reef-fish and benthic surveys;
-* equilibrium MSY proxies from the assessments.
+* NCRMP reef-fish and benthic surveys of St. Thomas/St. John;
+* the SEDAR 91 STT/STJ spiny lobster MSY proxy.
+
+The run uses the complete input set in `Projects/StThomas_Trap/data_assumed/`. The directory `Projects/StThomas_Trap/data/` holds only publicly available values, and `data/input_inventory.xlsx` lists the inputs that exist and those still to be gathered.
 
 The remaining assumptions are flagged in the input files and listed in Section 13 and Appendix B: pre-2012 landings composition, reef-fish gear splits, survey detectability and several ecological process magnitudes. A formal sensitivity analysis ranks the data sources (Section 10; Appendix F). **The results are not management advice.**
 
@@ -47,7 +49,7 @@ The model works as follows:
   - an independent catch-only comparator;
   - closed-loop evaluation of SPF-style harvest rules.
 
-The St. Croix trap fishery case study covers 1983–2045. It applies the model to 19 Fishery Management Plan complexes and 10 competitor groups across seven benthic habitats and the shelf pelagic zone. The 13 trap-relevant complexes and the two assessed stocks (spiny lobster, SEDAR 57; queen triggerfish, SEDAR 80) form the calibration focus.
+The St. Thomas trap fishery case study (St. Thomas/St. John district) covers 1983–2045. It applies the model to 19 Fishery Management Plan complexes and 10 competitor groups across seven benthic habitats and the shelf pelagic zone. The trap-relevant complexes and the assessed stocks (spiny lobster, SEDAR 91; queen triggerfish, SEDAR 80) form the calibration focus.
 
 # Executive summary {-}
 

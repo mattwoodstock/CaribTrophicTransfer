@@ -69,7 +69,7 @@ Within each sub-step, catch is capped at 90% of the **fishable** biomass. The fi
 * $u_{ih}$ is habitat use;
 * closed$_h$ is the no-take share of habitat $h$.
 
-St. Croix derives the shares for reef and pavement from the NCRMP sample frame: Buck Island Reef NM is entirely no-take, and the East End Marine Park no-take share is assumed to be 0.3 (Appendix C). When a stock cannot supply its landings, the shortfall is recorded. The largest annual shortfall enters the calibration as a catch-feasibility likelihood (Section 9).
+St. Thomas/St. John derives the shares for reef and pavement from the NCRMP sample frame: the VI Coral Reef National Monument is entirely no-take, the St. Thomas East End Reserves no-take share is assumed to be 0.3, and the VI National Park is treated as open (reef 7.3%, pavement 4.3%). The deeper shelf uses the Hind Bank MCD (41 of 788 km², 5.2%) (Appendix C). When a stock cannot supply its landings, the shortfall is recorded. The largest annual shortfall enters the calibration as a catch-feasibility likelihood (Section 9).
 
 **Projection period.** Catch is effort-driven: $F_{gi}(t) = q_{gi}\,E_g(t)\,f_i(t)/f_i^{ref}$.
 * Catchability $q_{gi}$ is estimated draw by draw from the last three historical years.

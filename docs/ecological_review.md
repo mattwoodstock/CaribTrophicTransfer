@@ -1,6 +1,6 @@
 # Ecological and Fisheries-Science Review: Gaps, Additions and Remaining Needs
 
-This page reviews CaribTTM as an ecologist or stock-assessment scientist would. It asks what fisheries theory, expert opinion and stakeholder knowledge require of a model that sets multispecies yield caps for the St. Croix trap fishery, and records:
+This page reviews CaribTTM as an ecologist or stock-assessment scientist would. It asks what fisheries theory, expert opinion and stakeholder knowledge require of a model that sets multispecies yield caps for the St. Thomas trap fishery (St. Thomas/St. John district), and records:
 
 * what was **added** in response;
 * what is **partly** handled;
@@ -58,7 +58,7 @@ This page reviews CaribTTM as an ecologist or stock-assessment scientist would. 
 
 Calibration cannot fix these items. They need structured engagement:
 
-1. **Fishers' local ecological knowledge (LEK).** St. Croix trap fishers can date and describe:
+1. **Fishers' local ecological knowledge (LEK).** St. Thomas and St. John trap fishers can date and describe:
    - lionfish arrival and abundance;
    - Sargassum disruption of trap fishing;
    - trap losses and theft after storms;
@@ -70,7 +70,7 @@ Calibration cannot fix these items. They need structured engagement:
 3. **Market and cultural factors.** Ciguatera risk, species preferences and prices shape what is landed (and so what the landings say about abundance). They should be documented when interpreting landings by gear and species.
 4. **Management feedback.** The MSE procedures should be co-designed with the Caribbean Fishery Management Council's District Advisory Panel. That ensures the rules tested are ones that could be adopted.
 
-## 6. How the additions change the St. Croix results
+## 6. How the additions change the St. Thomas results
 
 See [Case Study §4](case_study_stthomas.md) for the numbers. In brief:
 - Theory-based x and M lower the energy-implied MMSY of unassessed groups, and SIR raises their energy shares only as far as landings and benchmarks require.

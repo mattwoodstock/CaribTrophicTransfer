@@ -4,7 +4,7 @@ project:
 
 book:
   title: "CaribTTM: Island-Based Trophic Transfer Model"
-  subtitle: "User manual, model description and St. Croix trap fishery case study"
+  subtitle: "User manual, model description and St. Thomas trap fishery case study"
   author: "Matt Woodstock, Mandy Karnauskas, and contributors"
   chapters:
     - index.md

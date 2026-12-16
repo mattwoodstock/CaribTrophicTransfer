@@ -2,7 +2,7 @@
 # Build the CaribTTM Technical Memorandum
 # ==============================================================================
 # Assembles docs/technical_memo/sections/*.md, replaces {{AUTO:key}} tags with
-# tables generated from the St. Croix project inputs and run outputs, replaces
+# tables generated from the St. Thomas project inputs and run outputs, replaces
 # {{INCLUDE:file}} with other documentation pages (headings demoted), and
 # renders Markdown, Word (.docx) and PDF (via LibreOffice) versions.
 #   Rscript docs/technical_memo/build_memo.R      (from the repository root)
@@ -37,21 +37,21 @@ fig <- function(f, cap) {
   c(paste0("![", cap, "](", p, "){width=100%}"), "")
 }
 
-proj <- read_ttm_project(pd)
+proj <- read_ttm_project(pd, data_dir = "data_assumed")
 g <- proj$groups; h <- proj$habitats; foc <- focus_groups(proj)
 auto <- list()
 # ---- inputs ----
 auto$in_habitats <- tab(data.frame(Habitat = h$habitat, Type = h$type, `Area (km²)` = h$area_km2, `Area CV` = h$area_cv,
   `NPP as entered` = paste(h$npp_value, gsub("_", " ", h$npp_unit)), `NPP (t C km⁻² yr⁻¹)` = h$npp_t_C_km2_yr, `NPP CV` = h$npp_cv,
   `Food-web fraction` = h$food_web_fraction, TTE = h$tte, `No-take share` = h$closed_fraction, check.names = FALSE),
-  caption = "Table. Habitat inputs (St. Croix; areas merged from API acquisition).")
+  caption = "Table. Habitat inputs (St. Thomas/St. John; areas merged from API acquisition).")
 auto$in_habitat_sources <- tab(data.frame(Habitat = h$habitat, Status = h$data_status, Source = h$reference, check.names = FALSE))
 gf <- g[g$group_type == "fmp", ]
 auto$in_groups <- tab(data.frame(Group = gf$group, Complex = gf$fmp_complex, Guild = gf$guild, Tier = gf$data_tier, Trap = ifelse(gf$trap_relevant, "yes", ""),
   Harvest = ifelse(gf$harvest_allowed, "yes", "no"), `P/B` = gf$pb, M = gf$m_nat, x = gf$x_msy, `B_MSY/K` = gf$bmsy_k,
   `Partition (t km⁻²)` = gf$partition_value, `Partition CV` = gf$partition_cv, `Init. depletion` = gf$init_depletion,
   Refuge = gf$refuge_dependence, `Open rec.` = gf$open_recruitment, Nursery = gf$nursery_dependence, check.names = FALSE),
-  caption = "Table. FMP functional-group parameters (St. Croix).")
+  caption = "Table. FMP functional-group parameters (St. Thomas).")
 auto$in_group_sources <- tab(data.frame(Group = g$group, Status = g$data_status, Source = g$reference, check.names = FALSE))
 gn <- g[g$group_type != "fmp", ]
 auto$in_competitors <- tab(data.frame(Group = gn$group, Guild = gn$guild, `P/B` = gn$pb, `Partition (t km⁻²)` = gn$partition_value,
@@ -62,13 +62,13 @@ er <- proj$env_response
 auto$in_env <- tab(data.frame(Group = er$group, Variable = er$variable, Type = er$type, Target = er$target, Sensitivity = er$sensitivity,
   `Sens. CV` = er$sensitivity_cv, `T_opt` = er$t_opt, `T width` = er$t_width, Status = er$data_status, check.names = FALSE),
   caption = "Table. Environmental responses.")
-st <- rd("settings.csv", file.path(pd, "data")); auto$in_settings <- tab(st, caption = "Table. Model settings (St. Croix).")
-auto$in_scen <- tab(rd("scenarios.csv", file.path(pd, "data")), caption = "Table. Scenario definitions.")
-auto$in_dist <- tab(rd("disturbances.csv", file.path(pd, "data"))[, 1:12], caption = "Table. Disturbance templates (hurricanes).")
-acqd <- rd("disturbances.csv", file.path(pd, "data/acquired"))
-if (!is.null(acqd)) auto$in_hurricanes <- tab(acqd[, intersect(c("year", "event", "intensity", "intensity_cv", "notes"), names(acqd))], caption = "Table. Hurricanes affecting St. Croix (NHC HURDAT2, 1983–2024).")
-auto$in_bench <- tab(rd("benchmarks.csv", file.path(pd, "data")), caption = "Table. Management benchmarks.")
-auto$in_sources <- tab(rd("data_sources.csv", file.path(pd, "data")), caption = "Table. Automated data-acquisition configuration.")
+st <- rd("settings.csv", file.path(pd, "data_assumed")); auto$in_settings <- tab(st, caption = "Table. Model settings (St. Thomas).")
+auto$in_scen <- tab(rd("scenarios.csv", file.path(pd, "data_assumed")), caption = "Table. Scenario definitions.")
+auto$in_dist <- tab(rd("disturbances.csv", file.path(pd, "data_assumed"))[, 1:12], caption = "Table. Disturbance templates (hurricanes).")
+acqd <- rd("disturbances.csv", file.path(pd, "data_assumed/acquired"))
+if (!is.null(acqd)) auto$in_hurricanes <- tab(acqd[, intersect(c("year", "event", "intensity", "intensity_cv", "notes"), names(acqd))], caption = "Table. Hurricanes affecting St. Thomas (NHC HURDAT2, 1983–2024).")
+auto$in_bench <- tab(rd("benchmarks.csv", file.path(pd, "data_assumed")), caption = "Table. Management benchmarks.")
+auto$in_sources <- tab(rd("data_sources.csv", file.path(pd, "data_assumed")), caption = "Table. Automated data-acquisition configuration.")
 ec <- proj$env_covariates
 cs <- do.call(rbind, lapply(split(ec, ec$variable), function(z) data.frame(Variable = z$variable[1], Years = paste(range(z$year), collapse = "–"),
   Mean = mean(z$value), Min = min(z$value), Max = max(z$value), Units = if ("units" %in% names(z)) z$units[1] else "",
@@ -143,7 +143,7 @@ caps <- c(fig01 = "Primary production entering the food web by habitat (median a
   fig02 = "Group MMSY intervals with current catch and management benchmarks.", fig03 = "Scenario status matrix, 2043–2045.",
   fig04 = "B/B_MSY trajectories by scenario.", fig05 = "MMSY trajectories by scenario.", fig06 = "Coral habitat quality.",
   fig07 = "Gear effort ceilings and choke groups.", fig08 = "MMSY prior and SIR-conditioned posterior for calibrated stocks.",
-  fig09 = "Environmental drivers acquired from public APIs, 1983–2024.", fig10 = "Hurricane intensity at St. Croix (HURDAT2).",
+  fig09 = "Environmental drivers acquired from public APIs, 1983–2024.", fig10 = "Hurricane intensity at St. Thomas (HURDAT2).",
   fig11 = "Global sensitivity of total focus-group MMSY.", fig12 = "Held-out index validation.", fig13 = "Leave-one-benchmark-out predictions.",
   fig14 = "Ecosystem-overfishing indices.", fig15 = "Structural ensemble.", fig16 = "TTM MMSY vs catch-only MSY and OFLs.",
   fig17 = "Value of information by data stream.", fig18 = "Closed-loop management strategy evaluation.",

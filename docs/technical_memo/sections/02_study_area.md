@@ -1,41 +1,43 @@
 # Study area and fishery
 
-## The St. Croix insular shelf
+## The St. Thomas/St. John shelf
 
-St. Croix (17.7° N, 64.7° W) is the largest of the U.S. Virgin Islands. It sits on its own insular platform, separated from the Puerto Rico–Virgin Islands platform to the north by the Virgin Islands Basin, whose depths exceed 4,000 m. This isolation is why St. Croix is managed as a separate FMP unit. It also justifies treating the shelf as a closed energy system for resident reef species, while recognizing that larvae of many species (notably spiny lobster) arrive from upstream sources.
+St. Thomas (18.34° N, 64.93° W) and St. John lie at the eastern end of the Puerto Rico–Virgin Islands platform, a broad shallow shelf shared with Puerto Rico and the British Virgin Islands. Unlike St. Croix, the two islands are not isolated: the shelf continues west to Puerto Rico and east into BVI waters. Landings, the SEDAR assessments, the NCRMP surveys and the Fishery Management Plan all report **St. Thomas and St. John together** as one district, so the case study models the St. Thomas/St. John (STT/STJ) district. "St. Thomas trap fishery" in this memorandum means the trap fishery of that district.
 
-The model domain is the shelf bounded by 64.4–65.0° W and 17.6–17.95° N, which takes in:
-* Lang Bank to the east;
-* Buck Island Reef National Monument (BIRNM) to the northeast;
-* the East End Marine Park (EEMP);
-* the narrower north and south shelves.
+The model domain is bounded by 65.10–64.62° W and 18.15–18.45° N. It takes in:
+* the north and south shelves of St. Thomas and St. John;
+* the Hind Bank Marine Conservation District (MCD) and Grammanik Bank on the shelf edge south of St. Thomas;
+* the Virgin Islands Coral Reef National Monument and the Virgin Islands National Park (St. John);
+* the St. Thomas East End Reserves (STEER).
 
-**Benthic habitats** come from the NOAA NCCOS 2002 benthic habitat map of the U.S. Virgin Islands. The map is acquired through its ArcGIS REST service, and its detailed classes are aggregated into seven model habitats (Section 8):
-* coral reef (≈42 km²);
-* colonized pavement and other colonized hard bottom (≈192 km²);
-* seagrass (≈59 km²);
-* macroalgae (≈13 km²);
-* sand and mud (≈13 km²);
-* mangrove (≈1.3 km²);
-* deeper shelf at 30–100 m (≈41 km²).
+East of about 64.70° W the box includes some British Virgin Islands waters, which the depth-band areas below include.
 
-The deeper shelf is not resolved by the NCCOS map ("Unknown" class). An earlier configuration took its area as 388 km², which is mostly off-shelf water. It was re-derived from ETOPO 2022 bathymetry as the 30–100 m depth band, with light-limited production computed from satellite water clarity and surface irradiance (Section 4).
+**Benthic habitats** come from the NOAA NCCOS 2002 benthic habitat map of the U.S. Virgin Islands, acquired through its ArcGIS REST service and aggregated into model habitats (Section 8):
+* coral reef (≈29 km²);
+* colonized pavement and other colonized hard bottom (≈35 km²);
+* seagrass (≈24 km²);
+* macroalgae (≈64 km²);
+* sand and mud (≈12 km²);
+* mangrove (≈0.8 km²).
 
-**The pelagic domain** is the shelf plus a ~10 km buffer (≈1,500 km²), the zone where trap and hook-and-line fishing takes place.
+The NCCOS map covers the nearshore shelf only. The **deeper shelf** is derived from ETOPO 2022 bathymetry as the 30–100 m band (≈788 km², median depth 42 m), with light-limited production computed from satellite water clarity and surface irradiance (Section 4). The 0–30 m band covers ≈456 km², much more than the 165 km² the NCCOS map classifies, so mapped shallow habitat is a lower bound.
+
+**The pelagic domain** is set to 1,500 km² (shelf plus buffer). This value is a placeholder carried over from the earlier configuration and should be replaced with a GIS measure of the fished pelagic zone.
 
 ## Ecosystem change since 1983
 
-The St. Croix reef ecosystem changed profoundly over the modelled period:
-* **Coral cover** fell from roughly 20% or more in the early 1980s to about 3–5% by the 2020s. Causes include white-band disease, hurricanes (Hugo 1989, Marilyn 1995, Lenny 1999, Maria 2017), bleaching (notably 2005, 2023 and 2024, the highest degree-heating-week years in the Coral Reef Watch record) and, since 2021, stony coral tissue loss disease (SCTLD).
+The St. Thomas/St. John reef ecosystem changed profoundly over the modelled period:
+* **Coral cover** declined after white-band disease, the 2005 bleaching event, hurricanes and, since 2019, stony coral tissue loss disease (SCTLD, first detected in the USVI off St. Thomas in January 2019). NCRMP stratified cover fell from 7.0% (2017) to 6.2% (2019) and 4.8% (2021).
+* **Hurricanes**: Irma and Maria (2017) were the strongest storms of the record, followed by Hugo (1989) and Marilyn (1995), whose eye crossed St. Thomas.
 * **Sea-surface temperature** has risen by about 1–1.5 °C. Degree heating weeks reached record values in 2023–2024.
-* **Lionfish** (*Pterois volitans/miles*) were first recorded in the U.S. Virgin Islands in 2008–2009 and were established by the early 2010s (Schofield 2010).
-* **Pelagic *Sargassum*** inundations began in 2011 with the formation of the Great Atlantic *Sargassum* Belt (Gower et al. 2013; Wang et al. 2019). Record years in the satellite record are 2018 and 2021.
+* **Lionfish** (*Pterois volitans/miles*) were first recorded in the U.S. Virgin Islands in 2008–2009 (Schofield 2010). NCRMP counts on St. Thomas/St. John peaked in 2017.
+* **Pelagic *Sargassum*** inundations began in 2011 with the formation of the Great Atlantic *Sargassum* Belt (Gower et al. 2013; Wang et al. 2019).
 
 These changes alter primary production, habitat quality and the survival of reef-associated fishes. They are represented as model forcing (Section 6).
 
 ## The trap fishery
 
-St. Croix's commercial fishery is small-scale and multigear. Fish traps (wire chevron and arrowhead traps) and lobster traps have historically dominated landings. Diving (free and SCUBA, spear and hand) and hook-and-line (bottom handline, rod and reel, and troll for pelagics) make up the rest.
+The St. Thomas/St. John commercial fishery is small-scale and dominated by traps. In 2000–2019 fish and lobster traps took most of the reported landings (SEDAR80-WP-10). Diving and hook-and-line (bottom handline, rod and reel, and troll for pelagics) make up the rest. Spiny lobster is now the largest single landing (about 118,000 lb a year in 2022–2024), followed by the grouper complex, queen triggerfish, yellowtail snapper and jacks.
 
 Traps are non-selective and catch, among others:
 * spiny lobster;
@@ -45,36 +47,26 @@ Traps are non-selective and catch, among others:
 * grunts;
 * snappers;
 * groupers;
-* squirrelfishes;
-* goatfishes;
-* boxfishes;
 * angelfishes;
-* hogfish and other wrasses;
-* porgies.
+* hogfish;
+* porgies;
+* squirrelfishes and boxfishes (landed but outside the FMP).
 
-Hurricanes repeatedly destroyed large numbers of traps. Even in ordinary years, about 10% of traps are lost; in St. Thomas/St. John, about 650 of roughly 6,500 traps per year (Clark et al. 2012). Derelict traps continue to catch fish (Renchen et al. 2010; Arthur et al. 2014).
+Hurricanes repeatedly destroyed large numbers of traps. Even in ordinary years about 650 of roughly 6,500 St. Thomas/St. John traps (10%) are lost (Clark et al. 2012). Derelict traps continue to catch fish (Renchen et al. 2010; Arthur et al. 2014).
 
 Management measures relevant to the trap fishery:
-* complex-level ACLs;
-* prohibition of harvest of the large parrotfishes (Parrotfish 1: midnight, blue and rainbow parrotfish);
+* complex-level ACLs under the St. Thomas and St. John FMP;
+* prohibited stocks in federal waters: queen conch, Nassau grouper, goliath grouper and the large parrotfishes (Parrotfish 1: midnight, blue and rainbow parrotfish);
 * minimum sizes (e.g., spiny lobster carapace length);
-* seasonal and area closures (e.g., the red hind closure on Lang Bank);
-* no-take areas within BIRNM and the EEMP.
+* the Hind Bank MCD (41 km², no take since 1999) and the seasonal Grammanik Bank closure;
+* no-take areas within the VI Coral Reef National Monument and parts of STEER.
 
 ## Assessed stocks used as anchors
 
-Two stocks have assessments whose equilibrium yield estimates anchor the model's absolute scale:
+* **Caribbean spiny lobster** (*Panulirus argus*), St. Thomas/St. John: MSY proxy at SPR30% of 58.93 t (129,918 lb whole weight), SEDAR 91 STT/STJ SAR (2025) Table 8.4; current ACL 133,207 lb. This is the only equilibrium yield anchor in the calibration.
+* **Queen triggerfish** (*Balistes vetula*), St. Thomas/St. John: OFL 283,918 lb (2024) and 193,378 lb (2025) from the STT/STJ QT SAR (SEFSC 2024) Table 10; ABC 97,809 lb; ACL 92,919 lb. The projected OFLs decline to 148,223 lb by 2027, so they are not an equilibrium yield and are used for comparison only. The SAR's standardized NCRMP index (2002–2019) enters the calibration as a trend.
 
-* **Caribbean spiny lobster** (*Panulirus argus*), St. Croix: MSY proxy 165,852 lb whole weight, SEDAR 91 (2025). Status: SSB₂₀₂₃/SSB_SPR30% = 2.83 and F/F_SPR30% = 0.12. OFL 210,977 lb, ABC 186,063 lb, proposed ACL 176,760 lb (Framework Action 4, proposed rule FR 2026-21205). The earlier SEDAR 57 update gave an OFL of 163,823 lb.
-* **Queen triggerfish** (*Balistes vetula*), St. Croix: long-term yield at F_SPR40% of 22,025 lb (St. Croix QT SAR 2024); OFL 22,773 lb (CFMC Scientific and Statistical Committee, April 2024).
-
-The calibration uses the equilibrium proxies; OFLs are kept for comparison. NCRMP reef-fish surveys (2015–2021) anchor the biomass of 12 further trap groups.
-
-Published ACLs for other complexes are used only for comparison, not calibration, because ACLs include management buffers:
-* Parrotfish 2;
-* Snapper 1–3;
-* queen conch;
-* dolphinfish.
+NCRMP reef-fish surveys (2013–2021) anchor the biomass of 12 trap groups. Published ACLs for the other complexes are used only for comparison, because ACLs include management buffers.
 
 ## Time frame
 

@@ -103,7 +103,7 @@ $$
 N_i(t) = \frac{\sum_{h \in \text{nursery}(i)} A_h(t)\,Q_h(t)}{\sum_{h \in \text{nursery}(i)} A_h(1983)\,Q_h(1983)}
 $$
 
-and capacity scales as $N_i^{\nu_i}$. St. Croix uses these elasticities, all placeholders:
+and capacity scales as $N_i^{\nu_i}$. The case study carries these elasticities, all placeholders:
 
 | Group | Nursery habitats | ν |
 |---|---|---|
