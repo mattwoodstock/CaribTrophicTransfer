@@ -1,58 +1,57 @@
-# Case Study: The St. Croix Trap Fishery
+# Case Study: The St. Thomas Trap Fishery
 
-> **Read this first.** This case study runs the full CaribTTM workflow on public data for St. Croix, USVI:
+> **Read this first.** This case study runs the full CaribTTM workflow on public data for the St. Thomas trap fishery, USVI. The spatial unit is the **St. Thomas/St. John (STT/STJ) management district**, because commercial landings, the SEDAR assessments, the NCRMP surveys and the Fishery Management Plan all report St. Thomas and St. John together. The inputs are:
 > * published landings and effort by gear;
-> * the St. Croix reporting expansion factor;
-> * NCRMP reef-fish and benthic surveys;
-> * the assessments' equilibrium MSY proxies.
+> * the STT/STJ reporting expansion factor;
+> * NCRMP reef-fish and benthic surveys of St. Thomas/St. John;
+> * the SEDAR 91 STT/STJ spiny lobster MSY proxy.
 >
-> The remaining assumptions are flagged in every input row and listed in Section 6: pre-2012 landings composition, reef-fish gear splits, survey detectability and expert-informed process magnitudes. **The numbers are not management advice.**
+> The run uses the complete input set in `Projects/StThomas_Trap/data_assumed/`. `Projects/StThomas_Trap/data/` holds only the publicly available values, and `data/input_inventory.xlsx` lists every input as available, partly available or still to be gathered. The remaining assumptions are flagged in every input row and listed in Section 6. **The numbers are not management advice.**
 
-## 1. Why St. Croix and why traps
+## 1. Why St. Thomas and why traps
 
-* **An isolated platform.** St. Croix is a single insular shelf, separated from the Puerto Rico–Virgin Islands platform by deep trenches. Under the island-based Fishery Management Plans it is its own management unit (St. Croix FMP, effective 2022). The model domain is therefore the St. Croix shelf, including Lang Bank, Buck Island Reef National Monument and East End Marine Park.
-* **A trap-dependent, multispecies fishery.** Fish and lobster traps catch dozens of species simultaneously, among them spiny lobster, queen triggerfish, parrotfishes, surgeonfishes, grunts, snappers, groupers, squirrelfishes, boxfishes and angelfishes. Single-species ACLs are hard to apply to such a gear. Gear-level effort controls informed by multispecies caps (SEDAR103-DW-20) are a natural fit.
-* **Surveys and two assessments provide anchors.** NCRMP reef-fish surveys give absolute biomass for 12 trap groups. The SEDAR 57 update (spiny lobster) and the 2024 St. Croix queen triggerfish assessment give equilibrium MSY proxies. The energy budget constrains everything else.
+* **A district on a shared platform.** St. Thomas and St. John sit at the eastern end of the Puerto Rico–Virgin Islands platform. Under the island-based Fishery Management Plans (effective 2022) they form one management unit (St. Thomas and St. John FMP). The model domain is the district shelf, including the Hind Bank Marine Conservation District, Grammanik Bank, the VI Coral Reef National Monument, the VI National Park and the St. Thomas East End Reserves.
+* **A trap-dependent, multispecies fishery.** Fish and lobster traps take most of the reported landings. They catch spiny lobster, queen triggerfish, parrotfishes, surgeonfishes, grunts, snappers, groupers, angelfishes, hogfish, porgies, squirrelfishes and boxfishes at once. Single-species ACLs are hard to apply to such a gear; gear-level effort controls informed by multispecies caps (SEDAR103-DW-20) fit it better.
+* **Surveys and an assessment provide anchors.** NCRMP reef-fish surveys (2013–2021) give absolute biomass for 12 trap groups. SEDAR 91 gives an equilibrium MSY proxy for spiny lobster. The STT/STJ queen triggerfish assessment gives a standardized survey trend; its projected OFLs are not at equilibrium and are used for comparison only. The energy budget constrains everything else.
 
 ## 2. Domain and data
 
-| Component | St. Croix configuration | Source / status |
+| Component | St. Thomas/St. John configuration | Source / status |
 |---|---|---|
-| Period | history 1983–2024 (landings-driven; start of the commercial landings series used in SEDAR 80), projection 2025–2045 (effort-driven); reference years 2022–2024 | user choice |
-| Benthic habitat areas | coral reef 41.7 km², colonized pavement 192.0, seagrass 59.4, macroalgae 13.1, sand/mud 12.7, mangrove 1.33, deeper shelf (30–100 m) 41.4 | **API**: NOAA NCCOS USVI 2002 benthic habitat map (ArcGIS REST), class-mapping CVs 0.15–0.5; deeper shelf from ETOPO 2022 (the NCCOS "Unknown" class was mostly off-shelf and is dropped) |
-| Benthic NPP | habitat-specific Caribbean net production: reef 1500 t C km⁻² yr⁻¹, pavement 181 mmol O₂ m⁻² d⁻¹, seagrass 4.2 g DW m⁻² d⁻¹, macroalgae 582 mmol O₂, sand 7 mmol O₂, mangrove 400 mmol O₂; deeper shelf light-limited ≈165 t C km⁻² yr⁻¹ (CV 0.6) | literature synthesis (Input Dictionary); **API** deeper-shelf value from ETOPO depth × OC-CCI Kd490 × SeaWiFS/MODIS PAR |
-| Pelagic area and NPP | shelf + ~10 km buffer (1,500 km²); 85 g C m⁻² yr⁻¹; annual index 1998–2024 | SEDAR103-DW-20 App. A magnitude; **API** index computed with VGPM + Eppley-VGPM from OC-CCI chlorophyll, CRW SST and SeaWiFS/MODIS PAR |
-| SST, DHW | annual mean SST 1983–2024 (CRW monthly + Pathfinder); annual max DHW 1985–2024 | **API**: NOAA Coral Reef Watch / Pathfinder (PIFSC OceanWatch ERDDAP), spatial SD as observation error |
-| Climate projections | SSP2-4.5 and SSP5-8.5 SST and NPP index, 2025–2045 | **API**: CMIP6 CESM2 + ACCESS-ESM1-5 (PIFSC), delta method |
-| Coral cover | ≈22% (1983) → 15% (2000) → 8% (2013) → NCRMP stratified reef-strata cover 2017, 2019, 2021 → 2024 | NCRMP benthic surveys (NCEI 0176081, 0215460, 0270849) for 2017–2021; approximate before, CV by period |
-| Hurricanes | 23 HURDAT2 storms within 200 km, 1983–2024 (Maria 2017 = 1.00, Lenny 1999 = 0.98, Hugo 1989 = 0.84, …), intensity CV 0.3 | **API**: NHC HURDAT2; per-event loss magnitudes are placeholders |
-| Functional groups | 19 FMP groups (Parrotfish 1 prohibited) + 10 non-fishery competitor groups. Biomass and P/B priors from the Opitz (1996) Virgin Islands Ecopath model × mass-balance factor, combined with FishBase M (Then et al. 2015), L∞ and trophic level | **derived** (Opitz 1996; FishBase v24.07); conch, pelagics, deepwater snappers remain placeholders |
-| Fishery focus | 13 trap groups (≥ 25% of landings from traps) + the two assessed stocks are SIR-calibrated (`sir_feasibility_groups = trap`); conch, yellowtail, deepwater snappers, jacks and pelagics are carried in the food web but not calibrated and are reported as *Outside focus* | settings |
-| Gears | trap, dive, hook and line, other (the gear classes of the USVI logbooks) | — |
-| Landings | lobster by gear 1975–2023 (SEDAR91-DW-09); queen triggerfish by gear 1998–2019 (SEDAR80-WP-10); every FMP unit 2012–2024 (NOAA ACL monitoring); all-species totals 1983–2019; landings CV 0.2 | **published**. Composition before 2012 = 2012–2016 shares (assumption); gear split of other reef fish = expert shares (assumption) |
-| Effort | trips by gear 1998–2019 (SEDAR80-WP-10 Table 8); other years from landings per trip; CV 0.1 | published / derived |
-| Expansion factor | 1.41 ± 32% | **published**: St. Croix 1974–2002 (SEDAR80-RD17) |
-| Survey biomass | NCRMP stratified biomass for 12 groups, 2015, 2017, 2019 (anchors) and 2021 (held out); detectability prior = habitat-use share on the survey frame, CV 0.5 | **published**: NCEI 0224406, 0176080, 0216069, 0270582 |
-| Trend and validation indices | QT standardized visual survey 2001–2019 (`role = trend`: conditions recruitment deviations); QT nominal CPUE 1998–2019 and lobster CPUE 1990–2023 (`role = validate`: held out) | published |
-| Benchmarks | MSY proxies: lobster 165,852 lb whole weight (SEDAR 91, 2025), queen triggerfish 22,025 lb (yield at F_SPR40%, QT SAR 2024); CV 0.25. OFLs and ACLs are for comparison only | published |
-| Uncertainty | 3 adaptive importance-sampling rounds × 6,000 = 18,000 prior draws (4 cores); every input CV and observation error sampled; survey anchoring and AR(1) recruitment deviations (σ 0.6, ρ 0.4) conditioned on survey trends in every draw; SIR on MSY proxies, catch feasibility and residual survey misfit; Pareto-smoothed weights | — |
+| Domain | 65.10–64.62° W, 18.15–18.45° N | settings; includes some BVI waters east of 64.70° W |
+| Period | history 1983–2024 (landings-driven), projection 2025–2045 (effort-driven); reference years 2022–2024 | user choice |
+| Benthic habitat areas | coral reef 29.1 km², colonized pavement 34.6, seagrass 24.3, macroalgae 63.7, sand/mud 12.4, mangrove 0.8, deeper shelf (30–100 m) 788 | **API**: NOAA NCCOS USVI 2002 benthic habitat map (ArcGIS REST); deeper shelf from ETOPO 2022 |
+| Benthic NPP | habitat-specific Caribbean net production (Input Dictionary); deeper shelf light-limited ≈260 t C km⁻² yr⁻¹ | literature synthesis; **API** deeper-shelf value from ETOPO depth × OC-CCI Kd490 × PAR |
+| Pelagic area and NPP | 1,500 km² (placeholder); ≈122 g C m⁻² yr⁻¹ (CV 0.18); annual index 1998–2024 | **API** PFEG MODIS/VIIRS NPP ensemble and computed VGPM index |
+| SST, DHW | annual mean SST 1983–2024; annual max DHW 1985–2024 | **API**: NOAA Coral Reef Watch / Pathfinder |
+| Climate projections | SSP2-4.5 and SSP5-8.5 SST and NPP index, 2025–2045 | **API**: CMIP6 CESM2 + ACCESS-ESM1-5, delta method |
+| Coral cover | NCRMP STT/STJ stratified cover 0.070 (2017), 0.062 (2019), 0.048 (2021); approximate before | NCRMP benthic surveys |
+| Hurricanes | HURDAT2 storms 1983–2024 (Irma 2017 = 1.00, Hugo 1989 = 0.63, Marilyn 1995 = 0.59, Maria 2017 = 0.59, …), intensity CV 0.3 | **API**: NHC HURDAT2; loss magnitudes are placeholders |
+| Functional groups | 19 FMP groups + 10 non-fishery competitor groups. Queen conch and Parrotfish 1 are not harvested (prohibited in federal waters). Biomass and P/B priors from Opitz (1996) × mass-balance factor, combined with FishBase M, L∞ and trophic level | **derived** |
+| Fishery focus | trap-relevant groups (≥ 25% of landings from traps) + assessed stocks are SIR-calibrated (`sir_feasibility_groups = trap`); yellowtail, deepwater snappers, jacks and pelagics are carried in the food web but not calibrated | settings |
+| Landings | lobster by gear 1975–2023 (SEDAR91-DW-08) + 2024 (ACL monitoring); queen triggerfish by gear 2000–2019 (SEDAR80-WP-10) + 2020–2024 (ACL monitoring); every FMP unit 2012–2024 (NOAA ACL monitoring); all-species totals 2000–2019 (WP-10) and 1983–1999 (RD17 scaled); landings CV 0.2 | **published**. Composition before 2012 = 2012–2016 shares (assumption); gear split of other reef fish = expert shares carried over from the St. Croix configuration (assumption) |
+| Effort | trips by gear 2000–2019 (SEDAR80-WP-10 Table 5); other years from landings per trip; CV 0.1 | published / derived |
+| Expansion factor | 1.49 ± 32% | **published**: STT/STJ 1983–2002 (SEDAR80-RD17 Table 21) |
+| Survey biomass | NCRMP stratified biomass for 12 groups, 2013–2019 (anchors) and 2021 (held out); detectability prior = habitat-use share on the survey frame, CV 0.5 | **published**: NCRMP STTSTJ (NCEI) |
+| Trend and validation indices | QT standardized NCRMP index 2002–2019 (`role = trend`); QT nominal CPUE 2000–2019 and lobster CPUE 1990–2023 (`role = validate`: held out) | published |
+| Benchmarks | MSY proxy: lobster 129,918 lb whole weight (SEDAR 91 STT/STJ, 58.93 t), CV 0.25. QT OFLs, ABC and ACLs for comparison only | published |
+| No-take areas | reef 7.3%, pavement 4.3% (NCRMP frame: VI Coral Reef NM; STEER share 0.3 assumed); deeper shelf 5.2% (Hind Bank MCD 41 km²) | derived / assumption |
 
 ### Why surveys anchor the partition
 
-Treating 12 NCRMP biomass series as likelihood terms left an effective sample size of 1–2, because almost no prior draw matched all surveys at once. Each surveyed group's energy partition is therefore solved inside every draw so that the model matches the survey biomass. The survey's sampling error and detectability are drawn first, so their uncertainty propagates. The remaining likelihood (MSY proxies and catch feasibility) weights the draws.
-
+Treating 12 NCRMP biomass series as likelihood terms leaves an effective sample size of 1–2, because almost no prior draw matches all surveys at once. Each surveyed group's energy partition is therefore solved inside every draw so that the model matches the survey biomass. The survey's sampling error and detectability are drawn first, so their uncertainty propagates. The remaining likelihood (lobster MSY proxy and catch feasibility) weights the draws.
 
 ## 3. Running the case study
 
 ```r
 devtools::load_all(".")
-acquire_project_data("Projects/StThomas_Trap")   # optional: refresh API data (results are committed)
-source("Projects/StThomas_Trap/run_stthomas.R")   # main run + validation + data influence + MSE (≈ 3.5 h on 4 cores)
-source("Projects/StThomas_Trap/run_sobol.R")     # formal Sobol' sensitivity, 6,900 evaluations (≈ 40 min)
-source("Projects/StThomas_Trap/run_structural_ensemble.R")   # 14 structural variants
+acquire_project_data("Projects/StThomas_Trap/data_assumed")   # optional: refresh API data (results are committed)
+source("Projects/StThomas_Trap/run_stthomas.R")                 # main run + validation + data influence + MSE
+source("Projects/StThomas_Trap/run_sobol.R")                    # formal Sobol' sensitivity
+source("Projects/StThomas_Trap/run_structural_ensemble.R")      # structural variants
 ```
 
-The public fishery and survey inputs are rebuilt from source documents with the scripts in `Projects/StThomas_Trap/data-raw/` (`download_public_sources.sh`, `public_fishery/`, `ncrmp/`). Outputs are written to `Projects/StThomas_Trap/output/tables` (SPF hand-off tables and diagnostics) and `output/figures`.
+The public fishery and survey inputs are rebuilt from source documents with the scripts in `Projects/StThomas_Trap/data-raw/` (`download_public_sources.sh`, `public_fishery/`, `ncrmp/`, `conch_lobster/`). `data-raw/build_data_split.R` regenerates the public-only `data/` directory and `data-raw/build_input_inventory.py` the inventory spreadsheet. Outputs are written to `Projects/StThomas_Trap/output/tables` and `output/figures`.
 
 ## 4. Results
 

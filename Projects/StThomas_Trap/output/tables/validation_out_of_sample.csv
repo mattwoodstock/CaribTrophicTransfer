@@ -1,15 +1,15 @@
 "index","group","mode","n_obs","coverage50","coverage90","rmse_log","MASE_vs_naive","cor_anomaly"
-"CPUE_QT_nominal","queen_triggerfish","scale-free anomalies (whole series held out)",22,0.681818181818182,1,0.200803819266731,1.8539297530502,0.62893187736563
-"CPUE_lobster_nominal","spiny_lobster","scale-free anomalies (whole series held out)",34,0,0.0882352941176471,2.43466997463716,16.0102425814897,0.135103563438275
-"NCRMP_abs_parrotfish_2","parrotfish_2","absolute survey biomass (held-out year)",1,1,1,0.205672988727269,NA,NA
-"NCRMP_abs_surgeonfishes","surgeonfishes","absolute survey biomass (held-out year)",1,1,1,0.0398217183896374,NA,NA
-"NCRMP_abs_queen_triggerfish","queen_triggerfish","absolute survey biomass (held-out year)",1,0,1,0.861675710137471,NA,NA
-"NCRMP_abs_grunts","grunts","absolute survey biomass (held-out year)",1,0,0,1.14879476886728,NA,NA
-"NCRMP_abs_snappers_shallow","snappers_shallow","absolute survey biomass (held-out year)",1,1,1,0.154536281191215,NA,NA
-"NCRMP_abs_groupers_shallow","groupers_shallow","absolute survey biomass (held-out year)",1,0,1,0.338856761345355,NA,NA
-"NCRMP_abs_squirrelfishes","squirrelfishes","absolute survey biomass (held-out year)",1,0,0,1.18925548580482,NA,NA
-"NCRMP_abs_goatfishes","goatfishes","absolute survey biomass (held-out year)",1,0,0,1.52791411110767,NA,NA
-"NCRMP_abs_boxfishes","boxfishes","absolute survey biomass (held-out year)",1,0,0,1.21664853098543,NA,NA
-"NCRMP_abs_angelfishes","angelfishes","absolute survey biomass (held-out year)",1,0,1,0.646908874499917,NA,NA
-"NCRMP_abs_wrasses_hogfish","wrasses_hogfish","absolute survey biomass (held-out year)",1,0,0,1.19585085832103,NA,NA
-"NCRMP_abs_porgies","porgies","absolute survey biomass (held-out year)",1,0,0,1.91520470129449,NA,NA
+"CPUE_QT_nominal","queen_triggerfish","scale-free anomalies (whole series held out)",20,0.6,1,0.277406222454545,2.09732390183978,-0.488640207520449
+"CPUE_lobster_nominal","spiny_lobster","scale-free anomalies (whole series held out)",34,0.411764705882353,1,0.369756999182971,1.79708050824804,0.150279990135047
+"NCRMP_abs_parrotfish_2","parrotfish_2","absolute survey biomass (held-out year)",1,0,1,0.836504236040242,NA,NA
+"NCRMP_abs_surgeonfishes","surgeonfishes","absolute survey biomass (held-out year)",1,1,1,0.270111356861562,NA,NA
+"NCRMP_abs_queen_triggerfish","queen_triggerfish","absolute survey biomass (held-out year)",1,0,1,0.896859167504002,NA,NA
+"NCRMP_abs_grunts","grunts","absolute survey biomass (held-out year)",1,1,1,0.103892119609728,NA,NA
+"NCRMP_abs_snappers_shallow","snappers_shallow","absolute survey biomass (held-out year)",1,1,1,0.409720604974985,NA,NA
+"NCRMP_abs_groupers_shallow","groupers_shallow","absolute survey biomass (held-out year)",1,0,1,0.729046399783003,NA,NA
+"NCRMP_abs_squirrelfishes","squirrelfishes","absolute survey biomass (held-out year)",1,1,1,0.121974343569002,NA,NA
+"NCRMP_abs_goatfishes","goatfishes","absolute survey biomass (held-out year)",1,0,1,0.494480772794488,NA,NA
+"NCRMP_abs_boxfishes","boxfishes","absolute survey biomass (held-out year)",1,0,0,3.71436349106977,NA,NA
+"NCRMP_abs_angelfishes","angelfishes","absolute survey biomass (held-out year)",1,1,1,0.041309249367405,NA,NA
+"NCRMP_abs_wrasses_hogfish","wrasses_hogfish","absolute survey biomass (held-out year)",1,0,1,1.02199442404591,NA,NA
+"NCRMP_abs_porgies","porgies","absolute survey biomass (held-out year)",1,0,1,0.624278470786822,NA,NA
