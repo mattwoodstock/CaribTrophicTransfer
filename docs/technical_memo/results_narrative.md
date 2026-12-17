@@ -59,7 +59,20 @@ Spiny lobster binds every gear that lands it. Trap effort could rise by about 10
 * **Leave-one-benchmark-out:** without its proxy, lobster is predicted at 218,500 lb (90% 104,000–640,000), 1.7× the proxy and inside the interval (PIT 0.12).
 * **Simulation self-test:** 90% interval coverage 0.84–0.97 across the 13 groups. Median bias is within ±11%, except surgeonfishes (+33%), squirrelfishes (−23%) and goatfishes (−18%), the groups with the highest natural mortality.
 
-**Formal sensitivity (Sobol').** SOBOL_PENDING
+**Formal sensitivity (Sobol').** 8,400 model evaluations (N = 400, 19 data-source factors; 47 minutes on four cores), each with survey anchoring and prior recruitment deviations. For total trap-focus MMSY (SD of log MMSY 0.44), the total-order indices are:
+* life history (natural mortality, per-recruit x and B_MSY/K): 0.51 (bootstrap 90% 0.42–0.64);
+* recruitment variability in the survey years: 0.36;
+* survey biomass (sampling error and detectability): 0.26;
+* every other source, including landings, NPP, transfer efficiency and habitat areas: ≤ 0.014.
+
+Life history ranks first because the per-recruit x and natural mortality convert every group's biomass into yield, whatever sets the biomass. Recruitment variability and survey biomass together come next, because surveys anchor productivity: an unknown recruitment pulse in the survey years changes the productivity the model infers from survey biomass.
+
+By unit:
+* Survey biomass or recruitment variability is the top source for 11 of the 13 surveyed units. Survey biomass leads for queen triggerfish (0.61), shallow snappers (0.55) and groupers (0.47).
+* Life history leads for surgeonfishes (0.57) and ties for porgies (0.39).
+* Lobster, which has no survey, depends on the energy budget: survey biomass of its competitors 0.25, benthic NPP 0.15, competitor biomass 0.12, transfer efficiency 0.11, life history 0.11.
+* For the unsurveyed units, transfer efficiency dominates: jacks 0.44, yellowtail 0.37, pelagics 0.33, deepwater snappers 0.25.
+* Landings matter for boxfishes (0.29), porgies (0.14) and queen triggerfish (0.12).
 
 **Posterior data influence.**
 * The lobster MSY proxy dominates lobster: removing it raises the median by 42% and widens the interval 5×.

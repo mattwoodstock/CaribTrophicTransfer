@@ -41,7 +41,11 @@ Its outputs (group, guild and gear MMSY, effort ceilings and choke groups) are t
 5. **Climate is the largest projected stressor.** By 2043–2045 under SSP5-8.5, MMSY falls by about 20% for lobster and queen triggerfish, 25% for shallow groupers and 29% in total. Open-access effort raises lobster P(overfishing) to 0.36; a 25% trap reduction lowers it to 0.11.
 6. **Status must be judged against a dynamic baseline.** In closed-loop simulation the static 0.5 B_MSY criterion flags about half of all futures, because short-lived groups dip below it without fishing. Against a dynamic B₀, the fishing-attributable risk is 0.03–0.07, rising to 0.19 if the assessment is 50% optimistic.
 7. **The ecosystem is not overfished** by Link & Watson's (2019) criteria. The Ryther index is 0.13–0.14 t km⁻² yr⁻¹ and the Fogarty ratio 0.20–0.22‰ in 2022–2024.
-8. **What would most improve the estimates.** SOBOL_EXEC_PENDING
+8. **What would most improve the estimates.** The formal Sobol' analysis ranks the data sources:
+   * Life history comes first: natural mortality, per-recruit x and B_MSY/K together explain 51% of the variance in total trap-fishery MMSY.
+   * Fishery-independent surveys come next, through recruitment variability in the survey years (36%) and survey biomass and detectability (26%).
+   * Transfer efficiency and benthic production matter for lobster and for the units without surveys.
+   * Landings matter for boxfishes, porgies and queen triggerfish.
 
    Sources by FMP unit, public and private, with each unit's sensitivity, are in *Data Requirements, Sources and Model Sensitivity*.
 

@@ -121,7 +121,7 @@ Climate under SSP5-8.5 cuts MMSY by 20% for lobster and by about 30% in total. E
 * **Catch-only comparator (CMSY):**
   - Queen triggerfish 114,000 lb and lobster 191,000 lb. The model gives 1.8× CMSY for queen triggerfish and 0.78× for lobster.
   - Shallow snappers (8.8×) and wrasses (6.0×) show the largest gap: their catches are too small for a catch-only method to say much.
-* **Formal sensitivity (Sobol' S_T on total MMSY):** SOBOL_PENDING
+* **Formal sensitivity (Sobol' S_T on total MMSY):** life history (natural mortality, per-recruit x and B_MSY/K together) 0.51 (bootstrap 90% 0.42–0.64), recruitment variability in the survey years 0.36, and survey biomass and detectability 0.26. Every other data source has S_T ≤ 0.014. From 8,400 model evaluations (N = 400, 19 data-source factors).
 * **Closed-loop MSE, 2036–2045:**
 
   | Procedure | P(any focus group < 0.5 B_MSY), static | Dynamic B₀ | Median focus catch (lb) |
@@ -173,7 +173,11 @@ fig10 (hurricanes) is drawn only when hurricane forcing is switched on.
 
 Ranked by the formal Sobol' analysis (details by FMP unit in [Data Requirements, Sources and Model Sensitivity](data_requirements.md)):
 
-SOBOL_RANKING_PENDING
+1. **Life history: natural mortality, growth and maturity** (S_T 0.51 on total MMSY). St. Thomas/St. John TIP length compositions, growth and maturity studies would set M, the per-recruit x and B_MSY/K for every unit. Life history is the top source for surgeonfishes (0.57) and porgies (0.39).
+2. **Longer and more frequent surveys, and survey detectability** (recruitment variability 0.36; survey biomass 0.26). Annual NCRMP surveys would pin down recruitment in the survey years. A detectability calibration and a habitat map of the whole 0–100 m shelf would fix how survey biomass is expanded. Survey biomass is the top source for queen triggerfish (0.61), shallow snappers (0.55) and groupers (0.47).
+3. **Lobster and conch density surveys.** Lobster MMSY depends on the energy budget: survey biomass of its competitors 0.25, benthic NPP 0.15, competitor biomass 0.12, transfer efficiency 0.11.
+4. **Transfer efficiency and benthic production** for the units without surveys: yellowtail (0.37), deepwater snappers (0.25), jacks (0.44) and pelagics (0.33).
+5. **Species-level landings by gear** (SEFSC Caribbean Commercial Landings, confidential), especially for boxfishes (0.29), porgies (0.14) and queen triggerfish (0.12).
 
 ## 6. Remaining assumptions
 

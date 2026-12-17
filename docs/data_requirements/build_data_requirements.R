@@ -98,7 +98,7 @@ out <- c("# Data Requirements, Sources and Model Sensitivity",
   "**How sensitivity is measured.** Two complementary formal analyses are reported:",
   "",
   "1. **Global (prior) sensitivity: Sobol' total-order index (ST).** This is the share of the variance of log reference-year MMSY that a data source's uncertainty explains, including its interactions with other inputs (Saltelli et al. 2010; Jansen 1999). It comes from a grouped Saltelli design with one factor per data source, and 90% bootstrap intervals are shown in parentheses. Values range from 0 (no influence) to 1 (all variance). ST answers the question: **how much uncertainty would remain if we learned everything except this data source?**",
-  "2. **Posterior data influence (leave-one-source-out).** Each likelihood component of the calibrated model is removed in turn: the two assessment MSY proxies and each group's catch-feasibility constraint. The posterior is re-weighted, and the shift of the posterior median MMSY and the change in interval width are reported. This answers: **how much does this data source currently drive the calibrated answer?** NCRMP surveys are not likelihood terms. They set each surveyed group's biomass inside every draw (survey-anchored partitioning), so their influence is measured by the Sobol' `biomass surveys` factor.",
+  "2. **Posterior data influence (leave-one-source-out).** Each likelihood component of the calibrated model is removed in turn: the lobster MSY proxy and each group's catch-feasibility constraint. The posterior is re-weighted, and the shift of the posterior median MMSY and the change in interval width are reported. This answers: **how much does this data source currently drive the calibrated answer?** NCRMP surveys are not likelihood terms. They set each surveyed group's biomass inside every draw (survey-anchored partitioning), so their influence is measured by the Sobol' `biomass surveys` factor.",
   "",
   "The two measures can disagree, and that is informative. A data source can matter a great deal in the prior (large ST) yet already be well constrained in the posterior by another source, or the reverse.",
   "",
@@ -122,16 +122,16 @@ checklist <- data.frame(
              "Assessments (lobster, QT); FishBase (Then et al. 2015) for others", "FishBase / assessments; per-recruit priors", "Assumed 15 cm TL; lobster legal minimum", "Opitz (1996) and FishBase", "Opitz (1996); Randall (1967); FishBase TL", "Expert-informed (CV 0.2)", "Literature magnitudes (Kough et al. 2013; Antoni 2017)",
              "NCCOS benthic map; ETOPO 2022 (API)", "Literature rates; deep shelf from light (API)", "Satellite NPP ensemble (API)", "Expert judgement (0.2–0.5)", "0.15 ± 20%", "Opitz (1996)",
              "Public APIs (Coral Reef Watch, OC-CCI, Pathfinder)", "NCRMP 2017–2021; earlier approximate; rates literature-typical", "AFAI (API); NCRMP lionfish densities", "HURDAT2 (API); loss magnitudes assumed", "Expert judgement"),
-  factor = c("landings", "landings", "landings", "landings", "", "life_history_x",
+  factor = c("landings", "landings", "landings", "landings", "", "life_history",
              "biomass_surveys", "biomass_surveys", "", "", "",
-             "natural_mortality", "life_history_x", "life_history_x", "production_biomass", "diet", "habitat_preference", "recruitment_supply",
+             "life_history", "life_history", "life_history", "", "diet", "habitat_preference", "recruitment_supply",
              "habitat_areas", "benthic_npp", "pelagic_npp", "food_web_fraction", "transfer_efficiency", "biomass_competitors",
              "environment", "coral_herbivory", "environment", "disturbance", "initial_depletion"),
   stringsAsFactors = FALSE)
 checklist <- rbind(checklist[1:11, ], data.frame(area = "Fishery-independent and assessment",
   req = "Annual abundance series for recruitment variability (survey trends; recruit or puerulus surveys)",
   input = "indices.csv (role = anchor or trend); settings: rec_sd, rec_ar1",
-  status = "NCRMP 2015–2019 and the QT visual survey 2001–2019 condition the recruitment deviations of 12 groups; none for lobster, conch or deepwater snappers",
+  status = "NCRMP 2013–2019 and the QT visual survey 2002–2019 condition the recruitment deviations of 12 groups; none for lobster, conch or deepwater snappers",
   factor = "recruitment_variability", stringsAsFactors = FALSE), checklist[-(1:11), ])
 st_tot <- vapply(checklist$factor, function(f) if (!nzchar(f)) "posterior only / not modelled" else fmt_si("total", f), "")
 out <- c(out, "## Complete list of data requirements", "",
@@ -144,7 +144,7 @@ if (!is.null(sob)) {
     "| Rank | Data source (Sobol' factor) | First-order S1 (90% CI) | Total-order ST (90% CI) |", "|---|---|---|---|",
     sprintf("| %d | %s | %.2f (%.2f–%.2f) | %.2f (%.2f–%.2f) |", seq_len(nrow(tot)), gsub("_", " ", tot$factor),
             pmax(0, tot$S1), pmax(0, tot$S1_lo), pmax(0, tot$S1_hi), pmax(0, tot$ST), pmax(0, tot$ST_lo), pmax(0, tot$ST_hi)), "",
-    sprintf("Design: N = %s base samples × (21 factors + 2) = %s model evaluations, each with survey anchoring. Output: log of summed 2022–2024 MMSY of the 13 trap-focus groups. Bootstrap: 300 replicates.", nb, format(nb * 23, big.mark = ",")), "")
+    sprintf("Design: N = %s base samples × (%d factors + 2) = %s model evaluations, each with survey anchoring. The life-history factor moves natural mortality, the per-recruit x and B_MSY/K together. Output: log of summed 2022–2024 MMSY of the 13 trap-focus groups. Bootstrap: 300 replicates.", nb, nrow(tot), format(nb * (nrow(tot) + 2), big.mark = ",")), "")
 }
 
 # ---- key findings (computed) --------------------------------------------------
@@ -153,7 +153,7 @@ if (!is.null(sob)) {
   unit_g <- vapply(units, `[[`, "", "group"); unit_n <- setNames(vapply(units, `[[`, "", "unit"), unit_g)
   unit_g <- intersect(unit_g, unique(sob$output))
   top <- vapply(unit_g, function(g) { z <- sob[sob$output == g, ]; z$factor[which.max(z$ST)] }, "")
-  energy <- c("benthic_npp", "transfer_efficiency", "food_web_fraction", "production_biomass", "biomass_competitors", "pelagic_npp", "carbon_conversion")
+  energy <- c("benthic_npp", "transfer_efficiency", "food_web_fraction", "biomass_competitors", "pelagic_npp", "carbon_conversion")
   e_units <- unit_g[vapply(unit_g, function(g) ST(g, energy) > 0.3, NA) & !unit_g %in% ncrmp_groups]
   l_units <- unit_g[vapply(unit_g, function(g) ST(g, "landings") > 0.1, NA)]
   p_units <- unit_g[vapply(unit_g, function(g) ST(g, "process_error") > 0.1, NA)]
@@ -162,31 +162,30 @@ if (!is.null(sob)) {
   bi <- function(g) { if (is.null(infl)) return(NULL); z <- infl[infl$group == g & infl$data_source == paste0("Assessment benchmark: ", g), ]
     if (!nrow(z)) NULL else sprintf("%s (median %+.0f%%, interval ×%.1f)", unit_n[g], 100 * (exp(z$shift_median_log) - 1), z$width_ratio) }
   out <- c(out, "## Key findings", "",
-    sprintf("1. **Fishery-independent surveys are the most valuable data, through two routes.** Together they explain %.0f%% of the variance of total trap-fishery MMSY.\n   * **Survey biomass level** (ST %.2f): NCRMP sampling error and detectability, or the biomass prior where no survey exists. For surveyed units the detectability prior dominates by construction. Its CV is 0.5, against a sampling-error CV of 0.13–0.19 for the three-survey mean, and it expresses what share of each unit's stock lies on the hard-bottom survey frame and is seen by divers.\n   * **Recruitment variability in the survey years** (ST %.2f). Surveys anchor productivity, so an unknown recruitment pulse in the survey years changes the productivity the model infers from them. This factor is large for every surveyed unit (ST 0.30–0.51) and near zero for units without surveys. Longer and more frequent survey series, which the calibration already uses to condition the deviations, reduce it directly.\n\n   One of these two factors is the top-ranked source for %d of %d FMP and model units.",
-            100 * min(1, ST("total", c("biomass_surveys", "recruitment_variability"))), ST("total", "biomass_surveys"), ST("total", "recruitment_variability"),
+    sprintf("1. **Life history is the largest single source** (ST %.2f). Natural mortality, the per-recruit MSY fraction x (which depends on growth, maturity and selectivity) and B_MSY/K are varied together. MMSY = x·M·K, so they scale every unit's yield directly, whatever sets its biomass. Life history is the top source for %s.",
+            ST("total", "life_history"), lst(names(top)[top == "life_history"])),
+    sprintf("2. **Fishery-independent surveys come next, through two routes** (together %.0f%% of the variance).\n   * **Recruitment variability in the survey years** (ST %.2f). Surveys anchor productivity, so an unknown recruitment pulse in the survey years changes the productivity the model infers from them. Longer and more frequent survey series, which the calibration already uses to condition the deviations, reduce it directly.\n   * **Survey biomass level** (ST %.2f): NCRMP sampling error and detectability, or the biomass prior where no survey exists. The detectability prior (CV 0.5) expresses what share of each unit's stock lies on the hard-bottom survey frame and is seen by divers.\n\n   One of these two factors is the top-ranked source for %d of %d FMP and model units.",
+            100 * min(1, ST("total", c("biomass_surveys", "recruitment_variability"))), ST("total", "recruitment_variability"), ST("total", "biomass_surveys"),
             sum(top %in% c("biomass_surveys", "recruitment_variability")), length(top)),
-    sprintf("2. **Life history is next.** Natural mortality (ST %.2f) and the per-recruit MSY fraction x, which depends on growth, maturity and selectivity (ST %.2f), together explain about a quarter to a third of the variance. MMSY = x·M·K, so these scale yield directly once surveys fix biomass.",
-            ST("total", "natural_mortality"), ST("total", "life_history_x")),
-    sprintf("3. **For units without a survey, the energy budget matters.** Benthic NPP, transfer efficiency, food-web fraction, P/B and competitor biomass have a combined ST above 0.3 for: %s. For these units, primary-production and food-web studies (or a biomass survey) would reduce uncertainty most.", lst(e_units)),
-    sprintf("4. **Landings data matter where catch is large relative to the stock.** For %s, the historical landings and expansion factor have ST > 0.1: catch is large relative to these stocks, so the landings record shapes the biomass path the surveys are matched against. Except for queen triggerfish (published from 1998), their pre-2012 landings are reconstructed from all-species totals and 2012–2016 composition (an assumption). Species-level confidential landings (SEFSC CCL) would resolve this.", lst(l_units)),
+    sprintf("3. **For units without a survey, the energy budget matters.** Benthic NPP, transfer efficiency, food-web fraction and competitor biomass have a combined ST above 0.3 for: %s. For these units, primary-production and food-web studies (or a biomass survey) would reduce uncertainty most.", lst(e_units)),
+    sprintf("4. **Landings data matter where catch is large relative to the stock.** For %s, the historical landings and expansion factor have ST > 0.1: catch is large relative to these stocks, so the landings record shapes the biomass path the surveys are matched against. Except for queen triggerfish (published by gear from 2000), their pre-2012 landings are reconstructed from all-species totals and 2012–2016 composition (an assumption). Species-level confidential landings (SEFSC CCL) would resolve this.", lst(l_units)),
     if (length(p_units)) sprintf("5. **Process variability matters for** %s (process-error ST > 0.1). Annual process deviations change the biomass path under the observed landings, and therefore the productivity needed to match the survey biomass. Longer and more frequent survey series would average this out.", lst(p_units)) else NULL,
     sprintf("%s. **Not priorities for MMSY:** %s (ST < 0.005). Recruitment supply here means the open-recruitment share and immigration, not year-to-year recruitment variability. Coral–herbivory and recruitment supply act only in projections or leave MMSY = x·M·K unchanged by construction. They still matter for projected status and scenario results.",
             if (length(p_units)) "6" else "5", paste(gsub("_", " ", zero), collapse = ", ")),
-    if (!is.null(infl)) sprintf("%s. **In the calibrated posterior, the assessment MSY proxies dominate for the two assessed stocks.** Removing a stock's proxy changes it substantially: %s. Each catch-feasibility constraint shifts its unit's median by at most %.0f%%.",
+    if (!is.null(infl)) sprintf("%s. **In the calibrated posterior, the lobster MSY proxy dominates lobster.** Removing it changes the estimate substantially: %s. Each catch-feasibility constraint shifts its unit's median by at most %.0f%%.",
             if (length(p_units)) "7" else "6", paste(c(bi("spiny_lobster"), bi("queen_triggerfish")), collapse = "; "),
             100 * max(abs(exp(infl$shift_median_log[grepl("^Landings", infl$data_source) & !grepl("all groups", infl$data_source) & mapply(function(a, b) grepl(b, a), infl$data_source, infl$group)]) - 1))) else NULL,
     if (!is.null(loo <- rd("validation_loo_benchmarks.csv"))) {
-      q <- loo[grepl("^queen", loo$held_out), ]; l <- loo[grepl("^spiny", loo$held_out), ]
-      sprintf("%s. **Surveys and the assessment disagree on queen triggerfish scale.** With its MSY proxy withheld, the survey-anchored model predicts %s lb (90%% %s–%s) against the assessment's %s lb, about %.1f× higher. Lobster, which has no survey, is predicted at %s lb against %s lb, inside its wide interval. Either NCRMP detectability for queen triggerfish is higher than the habitat-use prior assumes (more of the stock is counted), or the per-recruit yield fraction is lower than the SAR life history implies. A detectability calibration would resolve this directly.",
-              if (length(p_units)) "8" else "7", format(round(q$pred_p50, -2), big.mark = ","), format(round(q$pred_p05, -2), big.mark = ","), format(round(q$pred_p95, -2), big.mark = ","),
-              format(q$benchmark_lb, big.mark = ","), q$ratio_pred_to_benchmark, format(round(l$pred_p50, -3), big.mark = ","), format(l$benchmark_lb, big.mark = ","))
+      l <- loo[grepl("^spiny", loo$held_out), ]
+      sprintf("%s. **Lobster scale rests on its assessment.** With its MSY proxy withheld, the model predicts %s lb (90%% %s–%s) against the proxy's %s lb, inside a wide interval. Lobster has no survey, so a density survey would give it an independent constraint. Queen triggerfish has no equilibrium MSY proxy; its OFLs are compared but not fitted.",
+              if (length(p_units)) "8" else "7", format(round(l$pred_p50, -2), big.mark = ","), format(round(l$pred_p05, -2), big.mark = ","), format(round(l$pred_p95, -2), big.mark = ","), format(l$benchmark_lb, big.mark = ","))
     } else NULL,
     "",
     "**Recommended data priorities** (by expected variance reduction and feasibility):", "",
-    "1. **More frequent surveys and survey detectability.** Annual rather than biennial NCRMP surveys would pin down the recruitment state in the survey years (the top Sobol' factor). Calibrate diver counts against an absolute method (paired trap–visual or video surveys), and extend surveys to the 30–100 m shelf and Lang Bank.",
-    "2. **Biomass surveys for unsurveyed units.** Lobster and conch density surveys (DPNR/UVI, SEAMAP-C), and deepwater snapper and pelagic indices.",
-    "3. **Life history.** St. Thomas/St. John otolith ages (SEFSC) and TIP lengths for growth, M and selectivity of the reef-fish units, especially parrotfish, surgeonfish, squirrelfish and goatfish (life-history ST 0.1–0.4).",
-    "4. **Species-level landings.** Confidential SEFSC Caribbean Commercial Landings by species and gear, 1983–2011, to replace the composition reconstruction for snappers, angelfishes and groupers.",
+    "1. **Life history.** St. Thomas/St. John otolith ages (SEFSC), TIP lengths and maturity studies for growth, M and selectivity of every unit, especially surgeonfishes, porgies, wrasses and Parrotfish 2 (life-history ST 0.3–0.6).",
+    "2. **More frequent surveys, survey detectability and a shelf habitat map.** Annual rather than biennial NCRMP surveys would pin down the recruitment state in the survey years. Calibrate diver counts against an absolute method (paired trap–visual or video surveys), map the whole 0–100 m shelf (NCCOS maps 165 of about 456 km² at 0–30 m), and extend surveys to the 30–100 m shelf, including the Hind Bank and Grammanik areas.",
+    "3. **Biomass surveys for unsurveyed units.** Lobster and conch density surveys (DPNR/UVI, SEAMAP-C), and deepwater snapper and pelagic indices.",
+    "4. **Species-level landings.** Confidential SEFSC Caribbean Commercial Landings by species and gear, 1983–2011, to replace the composition reconstruction and the gear shares carried over from St. Croix, especially for boxfishes, porgies and queen triggerfish.",
     "5. **Energy-budget studies.** St. Thomas/St. John benthic production, transfer efficiency and competitor biomass, which matter mainly for lobster, yellowtail and deepwater snappers, jacks and pelagics.", "")
 }
 # ---- ecosystem-level requirements --------------------------------------------
@@ -244,8 +243,8 @@ for (u in units) {
                if (g %in% c("spiny_lobster", "queen_triggerfish")) "assessment values" else if (g == "queen_conch") "SEDAR 14 values (per-recruit x 0.28, M 0.4); maturity length and Allee threshold 0.2 K assumed; unharvested" else "FishBase-derived priors (per-recruit x, M)",
                if (g == "spiny_lobster") "real (calibration anchor)" else "comparison only",
                "expert-informed preferences (CV 0.2); Opitz/Randall diets", "used only to derive selectivity (assumption 15 cm)"),
-    fac = I(list("landings", "landings", "biomass_surveys", c("life_history_x", "natural_mortality", "production_biomass"),
-                 "none", c("habitat_preference", "diet"), "life_history_x")),
+    fac = I(list("landings", "landings", "biomass_surveys", "life_history",
+                 "none", c("habitat_preference", "diet"), "life_history")),
     stringsAsFactors = FALSE)
   sens <- vapply(rows$fac, function(f) if (length(f) == 1 && f == "none") "not in prior (posterior only)" else fmt_si(o, f), "")
   rk <- vapply(rows$fac, function(f) if (length(f) == 1 && f == "none") "" else rank_lab(o, f), "")
@@ -254,7 +253,7 @@ for (u in units) {
     "| Data requirement | Public sources | Private / confidential sources | Status in model | Sobol' ST (90% CI) | Rank | Posterior influence (remove source) |", "|---|---|---|---|---|---|---|",
     sprintf("| %s | %s | %s | %s | %s | %s | %s |", rows$req, rows$pub, rows$priv, rows$status, sens, rk,
             if (g %in% ncrmp_groups) pinf else replace(pinf, 3, "—")), "")
-  summ_rows[[g]] <- data.frame(unit = u$unit, surveys = fmt_si(o, "biomass_surveys"), life = fmt_si(o, c("life_history_x", "natural_mortality", "production_biomass")),
+  summ_rows[[g]] <- data.frame(unit = u$unit, surveys = fmt_si(o, "biomass_surveys"), life = fmt_si(o, "life_history"),
                                landings = fmt_si(o, "landings"), habitat = fmt_si(o, c("habitat_preference", "diet")),
                                production = fmt_si(o, c("benthic_npp", "transfer_efficiency", "food_web_fraction")))
 }

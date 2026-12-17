@@ -730,7 +730,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   card(s, 8.2, 1.35, 4.6, 5.3);
   stat(s, `${fmt(Math.min(...cov90), 2)}-${fmt(Math.max(...cov90), 2)}`, "self-test 90% interval coverage across 13 trap groups (100 replicates)", 8.45, 1.55, 4.1);
   stat(s, fmt(num(diagS.ESS)), `effective sample size from ${fmt(num(diagS.n_prior))} prior draws`, 8.45, 3.05, 4.1, HEX.accent2);
-  txt(s, `Left: Sobol' first- and total-order indices by data source (6,900 runs). Recruitment variability in the survey years, survey biomass and natural mortality dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
+  txt(s, `Left: Sobol' first- and total-order indices by data source (8,400 runs). Life history (M, x, B_MSY/K), recruitment variability in the survey years and survey biomass dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
 
   s = content("Out-of-sample: lobster and NCRMP 2021 mostly predicted; boxfish and triggerfish dynamics are not", S2);
   figure(s, "fig13_loo_benchmarks.png", 0.5, 1.35, 7.6, 3.0, "Leave-one-benchmark-out predictions");
