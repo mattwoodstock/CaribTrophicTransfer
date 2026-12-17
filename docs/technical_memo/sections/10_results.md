@@ -1,6 +1,6 @@
-# Results: St. Croix trap fishery
+# Results: St. Thomas trap fishery
 
-All values are in lb yr⁻¹ unless stated, for the Baseline scenario and the 2022–2024 reference years. Landings are expanded by 1.41. Absolute values for surveyed groups depend on the survey detectability prior; those for unsurveyed groups depend on the energy-budget priors (Section 13; Appendix F).
+All values are in lb yr⁻¹ unless stated, for the Baseline scenario and the 2022–2024 reference years. Landings are expanded by 1.49 (St. Thomas/St. John). The run uses the `data_assumed/` input set with every optional process switched off. Absolute values for surveyed groups depend on the survey detectability prior; those for unsurveyed groups depend on the energy-budget priors (Section 13; Appendix F).
 
 {{INCLUDE:technical_memo/results_narrative.md,0}}
 

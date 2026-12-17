@@ -57,7 +57,7 @@ The public fishery and survey inputs are rebuilt from source documents with the 
 
 Full tables, figures and discussion are in the [Technical Memorandum](technical_memo/CaribTTM_Technical_Memorandum.md). Values are medians in lb yr⁻¹, Baseline, 2022–2024. Landings are expanded by 1.49 (the 1983–2002 St. Thomas/St. John mean, SEDAR 80-RD17). The run uses `data_assumed/`, with every optional process switched off, including hurricane forcing.
 
-**Calibration.** 18,000 prior draws in three adaptive rounds took about 160 minutes, with survey anchoring and recruitment conditioning in every draw. The final ESS was 89, with 158 unique draws. The Pareto tail was very heavy (k̂ = 7.0), so the weights were truncated; the largest weight was 1.5%. The posterior is therefore coarse: medians are usable, but the 5th and 95th percentiles rest on few draws. A longer run or a narrower prior would sharpen them.
+**Calibration.** 18,000 prior draws in three adaptive rounds took 163 minutes, with survey anchoring and recruitment conditioning in every draw. The final ESS was 89, with 158 unique draws. The Pareto tail was very heavy (k̂ = 7.0), so the weights were truncated; the largest weight was 1.5%. The posterior is therefore coarse: medians are usable, but the 5th and 95th percentiles rest on few draws. A longer run or a narrower prior would sharpen them.
 
 | Group | MMSY p05 | **MMSY p50** | MMSY p95 | Catch | B/B_MSY | P(overfishing) | Published benchmark (lb) |
 |---|---|---|---|---|---|---|---|

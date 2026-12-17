@@ -88,8 +88,10 @@ Build the documentation as a book with `cd docs && quarto render`.
 
 > **Status.** The St. Thomas case study covers the St. Thomas/St. John (STT/STJ) district, the unit in which logbook landings, SEDAR assessments, NCRMP surveys and the island-based FMP report the St. Thomas fishery. It uses public data throughout, with the remaining assumptions flagged.
 >
-> * **Public data:** published landings, effort and expansion factors (SEDAR documents; NOAA ACL monitoring); NCRMP reef-fish and benthic surveys; assessment MSY proxies; NCCOS habitat areas; Coral Reef Watch SST/DHW; satellite NPP; HURDAT2 hurricanes.
+> * **Public data:** published landings, effort and expansion factors (SEDAR documents; NOAA ACL monitoring); NCRMP reef-fish and benthic surveys; the lobster MSY proxy and queen triggerfish OFLs; NCCOS habitat areas; Coral Reef Watch SST/DHW; satellite NPP; HURDAT2 hurricanes.
 > * **Still assumed:** pre-2012 landings composition, reef-fish gear splits, survey detectability and several ecological process magnitudes. Every input row carries a `data_status` flag.
+> * **Two input sets:** `Projects/StThomas_Trap/data/` holds only publicly documented values (assumed cells blank), and `data/input_inventory.xlsx` lists every input as available or still to gather. `data_assumed/` fills the gaps with listed assumptions and is the set the model runs on.
+> * **Headline result (assumed inputs):** spiny lobster is the binding constraint. Expanded landings are about 81% of its median MMSY (148,800 lb) and close to the SEDAR 91 MSY proxy (129,918 lb). The finfish complexes are fished at under 20% of their median MMSY. See the [case study](docs/case_study_stthomas.md).
 >
 > Data requirements and likely public and private sources by FMP unit, with the model's sensitivity to each, are in [Data Requirements](docs/data_requirements.md). Results are **not** management advice.
 
