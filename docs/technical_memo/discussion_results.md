@@ -11,7 +11,7 @@
 
 **Queen triggerfish dynamics are not captured.** The model reproduces the level of nominal queen triggerfish CPUE but not its year-to-year changes (anomaly correlation −0.43). Nominal CPUE is fishery-dependent and probably hyperstable. A standardized STT/STJ CPUE, or more years of the visual survey, would test whether this is a model or a data problem.
 
-**Theory still matters.** The per-recruit x on natural mortality gives yield fractions of 0.17–0.36, not Gulland's 0.5. St. Thomas/St. John TIP length compositions and growth data would improve every unit, not only the assessed ones.
+**Theory still matters.** The per-recruit x on natural mortality gives yield fractions of 0.17–0.36, not Gulland's 0.5. St. Thomas/St. John TIP length compositions and growth data would improve every unit, not only the assessed ones. In the structural ensemble, the original Gulland form would more than double total focus MMSY, while the lobster conclusion (catch near MMSY) holds in all nine variants.
 
 **Climate effects are large but uncertain.** Projected MMSY declines of about 20–30% under SSP5-8.5 come mainly from the thermal-performance curves. These are realized-niche curves, so their magnitudes are assumptions (Appendix B). They are tested by the `no_thermal` ensemble variant. The direction is robust.
 

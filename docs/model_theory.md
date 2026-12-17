@@ -519,12 +519,14 @@ Disturbance scenarios run only when the process is on.
 
 ---
 
-## 13. Effect of the optional processes on St. Croix results
+## 13. Effect of the optional processes on St. Thomas results
 
-St. Croix was run twice, once with the simple baseline and once with every optional process on. The management status of every group was the same in both runs. MMSY changed by a factor of 0.3 to 1.8 depending on the group:
+The St. Thomas/St. John structural ensemble ran the baseline and each optional process as a separately calibrated variant, plus one variant with every optional process on (`all_optional`). With everything on, total focus-group MMSY changed by only 5%, but individual groups changed by a factor of 0.4 to 3.1:
 
-* largest decreases: squirrelfishes (0.32), pelagics (0.51), surgeonfishes (0.57);
-* largest increases: parrotfish 2 (1.77), angelfishes (1.59), queen conch (1.53).
+* largest decreases: wrasses and hogfish (0.44), spiny lobster (0.74), porgies (0.78);
+* largest increases: queen conch (3.14), goatfishes (1.49), angelfishes (1.31).
+
+Lobster was the only group whose status changed: from below target to overfishing (P(overfishing) 0.30 → 0.54), because open recruitment and ghost fishing both lower its MMSY. Of the single-process variants, placeholder environmental effects (+64% total) and habitat refuge (+28%) had the largest effects on total MMSY. Nursery and immigration had none, because the St. Thomas inputs carry no nursery dependence or immigration rates.
 
 These changes come from processes whose strength is assumed, not measured. They therefore widen the range of possible answers without adding information. This is the case for the simpler baseline. The optional-process variants in the structural ensemble show the effect of each process separately.
 

@@ -146,19 +146,16 @@ The outputs are log reference-year (2022–2024) MMSY of every harvested FMP gro
 ## Robustness and decision support
 
 * **Global sensitivity analysis.** A rank regression of MMSY on every sampled input over the prior draws (resampled to the prior), giving standardized rank regression coefficients, partial rank correlations and the rank-model R².
-* **Structural ensemble.** Fourteen variants of the model structure, each calibrated separately, with group MMSY pooled at equal weight:
+* **Structural ensemble.** Nine variants of the model structure, each calibrated separately, with group MMSY pooled at equal weight:
   - `base`;
   - `gulland_PB`: the original x = 0.5 on P/B with Schaefer dynamics;
   - `schaefer_shape`;
   - `x_msy_low` (−25%);
-  - `closed_population`;
-  - `no_nursery`;
-  - `no_herbivory_feedback`;
-  - `no_ghost_fishing`;
-  - `no_lionfish_sargassum`;
   - `tte_0.10` and `tte_0.20`;
   - `no_thermal`;
   - `fwf_low` and `fwf_high`.
+
+  The optional processes that are off in the baseline run as nine further variants that are reported but not pooled: `with_allee`, `with_open_recruitment`, `with_nursery`, `with_habitat_refuge`, `with_ghost_fishing`, `with_disturbances`, `with_immigration`, `with_placeholder_env` and `all_optional`.
 * **Independent comparator.** A CMSY-style catch-only stock-reduction analysis (Martell & Froese 2013; Froese et al. 2017). It uses Schaefer dynamics, the same expanded landings, log-uniform priors on r (resilience class from M) and K, start depletion 0.5–0.9 and end depletion 0.2–0.8. It shares no energy-budget assumption with the TTM.
 * **Value of information.** The first-order variance share (Sobol' main effect) of log MMSY for every input, estimated by quantile binning over the prior draws and corrected for binning noise (Saltelli et al. 2008; Oakley & O'Hagan 2004). Inputs are mapped to the data stream that would inform them.
 * **Closed-loop management strategy evaluation.** 150 operating models are drawn from the SIR posterior and projected under five management procedures:

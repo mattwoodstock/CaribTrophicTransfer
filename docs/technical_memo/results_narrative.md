@@ -80,7 +80,12 @@ By unit:
 * The survey-trend terms shift each group's median by at most 15% (surgeonfishes).
 * Each catch-feasibility constraint shifts its group's median by less than 20%.
 
-**Structural uncertainty.** ENSEMBLE_PENDING
+**Structural uncertainty.** Nine structural variants were each calibrated separately (3 × 500 draws; ESS 4–12 per variant) and pooled at equal weight. They are: the baseline, the original Gulland form on P/B, a Schaefer shape, x −25%, transfer efficiency 0.10 and 0.20, no thermal effects, and food-web fraction ×0.67 and ×1.5.
+* Between-variant CV of median MMSY: queen triggerfish 0.13, squirrelfishes 0.16, boxfishes 0.19, lobster 0.19, grunts 0.29, shallow groupers 0.32, Parrotfish 2 0.61, shallow snappers 0.65 and jacks 1.0.
+* Pooled lobster MMSY: 154,000 lb (90% 103,000–250,000). Pooled queen triggerfish MMSY: 214,000 lb (110,000–473,000).
+* Total focus-group MMSY ranges from 0.71× (x −25%) to 2.23× (`gulland_PB`) the baseline variant.
+* Lobster catch sits at 0.65–1.03 of MMSY in every variant, and P(overfishing) at 0.15–0.59. The lobster conclusion, close to but not clearly above MMSY, does not depend on structure.
+* The nine optional processes were run as separate, unpooled variants. With all of them on, total focus MMSY changes by only 5%, but individual groups move from 0.44× (wrasses) to 3.1× (queen conch). Lobster MMSY falls to 0.74×, so its status changes to overfishing (P = 0.54). The nursery and immigration variants are identical to the baseline because the St. Thomas inputs carry no nursery dependence or immigration rates.
 
 **Independent comparator.** The catch-only (CMSY-style) analysis:
 * lobster: 191,000 lb (TTM 149,000; MSY proxy 130,000);

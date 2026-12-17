@@ -2,7 +2,7 @@
 title: "CaribTTM: A Habitat-Resolved Trophic Transfer Model for Multispecies Sustainable Yield in U.S. Caribbean Fisheries"
 subtitle: "Model description, data, uncertainty and validation, with application to the St. Thomas trap fishery (St. Thomas/St. John district)"
 author: "Technical Memorandum: draft for internal and Center for Independent Experts review"
-date: "Draft of November 2026"
+date: "Draft of December 2026"
 lang: en-US
 ---
 

@@ -25,7 +25,7 @@ Its outputs (group, guild and gear MMSY, effort ceilings and choke groups) are t
   - leave-one-source-out posterior influence;
   - out-of-sample validation against real held-out data;
   - a simulation self-test;
-  - a 14-variant structural ensemble;
+  - a structural ensemble of nine pooled variants plus nine optional-process variants;
   - an independent catch-only comparator;
   - closed-loop management strategy evaluation.
 
