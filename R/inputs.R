@@ -137,17 +137,22 @@ ttm_default_settings <- function() {
 
 #' Read a TTM project directory
 #'
-#' @param dir directory containing the project CSV files (or a `data/`
-#'   sub-directory containing them).
+#' @param dir directory containing the project CSV files, or a project directory
+#'   whose `data_dir` sub-directory contains them.
+#' @param data_dir sub-directory used when `dir` is a project directory: `"data"`
+#'   (documented values only; blanks where no source exists) or `"data_assumed"`
+#'   (complete set including expert-judgement values, reconstructed series and
+#'   placeholder CVs). Default: the `TTM_DATA_DIR` environment variable, else `"data"`.
 #' @param use_acquired merge API-acquired data from `data/acquired/`
 #'   ([acquire_project_data()]) where the user left blanks. Default:
 #'   `settings$use_acquired` (TRUE). User-entered values always take precedence.
 #' @param validate validate and complete the project (FALSE returns raw tables).
 #' @return a `ttm_project` list.
 #' @export
-read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
-  if (dir.exists(file.path(dir, "data")) && !file.exists(file.path(dir, "settings.csv")))
-    dir <- file.path(dir, "data")
+read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE,
+                             data_dir = Sys.getenv("TTM_DATA_DIR", "data")) {
+  if (dir.exists(file.path(dir, data_dir)) && !file.exists(file.path(dir, "settings.csv")))
+    dir <- file.path(dir, data_dir)
   f <- function(x, req = FALSE) .read_csv(file.path(dir, x), required = req, label = x)
   
   s_df <- f("settings.csv", TRUE)
@@ -204,6 +209,7 @@ read_ttm_project <- function(dir, use_acquired = NULL, validate = TRUE) {
 #'   assembled manually.
 #' @export
 validate_ttm_project <- function(proj) {
+  proj <- .apply_process_switches(proj)   # optional processes (R/processes.R)
   st <- proj$settings
   for (req_k in c("hist_start", "hist_end", "proj_end", "ref_years", "substeps",
                   "c_to_ww", "c_to_ww_cv", "n_draws", "seed", "pstar", "q_years",
@@ -416,9 +422,31 @@ validate_ttm_project <- function(proj) {
     if (any(is.na(proj$indices$cv))) {
       stop("Missing 'cv' values in 'indices.csv'. Add explicit observation 'cv' values in 'indices.csv'.")
     }
+    # Observation-model columns. Blank hyperstability means a proportional index (beta = 1);
+    # catchability creep applies to fishery-dependent indices only and comes from the
+    # 'effort_creep' setting unless given per index; type defaults to a relative index.
+    ix <- proj$indices
+    if (!"fishery_dependent" %in% names(ix)) ix$fishery_dependent <- NA
+    fd <- as.logical(ix$fishery_dependent)
+    fd[is.na(fd)] <- grepl("CPUE", ix$index[is.na(fd)], ignore.case = TRUE)
+    ix$fishery_dependent <- fd
+    if (!"hyperstability" %in% names(ix)) ix$hyperstability <- NA
+    ix$hyperstability[is.na(ix$hyperstability)] <- 1
+    if (!"creep" %in% names(ix)) ix$creep <- NA
+    if (any(fd & is.na(ix$creep))) {
+      .require_setting(st, "effort_creep", "required for fishery-dependent indices without a 'creep' value")
+      ix$creep[fd & is.na(ix$creep)] <- st$effort_creep
+    }
+    ix$creep[!fd] <- 0
+    if (!"type" %in% names(ix)) ix$type <- NA
+    ix$type[is.na(ix$type) | ix$type == ""] <- "relative"
+    if (!"lambda" %in% names(ix)) ix$lambda <- NA
+    ix$lambda[is.na(ix$lambda)] <- 1                      # equal likelihood weight
+    proj$indices <- ix
   }
-  
+
   proj$years <- seq(st$hist_start, st$proj_end)
   proj$hist_years <- seq(st$hist_start, st$hist_end)
+  proj$optional_inputs$env_shown <- proj$env_response   # detects later user edits
   proj
 }

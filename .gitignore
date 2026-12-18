@@ -9,10 +9,12 @@ docs/_book/
 docs/.quarto/
 Projects/*/output/run_log.txt
 docs/technical_memo/*.html
-Projects/StCroix_Trap/data-raw/ncrmp/raw/
-Projects/StCroix_Trap/data-raw/ncrmp/raw_benthic/
-Projects/StCroix_Trap/data-raw/sedar/pdf/*.pdf
-Projects/StCroix_Trap/data-raw/sedar/pdf/*.html
+Projects/StThomas_Trap/data-raw/ncrmp/raw/
+Projects/StThomas_Trap/data-raw/ncrmp/raw_benthic/
+Projects/StThomas_Trap/data-raw/sedar/pdf/*.pdf
+Projects/StThomas_Trap/data-raw/sedar/pdf/*.html
 .httr-oauth
 .DS_Store
 .quarto
+docs/data_requirements/Species_wish_list_and_data_needs*.xlsx
+docs/data_requirements/Ecosystems_Species_Life_History_Data_Wish_List*.xlsx

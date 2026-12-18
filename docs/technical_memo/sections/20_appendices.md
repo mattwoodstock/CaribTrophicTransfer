@@ -33,11 +33,11 @@
 
 {{INCLUDE:assumptions.md,1}}
 
-# Appendix C. Complete St. Croix input tables {-}
+# Appendix C. Complete St. Thomas input tables {-}
 
-The tables below are generated from `Projects/StCroix_Trap/data/` and are the inputs used for the results in Section 10.
+The tables below are generated from `Projects/StThomas_Trap/data/` and are the inputs used for the results in Section 10.
 
-{{INCLUDE:stcroix_input_values.md,1}}
+{{INCLUDE:stthomas_input_values.md,1}}
 
 # Appendix D. Code and report review {-}
 
@@ -53,17 +53,17 @@ CaribTTM is an R package. Its source files and exported functions are listed bel
 
 {{AUTO:code_inventory}}
 
-To reproduce the St. Croix results, run from the repository root:
+To reproduce the St. Thomas results, run from the repository root:
 
 ```
-Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StCroix_Trap")'   # optional: refresh API data
-Rscript Projects/StCroix_Trap/run_stcroix.R            # main run, robustness, validation, MSE
-Rscript Projects/StCroix_Trap/run_structural_ensemble.R 1500 4
+Rscript -e 'devtools::load_all("."); acquire_project_data("Projects/StThomas_Trap")'   # optional: refresh API data
+Rscript Projects/StThomas_Trap/run_stthomas.R            # main run, robustness, validation, MSE
+Rscript Projects/StThomas_Trap/run_structural_ensemble.R 1500 4
 Rscript docs/build_input_tables.R
 Rscript docs/technical_memo/build_memo.R
 ```
 
-Unit tests: `devtools::test()`. Acquired data are stored in `Projects/StCroix_Trap/data/acquired/` with an acquisition log. Data-raw scripts (`Projects/StCroix_Trap/data-raw/`) regenerate:
+Unit tests: `devtools::test()`. Acquired data are stored in `Projects/StThomas_Trap/data/acquired/` with an acquisition log. Data-raw scripts (`Projects/StThomas_Trap/data-raw/`) regenerate:
 * the Opitz and FishBase priors;
 * the life-history x and B_MSY/K priors;
 * the light index;

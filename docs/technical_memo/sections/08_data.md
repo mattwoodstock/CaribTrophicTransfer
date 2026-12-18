@@ -20,7 +20,7 @@ Inputs follow four rules:
 
 | Method | What it acquires |
 |---|---|
-| `erddap` | Gridded time series from any ERDDAP server (spatial mean and SD over the domain, aggregated to annual values). For St. Croix: Coral Reef Watch CoralTemp monthly SST (1985–), AVHRR Pathfinder 5.3 SST (1983–84 fill), Coral Reef Watch degree heating weeks (annual maximum), and ESA OC-CCI v6 chlorophyll and Kd490 (1998–), all from the NOAA PIFSC OceanWatch server. |
+| `erddap` | Gridded time series from any ERDDAP server (spatial mean and SD over the domain, aggregated to annual values). For St. Thomas/St. John: Coral Reef Watch CoralTemp monthly SST (1985–), AVHRR Pathfinder 5.3 SST (1983–84 fill), Coral Reef Watch degree heating weeks (annual maximum), and ESA OC-CCI v6 chlorophyll and Kd490 (1998–), all from the NOAA PIFSC OceanWatch server. |
 | `vgpm_ensemble` | Pelagic NPP index computed from chlorophyll, SST and PAR with VGPM and Eppley-VGPM (Section 4). |
 | `cmip6_delta` | CMIP6 CESM2 and ACCESS-ESM1-5 SST and integrated NPP for SSP2-4.5 and SSP5-8.5, as delta-method projections. |
 | `nccos_habitat` | NOAA NCCOS 2002 USVI benthic habitat polygons (ArcGIS REST). Areas are summed into model habitats by `nccos_class_map()`, with class-mapping CVs of 0.15–0.5. |
@@ -81,17 +81,20 @@ Natural mortality, x and B_MSY/K come from the life-history analysis (Section 7)
 ## Fishery data
 
 **Landings and effort** by year, gear and complex for 1983–2024 come from published sources:
-* spiny lobster landings by gear, 1975–2023 (SEDAR91-DW-09);
-* queen triggerfish landings and trips by gear, and all-species landings and trips by gear, 1998–2019 (SEDAR80-WP-10, Martinez-Rivera et al. 2022);
-* landings by FMP unit, 2012–2024 (NOAA ACL monitoring under the historical Reef Fish and Queen Conch FMPs and the St. Croix FMP);
-* all-species totals for 1983–1997 (SEDAR80-RD17).
+* spiny lobster landings by gear, 1975–2023 (SEDAR91-DW-08);
+* queen triggerfish landings and trips by gear, and all-species landings and trips by gear, 2000–2019 (SEDAR80-WP-10 Tables 3–5, Martinez-Rivera et al. 2022);
+* landings by FMP unit, 2012–2024 (NOAA ACL monitoring under the historical Reef Fish FMP and the St. Thomas and St. John FMP);
+* all-species totals for 1983–1999, scaled from the STT/STJ reported totals in SEDAR80-RD17 by the 2000–2002 ratio to SEDAR80-WP-10.
 
 The gear classes are those of the USVI logbooks: trap, dive, hook and line, other. Three steps are assumptions, flagged row by row in `data_status`:
 * unit composition before 2012 is set to the 2012–2016 shares;
-* the gear split of reef-fish units other than lobster and queen triggerfish uses expert shares;
-* effort outside 1998–2019 is derived from landings per trip.
+* the gear split of reef-fish units other than lobster and queen triggerfish uses expert shares carried over from the St. Croix configuration;
+* boxfishes, goatfishes and squirrelfishes (outside the STT/STJ FMP) are held at their 2016–2019 mean after 2019;
+* effort outside 2000–2019 is derived from landings per trip.
 
-The reporting expansion factor is 1.41 ± 32%, the mean of the St. Croix factors for 1974–2002 (SEDAR80-RD17). Species-level confidential landings (SEFSC Caribbean Commercial Landings) would replace the composition assumption (Section 13; Appendix F).
+Queen conch has no landings: harvest is prohibited in STT/STJ federal waters.
+
+The reporting expansion factor is 1.49 ± 32%, the mean of the STT/STJ factors for 1983–2002 (SEDAR80-RD17). Species-level confidential landings (SEFSC Caribbean Commercial Landings) would replace the composition assumption (Section 13; Appendix F).
 
 {{AUTO:in_landings}}
 

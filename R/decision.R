@@ -107,7 +107,10 @@ method_comparison <- function(res, cm = catch_msy(res$proj)) {
     message("No 'benchmarks.csv' data found; skipping OFL benchmark merge in method_comparison().")
   } else {
     .require_cols(bm, c("group", "metric", "value_lb"), "benchmarks.csv")
-    ofl <- bm[bm$metric == "OFL", c("group", "value_lb"), drop = FALSE]; names(ofl)[2] <- "OFL_lb"
+    ofl <- bm[bm$metric == "OFL", intersect(c("group", "value_lb", "year"), names(bm)), drop = FALSE]
+    # one OFL per group: the earliest year when several are listed (projected OFLs change by year)
+    if ("year" %in% names(ofl)) ofl <- ofl[order(ofl$group, ofl$year), , drop = FALSE]
+    ofl <- ofl[!duplicated(ofl$group), c("group", "value_lb"), drop = FALSE]; names(ofl)[2] <- "OFL_lb"
     out <- merge(out, ofl, by = "group", all.x = TRUE)
   }
   out$ratio_TTM_to_catch_only <- out$MMSY_p50_lb / out$CMSY_p50_lb

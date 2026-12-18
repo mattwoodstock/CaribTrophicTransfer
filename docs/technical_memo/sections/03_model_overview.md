@@ -19,7 +19,7 @@ The model is implemented as an R package (`CaribTTM`). It runs over Monte Carlo 
 
 The model distinguishes:
 
-* **FMP groups:** 19 St. Croix FMP complexes or sub-complexes that are fished.
+* **FMP groups:** 19 FMP complexes or sub-complexes (St. Thomas/St. John FMP units plus landed non-FMP groups); queen conch and Parrotfish 1 are not harvested.
   - Parrotfish 1 is included as a harvest-prohibited group.
   - The 13 groups with at least 25% of landings from traps, plus the two assessed stocks, form the **calibration focus**.
   - The others (queen conch, yellowtail snapper, deepwater snappers, jacks and pelagics) are carried in the food web as energy competitors whose landings are removed, but they do not constrain calibration. They are reported as "Outside focus (uncalibrated)".

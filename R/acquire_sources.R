@@ -17,17 +17,13 @@ erddap_meta <- function(server, dataset_id) {
   g <- function(nm) i$Value[i[["Row Type"]] == "attribute" & i[["Variable Name"]] == "NC_GLOBAL" & i[["Attribute Name"]] == nm]
   cov_start <- g("time_coverage_start")
   cov_end <- g("time_coverage_end")
-  if (!length(cov_start) || !length(cov_end) || !nzchar(cov_start[1]) || !nzchar(cov_end[1])) {
-    stop("Missing 'time_coverage_start' or 'time_coverage_end' metadata for ERDDAP dataset '", dataset_id,
-         "' on server '", server, "'. Check dataset metadata or supply explicit dates.")
-  }
+  # Datasets without a time axis (e.g. ETOPO bathymetry) have no time coverage: NA.
+  if (!length(cov_start) || !length(cov_end) || !nzchar(cov_start[1]) || !nzchar(cov_end[1])) cov_start <- cov_end <- NA_character_
   lat_dim <- i$Value[i[["Row Type"]] == "dimension" & i[["Variable Name"]] == "latitude"]
+  # Curvilinear model grids (nlat/nlon index dimensions, e.g. CMIP6 on OceanWatch) have no
+  # longitude range: treat them as -180..180 (the CMIP6 reader indexes them by cell).
   lon_rng <- i$Value[i[["Row Type"]] == "attribute" & i[["Variable Name"]] == "longitude" & i[["Attribute Name"]] == "actual_range"]
-  if (!length(lon_rng) || !nzchar(lon_rng[1])) {
-    stop("Missing longitude 'actual_range' metadata for ERDDAP dataset '", dataset_id,
-         "' on server '", server, "'. Verify longitude dimension attributes.")
-  }
-  lon_max <- max(as.numeric(strsplit(lon_rng[1], ",")[[1]]))
+  lon_max <- if (length(lon_rng) && nzchar(lon_rng[1])) max(as.numeric(strsplit(lon_rng[1], ",")[[1]])) else 180
   m <- list(coverage = as.Date(substr(c(cov_start[1], cov_end[1]), 1, 10)),
             lat_descending = length(lat_dim) && grepl("averageSpacing=-", lat_dim[1]),
             lon_0360 = lon_max > 180)

@@ -1,7 +1,7 @@
 // =============================================================================
 // CaribTTM presentation builder (pptxgenjs)
-// Part 1: model processes and data needs; Part 2: St. Croix trap case study.
-// Case-study numbers and charts are read from Projects/StCroix_Trap/output.
+// Part 1: model processes and data needs; Part 2: St. Thomas trap case study.
+// Case-study numbers and charts are read from Projects/StThomas_Trap/output.
 // Run from the repository root:  node docs/presentation/build_deck.js
 // =============================================================================
 const fs = require("fs");
@@ -15,11 +15,11 @@ const gi = require("react-icons/gi");
 const wi = require("react-icons/wi");
 
 const ROOT = process.cwd();
-const PROJ = path.join(ROOT, "Projects/StCroix_Trap");
+const PROJ = path.join(ROOT, "Projects/StThomas_Trap");
 const OUT = path.join(PROJ, "output");
 const FIG = path.join(OUT, "figures");
 const TAB = path.join(OUT, "tables");
-const DECK = path.join(ROOT, "docs/presentation/CaribTTM_StCroix_Trap.pptx");
+const DECK = path.join(ROOT, "docs/presentation/CaribTTM_StThomas_Trap.pptx");
 const SKILL = process.env.PPTX_SKILL_DIR;
 
 // ---------------------------------------------------------------- data helpers
@@ -57,6 +57,7 @@ const totCatch = fmpRows.reduce((s, r) => s + num(r.catch_lb), 0);
 const lob = g("spiny_lobster"), qt = g("queen_triggerfish");
 const trapCeil = ceil.find((r) => r.gear === "trap");
 const lobCeil = ceil.find((r) => r.gear === "dive");
+const hlCeil = ceil.find((r) => r.gear === "hook_line");
 const calRows = fmpRows.filter((r) => r.calibrated === "TRUE");
 const calMMSY = calRows.reduce((s, r) => s + num(r.MMSY_p50_lb), 0);
 const calCatch = calRows.reduce((s, r) => s + num(r.catch_lb), 0);
@@ -102,7 +103,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
 (async () => {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
-  pres.title = "CaribTTM: trophic transfer model and St. Croix trap fishery case study";
+  pres.title = "CaribTTM: trophic transfer model and St. Thomas trap fishery case study";
   pres.author = "CaribTTM contributors";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
@@ -180,19 +181,19 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   }
 
   const S1 = "Part 1 - The CaribTTM model";
-  const S2 = "Part 2 - St. Croix trap fishery case study";
+  const S2 = "Part 2 - St. Thomas trap fishery case study";
 
   // =========================================================================
   // TITLE
   pres.addSection({ title: "Introduction" });
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Introduction" });
   s.addText("CaribTTM: an island-based trophic transfer model", { placeholder: "title" });
-  s.addText("Multispecies MSY for U.S. Caribbean fisheries under changing ocean, habitat and fishing conditions, with a St. Croix trap fishery case study", { placeholder: "body" });
+  s.addText("Multispecies MSY for U.S. Caribbean fisheries under changing ocean, habitat and fishing conditions, with a St. Thomas trap fishery case study", { placeholder: "body" });
   iconCircle(s, "coral", 0.8, 1.15, 0.85, HEX.accent2);
   iconCircle(s, "fish", 1.85, 1.15, 0.85, HEX.accent1);
   iconCircle(s, "wave", 2.9, 1.15, 0.85, HEX.accent4);
   txt(s, "SEDAR 103 integrated trophic frontier framework  |  model and data documentation", { x: 0.8, y: 6.5, w: 11, h: 0.4, fontSize: 14, color: "9FC3C9" });
-  s.addNotes("CaribTTM implements Step 1 of the SEDAR103-DW-20 framework: ecosystem- and guild-level MMSY caps. Part 1 describes how the model works and what data it needs. Part 2 applies it to the St. Croix trap fishery with real public data and clearly flagged placeholders.");
+  s.addNotes("CaribTTM implements Step 1 of the SEDAR103-DW-20 framework: ecosystem- and guild-level MMSY caps. Part 1 describes how the model works and what data it needs. Part 2 applies it to the St. Thomas trap fishery with real public data and clearly flagged placeholders.");
 
   // WHY
   s = content("Single-species ACLs fit poorly on multispecies island fisheries", "Introduction");
@@ -436,7 +437,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     ["flask", "Simulation self-test", "Simulate data from a known draw, refit, and score bias and interval coverage"],
     ["check", "Out-of-sample validation", "Indices held out by role; leave-one-benchmark-out; retrospective peel"],
     ["chart", "Formal sensitivity", "Sobol' first- and total-order indices by data source (21 factors), plus leave-one-source-out posterior influence"],
-    ["diagram", "Structural ensemble", "14 variants: yield theory, production shape, open recruitment, nursery, herbivory, ghost fishing, invasives, TTE, thermal, food-web fraction"],
+    ["diagram", "Structural ensemble", "9 pooled variants (yield theory, production shape, x, TTE, thermal, food-web fraction) plus 9 optional-process variants reported separately"],
     ["globe", "Ecosystem overfishing", "Ryther and Fogarty indices (Link & Watson 2019) against published thresholds"],
   ];
   rob.forEach((o, i) => {
@@ -563,11 +564,11 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   // PART 2
   pres.addSection({ title: S2 });
   s = pres.addSlide({ masterName: "SECTION_DARK", sectionTitle: S2 });
-  s.addText("Part 2  |  St. Croix trap fishery", { placeholder: "title" });
+  s.addText("Part 2  |  St. Thomas trap fishery", { placeholder: "title" });
   s.addText("Published landings, NCRMP surveys and assessment benchmarks; remaining assumptions flagged. Results illustrate the method, not management advice", { placeholder: "body" });
 
   // DOMAIN & HABITAT (native chart)
-  s = content("St. Croix: an isolated shelf dominated by colonized hardbottom", S2);
+  s = content("St. Thomas/St. John: one district on the shared Puerto Rico-Virgin Islands shelf", S2);
   const habOrder = hab.slice().sort((a, b) => num(b.area_km2) - num(a.area_km2));
   const habLab = { colonized_pavement: "Colonized pavement", coral_reef: "Coral reef", deep_hardbottom: "Deeper shelf 30-100 m", seagrass: "Seagrass", macroalgae: "Macroalgae", sand: "Sand / mud", mangrove: "Mangrove" };
   s.addChart(pres.charts.BAR, [{ name: "Area (km2)", labels: habOrder.map((h) => habLab[h.habitat] || h.habitat), values: habOrder.map((h) => Math.round(num(h.area_km2) * 10) / 10) }], {
@@ -580,10 +581,11 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   card(s, 8.3, 1.4, 4.5, 5.3);
   stat(s, fmt(habOrder.reduce((a, h) => a + num(h.area_km2), 0)) + " km2", "benthic habitat in the model domain", 8.6, 1.6, 4.0);
   bullets(s, [
-    "Single FMP unit, separated by deep trenches from the PR-VI platform",
-    "Pelagic area: shelf + 10 km buffer (1,500 km2)",
-    "1983-2024 history; landings from SEDAR, NOAA ACL monitoring and expansion factors (SEDAR80-RD17); 2025-2045 projections",
-    "19 FMP groups + 10 competitor groups; 13 trap groups + 2 assessed stocks calibrated",
+    "St. Thomas and St. John are reported, assessed and managed as one district",
+    "The shelf continues to Puerto Rico and the BVI; the 30-100 m band includes some BVI waters",
+    "NCCOS maps only part of the 0-30 m shelf; pelagic area 1,500 km2 is a placeholder",
+    "1983-2024 history; landings from SEDAR, NOAA ACL monitoring and the STT/STJ expansion factor 1.49 (SEDAR80-RD17); 2025-2045 projections",
+    "19 FMP groups + 10 competitor groups; 13 trap groups calibrated; conch and Parrotfish 1 unharvested (prohibited)",
   ], { x: 8.6, y: 3.15, w: 4.0, h: 3.4, fontSize: 14 });
 
   // ENVIRONMENT
@@ -591,24 +593,26 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   figure(s, "fig09_environment.png", 0.5, 1.35, 8.3, 5.0, "Environmental drivers 1983-2024");
   card(s, 9.1, 1.35, 3.7, 5.3);
   bullets(s, [
-    "SST up ~1.5 degC since the 1980s; 2024 record warm",
-    "DHW: 2005 = 11.7, 2023 = 16.7, 2024 = 21.3 degC-weeks",
-    "Pelagic NPP index varies +/-30%; 2009-10 Orinoco/Amazon plume years",
-    "Coral cover ~22% (1983) to ~3% in 2024; NCRMP stratified cover 2017-2021",
+    "SST up ~1.7 degC since the 1980s (27.0 to 28.7 degC); 2024 record warm",
+    "DHW: 2005 = 12.3, 2023 = 16.7, 2024 = 20.4 degC-weeks",
+    "Pelagic NPP index varies +/-25%; 2010 Orinoco/Amazon plume year",
+    "Coral cover ~22% (1983) to ~5% in 2024; NCRMP stratified cover 2013-2021",
   ], { x: 9.35, y: 1.6, w: 3.3, h: 4.9, fontSize: 14 });
 
   // HURRICANES
+  if (fs.existsSync(path.join(FIG, "fig10_hurricanes.png"))) {
   s = content("Hurricane disturbances come straight from NHC best tracks", S2);
   figure(s, "fig10_hurricanes.png", 0.5, 1.35, 12.3, 4.4, "Hurricane intensity timeline");
   txt(s, "Intensity = (max wind - 34 kt)/(137 - 34 kt) x distance decay; losses to NPP, coral cover, trap effort and lobster production scale with intensity and recover with half-lives of 1.5-2 years. Each event carries a 30% intensity CV.", { x: 0.5, y: 5.95, w: 12.3, h: 0.8, fontSize: 14, color: HEX.dk2 });
+  }
 
   // ENERGY BUDGET
-  s = content("Colonized pavement supplies most benthic energy", S2);
+  s = content("The deeper shelf supplies most benthic energy", S2);
   figure(s, "fig01_energy_budget.png", 0.5, 1.35, 8.0, 4.6, "Primary production by habitat");
   card(s, 8.8, 1.35, 4.0, 5.3);
   bullets(s, [
-    "Large area beats high per-area rates: pavement outweighs coral reef",
-    "Deeper shelf re-mapped from ETOPO: 41 km2 at 30-100 m with light-limited NPP (the 388 km2 unmapped class was mostly off-shelf)",
+    "Large area beats high per-area rates: the 30-100 m shelf outweighs the mapped shallow habitats",
+    `Deeper shelf from ETOPO: ${fmt(num((hab.find((h) => h.habitat === "deep_hardbottom") || {}).area_km2))} km2 at 30-100 m with light-limited NPP; it includes some BVI waters`,
     "Bars show the 90% interval across draws",
   ], { x: 9.05, y: 1.6, w: 3.5, h: 4.9, fontSize: 14 });
 
@@ -618,15 +622,15 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   card(s, 9.1, 1.35, 3.7, 5.3);
   stat(s, fmt(NPRIOR), "prior Monte Carlo draws", 9.35, 1.55, 3.3);
   stat(s, isNaN(ESS) ? "-" : fmt(ESS), "effective sample size after SIR", 9.35, 3.05, 3.3, HEX.accent2);
-  txt(s, `${fmt(NUNIQ)} unique draws; largest weight ${fmt(100 * num(diagS.max_weight), 1)}%. NCRMP surveys anchor 12 groups in every draw. Dashed lines: assessment MSY proxies used in calibration.`, { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
+  txt(s, `${fmt(NUNIQ)} unique draws; largest weight ${fmt(100 * num(diagS.max_weight), 1)}%. NCRMP surveys anchor 12 groups in every draw. Dashed line: the SEDAR 91 lobster MSY proxy, the only MSY anchor.`, { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
 
   // GROUP MMSY
   s = content("Group MMSY with current catch and management benchmarks", S2);
   figure(s, "fig02_group_mmsy.png", 0.5, 1.35, 7.6, 5.55, "Group MMSY intervals");
   card(s, 8.4, 1.35, 4.4, 5.3);
-  stat(s, fmtK(num(lob.MMSY_p50_lb)) + " lb", "spiny lobster median MMSY (SEDAR 91 MSY proxy 166k lb; OFL 211k)", 8.65, 1.5, 4.0);
-  stat(s, fmtK(num(qt.MMSY_p50_lb)) + " lb", "queen triggerfish median MMSY (MSY proxy 22k lb; OFL 23k)", 8.65, 3.0, 4.0, HEX.accent2);
-  txt(s, "Reef-fish scale is anchored on NCRMP survey biomass. Current catch is far below MMSY for every calibrated group. Conch, yellowtail, deep snappers, jacks and pelagics are outside the trap focus and are not calibrated.", { x: 8.65, y: 4.6, w: 4.0, h: 1.9, fontSize: 13, color: "34474F" });
+  stat(s, fmtK(num(lob.MMSY_p50_lb)) + " lb", "spiny lobster median MMSY (SEDAR 91 MSY proxy 130k lb; ACL 133k)", 8.65, 1.5, 4.0);
+  stat(s, fmtK(num(qt.MMSY_p50_lb)) + " lb", "queen triggerfish median MMSY (OFL 193k lb in 2025, 284k in 2024)", 8.65, 3.0, 4.0, HEX.accent2);
+  txt(s, "Lobster catch is 81% of its median MMSY. Reef-fish scale is anchored on NCRMP survey biomass, and finfish catch is under 20% of MMSY for every calibrated group. Conch and Parrotfish 1 are prohibited; yellowtail, deep snappers, jacks and pelagics are not calibrated.", { x: 8.65, y: 4.6, w: 4.0, h: 1.9, fontSize: 13, color: "34474F" });
 
   // GUILD (native chart)
   s = content("Guild-level MMSY compared with current (expanded) catch", S2);
@@ -653,7 +657,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   card(s, 9.8, 1.35, 3.0, 5.3);
   bullets(s, [
      `SSP5-8.5 cuts Parrotfish 2 MMSY ${fmt(100 * (1 - num(sc("Climate_SSP585", "parrotfish_2").MMSY_p50_lb) / num(sc("Baseline", "parrotfish_2").MMSY_p50_lb)))}% and queen triggerfish ${fmt(100 * (1 - num(sc("Climate_SSP585", "queen_triggerfish").MMSY_p50_lb) / num(sc("Baseline", "queen_triggerfish").MMSY_p50_lb)))}% by 2043-45`,
-    `Open-access effort: P(overfishing) lobster ${fmt(100 * num(sc("Open_access_effort", "spiny_lobster").P_overfishing))}%, queen triggerfish ${fmt(100 * num(sc("Open_access_effort", "queen_triggerfish").P_overfishing))}% (Baseline < 1%)`,
+    `Open-access effort: P(overfishing) lobster ${fmt(100 * num(sc("Open_access_effort", "spiny_lobster").P_overfishing))}% (Baseline ${fmt(100 * num(sc("Baseline", "spiny_lobster").P_overfishing))}%); 25% trap cut: ${fmt(100 * num(sc("Trap_reduction_minus25", "spiny_lobster").P_overfishing))}%`,
     `Lobster MMSY ${fmt(100 * (1 - num(sc("Climate_SSP585", "spiny_lobster").MMSY_p50_lb) / num(sc("Baseline", "spiny_lobster").MMSY_p50_lb)))}% lower (SeaLifeBase thermal curve)`,
   ], { x: 10.05, y: 1.6, w: 2.6, h: 4.9, fontSize: 13 });
 
@@ -665,9 +669,9 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = content("Gear effort ceilings and choke groups feed the frontier analysis", S2);
   figure(s, "fig07_effort_ceilings.png", 0.5, 1.35, 8.3, 4.6, "Gear effort ceilings");
   card(s, 9.1, 1.35, 3.7, 5.3);
-  stat(s, "x" + fmt(num(lobCeil.effort_multiplier_p50), 2), `dive (lobster) effort multiplier; choke: ${lobCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(lobCeil.P_choke))}%)`, 9.35, 1.55, 3.3);
+  stat(s, "x" + fmt(num(hlCeil.effort_multiplier_p50), 2), `hook-and-line effort multiplier; choke: ${hlCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(hlCeil.P_choke))}%)`, 9.35, 1.55, 3.3);
   stat(s, "x" + fmt(num(trapCeil.effort_multiplier_p50), 2), `trap effort multiplier; choke: ${trapCeil.choke_group.replace(/_/g, " ")} (${fmt(100 * num(trapCeil.P_choke))}%)`, 9.35, 3.05, 3.3, HEX.accent2);
-  txt(s, "Effort could roughly double before a calibrated group binds. Porgies, the first to bind for traps, are the least surveyed group, so this ceiling is the least certain.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
+  txt(s, "Spiny lobster binds every gear that lands it (traps, diving, other): trap effort can rise only 10-17% before median lobster catch reaches MMSY. Hook-and-line, which does not land lobster, has far more room.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 13, color: "34474F" });
 
   // ===== THEORY-BASED PRIORS AND DECISION TOOLS =====
   if (lhx.length) {
@@ -687,14 +691,14 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     txt(s, "FishBase growth and length-weight, maturity from L-infinity, trap retention ~15 cm, steepness 0.75 +/- 0.1. Lobster blends open (h -> 1) and local recruitment.", { x: 8.65, y: 4.6, w: 4.0, h: 1.9, fontSize: 12, color: "34474F" });
   }
   if (mcmp.length) {
-    s = content("An independent catch-only model corroborates the assessed stocks", S2);
+    s = content("An independent catch-only model brackets the assessed stocks", S2);
     figure(s, "fig16_method_comparison.png", 0.5, 1.35, 8.3, 5.3, "TTM vs catch-only MSY");
     card(s, 9.1, 1.35, 3.7, 5.3);
     const mq = mcmp.find((r) => r.group === "queen_triggerfish"), ml = mcmp.find((r) => r.group === "spiny_lobster");
     bullets(s, [
       mq ? `Queen triggerfish: TTM ${fmtK(num(mq.MMSY_p50_lb))}, catch-only ${fmtK(num(mq.CMSY_p50_lb))}, OFL ${fmtK(num(mq.OFL_lb))} lb` : "",
-      ml ? `Spiny lobster: TTM ${fmtK(num(ml.MMSY_p50_lb))}, catch-only ${fmtK(num(ml.CMSY_p50_lb))}, OFL ${fmtK(num(ml.OFL_lb))} lb` : "",
-      "The catch-only model uses only landings and resilience: agreement is independent corroboration",
+      ml ? `Spiny lobster: TTM ${fmtK(num(ml.MMSY_p50_lb))}, catch-only ${fmtK(num(ml.CMSY_p50_lb))}, MSY proxy 130k lb` : "",
+      "The catch-only model uses only landings and resilience. It is lower for queen triggerfish and higher for lobster: the two methods bracket each other",
     ].filter((x) => x), { x: 9.35, y: 1.6, w: 3.3, h: 4.9, fontSize: 13 });
   }
   if (voiS.length) {
@@ -716,7 +720,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
       g1("SPF_ceiling") ? `SPF ceiling rule: ${fmt(100 * num(g1("SPF_ceiling").P_any_focus_overfished))}%, catch ${fmtK(num(g1("SPF_ceiling").focus_catch_lb_p50))} lb` : "",
       g1("SPF_ceiling_biased") ? `With a +50% biased assessment: ${fmt(100 * num(g1("SPF_ceiling_biased").P_any_focus_overfished))}%` : "",
       g1("CPUE_HCR") ? `Catch-rate rule: ${fmt(100 * num(g1("CPUE_HCR").P_any_focus_overfished))}%` : "",
-      g1("Status_quo") && g1("Status_quo").P_any_focus_overfished_dynB0 ? `Against dynamic B0 (same stock unfished, same recruitment): ${fmt(100 * num(g1("Status_quo").P_any_focus_overfished_dynB0))}% under every procedure` : "",
+      g1("Status_quo") && g1("Status_quo").P_any_focus_overfished_dynB0 ? `Against dynamic B0 (same stock unfished, same recruitment): ${fmt(100 * num(g1("Status_quo").P_any_focus_overfished_dynB0))}% under status quo` : "",
     ].filter((x) => x), { x: 9.6, y: 1.6, w: 3.0, h: 4.9, fontSize: 13 });
   }
 
@@ -726,41 +730,44 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   card(s, 8.2, 1.35, 4.6, 5.3);
   stat(s, `${fmt(Math.min(...cov90), 2)}-${fmt(Math.max(...cov90), 2)}`, "self-test 90% interval coverage across 13 trap groups (100 replicates)", 8.45, 1.55, 4.1);
   stat(s, fmt(num(diagS.ESS)), `effective sample size from ${fmt(num(diagS.n_prior))} prior draws`, 8.45, 3.05, 4.1, HEX.accent2);
-  txt(s, `Left: Sobol' first- and total-order indices by data source (6,900 runs). Recruitment variability in the survey years, survey biomass and natural mortality dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
+  txt(s, `Left: Sobol' first- and total-order indices by data source (8,400 runs). Life history (M, x, B_MSY/K), recruitment variability in the survey years and survey biomass dominate. Self-test median bias ranges ${fmt(100 * Math.min(...selfT.map((r) => num(r.median_rel_error))))}% to +${fmt(100 * Math.max(...selfT.map((r) => num(r.median_rel_error))))}% across groups.`, { x: 8.45, y: 4.55, w: 4.1, h: 2.0, fontSize: 12, color: "34474F" });
 
-  s = content("Out-of-sample: NCRMP 2021 mostly predicted; surveys see more queen triggerfish than its assessment", S2);
+  s = content("Out-of-sample: lobster and NCRMP 2021 mostly predicted; boxfish and triggerfish dynamics are not", S2);
   figure(s, "fig13_loo_benchmarks.png", 0.5, 1.35, 7.6, 3.0, "Leave-one-benchmark-out predictions");
   figure(s, "fig12_validation.png", 0.5, 4.45, 7.6, 2.45, "Held-out index validation");
   card(s, 8.4, 1.35, 4.4, 5.3);
-  const looQ = loo.find((r) => r.held_out.startsWith("queen")), looL = loo.find((r) => r.held_out.startsWith("spiny"));
+  const looL = loo.find((r) => r.held_out.startsWith("spiny"));
+  const vAll = rdOpt("validation_out_of_sample.csv");
+  const cpL = vAll.find((r) => r.index.startsWith("CPUE_lobster")), cpQ = vAll.find((r) => r.index.startsWith("CPUE_QT"));
   const vOOS = rdOpt("validation_out_of_sample.csv").filter((r) => r.index.startsWith("NCRMP"));
   const nIn = vOOS.filter((r) => num(r.coverage90) === 1).length;
   bullets(s, [
     `NCRMP 2021 biomass (held out): ${nIn} of ${vOOS.length} groups inside the 90% interval`,
-    `Queen triggerfish proxy withheld: predicted ${fmtK(num(looQ.pred_p50))} lb (90% ${fmtK(num(looQ.pred_p05))}-${fmtK(num(looQ.pred_p95))}) vs ${fmtK(num(looQ.benchmark_lb))}: survey-implied scale ${fmt(num(looQ.ratio_pred_to_benchmark), 1)}x the assessment`,
+    "Boxfishes fall far outside: their landings are large for their survey biomass",
+    cpL ? `Lobster CPUE 1990-2023 (held out): anomaly correlation ${fmt(num(cpL.cor_anomaly), 2)}` : "",
+    cpQ ? `Queen triggerfish CPUE (held out): level reproduced, anomaly correlation ${fmt(num(cpQ.cor_anomaly), 2)}` : "",
     `Lobster proxy withheld: predicted ${fmtK(num(looL.pred_p50))} lb (90% ${fmtK(num(looL.pred_p05))}-${fmtK(num(looL.pred_p95))}) vs ${fmtK(num(looL.benchmark_lb))}: inside a wide interval (no lobster survey)`,
-    "Survey detectability is the key unknown",
-  ], { x: 8.65, y: 1.6, w: 4.0, h: 4.9, fontSize: 13 });
+  ].filter((x) => x), { x: 8.65, y: 1.6, w: 4.0, h: 4.9, fontSize: 12 });
 
   s = content("Structural uncertainty: anchored stocks are robust, unassessed groups are not", S2);
   figure(s, "fig15_structural_ensemble.png", 0.5, 1.35, 8.3, 5.3, "Structural ensemble MMSY by variant");
   card(s, 9.1, 1.35, 3.7, 5.3);
   stat(s, fmt(num(ensG("spiny_lobster").between_variant_cv), 2) + " / " + fmt(num(ensG("queen_triggerfish").between_variant_cv), 2), "between-variant CV: lobster / queen triggerfish", 9.35, 1.55, 3.3);
   stat(s, fmt(num(ensG("parrotfish_2").between_variant_cv), 2), "between-variant CV: Parrotfish 2", 9.35, 3.05, 3.3, HEX.accent2);
-  txt(s, "14 variants: original Gulland-on-P/B form, Schaefer shape, x -25%, closed lobster population, no nursery / herbivory / ghost fishing / lionfish-Sargassum, TTE 0.10/0.20, no thermal, food-web fraction x0.67/x1.5.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 11, color: "34474F" });
+  txt(s, "9 pooled variants: original Gulland-on-P/B form, Schaefer shape, x -25%, TTE 0.10/0.20, no thermal, food-web fraction x0.67/x1.5. Lobster catch is 0.65-1.03 of MMSY in every variant.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 11, color: "34474F" });
 
   s = content("Ecosystem-level overfishing indicators", S2);
   figure(s, "fig14_eco_indices.png", 0.5, 1.35, 8.3, 5.3, "Ryther and Fogarty indices");
   card(s, 9.1, 1.35, 3.7, 5.3);
   stat(s, fmt(Math.min(...ecoLast.map((r) => num(r.ryther_p50))), 2) + "-" + fmt(Math.max(...ecoLast.map((r) => num(r.ryther_p50))), 2), "Ryther index 2022-24 (t/km2/yr): below the 1 t threshold", 9.35, 1.55, 3.3, HEX.accent5);
-  stat(s, fmt(Math.min(...ecoLast.map((r) => num(r.fogarty_permil_p50))), 2) + "-" + fmt(Math.max(...ecoLast.map((r) => num(r.fogarty_permil_p50))), 2), "Fogarty index (per mil): inside the 0.22-0.92 caution band", 9.35, 3.05, 3.3, HEX.accent3);
+  stat(s, fmt(Math.min(...ecoLast.map((r) => num(r.fogarty_permil_p50))), 2) + "-" + fmt(Math.max(...ecoLast.map((r) => num(r.fogarty_permil_p50))), 2), (Math.max(...ecoLast.map((r) => num(r.fogarty_permil_p50))) < 0.22 ? "Fogarty index (per mil): below the 0.22-0.92 caution band" : "Fogarty index (per mil): at or inside the 0.22-0.92 caution band"), 9.35, 3.05, 3.3, HEX.accent3);
   txt(s, "Link & Watson (2019). Catch relative to area and to primary production.", { x: 9.35, y: 4.6, w: 3.3, h: 1.9, fontSize: 12, color: "34474F" });
 
   s = content("Review readiness: what is addressed and what still needs data", S2);
   const rr = [
-    ["check", "Addressed", HEX.accent5, ["Public landings, effort, expansion factor", "NCRMP survey anchoring (ESS 1-2 to 168)", "Formal Sobol' sensitivity by data source", "Self-test coverage and bias", "Real held-out validation", "Structural ensemble", "Reproducible parallel runs"]],
-    ["warn", "Depends on assumptions", HEX.accent3, ["Survey detectability prior", "Pre-2012 landings composition", "Reef-fish gear splits", "Scenario magnitudes"]],
-    ["clip", "Needs data", HEX.accent2, ["Detectability calibration; deep-shelf surveys", "Lobster, conch, deep-snapper surveys", "Otolith ages, TIP lengths", "Species-level landings (SEFSC CCL)"]],
+    ["check", "Addressed", HEX.accent5, ["Public landings, effort, expansion factor", `NCRMP survey anchoring (ESS ${fmt(num(diagS.ESS))})`, "Formal Sobol' sensitivity by data source", "Self-test coverage and bias", "Real held-out validation", "Structural ensemble", "Reproducible parallel runs"]],
+    ["warn", "Depends on assumptions", HEX.accent3, ["Survey detectability prior", "Pre-2012 landings composition", "Reef-fish gear splits (from St. Croix)", "No-take shares; scenario magnitudes"]],
+    ["clip", "Needs data", HEX.accent2, ["Shelf habitat map; detectability calibration", "Lobster and conch density surveys", "STT/STJ TIP lengths and growth", "Species-level landings (SEFSC CCL)"]],
   ];
   rr.forEach((c, i) => {
     const x = 0.5 + i * 4.15;
@@ -780,18 +787,18 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     "Habitat areas (NOAA NCCOS); deeper shelf (ETOPO)",
     "SST, DHW, chlorophyll, PAR, computed NPP (satellite)",
     "CMIP6 SST and NPP projections",
-    "Hurricane tracks (HURDAT2)",
+    "Hurricane tracks (HURDAT2; forcing off by default)",
     "Landings by gear (SEDAR, NOAA ACL monitoring); expansion factor",
-    "NCRMP fish biomass and coral cover 2015-2021",
-    "MSY proxies (SEDAR 57 update; QT SAR 2024)",
+    "NCRMP fish biomass and coral cover 2013-2021",
+    "Lobster MSY proxy (SEDAR 91); queen triggerfish OFLs (STT/STJ SAR 2024)",
   ], { x: 0.8, y: 2.6, w: 5.5, h: 4.0, fontSize: 14 });
   card(s, 6.8, 1.45, 6.0, 5.25, "FDE3E0");
   iconCircle(s, "warn", 7.1, 1.7, 0.65, HEX.accent2);
   txt(s, "Assumed (flagged)", { x: 7.9, y: 1.82, w: 4.7, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
   bullets(s, [
-    "Landings composition before 2012; reef-fish gear splits",
+    "Landings composition before 2012; reef-fish gear splits carried over from St. Croix",
     "Survey detectability (share of stock on the survey frame)",
-    "Conch, pelagic and deep-snapper biomass priors; habitat preferences",
+    "No-take shares (STEER, VI Coral Reef NM); pelagic area; conch and deep-snapper priors",
     "Pre-2017 coral cover; thermal sensitivities",
     "Hurricane loss magnitudes; other process magnitudes",
   ], { x: 7.1, y: 2.6, w: 5.5, h: 4.0, fontSize: 14 });
@@ -800,8 +807,8 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: S2 });
   s.addText("Next steps", { placeholder: "title" });
   s.addText([
-    { text: "1. Calibrate NCRMP detectability; survey the 30-100 m shelf", options: { breakLine: true } },
-    { text: "2. Add lobster, conch and deep-snapper surveys; otolith ages and TIP lengths", options: { breakLine: true } },
+    { text: "1. Map the whole 0-100 m shelf; calibrate NCRMP detectability", options: { breakLine: true } },
+    { text: "2. Lobster and conch density surveys; STT/STJ TIP lengths and growth", options: { breakLine: true } },
     { text: "3. Load confidential species-level landings by gear (SEFSC CCL)", options: { breakLine: true } },
     { text: "4. Re-run, refresh validation, hand SPF tables to the frontier team" },
   ], { placeholder: "body" });

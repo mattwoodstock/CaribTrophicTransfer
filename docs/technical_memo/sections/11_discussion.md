@@ -4,7 +4,7 @@
 
 ## What the model can and cannot say
 
-CaribTTM answers one question: **how much yield can each part of the St. Croix food web sustain, given the energy its habitats produce and how that energy is shared?** Its strengths:
+CaribTTM answers one question: **how much yield can each part of the St. Thomas/St. John food web sustain, given the energy its habitats produce and how that energy is shared?** Its strengths:
 
 * **Absolute scale from energy, not catch history alone.** Primary production and transfer efficiency bound total yield independently of the landings record. NCRMP survey biomass, the assessments' MSY proxies and catch feasibility then set how it is shared. This is most valuable for the many unassessed complexes, where landings-only approaches cannot separate low productivity from low exploitation.
 * **Explicit mechanisms for conditions that are changing.** Coral loss, warming, hurricanes, lionfish, *Sargassum*, nursery degradation and fishing on herbivores all enter through documented pathways. Their projected effects can be compared by scenario.
@@ -15,15 +15,15 @@ Its limitations are equally important:
 
 * **Groups, not species.** Biomass pools cannot represent size structure, growth overfishing (except through the per-recruit priors), sex change in groupers and parrotfishes, or spawning-aggregation dynamics.
 * **No functional responses.** Pools are shared by demand weight, not by predator–prey functional responses. Strong top-down effects such as predator release are represented only through bottom-up fishing feedback.
-* **Absolute production rates are transferred.** Benthic NPP values come from other Caribbean (and, for the reef range, Indian Ocean) sites. Food-web fraction and TTE are not measured for St. Croix. Together these set the overall scale, which the two OFL anchors pin only for their own groups.
-* **Placeholder fishery data.** Until real landings, effort and assessment indices are used, the unassessed complexes' MMSY, the gear choke analysis and the MSE are demonstrations of the method.
-* **Spatial aggregation.** The shelf is one spatial unit, with habitats as compartments. Lang Bank, the north and south shelves and the no-take areas are not spatially explicit.
+* **Absolute production rates are transferred.** Benthic NPP values come from other Caribbean (and, for the reef range, Indian Ocean) sites. Food-web fraction and TTE are not measured for St. Thomas/St. John. Together these set the overall scale, which the lobster MSY proxy pins only for lobster, and the NCRMP surveys only for the surveyed reef fishes.
+* **Reconstructed fishery data.** Species composition before 2012 and the gear split of most finfish units are assumptions (the gear shares are carried over from St. Croix). The choke analysis is only as good as the species-by-gear landings it uses.
+* **Spatial aggregation.** The shelf is one spatial unit, with habitats as compartments. The north and south shelves, the Hind Bank and Grammanik areas, the no-take areas and the shared shelf with Puerto Rico and the BVI are not spatially explicit.
 
 ## Relationship to assessments
 
 CaribTTM does not replace single-species assessments.
 
-* **For the two assessed stocks**, it uses their equilibrium MSY proxies as anchors and adds ecosystem context: how their productive capacity depends on habitat, temperature and competitors, and how it may change. OFLs are compared but not fitted, because an OFL is a catch at F_MSY given current biomass, not an equilibrium MSY.
+* **For the assessed stocks**, it uses the lobster equilibrium MSY proxy as an anchor and compares queen triggerfish with its OFLs. It adds ecosystem context: how their productive capacity depends on habitat, temperature and competitors, and how it may change. OFLs are compared but not fitted, because an OFL is a catch at F_MSY given current biomass, not an equilibrium MSY.
 * **For unassessed complexes**, it gives an energetically bounded estimate that can be compared with ACLs and, once data allow, with data-limited assessments.
 
 The independent catch-only comparator shows where the energy budget and the catch history agree or disagree. Disagreement identifies which assumptions drive a result.
@@ -33,7 +33,7 @@ The independent catch-only comparator shows where the energy budget and the catc
 The project's review-readiness and code-review documents (Appendix D) map anticipated critiques to responses. The most substantive are:
 
 1. **Is the absolute scale credible?** The answer rests on:
-   - the MSY-proxy anchors, tested by leave-one-out;
+   - the lobster MSY-proxy anchor, tested by leave-one-out;
    - NCRMP survey biomass, tested by the held-out 2021 survey;
    - the structural ensemble (TTE, food-web fraction, x, production shape);
    - the catch-only comparator.

@@ -1,5 +1,5 @@
 <!-- executive summary -->
-**Purpose.** CaribTTM estimates how much yield each functional group, guild and gear in the St. Croix trap fishery can sustain, given:
+**Purpose.** CaribTTM estimates how much yield each functional group, guild and gear in the St. Thomas/St. John trap fishery can sustain, given:
 * the primary production of the island's habitats;
 * how efficiently that production moves up the food web;
 * how it is shared among fished and unfished consumers;
@@ -15,39 +15,38 @@ Its outputs (group, guild and gear MMSY, effort ceilings and choke groups) are t
   - automated acquisition of public data products, with user override.
 * **Public fishery and survey data** in place of the earlier placeholders:
   - landings and effort by gear from SEDAR documents and NOAA annual-catch-limit monitoring;
-  - the St. Croix reporting expansion factor (1.41 ± 32%);
-  - NCRMP stratified biomass for 12 reef-fish groups, 2015–2021;
-  - equilibrium MSY proxies from the lobster and queen triggerfish assessments.
-* **Full uncertainty propagation.** NCRMP surveys anchor the energy partition of each surveyed group in every draw, and the survey trends condition annual recruitment deviations. Adaptive importance sampling then conditions on the assessment MSY proxies and on the feasibility of historical landings.
+  - the St. Thomas/St. John reporting expansion factor (1.49 ± 32%);
+  - NCRMP stratified biomass for 12 reef-fish groups, 2013–2021;
+  - the SEDAR 91 equilibrium MSY proxy for spiny lobster, and the queen triggerfish OFLs for comparison.
+* **Two input sets:** `data/` holds only publicly documented values, with an inventory of what exists and what must still be gathered; `data_assumed/` fills the gaps with listed assumptions so the model runs.
+* **Full uncertainty propagation.** NCRMP surveys anchor the energy partition of each surveyed group in every draw, and the survey trends condition annual recruitment deviations. Adaptive importance sampling then conditions on the lobster MSY proxy and on the feasibility of historical landings.
 * **A review toolkit:**
   - a formal Sobol' sensitivity analysis by data source;
   - leave-one-source-out posterior influence;
   - out-of-sample validation against real held-out data;
   - a simulation self-test;
-  - a 14-variant structural ensemble;
+  - a structural ensemble of nine pooled variants plus nine optional-process variants;
   - an independent catch-only comparator;
   - closed-loop management strategy evaluation.
 
-**Main St. Croix findings.**
+**Main St. Thomas/St. John findings.**
 
-1. **Current catch is well below MMSY for every calibrated trap group.** Real landings are much lower than the earlier placeholders. All 13 calibrated groups are at about 1.6–3.1× B_MSY in 2022–2024, and the probability of overfishing at current catch is below 4% for all of them. Expanded catch of the 13 groups is about 91,000 lb yr⁻¹, against summed median MMSY of about 1.4 million lb.
-2. **The assessed stocks are reproduced, but surveys and the queen triggerfish assessment disagree on scale.**
-   * Lobster MMSY is 140,000 lb (90% 95,000–209,000) against its MSY proxy of 127,000.
-   * Queen triggerfish MMSY is 28,000 lb (20,000–39,000) against 22,025.
-   * Without its proxy, the survey-anchored model puts queen triggerfish at 69,000 lb, 3.1× the assessment. Survey detectability is the likely cause.
-3. **The model now has realistic year-to-year dynamics.** AR(1) recruitment deviations, scaled by natural mortality, are conditioned in each draw on the NCRMP and queen triggerfish survey trends. On data the model did not see:
-   * the correlation with held-out queen triggerfish CPUE rose from 0.59 to 0.80;
-   * the error on the held-out 2021 NCRMP survey fell by about 8%.
-4. **Effort could rise before any group binds.** The median effort ceilings are 2.2–2.4× current effort for traps and hook-and-line (choke: porgies, 69–77% of draws) and 3.2× for diving (choke: spiny lobster). Porgies are small and lightly surveyed, so this ceiling is the least certain.
-5. **Climate is the largest projected stressor.** By 2043–2045 under SSP5-8.5, MMSY falls by about 46% for Parrotfish 2, 23% for spiny lobster, 21% for queen triggerfish and 13% for shallow snappers. Open-access effort raises the probability of overfishing of lobster to 0.15, and of shallow snappers and queen triggerfish to 0.05–0.07.
-6. **Status must be judged against a dynamic baseline.** With realistic recruitment variability, barely fished short-lived groups dip below a fixed 0.5 B_MSY in some years even without fishing. In closed-loop simulation the static criterion flags 55% of futures under every procedure. Against a dynamic B₀ (the same stock unfished under the same recruitment and environment), the fishing-attributable risk is 11%, the same under every procedure.
-7. **The ecosystem is not overfished** by Link & Watson's (2019) criteria. The Ryther index is 0.18–0.19 t km⁻² yr⁻¹ and the Fogarty ratio 0.18–0.19‰ in 2022–2024, both below their thresholds.
+1. **Spiny lobster is the binding constraint.** Expanded lobster landings (121,000 lb yr⁻¹) are 81% of the median MMSY of 148,800 lb (90% 94,800–211,000) and close to the SEDAR 91 MSY proxy of 129,918 lb. P(overfishing) at current catch is 0.31.
+2. **Lobster chokes every gear that lands it.** The median trap effort ceiling is 1.17× current effort (90% 0.79–2.08), so traps have little room to grow. Hook-and-line, which does not land lobster, could grow about 5× before queen triggerfish binds.
+3. **The finfish complexes are lightly exploited.** All 12 calibrated finfish groups are fished at under 20% of median MMSY, at 1.3–3.4× B_MSY. Queen triggerfish MMSY (209,000 lb) lies between the 2025 and 2024 OFLs (193,378 and 283,918 lb). The finfish intervals are wide because survey biomass must be expanded from the NCRMP frame to a shelf that is only partly mapped.
+4. **Validation is mixed.**
+   * Held-out lobster CPUE is well predicted (anomaly correlation 0.77), and the held-out 2021 NCRMP survey falls inside the 90% interval for 12 of 13 groups.
+   * Boxfishes are far outside: their landings are large for their survey biomass.
+   * Queen triggerfish CPUE levels are reproduced, but not their year-to-year changes.
+5. **Climate is the largest projected stressor.** By 2043–2045 under SSP5-8.5, MMSY falls by about 20% for lobster and queen triggerfish, 25% for shallow groupers and 29% in total. Open-access effort raises lobster P(overfishing) to 0.36; a 25% trap reduction lowers it to 0.11.
+6. **Status must be judged against a dynamic baseline.** In closed-loop simulation the static 0.5 B_MSY criterion flags about half of all futures, because short-lived groups dip below it without fishing. Against a dynamic B₀, the fishing-attributable risk is 0.03–0.07, rising to 0.19 if the assessment is 50% optimistic.
+7. **The ecosystem is not overfished** by Link & Watson's (2019) criteria. The Ryther index is 0.13–0.14 t km⁻² yr⁻¹ and the Fogarty ratio 0.20–0.22‰ in 2022–2024.
 8. **What would most improve the estimates.** The formal Sobol' analysis ranks the data sources:
-   * Fishery-independent surveys come first, through two routes: recruitment variability in the survey years (44% of the variance in total trap-fishery MMSY) and survey biomass level and detectability (36%).
-   * Natural mortality (20%) and the per-recruit life history (9%) come next.
-   * Benthic production and transfer efficiency matter for the units without surveys: lobster, deepwater snappers, yellowtail, jacks and pelagics.
-   * In the calibrated posterior, the two assessment MSY proxies dominate their stocks.
+   * Life history comes first: natural mortality, per-recruit x and B_MSY/K together explain 51% of the variance in total trap-fishery MMSY.
+   * Fishery-independent surveys come next, through recruitment variability in the survey years (36%) and survey biomass and detectability (26%).
+   * Transfer efficiency and benthic production matter for lobster and for the units without surveys.
+   * Landings matter for boxfishes, porgies and queen triggerfish.
 
    Sources by FMP unit, public and private, with each unit's sensitivity, are in *Data Requirements, Sources and Model Sensitivity*.
 
-**Status.** The model, data pipeline and diagnostics are complete and tested. Every assumption is listed in a register with its basis and how it is tested. Remaining assumptions are flagged: pre-2012 landings composition, gear splits, survey detectability and expert-informed process magnitudes. The results are not yet management advice.
+**Status.** The model, data pipeline and diagnostics are complete and tested. Every assumption is listed in a register with its basis and how it is tested. Remaining assumptions are flagged: pre-2012 landings composition, gear splits carried over from St. Croix, no-take shares, survey detectability and expert-informed process magnitudes. The results are not yet management advice.

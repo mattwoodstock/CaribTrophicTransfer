@@ -6,7 +6,6 @@
 * Karnauskas, M., et al. (2026). An integrated trophic frontier framework for managing U.S. Caribbean fisheries. Presentation, SEDAR 103 Data Workshop, August 17–21, 2026.
 * Southeast Integrated Ecosystem Assessment Program (2025). Caribbean Ecosystem Status Report. NOAA Tech. Memo. NMFS-792. 61 p.
 * Caribbean Fishery Management Council (2016). Puerto Rico Commercial Snapper Unit 2 Federal Permit Program: Scoping document. NMFS.
-* Caribbean Fishery Management Council (2019). Comprehensive Fishery Management Plan for the St. Croix Exclusive Economic Zone. Final rule: Federal Register 87(176), 13 Sep 2022 (2022-19409).
 
 ## Trophic transfer, MSY and data-limited methods
 
@@ -62,31 +61,35 @@
 * van Tussenbroek, B. I., et al. (2014). Caribbean-wide, long-term study of seagrass beds reveals local variations, shifts in community structure and occasional collapse. PLoS ONE 9: e90600.
 * Wanders, J. B. W. (1976). The role of benthic algae in the shallow reef of Curaçao (Netherlands Antilles). I: Primary productivity in the coral reef. Aquat. Bot. 2: 235–270.
 
-## St. Croix assessments, benchmarks and monitoring
+## St. Thomas/St. John assessments, benchmarks and monitoring
 
-* SEDAR (2019). SEDAR 57 – Caribbean Spiny Lobster (St. Croix). SEDAR, North Charleston, SC.
-* SEFSC (2022). SEDAR 57 Stock Assessment Update – St. Croix Caribbean Spiny Lobster (SEDAR91-RD20); OFL/ABC adopted in Federal Register 2024-09227 (30 Apr 2024).
-* SEDAR (2024). SEDAR 80 – U.S. Caribbean Queen Triggerfish. CFMC SSC April 2024 meeting summary (OFL/ABC); Framework Action 3 final rule, Federal Register 2026-05251 (18 Mar 2026).
-* SEDAR (2025). SEDAR 84 – U.S. Caribbean Yellowtail Snapper, St. Croix.
-* SEDAR (2007). SEDAR 14 Stock Assessment Report: Caribbean Queen Conch. SEDAR, North Charleston, SC. *(USVI landings reported as cleaned meat from 2004; cleaned → uncleaned factor 1.5; St. Croix growth from Berg 1976; meat weight–length; natural mortality)*
-* Doerr, J. C., Hill, R. L. (2018). Spatial distribution, density, and habitat associations of queen conch *Strombus gigas* in St. Croix, US Virgin Islands. Mar. Ecol. Prog. Ser. 594: 119–133. *(2010–2011 radial surveys)*
-* Caribbean Fishery Management Council (2013). Regulatory Amendment 2 to the FMP for the Queen Conch Resources of Puerto Rico and the USVI: compatibility of trip and bag limits in St. Croix. *(reporting of cleaned and uncleaned meat; DPNR conversion)*
-* Appeldoorn, R. S. (1988). Ontogenetic changes in natural mortality rate of queen conch, *Strombus gigas* (Mollusca: Mesogastropoda). Bull. Mar. Sci. 42: 159–165.
-* SEDAR (2025). SEDAR 91 US Caribbean Spiny Lobster St. Croix: Data Workshop Report (Section II). SEDAR, North Charleston, SC. *(M, growth, maturity L50 91–92 mm CL, St. Croix length–weight; no accepted index)*
-* Caribbean Fishery Management Council (2026). Framework Action 4 to the USVI FMPs: Spiny Lobster ACLs based on SEDAR 91 stock assessments. Proposed rule, Federal Register 2026-21205 (16 Oct 2026). *(St. Croix MSY proxy 165,852 lb; OFL 210,977; ABC 186,063; SSB/SSB_SPR30% 2.83)*
-* NOAA Fisheries. Annual Catch Limit Monitoring under the St. Croix Fishery Management Plan (web page; queen conch and pelagic ACLs and landings).
-* NOAA NCCOS (2001). Benthic Habitat Maps of the U.S. Virgin Islands – St. Croix, prepared by visual interpretation from remote sensing imagery collected by NOAA, 1999.
-* NOAA National Coral Reef Monitoring Program (NCRMP). Status of coral reefs in the U.S. Virgin Islands (benthic and fish monitoring, 2013–2023).
+* Caribbean Fishery Management Council (2019). Comprehensive Fishery Management Plan for the St. Thomas and St. John Exclusive Economic Zone. Final rule: Federal Register 87(176), 13 Sep 2022.
+* NOAA Fisheries. Annual Catch Limit Monitoring under the St. Thomas and St. John Fishery Management Plan (web page; ACLs and landings by stock complex 2020–2024; lists queen conch, Nassau grouper, goliath grouper and Parrotfish 1 as prohibited stocks in federal waters).
+* NOAA Fisheries. Historical annual catch limit monitoring under the Reef Fish and Spiny Lobster Fishery Management Plans (web pages; St. Thomas/St. John landings by unit 2012–2019).
+* SEDAR (2025). SEDAR 91 – U.S. Caribbean Spiny Lobster, St. Thomas and St. John: Final Stock Assessment Report. SEDAR, North Charleston, SC. *(Table 8.4: MSY proxy at SPR30% 58.93 t; female TIP length–weight W = 4.90×10⁻⁵ L^2.138; L50 91–92 mm CL)*
+* SEDAR (2025). SEDAR91-DW-08. Commercial landings of Caribbean spiny lobster in St. Thomas and St. John. *(landings, trips and gear 1975–2023)*
+* SEDAR (2024). SEDAR 80 – U.S. Caribbean Queen Triggerfish, Saint Thomas and Saint John: Final Stock Assessment Report. SEDAR, North Charleston, SC.
+* SEFSC (2024). St. Thomas and St. John Queen Triggerfish Stock Assessment Report (SAR), presented to the CFMC SSC, April 2024. *(M 0.18, K 0.15, L∞ 43 cm, L50 21.4 cm; Table 4 NCRMP index 2002–2019; Table 10 OFL projections)*
+* Caribbean Fishery Management Council SSC (2024). April 2024 meeting summary. *(queen triggerfish ABC, STT/STJ)*
+* Martinez-Rivera, S., et al. (2022). Commercial fishery landings of queen triggerfish (*Balistes vetula*) in the United States Caribbean, 1983–2019 (draft). SEDAR80-WP-10. SEDAR, North Charleston, SC. *(STT/STJ total and QT landings and trips by gear 2000–2019, Tables 3–5)*
+* Valle-Esquivel, M., Díaz, G. A. (2004). Preliminary estimation of reported landings, expansion factors and expanded landings for the commercial fisheries of the United States Virgin Islands. SEDAR80-RD17. *(STT/STJ reported and expanded landings 1974–2002, Table 21)*
+* SEDAR (2025). SEDAR 84 – U.S. Caribbean Yellowtail Snapper, Puerto Rico and St. Thomas/St. John.
+* NOAA NCRMP (2014–2023). National Coral Reef Monitoring Program: USVI reef fish and benthic surveys, St. Thomas and St. John (region STTSTJ) 2013, 2015, 2017, 2019, 2021. NOAA NCEI archive.
+* NOAA NCCOS (2001). Benthic Habitat Maps of the U.S. Virgin Islands, prepared by visual interpretation from remote sensing imagery collected by NOAA, 1999.
+* Nemeth, R. S. (2005). Population characteristics of a recovering US Virgin Islands red hind spawning aggregation following protection. Mar. Ecol. Prog. Ser. 286: 81–97. *(Hind Bank Marine Conservation District, 41 km², no-take since 1999)*
+* Smith, T. B., Blondeau, J., Nemeth, R. S., Pittman, S. J., Calnan, J. M., Kadison, E., Gass, J. (2010). Benthic structure and cryptic mortality in a Caribbean mesophotic coral reef bank system, the Hind Bank Marine Conservation District, U.S. Virgin Islands. Coral Reefs 29: 289–308.
+* NOAA National Coral Reef Monitoring Program (NCRMP). Status of coral reefs in the U.S. Virgin Islands.
 * NOAA Coral Reef Watch. Degree Heating Week products.
-* Martinez-Rivera, S., et al. (2022). Commercial fishery landings of queen triggerfish (*Balistes vetula*) in the United States Caribbean, 1983–2019 (draft). SEDAR80-WP-10. SEDAR, North Charleston, SC. *(St. Croix QT landings and trips by gear, 1998–2019; all-species trips by gear)*
-* Valle-Esquivel, M., Díaz, G. A. (2004). Preliminary estimation of reported landings, expansion factors and expanded landings for the commercial fisheries of the United States Virgin Islands. SEDAR80-RD17. *(St. Croix expansion factors 1974–2002)*
-* SEDAR (2022). SEDAR80-WP-08. Fishery-independent reef fish visual survey population density and length composition for queen triggerfish in the U.S. Caribbean. *(standardized St. Croix QT index)*
-* SEDAR (2022). SEDAR80-WP-06. Queen triggerfish commercial Trip Interview Program length compositions, St. Croix.
-* SEFSC (2024). St. Croix Queen Triggerfish Stock Assessment Report (SAR), presented to the CFMC SSC, April 2024. *(M, growth, maturity; yield at F_SPR40%)*
-* SEDAR (2025). SEDAR91-DW-09. Commercial landings of Caribbean spiny lobster in St. Croix. *(landings by gear, 1975–2023)*
-* NOAA Fisheries. Historical annual catch limit monitoring under the Reef Fish and Queen Conch Fishery Management Plans, 2012–2019 (web pages).
-* NOAA NCRMP (2016–2023). National Coral Reef Monitoring Program: USVI reef fish surveys, St. Croix 2015, 2017, 2019, 2021. NOAA NCEI accessions 0224406, 0176080, 0216069, 0270582; benthic surveys 0176081, 0215460, 0270849.
-* Antoni (2017), on queen triggerfish genetic connectivity, as cited in the St. Croix QT SAR (SEFSC 2024). *(full reference not verified here; supports open recruitment for QT)*
+* Antoni (2017), on queen triggerfish genetic connectivity, as cited in the U.S. Caribbean QT SARs (SEFSC 2024). *(full reference not verified here; supports open recruitment for QT)*
+
+## St. Croix and regional sources still used
+
+* SEDAR (2007). SEDAR 14 Stock Assessment Report: Caribbean Queen Conch. SEDAR, North Charleston, SC. *(St. Croix growth from Berg 1976; meat weight–length; natural mortality; used for queen conch, an unharvested group in STT/STJ)*
+* Appeldoorn, R. S. (1988). Ontogenetic changes in natural mortality rate of queen conch, *Strombus gigas* (Mollusca: Mesogastropoda). Fish. Res. 6: 363–378.
+* Doerr, J. C., Hill, R. L. (2018). Spatial distribution, density, and habitat associations of queen conch *Strombus gigas* in St. Croix, US Virgin Islands. Mar. Ecol. Prog. Ser. 594: 119–133. *(not used: covers northeastern St. Croix only)*
+* SEDAR (2019). SEDAR 57 – Caribbean Spiny Lobster. SEDAR, North Charleston, SC. *(natural mortality 0.34)*
+* SEDAR (2022). SEDAR80-WP-08. Fishery-independent reef fish visual survey population density and length composition for queen triggerfish in the U.S. Caribbean.
+* Expert gear shares of reef-fish landings by species group were developed for the earlier St. Croix configuration and are carried over as an assumption (`data-raw/public_fishery/expert_gear_shares.csv`).
 
 ## Ocean models
 
@@ -167,3 +170,14 @@
 * Fletcher, R. I. (1978). On the restructuring of the Pella-Tomlinson system. Fish. Bull. 76: 515–521.
 * Pella, J. J., Tomlinson, P. K. (1969). A generalized stock production model. Inter-Am. Trop. Tuna Comm. Bull. 13: 419–496.
 * Thorson, J. T., Cope, J. M., Branch, T. A., Jensen, O. P. (2012). Spawning biomass reference points for exploited marine fishes, incorporating taxonomic and body size information. Can. J. Fish. Aquat. Sci. 69: 1556–1568.
+* Collie, J. S., Botsford, L. W., Hastings, A., et al. (2016). Ecosystem models for fisheries management: finding the sweet spot. Fish Fish. 17: 101–125.
+* Courchamp, F., Berec, L., Gascoigne, J. (2008). Allee Effects in Ecology and Conservation. Oxford University Press.
+* Fox, W. W. (1970). An exponential surplus-yield model for optimizing exploited fish populations. Trans. Am. Fish. Soc. 99: 80–88.
+* Iverson, R. L. (1990). Control of marine fish production. Limnol. Oceanogr. 35: 1593–1604.
+* Maunder, M. N. (2003). Is it time to discard the Schaefer model from the stock assessment scientist's toolbox? Fish. Res. 61: 145–149.
+* Plagányi, É. E., Punt, A. E., Hillary, R., et al. (2014). Multispecies fisheries management and conservation: tactical applications using models of intermediate complexity. Fish Fish. 15: 1–22.
+* Ryther, J. H. (1969). Photosynthesis and fish production in the sea. Science 166: 72–76.
+* Stevens, M. H., Smith, S. G., Ault, J. S. (2019). Life history demographic parameter synthesis for exploited Florida and Caribbean coral reef fishes. Fish Fish. 20: 1196–1217.
+* SEDAR stock assessment reports used for published reference points (South Atlantic): SEDAR 10 update (2014, gag), SEDAR 19 (2010, red grouper), SEDAR 32 (2013, blueline tilefish), SEDAR 36 (2013, snowy grouper), SEDAR 55 (2018, vermilion snapper), SEDAR 60 (2020, red porgy), SEDAR 66 (2021, tilefish), SEDAR 68 OA (2022, scamp), SEDAR 73 (2021, red snapper), SEDAR 76 (2023, black sea bass), SEDAR 78 (2022, Spanish mackerel). SEDAR, North Charleston, SC (sedarweb.org); tables listed in docs/figures/theory/published_reference_points.csv.
+* Ricard, D., Minto, C., Jensen, O.P., Baum, J.K. (2012). Examining the knowledge base and status of commercially exploited marine species with the RAM Legacy Stock Assessment Database. Fish and Fisheries 13: 380–398. *(RAM Legacy v4.61, Zenodo 7814638: U.S. reference points in Model Theory Figure T6)*
+* SEDAR U.S. Gulf of America and U.S. Caribbean stock assessment reports used for Model Theory Figure T5 (report titles use "Gulf of Mexico", the name at publication): SEDAR 57 (2019), 67 (2020), 70 (2020), 72 (2021), 68 OA Gulf (2022), 75 (2022), 80 (2022), 85 (2023), 88 (2025). Table numbers and links: `docs/figures/theory/published_reference_points_gulf_caribbean.csv`.

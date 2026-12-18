@@ -40,16 +40,16 @@ proj <- read_ttm_project("Projects/MyIsland")
 Download API-available inputs (SST, DHW, satellite NPP, habitat areas, hurricanes), then run:
 
 ```r
-acquire_project_data("Projects/StCroix_Trap")   # writes Projects/StCroix_Trap/data/acquired/
+acquire_project_data("Projects/StThomas_Trap/data_assumed")   # writes Projects/StThomas_Trap/data_assumed/acquired/
 ```
 
-St. Croix case study (from the repository root):
+St. Thomas case study (from the repository root):
 
 ```bash
-Rscript Projects/StCroix_Trap/run_stcroix.R
+Rscript Projects/StThomas_Trap/run_stthomas.R
 ```
 
-Add a number of draws for a quick test run, e.g. `Rscript Projects/StCroix_Trap/run_stcroix.R 100`.
+Add a number of draws for a quick test run, e.g. `Rscript Projects/StThomas_Trap/run_stthomas.R 100`.
 
 ## 3. Workflow
 
@@ -83,7 +83,8 @@ Recommended steps for a new island or region:
 7. **Environment and disturbances.** Add covariates (API or Section 5) and response functions. Hurricanes are generated from HURDAT2; add rows for other events or to override a year, and define templates for scenarios.
 8. **Conditioning data.** Add relative indices (CPUE, survey densities) and assessment OFL/MSY benchmarks.
 9. **Scenarios.** Define the management and environmental scenarios to project.
-10. **Run, check, iterate.** Check the SIR effective sample size, catch-feasibility shortfalls (`landings_shortfall`), benchmark ratios, and the prior vs. posterior figure. Revise priors that the data reject.
+10. **Optional processes.** Leave the `process_*` switches in `settings.csv` at FALSE unless you have data for a process (Model Description, Section 2). Inputs of a switched-off process may stay blank. Use `optional_process_variants()` in the structural ensemble to show what each process would change.
+11. **Run, check, iterate.** Check the SIR effective sample size, catch-feasibility shortfalls (`landings_shortfall`), benchmark ratios, and the prior vs. posterior figure. Revise priors that the data reject.
 
 ## 4. Running the model
 
@@ -99,12 +100,12 @@ Recommended steps for a new island or region:
 | `acquire_project_data(dir)` | download API inputs to `data/acquired/` |
 | `fetch_erddap_series()`, `fetch_npp_ensemble()`, `fetch_opendap_series()`, `fetch_copernicus_series()`, `fetch_nccos_habitat_areas()`, `fetch_hurdat2()` | individual API helpers |
 
-**Run time.** One simulation of the 29-group, 8-habitat St. Croix model over 46 years takes about 0.07 s. `run_ttm` simulates the Baseline for every prior draw, applies SIR, and then runs the other scenarios only for the retained draws. A 1,000-draw, 7-scenario run takes a few minutes. Use ≥ 5,000 draws for final analyses with SIR.
+**Run time.** One simulation of the 29-group, 8-habitat St. Thomas model over 46 years takes about 0.07 s. `run_ttm` simulates the Baseline for every prior draw, applies SIR, and then runs the other scenarios only for the retained draws. A 1,000-draw, 7-scenario run takes a few minutes. Use ≥ 5,000 draws for final analyses with SIR.
 
 **Changing settings in R:**
 
 ```r
-proj <- read_ttm_project("Projects/StCroix_Trap")
+proj <- read_ttm_project("Projects/StThomas_Trap")
 proj$settings$n_draws <- 5000
 proj$habitats$tte <- 0.10                 # sensitivity run
 proj <- validate_ttm_project(proj)        # re-validate after edits to tables
@@ -118,8 +119,8 @@ Any annual covariate can enter through `env_covariates.csv`. To derive one from 
 ```r
 # GLORYS12 monthly bottom temperature (or MOM6-NWA12 'tob'/'tos', OISST 'sst', CRW 'degree_heating_week')
 g <- read_gridded_netcdf("glorys_monthly.nc", var = "bottomT",
-                         lon_range = c(-65.1, -64.4), lat_range = c(17.6, 17.9))
-sst <- aggregate_gridded_covariate(g, polygon = stx_shelf_polygon, fun = "mean",
+                         lon_range = c(-65.1, -64.6), lat_range = c(18.15, 18.45))
+sst <- aggregate_gridded_covariate(g, polygon = stt_shelf_polygon, fun = "mean",
                                    variable = "bottom_temp")
 # satellite NPP ensemble (mg C m-2 d-1 per cell): integrate cell production first, then sum
 ```

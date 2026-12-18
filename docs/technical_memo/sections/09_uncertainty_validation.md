@@ -22,9 +22,7 @@ Drivers are rebuilt for every draw, so the observation errors propagate. The dra
 
 Draws are weighted by the likelihood of the data that inform the calibration.
 
-1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster and queen triggerfish is compared with each stock's equilibrium MSY proxy under lognormal error with CV 0.25:
-   * spiny lobster: 165,852 lb whole weight, the SEDAR 91 St. Croix assessment (2025);
-   * queen triggerfish: 22,025 lb, the long-term yield at F_SPR40% (St. Croix QT SAR 2024).
+1. **Assessment benchmarks.** The model's 2022–2024 MMSY for spiny lobster is compared with the stock's equilibrium MSY proxy under lognormal error with CV 0.25: 129,918 lb whole weight (58.93 t at SPR30%), SEDAR 91 STT/STJ SAR (2025) Table 8.4. The STT/STJ queen triggerfish assessment gives projected OFLs that decline from 283,918 lb (2024) to 148,223 lb (2027); they are not at equilibrium and are used for comparison only.
 
    Equilibrium proxies replace the OFLs used in earlier versions. An OFL is the catch at F_MSY given *current* biomass, so it equals MSY only near B_MSY. OFLs are kept for comparison only (Appendix B).
 2. **Catch feasibility.** This is stock-reduction-analysis logic (Kimura & Tagart 1982; Walters et al. 2006; Martell & Froese 2013). For each focus group, the largest annual shortfall between expanded landings and the catch the simulated stock could supply is penalized as 0.5·(log(1 − shortfall)/0.25)². This bounds productivity from below: a draw whose stock collapses under the observed landings is implausible.
@@ -34,11 +32,11 @@ Draws are weighted by the likelihood of the data that inform the calibration.
    * $q$ is profiled analytically for relative indices;
    * absolute survey indices (density × area) use a lognormal detectability prior on $q$.
 
-   In the St. Croix configuration the fishery-dependent CPUE series and the standardized QT survey index (SEDAR80-WP-10) are held out for validation.
+   In the St. Thomas configuration the fishery-dependent CPUE series (QT 2000–2019, lobster 1990–2023) are held out for validation. The standardized QT NCRMP index (STT/STJ QT SAR Table 4) is used as a trend to condition recruitment deviations.
 
 ### Survey-anchored partitioning
 
-The St. Croix run uses 12 NCRMP absolute biomass series (2015, 2017, 2019; 2021 held out). Weighting the joint prior by all of them at once is degenerate: the effective sample size is 1–2, because almost no prior draw matches 12 independent surveys at the same time. CaribTTM therefore treats absolute surveys as **anchors** for the energy partition of the surveyed groups, not as likelihood terms.
+The St. Thomas run uses 12 NCRMP absolute biomass series (2013, 2015, 2017, 2019; 2021 held out). Weighting the joint prior by all of them at once is degenerate: the effective sample size is 1–2, because almost no prior draw matches 12 independent surveys at the same time. CaribTTM therefore treats absolute surveys as **anchors** for the energy partition of the surveyed groups, not as likelihood terms.
 
 For each draw and each anchored group:
 
@@ -50,27 +48,27 @@ Every draw therefore carries survey uncertainty, both sampling error and detecta
 
 Some draws cannot reach the survey target at all: under the observed landings, the stock is already collapsed by the survey years whatever its partition. For these, the residual misfit $r$ is penalized as survey misfit, $0.5\,(r/0.1)^2$ (`settings$anchor_misfit_sd`). Without this penalty, about 5% of retained draws were collapsed stocks that still supplied every year's landings, and those draws produced spurious collapses in the management strategy evaluation.
 
-Calibration covers the trap fishery (the 13 trap groups and the two assessed stocks) and queen conch, the main dive fishery. Conch is anchored on the 2010–2011 NOAA density survey of northeastern St. Croix (Doerr & Hill 2018). Its landings are converted from cleaned meat to soft-tissue weight (×1.5 from 2004; SEDAR 14), and its production is depensatory below 0.2 K (Stoner & Ray-Culp 2000).
+Calibration covers the trap fishery: the trap-relevant groups and the assessed stocks. Queen conch is not harvested in STT/STJ federal waters and has no district survey, so it stays in the food web as an uncalibrated group.
 
 ### Recruitment variability conditioned on survey trends
 
 The biomass-dynamic core damps inter-annual change. Environmental effects act on carrying capacity, and biomass relaxes toward it at the population growth rate (about 4xM). Recruitment variability is therefore added explicitly. Annual log recruitment deviations follow an AR(1) process: SD 0.6, autocorrelation 0.4 (Thorson et al. 2014). Each year's deviation scales the recruitment that replaces natural deaths, so biomass is multiplied by $1 + \min(1, M_i)\,(e^{d_{i,t}-\sigma^2/2}-1)$, and short-lived groups fluctuate more.
 
 In every draw, the deviations of each surveyed group are conditioned on its survey trends:
-* the NCRMP 2015–2019 anomalies;
-* for queen triggerfish, also the standardized visual-survey index of 2001–2019.
+* the NCRMP 2013–2019 anomalies;
+* for queen triggerfish, also the standardized NCRMP index of 2002–2019 (STT/STJ QT SAR Table 4).
 
 The log residuals relative to the deterministic path are linearized in the deviations through numerically computed impulse responses. The survey level is removed by within-series contrasts. Observation error is the survey CV plus an availability SD of 0.2. The deviations are sampled from their Gaussian conditional distribution, and the marginal likelihood enters the importance weights. The 2021 NCRMP survey and the two fishery-dependent CPUE series remain held out to test whether the conditioned dynamics predict data they have not seen.
 
 ### Adaptive importance sampling
 
-Plain sampling-importance-resampling (SIR) from wide priors fails when many groups must be feasible at once. A draw must satisfy all 15 focus groups simultaneously, so the joint acceptance probability is the product of the per-group probabilities. CaribTTM therefore uses **adaptive factorized importance sampling**:
+Plain sampling-importance-resampling (SIR) from wide priors fails when many groups must be feasible at once. A draw must satisfy every focus group simultaneously, so the joint acceptance probability is the product of the per-group probabilities. CaribTTM therefore uses **adaptive factorized importance sampling**:
 1. The first round samples the prior.
 2. After each round, every group whose own likelihood components conflict with its prior gets a new lognormal proposal for its partition value. The new proposal is fitted to that group's importance-weighted posterior, with the variance inflated by 1.5.
 3. Each group's adaptation uses its own **marginal** prior-to-proposal ratio, so noise from other groups' corrections does not enter.
 4. The final weights use the joint likelihood and the exact deterministic-mixture correction for all proposals used (Owen & Zhou 2000). The posterior is therefore the same as plain SIR; only the efficiency differs.
 
-The number of rounds and draws per round for the St. Croix main run is given in the results chapter.
+The number of rounds and draws per round for the St. Thomas main run is given in the results chapter.
 
 ### Weight stabilization and diagnostics
 
@@ -148,19 +146,16 @@ The outputs are log reference-year (2022–2024) MMSY of every harvested FMP gro
 ## Robustness and decision support
 
 * **Global sensitivity analysis.** A rank regression of MMSY on every sampled input over the prior draws (resampled to the prior), giving standardized rank regression coefficients, partial rank correlations and the rank-model R².
-* **Structural ensemble.** Fourteen variants of the model structure, each calibrated separately, with group MMSY pooled at equal weight:
+* **Structural ensemble.** Nine variants of the model structure, each calibrated separately, with group MMSY pooled at equal weight:
   - `base`;
   - `gulland_PB`: the original x = 0.5 on P/B with Schaefer dynamics;
   - `schaefer_shape`;
   - `x_msy_low` (−25%);
-  - `closed_population`;
-  - `no_nursery`;
-  - `no_herbivory_feedback`;
-  - `no_ghost_fishing`;
-  - `no_lionfish_sargassum`;
   - `tte_0.10` and `tte_0.20`;
   - `no_thermal`;
   - `fwf_low` and `fwf_high`.
+
+  The optional processes that are off in the baseline run as nine further variants that are reported but not pooled: `with_allee`, `with_open_recruitment`, `with_nursery`, `with_habitat_refuge`, `with_ghost_fishing`, `with_disturbances`, `with_immigration`, `with_placeholder_env` and `all_optional`.
 * **Independent comparator.** A CMSY-style catch-only stock-reduction analysis (Martell & Froese 2013; Froese et al. 2017). It uses Schaefer dynamics, the same expanded landings, log-uniform priors on r (resilience class from M) and K, start depletion 0.5–0.9 and end depletion 0.2–0.8. It shares no energy-budget assumption with the TTM.
 * **Value of information.** The first-order variance share (Sobol' main effect) of log MMSY for every input, estimated by quantile binning over the prior draws and corrected for binning noise (Saltelli et al. 2008; Oakley & O'Hagan 2004). Inputs are mapped to the data stream that would inform them.
 * **Closed-loop management strategy evaluation.** 150 operating models are drawn from the SIR posterior and projected under five management procedures:

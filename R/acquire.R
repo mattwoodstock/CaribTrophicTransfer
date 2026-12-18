@@ -685,7 +685,7 @@ acquire_project_data <- function(project_dir, only = NULL, verbose = TRUE) {
                              list(cov = cv)
                            },
                            deep_shelf_light = {
-                             for (req_a in c("stride", "cell_arcsec", "depth_min", "depth_max", "npp_ref", "ik", "z_ref", "area_cv", "habitat")) {
+                             for (req_a in c("stride", "cell_arcsec", "depth_min", "depth_max", "npp_ref", "ik", "z_ref", "area_cv", "habitat", "kd490_cv", "par0_cv", "ik_cv")) {
                                if (is.null(a[[req_a]]) || !nzchar(a[[req_a]])) {
                                  stop("Missing '", req_a, "' in 'data_sources.csv' args for target '", r$target,
                                       "' (method='deep_shelf_light'). Add '", req_a, "=<value>' to 'args' in 'data_sources.csv'.")
@@ -706,7 +706,8 @@ acquire_project_data <- function(project_dir, only = NULL, verbose = TRUE) {
                                     "'. Run method='vgpm_ensemble' first or supply 'vgpm_monthly_inputs.csv'.")
                              }
                              p0 <- mean(utils::read.csv(vmf)$par, na.rm = TRUE)
-                             ll <- light_limited_npp(dz, as.numeric(a$npp_ref), kd, p0, as.numeric(a$ik), as.numeric(a$z_ref))
+                             ll <- light_limited_npp(dz, as.numeric(a$npp_ref), kd, p0, as.numeric(a$ik), as.numeric(a$z_ref),
+                                                    kd490_cv = as.numeric(a$kd490_cv), par0_cv = as.numeric(a$par0_cv), ik_cv = as.numeric(a$ik_cv))
                              utils::write.csv(data.frame(band = c("0-30", "30-100", "100-200"),
                                                          area_km2 = c(sum(bt$depth > 0 & bt$depth <= 30), sum(bt$depth > 30 & bt$depth <= 100),
                                                                       sum(bt$depth > 100 & bt$depth <= 200)) * cell_km2),
@@ -854,7 +855,7 @@ acquire_project_data <- function(project_dir, only = NULL, verbose = TRUE) {
 
 .parse_args <- function(x) {
   if (is.null(x) || is.na(x) || !nzchar(x)) return(list())
-  parts <- strsplit(x, ";(?=[A-Za-z_]+=)", perl = TRUE)[[1]]
+  parts <- strsplit(x, ";(?=[A-Za-z_][A-Za-z0-9_]*=)", perl = TRUE)[[1]]
   kv <- regmatches(parts, regexpr("=", parts), invert = TRUE)
   setNames(lapply(kv, function(z) trimws(z[2])), vapply(kv, function(z) trimws(z[1]), ""))
 }

@@ -135,7 +135,12 @@ draw_parameters <- function(proj, stochastic = TRUE) {
   }
   er <- proj$env_response
   if (!is.null(er) && nrow(er)) {
-    par$env_sens <- rlnorm_cv(nrow(er), abs(er$sensitivity), cv0(er$sensitivity_cv)) * sign(er$sensitivity)
+    # thermal_performance rows have no sensitivity (the curve is set by t_opt and t_width)
+    par$env_sens <- rep(NA_real_, nrow(er))
+    use <- er$type != "thermal_performance"
+    if (any(use))
+      par$env_sens[use] <- rlnorm_cv(sum(use), abs(er$sensitivity[use]), cv0(er$sensitivity_cv[use])) *
+        sign(er$sensitivity[use])
   } else {
     message("No 'env_response.csv' data available; skipping environmental sensitivity draws.")
   }
@@ -245,11 +250,11 @@ draw_parameters <- function(proj, stochastic = TRUE) {
       }
     }
   }
-  if (!is.null(st$ghost_efficiency) && !is.na(st$ghost_efficiency)) {
+  if (!is.null(st$ghost_efficiency) && !is.na(st$ghost_efficiency) && st$ghost_efficiency > 0) {
     .require_setting(st, "ghost_efficiency_cv", "required when ghost_efficiency is set")
     par$ghost_eff <- rlnorm_cv(1, st$ghost_efficiency, cv0(st$ghost_efficiency_cv))
   }
-  if (!is.null(st$herbivory_elasticity) && !is.na(st$herbivory_elasticity)) {
+  if (!is.null(st$herbivory_elasticity) && !is.na(st$herbivory_elasticity) && st$herbivory_elasticity > 0) {
     .require_setting(st, "herbivory_elasticity_cv", "required when herbivory_elasticity is set")
     par$herbivory_elasticity <- rlnorm_cv(1, st$herbivory_elasticity, cv0(st$herbivory_elasticity_cv))
   }

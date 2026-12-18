@@ -1,0 +1,5 @@
+"gear","effort_ref","effort_multiplier_p05","effort_multiplier_p50","effort_multiplier_p95","effort_multiplier_target","effort_ceiling_p50","effort_ceiling_target","choke_group","P_choke","choke_alternatives"
+"trap",930.002112101404,0.785812521464865,1.16689099286086,2.08286447346913,1.08992687255369,1085.21108795271,1013.63429351101,"spiny_lobster",0.998,"spiny_lobster (100%); wrasses_hogfish (0%); boxfishes (0%)"
+"dive",84.9650794296491,0.785812521464865,1.16689099286086,2.08286447346913,1.08992687255369,99.1449858941654,92.6057232990335,"spiny_lobster",0.9985,"spiny_lobster (100%); wrasses_hogfish (0%)"
+"hook_line",444.49712155284,2.89197339679768,5.2330070046953,9.11153913872693,4.76952261453947,2326.05655065291,2120.03907334397,"queen_triggerfish",0.457,"queen_triggerfish (46%); groupers_shallow (41%); porgies (8%); grunts (6%)"
+"other",96.5901260663501,0.785812521464865,1.16689099286086,2.08286447346913,1.08992687255369,112.710148106119,105.276174023064,"spiny_lobster",1,"spiny_lobster (100%)"

@@ -146,7 +146,7 @@ draw_rec_devs <- function(proj) {
       stop("Missing 'allee' in parameter draw for group '", g$group[i], "'. Supply 'allee_threshold' in 'groups.csv'.")
     }
     for (s in seq_len(S)) {
-      dep <- if (al > 0) { z <- pmax(B, 0) / K; z^2 / (z^2 + al^2) } else 1
+      dep <- if (al > 0) .depensation(B / K, al) else 1
       B <- .pt_step(B, K, (1 - phi) * r * dep, n, 1 / S)
       if (phi > 0) B <- K * sup + (B - K * sup) * exp(-phi * mu_o / S)
       B <- pmax(B - pmin(Ct, 0.9 * fo * B) + imm, floor_)
